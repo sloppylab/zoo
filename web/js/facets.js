@@ -22,6 +22,19 @@ function fmtN(x){if(x==null)return '?';if(x>=1e12)return +(x/1e12).toPrecision(3
 function fmtCtx(x){return x>=1e6?+(x/1e6).toPrecision(3)+'M':x>=1e3?+(x/1e3).toPrecision(3)+'K':String(x)}
 function fmtB(x){return x>=1e6?fmtN(x):String(Math.round(x))+(x>=1024?' ('+(x/1024)+' KiB)':'')}
 
+/* Engram (n-gram hash lookup memory): any lookup_ or engram config key or lookup_table/engram breakdown component */
+function jl(v){if(Array.isArray(v))return v;if(typeof v==='string'&&v.charAt(0)==='['){try{return JSON.parse(v)}catch(e){}}return v==null?[]:[v]}
+function eng(m){
+  if(m._eng)return m._eng;
+  var e={has:false},ks=m.params.filter(function(p){return /^(lookup_|engram)/.test(p.key)}),bs=m.brk.filter(function(b){return /^(lookup_table|engram)/.test(b.component)});
+  e.has=ks.length>0||bs.length>0||m.brk.some(function(b){return b.component==='lookup_proj'});
+  function n1(k){var a=jl(P(m,k)).map(num).filter(function(x){return x!=null});return a.length?a[0]:null}
+  e.layers=jl(P(m,'lookup_table_layers')).map(num).filter(function(x){return x!=null});
+  e.ngram=n1('lookup_max_ngram');e.heads=n1('lookup_heads');e.hash=n1('lookup_hash_vocab');e.dim=n1('lookup_table_dim');e.cvocab=n1('lookup_compressed_vocab');
+  var t=0;bs.forEach(function(b){t+=b.params_logical||0});e.tbl=t||null;e.share=t&&m.ptot?t/m.ptot*100:null;
+  m._eng=e;return e;
+}
+F.eng=eng;
 /* ---------- derived features (cached per model object) ---------- */
 function feat(m){
   if(m._ft)return m._ft;
@@ -36,6 +49,7 @@ function feat(m){
   if(P(m,'sparse_attn_topk')!=null||/sparse_attention/.test(lt))at.push('sparse attention');
   if(P(m,'kv_compress_ratios')!=null)at.push('KV compression');
   if(m.layers.some(function(l){return l.block_type==='ssm'||l.block_type==='mamba'})||/mamba|ssm/.test(lt))at.push('SSM');
+  if(eng(m).has)at.push('Engram');
   f.attn=at;
   f.block=uniq(m.layers.map(function(l){return l.block_type==='attention'&&l.attention_scope==='sliding'?'sliding attention':l.block_type}));
   var pos=[],rs=String(P(m,'rope_scaling')||'');
@@ -76,6 +90,7 @@ var R=F.fields={};
 function cat(k,label,get,o){R[k]=Object.assign({k:k,label:label,kind:'cat',get:get},o||{})}
 function numf(k,label,get,fmt,o){R[k]=Object.assign({k:k,label:label,kind:'num',get:get,fmt:fmt||fmtN,plain:'eq'},o||{})}
 function arr(v){return v==null||v===''?[]:[String(v)]}
+var COMPL={lookup_table:'Engram lookup table',lookup_proj:'Engram projection'};
 var ARCHL={moe:'MoE',dense:'Dense',hybrid:'Hybrid'};
 /* size / total */
 numf('params','Total params',function(m){return m.ptot},fmtN,{bucket:function(v){return [v/1.6,v*1.6]}});
@@ -92,6 +107,15 @@ numf('heads','Attention heads',function(m){return feat(m).heads});
 numf('kvheads','KV heads',function(m){return feat(m).kvheads});
 numf('headdim','Head dim',function(m){return feat(m).headdim});
 numf('window','Sliding window',function(m){return feat(m).window},fmtCtx,{plain:'ge'});
+cat('engram','Engram (n-gram lookup memory)',function(m){return [eng(m).has?'yes':'no']},{vlabel:function(v){return v==='yes'?'has Engram':'no Engram'}});
+cat('englayer','Engram layers',function(m){return eng(m).layers.map(String)},{vlabel:function(v){return 'layer '+v}});
+numf('engngram','Engram max n-gram',function(m){return eng(m).ngram});
+numf('engheads','Engram heads',function(m){return eng(m).heads});
+numf('enghash','Engram hash vocab',function(m){return eng(m).hash},fmtN,{bucket:function(v){return [v*.9,v*1.1]}});
+numf('engdim','Engram table dim',function(m){return eng(m).dim});
+numf('engcvocab','Engram compressed vocab',function(m){return eng(m).cvocab},fmtN,{bucket:function(v){return [v*.9,v*1.1]}});
+numf('engparams','Engram lookup-table params',function(m){return eng(m).tbl},fmtN,{bucket:function(v){return [v/1.6,v*1.6]}});
+numf('engshare','Engram share of total params',function(m){return eng(m).share},function(x){return (+x.toPrecision(3))+'%'},{bucket:function(v){return [v*.75,v*1.25]}});
 /* MoE */
 numf('experts','Routed experts',function(m){return feat(m).experts});
 numf('topk','Experts per token',function(m){return feat(m).topk});
@@ -118,7 +142,8 @@ numf('tpp','Tokens per active param',function(m){var t=feat(m).tokens,a=m.active
 numf('stages','Training stages',function(m){return m.stages.length||null});
 numf('embshare','Embedding + LM head share',function(m){var t=0,e=0;m.brk.forEach(function(b){t+=b.params_logical||0;if(b.component==='embed_in'||b.component==='lm_head')e+=b.params_logical||0});return t&&e?e/t*100:null},function(x){return (+x.toPrecision(3))+'%'},{bucket:function(v){return [v*.75,v*1.25]}});
 cat('wfmt','Weight format',function(m){return uniq(m.arts.map(function(a){return a.format}))});
-cat('comp','Parameter component',function(m){return uniq(m.brk.map(function(b){return b.component}))},{vlabel:function(v){return v.replace(/_/g,' ')}});
+cat('comp','Parameter component',function(m){return uniq(m.brk.map(function(b){return b.component}))},{vlabel:function(v){return COMPL[v]||v.replace(/_/g,' ')}});
+F.compLabel=function(v){return COMPL[v]||v.replace(/_/g,' ')};
 /* identity, license, openness */
 cat('cls','Openness',function(m){return arr(m.cls)},{vlabel:function(v){return (Z.CLS[v]||[v])[0]}});
 cat('access','Access',function(m){return arr(m.access)},{vlabel:function(v){return v.replace(/_/g,' ')}});

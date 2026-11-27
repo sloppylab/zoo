@@ -273,9 +273,22 @@ function specRows(ms){
   add('Vocabulary size',function(m){return ft(m).vocab},{kind:'num',fmt:function(x){return x.toLocaleString('en-US')},field:'vocab'});
   add('Embeddings',function(m){var a=ft(m).tie;return a.length?a:null},{kind:'chips',field:'tie'});
   add('Embedding + LM head share',function(m){var t=0,e=0;m.brk.forEach(function(b){t+=b.params_logical||0;if(b.component==='embed_in'||b.component==='lm_head')e+=b.params_logical||0});return t&&e?e/t*100:null},{kind:'num',fmt:function(x){return x.toFixed(x<10?1:0)+'%'},field:'embshare'});
+  /* ---- Engram ---- */
+  if(ms.some(function(m){return FA.eng(m).has})){
+    grp('Memory: Engram (n-gram lookup)');
+    add('Engram',function(m){return FA.eng(m).has?'yes':'no'},{kind:'chips',field:'engram'});
+    add('Engram layers',function(m){var a=FA.eng(m).layers;return a.length?a.map(String):null},{kind:'chips',field:'englayer',lab:function(v){return 'layer '+v}});
+    add('Max n-gram',function(m){return FA.eng(m).ngram},{kind:'num',field:'engngram'});
+    add('Engram heads',function(m){return FA.eng(m).heads},{kind:'num',field:'engheads'});
+    add('Hash vocabulary',function(m){return FA.eng(m).hash},{kind:'num',fmt:function(x){return x.toLocaleString('en-US')},field:'enghash'});
+    add('Table dimension',function(m){return FA.eng(m).dim},{kind:'num',field:'engdim'});
+    add('Compressed vocabulary',function(m){return FA.eng(m).cvocab},{kind:'num',fmt:function(x){return x.toLocaleString('en-US')},field:'engcvocab'});
+    add('Lookup-table parameters',function(m){return FA.eng(m).tbl},{kind:'num',fmt:num,field:'engparams',note:'looked up per token, not counted in active params'});
+    add('Share of total parameters',function(m){return FA.eng(m).share},{kind:'num',fmt:function(x){return x.toFixed(x<10?1:0)+'%'},field:'engshare',bar100:1});
+  }
   /* ---- Parameter breakdown ---- */
   grp('Where the parameters live');
-  add('By component',function(m){return m.brk.length?m.brk.length:null},{kind:'stack',stack:function(m,colOf){return m.brk.filter(function(b){return b.params_logical>0}).map(function(b){return {v:b.params_logical,col:colOf(b.component),t:b.component.replace(/_/g,' '),n:num(b.params_logical),link:b.component}})},sfield:'comp',colKey:function(m){return m.brk.map(function(b){return b.component})},weigh:function(m){return m.brk.map(function(b){return [b.component,b.params_logical||0]})},sum:function(m){return m.brk.length+' components'},label:function(k){return k.replace(/_/g,' ')}});
+  add('By component',function(m){return m.brk.length?m.brk.length:null},{kind:'stack',stack:function(m,colOf){return m.brk.filter(function(b){return b.params_logical>0}).map(function(b){return {v:b.params_logical,col:colOf(b.component),t:FA.compLabel(b.component),n:num(b.params_logical),link:b.component}})},sfield:'comp',colKey:function(m){return m.brk.map(function(b){return b.component})},weigh:function(m){return m.brk.map(function(b){return [b.component,b.params_logical||0]})},sum:function(m){return m.brk.length+' components'},label:function(k){return FA.compLabel(k)}});
   /* ---- Precision & checkpoint ---- */
   grp('Precision & checkpoint');
   add('Precision',function(m){var a=ft(m).prec;return a.length?a:null},{kind:'chips',field:'prec'});
@@ -302,13 +315,13 @@ function specRows(ms){
   /* ---- Release ---- */
   grp('Release');
   add('Release date',function(m){return m.rel?Z.fmt.date(m.rel):null},{kind:'text',best:'max',field:'rel'});
-  /* other architecture keys that 2+ models have */
+  /* every other config key present for at least one model */
   var cnt={};ms.forEach(function(m){var seen={};m.params.forEach(function(p){if(!seen[p.key]){seen[p.key]=1;cnt[p.key]=(cnt[p.key]||0)+1}})});
   var shown={};R.forEach(function(r){shown[r.k]=1});
-  var USED={vocab_size:1,num_experts:1,num_experts_per_tok:1,sliding_window:1,hidden_size:1,num_attention_heads:1,num_key_value_heads:1,head_dim:1,kv_lora_rank:1,q_lora_rank:1,full_attention_interval:1,sparse_attn_topk:1,linear_num_key_heads:1,linear_num_value_heads:1,attn_output_gate:1,first_k_dense_layers:1,num_nextn_predict_layers:1,num_shared_experts:1,moe_intermediate_size:1,n_expert_groups:1,router_scoring:1,load_balancing:1,rope_theta:1,kv_cache_bytes_per_token:1,state_bytes_per_sequence:1,rope_scaling:1,mrope_section:1,partial_rotary_factor:1,activation:1,weights_dtype:1,quant_method:1,expert_dtype:1,layer_types:1,kv_compress_ratios:1,sparse_attn_index_layers:1,kv_shared_source_layers:1,intermediate_size:0};
-  G='More configuration keys (present for 2+ of these models)';
+  var USED={vocab_size:1,num_experts:1,num_experts_per_tok:1,sliding_window:1,hidden_size:1,num_attention_heads:1,num_key_value_heads:1,head_dim:1,kv_lora_rank:1,q_lora_rank:1,full_attention_interval:1,sparse_attn_topk:1,linear_num_key_heads:1,linear_num_value_heads:1,attn_output_gate:1,first_k_dense_layers:1,num_nextn_predict_layers:1,num_shared_experts:1,moe_intermediate_size:1,n_expert_groups:1,router_scoring:1,load_balancing:1,rope_theta:1,kv_cache_bytes_per_token:1,state_bytes_per_sequence:1,rope_scaling:1,mrope_section:1,partial_rotary_factor:1,activation:1,weights_dtype:1,quant_method:1,expert_dtype:1,layer_types:1,kv_compress_ratios:1,sparse_attn_index_layers:1,kv_shared_source_layers:1,intermediate_size:0,lookup_max_ngram:1,lookup_heads:1,lookup_hash_vocab:1,lookup_table_dim:1,lookup_compressed_vocab:1,lookup_table_layers:1};
+  G='More configuration keys (present for at least one of these models)';
   Object.keys(cnt).sort().forEach(function(k){
-    if(cnt[k]<2||DIFFSKIP[k]===1||USED[k]===1)return;
+    if(DIFFSKIP[k]===1||USED[k]===1)return;
     add(k.replace(/_/g,' '),function(m){var v=P(m,k);return v===undefined||v===null?null:v},{kind:'text',pkey:k,fmt:function(x){return typeof x==='number'?(Math.abs(x)>=1e5?num(x):String(x)):typeof x==='object'?JSON.stringify(x):String(x)}});
   });
   R.forEach(function(r){
@@ -350,8 +363,8 @@ function specHtml(ms,onlyDiff){
       else if(r.best==='open'){var rk=['fully_open','open_science','open_weights_permissive','open_weights_restricted','open_weights_unknown_license','open_weights_noncommercial','proprietary'];var sc0=ms.map(function(m){var x=rk.indexOf(m.cls);return x<0?99:x}),mn=Math.min.apply(null,sc0);if(sc0.filter(function(x){return x===mn}).length===1)bi=sc0.indexOf(mn)}
     }
     var mn2=null;if(r.ratio){var pv=r.vals.filter(function(v){return typeof v==='number'&&v>0});if(pv.length>1)mn2=Math.min.apply(null,pv)}
-    var sc=r.kind==='num'?mkScale(r.vals):null,ctx=r.kind==='stack'?stackColors(ms,r):null;
-    var keyCell='<td class="k sticky">'+esc(r.k)+(sc?logTag(sc):'')+(ctx?'<div class="lgd">'+ctx.order.slice(0,8).map(function(k,i){return '<span><i style="background:var(--'+(i<7?'c'+(i+1):'c8')+')"></i>'+esc(ctx.lab(k))+'</span>'}).join('')+'</div>':'')+'</td>';
+    var sc=r.bar100?{log:false,f:function(v){return Math.max(2,Math.min(100,v))}}:r.kind==='num'?mkScale(r.vals):null,ctx=r.kind==='stack'?stackColors(ms,r):null;
+    var keyCell='<td class="k sticky">'+esc(r.k)+(sc?logTag(sc):'')+(r.note?'<div class="lgd"><span>'+esc(r.note)+'</span></div>':'')+(ctx?'<div class="lgd">'+ctx.order.slice(0,8).map(function(k,i){return '<span><i style="background:var(--'+(i<7?'c'+(i+1):'c8')+')"></i>'+esc(ctx.lab(k))+'</span>'}).join('')+'</div>':'')+'</td>';
     rows.push('<tr>'+keyCell+r.vals.map(function(v,i){
       if(v==null||v==='')return '<td class="gr">'+NA+'</td>';
       var sub=mn2&&typeof v==='number'&&Math.abs(v/mn2-1)>.02?'<small>'+fx(v/mn2)+' the smallest</small>':'';
@@ -388,9 +401,9 @@ function archHtml(ms){
   h+='<div id="cmp-brk"></div>';
   setTimeout(function(){
     var el=document.getElementById('cmp-brk');if(!el)return;
-    var leg=top.map(function(c){return {label:c.replace(/_/g,' '),color:colOf[c]}});if(order.length>7)leg.push({label:'other',color:'c8'});
+    var leg=top.map(function(c){return {label:FA.compLabel(c),color:colOf[c]}});if(order.length>7)leg.push({label:'other',color:'c8'});
     Z.chart.bars(el,{legend:leg,xLabel:'parameters',rows:ms.map(function(m){
-      var parts=top.map(function(c){var b=m.brk.filter(function(x){return x.component===c})[0];return {v:b?b.params_logical:0,color:colOf[c],title:nm(m)+': '+c.replace(/_/g,' ')+(b&&b.used_per_token?' ('+b.used_per_token+')':'')}});
+      var parts=top.map(function(c){var b=m.brk.filter(function(x){return x.component===c})[0];return {v:b?b.params_logical:0,color:colOf[c],title:nm(m)+': '+FA.compLabel(c)+(b&&b.used_per_token?' ('+b.used_per_token+')':'')}});
       var oth=m.brk.filter(function(x){return top.indexOf(x.component)<0}).reduce(function(a,b){return a+(b.params_logical||0)},0);
       if(oth>0)parts.push({v:oth,color:'c8',title:nm(m)+': other components'});
       return {label:nm(m)+(m.brk.length?'':' (no data)'),parts:parts}})});

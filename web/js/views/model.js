@@ -44,13 +44,25 @@ function tabOv(m){
   h+='<h3 class="h3">Aliases in other sources <small>'+m.alias.length+' names used by leaderboards</small></h3>'+tbl(['Alias','Effort','Checkpoint','Source'],m.alias.map(function(a){return '<tr><td class="mono">'+esc(a.alias)+'</td><td>'+dash(a.eff)+'</td><td>'+dash(a.checkpoint)+'</td><td>'+dash(a.src)+'</td></tr>'}),'No aliases.');
   return h;
 }
+function engramHtml(m){
+  var e=FA.eng(m);if(!e.has)return '';
+  var r=[['Engram','<span class="pill p-na">yes</span> '+FA.chip('engram','yes','has Engram')],
+    ['Layers',e.layers.length?e.layers.map(function(x){return FA.chip('englayer',String(x),'layer '+x)}).join(''):'—'],
+    ['Max n-gram',e.ngram!=null?FA.a('engngram',e.ngram):'—'],['Heads',e.heads!=null?FA.a('engheads',e.heads):'—'],
+    ['Hash vocabulary',e.hash!=null?FA.a('enghash',e.hash,e.hash.toLocaleString('en-US')):'—'],['Table dimension',e.dim!=null?FA.a('engdim',e.dim):'—'],
+    ['Compressed vocabulary',e.cvocab!=null?FA.a('engcvocab',e.cvocab,e.cvocab.toLocaleString('en-US')):'—'],
+    ['Lookup-table parameters',e.tbl?FA.a('engparams',e.tbl,num(e.tbl)):'—'],
+    ['Share of total parameters',e.share!=null?FA.a('engshare',e.share,e.share.toFixed(e.share<10?1:0)+'%')+'<div class="ib" aria-hidden="true"><i style="width:'+Math.max(2,e.share).toFixed(1)+'%;background:var(--c1)"></i></div>':'—']];
+  return '<h3 class="h3">Memory: Engram (n-gram lookup)</h3><div class="note" style="margin:6px 0">Hash-addressed n-gram memory: looked up per token, not counted in active params.</div>'+tbl(['Property','Value'],r.map(function(x){return '<tr><td>'+x[0]+'</td><td style="text-align:left">'+x[1]+'</td></tr>'}));
+}
 function tabSpec(m){
   var h='<h3 class="h3">Architecture parameters <small>'+m.params.length+'</small></h3>';
   var G={};m.params.forEach(function(p){(G[p.section||'other']=G[p.section||'other']||[]).push(p)});
   if(!m.params.length)h+='<div class="empty">No architecture parameters recorded (closed model, or config not published).</div>';
   Object.keys(G).forEach(function(s){h+='<h3 class="h3" style="font-size:13px;color:var(--mute)">'+esc(s)+'</h3>'+tbl(['Parameter','Value','Stage','Unit',''],G[s].map(function(p){return '<tr><td class="mono">'+esc(p.key)+'</td><td class="num" style="text-align:left">'+fmtv(p.val)+'</td><td>'+dash(p.stage)+'</td><td>'+dash(p.unit)+'</td><td>'+(p.comp?'<span class="pill p-na">computed</span>':'')+'</td></tr>'}))});
+  h+=engramHtml(m);
   h+='<h3 class="h3">Layer layout <small>'+m.layers.reduce(function(a,l){return a+l.n},0)+' layers</small></h3>'+tbl(['Stack','Block','Attention scope','FFN','Layers','Experts','Top-k','Window'],m.layers.map(function(l){return '<tr><td>'+dash(l.stack)+'</td><td>'+(l.block_type?FA.a('block',l.block_type==='attention'&&l.attention_scope==='sliding'?'sliding attention':l.block_type,l.block_type):'—')+'</td><td>'+dash(l.attention_scope)+'</td><td>'+(l.ffn_type?FA.a('ffn',l.ffn_type):'—')+'</td><td class="num">'+l.n+'</td><td class="num">'+(l.experts!=null?FA.a('experts',l.experts):'—')+'</td><td class="num">'+(l.topk!=null?FA.a('topk',l.topk):'—')+'</td><td class="num">'+(l.win!=null?FA.a('window',l.win,String(l.win)):'—')+'</td></tr>'}),'No layer layout recorded.');
-  h+='<h3 class="h3">Where the parameters live</h3>'+tbl(['Component','Params','Dtype','Bytes','Used per token'],m.brk.map(function(b){return '<tr><td>'+FA.a('comp',b.component,b.component)+'</td><td class="num">'+num(b.params_logical)+'</td><td>'+dash(b.dtype)+'</td><td class="num">'+num(b.bytes)+'</td><td>'+dash(b.used_per_token)+'</td></tr>'}),'No breakdown.');
+  h+='<h3 class="h3">Where the parameters live</h3>'+tbl(['Component','Params','Dtype','Bytes','Used per token'],m.brk.map(function(b){return '<tr><td>'+FA.a('comp',b.component,FA.compLabel(b.component))+'</td><td class="num">'+num(b.params_logical)+'</td><td>'+dash(b.dtype)+'</td><td class="num">'+num(b.bytes)+'</td><td>'+dash(b.used_per_token)+'</td></tr>'}),'No breakdown.');
   h+='<h3 class="h3">Files <small>'+m.arts.length+'</small></h3>'+tbl(['Format','Dtype','Quantization','Size','Shards','Tensors','Source'],m.arts.map(function(a){return '<tr><td>'+FA.a('wfmt',a.format,a.format)+'</td><td>'+(a.dtype?FA.a('prec',a.dtype):'—')+'</td><td>'+(a.quant_method?FA.a('prec',a.quant_method):'—')+'</td><td class="num">'+(a.total_size_bytes?(a.total_size_bytes/1e9).toFixed(1)+' GB':'—')+'</td><td class="num">'+dash(a.shard_count)+'</td><td class="num">'+a.tensors.toLocaleString('en-US')+'</td><td>'+link(a.url)+'</td></tr>'}),'No weight files recorded.');
   return h;
 }

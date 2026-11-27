@@ -81,6 +81,7 @@ function renderList(){
       '<div>'+lab('Total parameters')+multi('size',FA.SIZES.map(function(x){return [x[0],x[1]]}))+'</div>'+
       '<div>'+lab('Active parameters at most (MoE)')+sel('fact',[['','Any']].concat(ACTIVE_STEPS.map(function(n){return [n,n+'B']})),actv)+'</div>'+
       '<div>'+lab('Architecture')+multi('arch',ARCHS)+'</div>'+
+      '<div>'+lab('Engram (n-gram lookup memory)')+multi('engram',[['yes','Has Engram'],['no','No Engram']])+'</div>'+
       '<div>'+lab('Minimum context')+sel('fctx',[['','Any']].concat(CTXS.map(function(x){return [x[0],x[1]]})),ctxv)+'</div>'+
       '<div>'+lab('License kind')+multi('lic',LICS)+'</div>'+
       '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="find"'+(F.f.indep?' checked':'')+'> Has independent results <small style="color:var(--mute)">(not self-reported)</small></label>'+
