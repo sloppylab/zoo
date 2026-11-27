@@ -2,10 +2,14 @@
 //! (docs/PORT_STATUS.md). Rules: docs/rules/rust.md.
 
 mod db;
+mod http;
+mod report;
+mod seeds;
+mod sources;
 
 use std::path::PathBuf;
 
-use anyhow::Result;
+use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -22,11 +26,57 @@ struct Cli {
 enum Cmd {
     /// Delete the database and create it empty from sql/schema.sql + sql/schema_ext.sql (first step of build.sh).
     Init,
+    /// Register models. Only `--api` (closed models from OpenRouter) is implemented.
+    Add {
+        /// Register closed / API-only models from OpenRouter (seeds/api_vendors.csv decides which vendors).
+        #[arg(long)]
+        api: bool,
+        /// Read the model list from this file instead of the network; skips the per-model endpoint calls.
+        #[arg(long, requires = "api")]
+        list: Option<PathBuf>,
+    },
+    /// Text reports over the database (stdout).
+    Report {
+        #[command(subcommand)]
+        cmd: ReportCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum ReportCmd {
+    /// Memory and decode-speed calculator for one model (`--all`: data-coverage summary).
+    Fit(report::fit::Args),
+    /// Quality card per benchmark: is it still worth reading? One row per benchmark, or the full card for one.
+    Bench(report::bench::Args),
+    /// Which pretraining dataset wins on which benchmark, from published ablations.
+    Data {
+        /// Only this benchmark (spelling-insensitive).
+        #[arg(long)]
+        bench: Option<String>,
+        /// Everything known about datasets whose name or ablation label contains this.
+        #[arg(long)]
+        dataset: Option<String>,
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
         Cmd::Init => db::init(&cli.db),
+        Cmd::Add { api, list } => {
+            if !api {
+                bail!("only --api is implemented; `zoo add <repo>` is PORT_STATUS row 2");
+            }
+            sources::openrouter_models::run(&cli.db, list.as_deref())
+        }
+        Cmd::Report { cmd } => match cmd {
+            ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
+            ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
+            ReportCmd::Data { bench, dataset, json } => {
+                report::data::run(&cli.db, bench.as_deref(), dataset.as_deref(), json)
+            }
+        },
     }
 }
