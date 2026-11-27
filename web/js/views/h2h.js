@@ -17,13 +17,9 @@ function load(a,b,self){
   var key=a+'|'+b+'|'+self;
   if(cache[key])return cache[key];
   var url='api/compare?a='+encodeURIComponent(a)+'&b='+encodeURIComponent(b)+'&self='+self;
-  /* FALLBACK (remove once /api/compare is everywhere): when the endpoint is missing (404) use the bundled mock and show a
-     "preview data" badge. Silent on purpose: web-check treats console output as failure. */
   return cache[key]=fetch(url).then(function(r){
-    if(r.ok)return r.json();
-    if(r.status!==404)throw new Error(url+': HTTP '+r.status);
-    return fetch('mock/compare-qwen-deepseek.json').then(function(m){if(!m.ok)throw new Error('compare: no endpoint and no mock');return m.json()})
-      .then(function(j){j.preview=true;j.mock_of=[j.a,j.b];j.a=a;j.b=b;j.policy.include_self_reported=self===1;return j});
+    if(!r.ok)throw new Error(url+': HTTP '+r.status);
+    return r.json();
   }).catch(function(e){delete cache[key];throw e});
 }
 
