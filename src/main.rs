@@ -2,10 +2,13 @@
 //! (docs/PORT_STATUS.md). Rules: docs/rules/rust.md.
 
 mod db;
+mod http;
+mod seeds;
+mod sources;
 
 use std::path::PathBuf;
 
-use anyhow::Result;
+use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -22,11 +25,26 @@ struct Cli {
 enum Cmd {
     /// Delete the database and create it empty from sql/schema.sql + sql/schema_ext.sql (first step of build.sh).
     Init,
+    /// Register models. Only `--api` (closed models from OpenRouter) is implemented.
+    Add {
+        /// Register closed / API-only models from OpenRouter (seeds/api_vendors.csv decides which vendors).
+        #[arg(long)]
+        api: bool,
+        /// Read the model list from this file instead of the network; skips the per-model endpoint calls.
+        #[arg(long, requires = "api")]
+        list: Option<PathBuf>,
+    },
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
         Cmd::Init => db::init(&cli.db),
+        Cmd::Add { api, list } => {
+            if !api {
+                bail!("only --api is implemented; `zoo add <repo>` is PORT_STATUS row 2");
+            }
+            sources::openrouter_models::run(&cli.db, list.as_deref())
+        }
     }
 }

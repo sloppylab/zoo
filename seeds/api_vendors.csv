@@ -1,0 +1,15 @@
+vendor,org_name,website
+# OpenRouter vendor prefixes whose closed (no hugging_face_id) models `zoo add --api` registers. Not listed = ignored.
+openai,OpenAI,https://openai.com
+google,Google DeepMind,https://deepmind.google
+anthropic,Anthropic,https://www.anthropic.com
+x-ai,xAI,https://x.ai
+amazon,Amazon,https://aws.amazon.com/ai
+perplexity,Perplexity,https://www.perplexity.ai
+mistralai,Mistral AI,https://mistral.ai
+cohere,Cohere,https://cohere.com
+ai21,AI21 Labs,https://www.ai21.com
+inflection,Inflection AI,https://inflection.ai
+baidu,Baidu,https://www.baidu.com
+bytedance-seed,ByteDance Seed,https://seed.bytedance.com
+upstage,Upstage,https://www.upstage.ai
