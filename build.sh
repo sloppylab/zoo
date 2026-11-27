@@ -1,0 +1,68 @@
+#!/bin/sh
+# Rebuild registry.db from scratch: schema -> HF import -> tensor headers -> sourced facts -> physics -> report
+set -e
+cd "$(dirname "$0")"
+mkdir -p reports logs
+# Rust port (docs/PORT_STATUS.md): each ported step is a `$ZOO <cmd>` line; the rest is still Python.
+cargo build -q --release
+ZOO="$(cargo metadata --format-version 1 --no-deps | python3 -Ic 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release/zoo"
+$ZOO init
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4.1-Flash --slug deepseek-v4.1-flash
+python3 -I py/import_hf.py registry.db Qwen/Qwen3.8-27B --slug qwen3.8-27b
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4.1-Flash deepseek-v4.1-flash
+python3 -I py/import_tensors.py registry.db Qwen/Qwen3.8-27B qwen3.8-27b
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4.1-Flash-1017 --slug deepseek-v4.1-flash-1017
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4.1-Flash-1017 deepseek-v4.1-flash-1017
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Pro-0813 --slug deepseek-v4-pro-0813
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Pro-0813 deepseek-v4-pro-0813
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash --slug deepseek-v4-flash
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash deepseek-v4-flash
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash-DSpark --slug deepseek-v4-flash-dspark
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-DSpark deepseek-v4-flash-dspark
+python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 --slug deepseek-v4-flash-0731
+python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 deepseek-v4-flash-0731
+./py/add_many.sh seeds/models/modern.txt 16
+python3 -I py/backfill_raw.py registry.db
+sqlite3 registry.db < sql/seed_cost_case.sql
+sqlite3 registry.db < sql/seed_hardware.sql
+python3 -I py/import_benchmarks.py registry.db
+python3 -I py/import_aa.py registry.db
+python3 -I py/import_llmstats.py registry.db
+python3 -I py/import_tbench.py registry.db
+python3 -I py/import_swe.py registry.db
+python3 -I py/import_more.py registry.db
+python3 -I py/import_boards.py registry.db
+python3 -I py/import_openrouter_live.py registry.db
+python3 -I py/import_readme.py registry.db
+python3 -I py/import_meta.py registry.db
+./py/add_many.sh seeds/models/true_oss.txt 8
+./py/add_many.sh seeds/models/compare.txt 6          # models that papers/leaderboards compare against (divergence)
+grep -v '^$' seeds/models/compare.txt | xargs python3 -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
+sqlite3 registry.db "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
+python3 -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
+python3 -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json
+python3 -I py/regrade_oss.py registry.db
+python3 -I py/classify_models.py registry.db   # openness_class: proprietary / open_weights_* / open_science / fully_open
+python3 -I py/import_catalogs.py registry.db
+python3 -I py/import_bench_catalog.py registry.db --hf-limit 30000
+python3 -I py/seed_bench_specs.py registry.db
+python3 -I py/import_bench_meta.py registry.db
+Z=data/catalogs/zips; mkdir -p $Z/lm $Z/oc $Z/helm
+[ -d $Z/lm/lm-evaluation-harness-main ] || { curl -sL https://codeload.github.com/EleutherAI/lm-evaluation-harness/zip/refs/heads/main -o $Z/lm.zip && unzip -q -o $Z/lm.zip -d $Z/lm; }
+[ -d $Z/oc/opencompass-main ] || { curl -sL https://codeload.github.com/open-compass/opencompass/zip/refs/heads/main -o $Z/oc.zip && unzip -q -o $Z/oc.zip -d $Z/oc; }
+[ -d $Z/helm/helm-main ] || { curl -sL https://codeload.github.com/stanford-crfm/helm/zip/refs/heads/main -o $Z/helm.zip && unzip -q -o $Z/helm.zip -d $Z/helm; }
+runs/.venv/bin/python py/import_bench_harness.py registry.db $Z
+python3 -I py/import_openllm.py registry.db
+python3 -I py/import_helm.py registry.db
+python3 -I py/import_papers.py registry.db
+python3 -I py/fill_dataset_meta.py registry.db
+python3 -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
+python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.py: seeds/*.csv, never deletes
+python3 -I py/check_evals.py registry.db
+python3 -I py/divergence.py registry.db > reports/divergence_report.txt
+python3 -I py/physics.py registry.db > reports/physics_report.txt
+sqlite3 -box registry.db < sql/reports/cost_report.sql > reports/cost_report.txt
+sqlite3 -box registry.db < sql/reports/bench_report.sql > reports/bench_report.txt
+python3 -I py/compare.py deepseek-v4.1-flash qwen3.8-27b > reports/compare_report.txt
+echo "done: reports/{physics,cost,bench,compare}_report.txt"
+python3 -I runs/rollup_runs.py registry.db runs.db

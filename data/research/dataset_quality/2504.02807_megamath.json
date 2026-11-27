@@ -1,0 +1,886 @@
+{
+ "paper": {
+  "title": "MegaMath: Pushing the Limits of Open Math Corpora",
+  "url": "https://arxiv.org/abs/2504.02807",
+  "arxiv": "2504.02807",
+  "org": "LLM360 / MBZUAI / et al.",
+  "date": "2025-04-03"
+ },
+ "setups": [
+  {
+   "ref": "Table 21 (Appendix) / Sec 3.5",
+   "model_params": 1100000000.0,
+   "train_tokens": 55000000000.0,
+   "arch": "TinyLlama-1.1B, continual pretraining",
+   "harness": "math CoT few-shot (10 benchmarks, Core/Extended sets)",
+   "notes": "Continual pretraining of TinyLlama-1B on 55B tokens of each math corpus (bs 1024 x 2048 ctx, 27,500 steps); corpora smaller than 55B are repeated. The 'SVAMP' column is spelled SWAMP in the table header. Core avg = 5 tasks, Ext avg = other 5 per Sec 3.1 (which tasks are in which set is not listed in the table). Table 21 omits the base TinyLlama row. PAL results and Table 22 (Llama-3 + MegaMath vs no MegaMath) not captured.",
+   "source_quote": "To assess the data quality of MegaMath, we performed continual pre-training on existing corpora within a 55B token budget.",
+   "rows": [
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "ASDiV",
+     "value": 61.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "GSM8K",
+     "value": 24.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "MATH",
+     "value": 12.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "MATH-SAT",
+     "value": 34.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "MATHQA",
+     "value": 15.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "MAWPS",
+     "value": 75.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "MMLU-STEM",
+     "value": 28.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "OCW",
+     "value": 2.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "SVAMP",
+     "value": 42.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "TABMWP",
+     "value": 32.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "Aggregate Core",
+     "value": 43.3,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web-Pro",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web-Pro subset (15B tokens)",
+     "benchmark": "Aggregate Extended",
+     "value": 33.0,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "ASDiV",
+     "value": 55.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "GSM8K",
+     "value": 21.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "MATH",
+     "value": 11.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "MATH-SAT",
+     "value": 31.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "MATHQA",
+     "value": 23.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "MAWPS",
+     "value": 70.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "MMLU-STEM",
+     "value": 25.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "OCW",
+     "value": 2.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "SVAMP",
+     "value": 35.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "TABMWP",
+     "value": 32.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "Aggregate Core",
+     "value": 39.0,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-4plus (11B tokens)",
+     "benchmark": "Aggregate Extended",
+     "value": 31.1,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "ASDiV",
+     "value": 53.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "GSM8K",
+     "value": 15.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "MATH",
+     "value": 8.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "MATH-SAT",
+     "value": 31.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "MATHQA",
+     "value": 15.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "MAWPS",
+     "value": 68.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "MMLU-STEM",
+     "value": 25.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "OCW",
+     "value": 3.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "SVAMP",
+     "value": 33.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "TABMWP",
+     "value": 32.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "Aggregate Core",
+     "value": 35.6,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 50% by quality score",
+     "benchmark": "Aggregate Extended",
+     "value": 28.7,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "ASDiV",
+     "value": 50.8,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "GSM8K",
+     "value": 17.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "MATH",
+     "value": 8.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "MATH-SAT",
+     "value": 21.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "MATHQA",
+     "value": 17.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "MAWPS",
+     "value": 68.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "MMLU-STEM",
+     "value": 24.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "OCW",
+     "value": 4.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "SVAMP",
+     "value": 30.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "TABMWP",
+     "value": 30.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "Aggregate Core",
+     "value": 35.1,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "FineMath",
+     "hf_id": "HuggingFaceTB/finemath",
+     "variant": "finemath-3plus (41.6B tokens)",
+     "benchmark": "Aggregate Extended",
+     "value": 27.4,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "ASDiV",
+     "value": 46.8,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "GSM8K",
+     "value": 11.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "MATH",
+     "value": 6.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "MATH-SAT",
+     "value": 43.8,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "MATHQA",
+     "value": 17.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "MAWPS",
+     "value": 62.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "MMLU-STEM",
+     "value": 17.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "OCW",
+     "value": 2.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "SVAMP",
+     "value": 29.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "TABMWP",
+     "value": 30.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "Aggregate Core",
+     "value": 31.4,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web top 75% by quality score",
+     "benchmark": "Aggregate Extended",
+     "value": 26.8,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "ASDiV",
+     "value": 46.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "GSM8K",
+     "value": 12.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "MATH",
+     "value": 6.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "MATH-SAT",
+     "value": 25.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "MATHQA",
+     "value": 15.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "MAWPS",
+     "value": 63.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "MMLU-STEM",
+     "value": 22.5,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "OCW",
+     "value": 3.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "SVAMP",
+     "value": 26.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "TABMWP",
+     "value": 28.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "Aggregate Core",
+     "value": 30.8,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "InfiMM-WebMath",
+     "hf_id": "Infi-MM/InfiMM-WebMath-40B",
+     "variant": "full (55B tokens)",
+     "benchmark": "Aggregate Extended",
+     "value": 24.9,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "ASDiV",
+     "value": 44.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "GSM8K",
+     "value": 11.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "MATH",
+     "value": 6.4,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "MATH-SAT",
+     "value": 25.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "MATHQA",
+     "value": 13.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "MAWPS",
+     "value": 61.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "MMLU-STEM",
+     "value": 21.8,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "OCW",
+     "value": 2.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "SVAMP",
+     "value": 26.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "TABMWP",
+     "value": 30.0,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "Aggregate Core",
+     "value": 30.0,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "MegaMath-Web",
+     "hf_id": "LLM360/MegaMath",
+     "variant": "Web full",
+     "benchmark": "Aggregate Extended",
+     "value": 24.2,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "ASDiV",
+     "value": 39.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "GSM8K",
+     "value": 8.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "MATH",
+     "value": 6.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "MATH-SAT",
+     "value": 31.3,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "MATHQA",
+     "value": 12.9,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "MAWPS",
+     "value": 54.2,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "MMLU-STEM",
+     "value": 22.7,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "OCW",
+     "value": 2.6,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "SVAMP",
+     "value": 24.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "TABMWP",
+     "value": 25.1,
+     "metric": "CoT few-shot acc",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "Aggregate Core",
+     "value": 26.6,
+     "metric": "avg of 5 core tasks",
+     "notes": null
+    },
+    {
+     "dataset": "OpenWebMath",
+     "hf_id": "open-web-math/open-web-math",
+     "variant": "full (14.5B tokens)",
+     "benchmark": "Aggregate Extended",
+     "value": 22.8,
+     "metric": "avg of 10 tasks",
+     "notes": null
+    }
+   ]
+  }
+ ]
+}

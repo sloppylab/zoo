@@ -1,0 +1,598 @@
+{
+ "paper": {
+  "title": "The Common Pile v0.1: An 8TB Dataset of Public Domain and Openly Licensed Text",
+  "url": "https://arxiv.org/abs/2506.05209",
+  "arxiv": "2506.05209",
+  "org": "EleutherAI / Univ. of Toronto / Vector / Hugging Face / et al.",
+  "date": "2025-06-05"
+ },
+ "setups": [
+  {
+   "ref": "Table 9 (Appendix M)",
+   "model_params": 1700000000.0,
+   "train_tokens": 28000000000.0,
+   "arch": "Llama-like (FineWeb ablation recipe of Penedo et al.)",
+   "harness": "lighteval, FineWeb 'early signal' tasks",
+   "notes": "Identical models per dataset following the FineWeb ablation setup. OSCAR version not stated. KL3M repo not identified. Avg printed as in paper.",
+   "source_quote": "we identically trained 1.7B parameter models on various openly licensed and unlicensed datasets and evaluate their performance on the 'early signal' tasks ... We train identical 1.7B parameter models on 28B tokens from each dataset following Penedo et al.",
+   "rows": [
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 31.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.3,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 29.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 28.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 26.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 58.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 38.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "KL3M",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 36.2,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 33.1,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 33.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 27.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 27.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 59.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 38.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Open License Corpus (OLC)",
+     "hf_id": "kernelmachine/open-license-corpus",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 37.3,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 34.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 33.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 30.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 26.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 61.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 37.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Corpus",
+     "hf_id": "PleIAs/common_corpus",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 37.6,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "ARC",
+     "value": 37.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "MMLU",
+     "value": 28.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "HellaSwag",
+     "value": 37.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "OpenBookQA",
+     "value": 31.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "CommonsenseQA",
+     "value": 30.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "PIQA",
+     "value": 63.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "SIQA",
+     "value": 39.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "without Data Provenance Initiative (DPI) data",
+     "benchmark": "Aggregate",
+     "value": 40.0,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "ARC",
+     "value": 38.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "MMLU",
+     "value": 29.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "HellaSwag",
+     "value": 39.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "OpenBookQA",
+     "value": 32.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "CommonsenseQA",
+     "value": 29.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "PIQA",
+     "value": 65.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "SIQA",
+     "value": 39.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "Common Pile (Comma dataset)",
+     "hf_id": "common-pile/comma_v0.1_training_dataset",
+     "variant": "full",
+     "benchmark": "Aggregate",
+     "value": 40.8,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 37.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 35.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 28.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 31.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 66.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 38.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "The Pile",
+     "hf_id": "EleutherAI/pile",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 39.6,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 35.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 40.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 30.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 32.1,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 69.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 39.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "OSCAR",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 40.9,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 38.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 29.1,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 48.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 34.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 33.6,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 73.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 40.3,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 43.7,
+     "metric": "avg of 7 tasks",
+     "notes": null
+    }
+   ]
+  }
+ ]
+}

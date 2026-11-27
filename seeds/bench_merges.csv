@@ -1,0 +1,111 @@
+dup_name,dup_version,dup_subset,canon_name,canon_version,canon_subset,set_metric,reason
+# dup_subset: * = all results; a value = only results with that subset. canon_subset: = keep, empty = NULL. canon missing -> dup is renamed.
+# old merge_benchmarks.py RENAME/MERGE
+SWE-bench/SWE-bench_Verified,,*,SWE-bench Verified,,=,,spelling
+SWE-bench/SWE-bench_Multilingual,,*,SWE-bench Multilingual,,=,,spelling
+SWE-bench/SWE-bench_Multimodal,,*,SWE-bench Multimodal,,=,,spelling
+frontiercode 2 0,,*,FrontierCode 2.0,,=,,spelling
+deepswe,,*,DeepSWE,,=,,spelling
+scicode,,*,SciCode,,=,,spelling
+frontiercode,,*,FrontierCode,,=,,spelling
+hle,,*,Humanity's Last Exam,,=,,spelling
+swe bench verified,,*,SWE-bench Verified,,=,,spelling
+ScaleAI/SWE-bench_Pro,,*,SWE-bench Pro,,=,,spelling
+harborframework/terminal-bench-2.0,,*,Terminal-Bench 2.0,,=,,spelling
+terminal bench science,,*,Terminal-Bench-Science 0.1,,=,,AA name; version assumed 0.1 (only public version)
+harborframework/terminal-bench-science,,*,Terminal-Bench-Science 0.1,,=,,spelling
+JobBench,,*,Job Bench,,=,,spelling
+critpt,,*,CritPt,,=,,spelling
+# 2026-11-27 review of the 456 result-bearing benchmarks
+AA.LCR,,*,AA-LCR,,=,,spelling
+Agent's Last Exam,,*,Agents' Last Exam,,=,,spelling
+agents-last-exam/agents-last-exam,,*,Agents' Last Exam,,=,,HF dataset id
+AIME2026,,*,AIME 2026,,=,,spelling
+AIME25,,*,AIME 2025,,=,,spelling
+BigBenchHard,,*,BBH,,=,,spelling
+claw-eval/Claw-Eval,,*,Claw-Eval,,=,,HF dataset id
+DSBench-FullStack †,,*,DSBench-FullStack,,=,,footnote mark
+DSBench-Hard †,,*,DSBench-Hard,,=,,footnote mark
+GPQA-Diamond,,*,GPQA diamond,,=,,spelling
+Idavidrein/gpqa,,main,GPQA,,,,HF dataset id; main set (448 q) != diamond
+openai/gsm8k,,gsm8k,GSM8K,,,,HF dataset id
+openai/gsm8k,,*,GSM8K,,=,,HF dataset id
+harborframework/terminal-bench,,*,Terminal-Bench (unversioned),,=,,HF dataset id without version
+Terminal Bench,2.1,*,Terminal-Bench,2.1,=,,spelling
+Terminal Bench,3.0,*,Terminal-Bench,3.0,=,,spelling
+Terminal Bench,2.0,*,Terminal-Bench 2.0,,=,,spelling
+HMMT Feb. 2026,,*,HMMT Feb 2026,,=,,spelling
+HMMT 2026 Feb,,*,HMMT Feb 2026,,=,,spelling
+MathArena/hmmt_feb_2026,,*,HMMT Feb 2026,,=,,HF dataset id
+HMMT25,,*,HMMT 2025,,=,,spelling
+humaneval,,*,HumanEval,,=,,spelling
+HumanEvalPlus,,*,HumanEval+,,=,,spelling
+IMOAnswerBench,,*,IMO-AnswerBench,,=,,spelling
+math,,*,MATH,,=,,spelling (full MATH test; not level 5 / MATH-500)
+MCP-Atlas,,*,MCP Atlas,,=,,spelling
+MCPAtlas,,*,MCP Atlas,,=,,spelling
+TIGER-Lab/MMLU-Pro,,mmlu_pro,MMLU-Pro,,,,HF dataset id
+TIGER-Lab/MMLU-Pro,,*,MMLU-Pro,,=,,HF dataset id
+MMMU/MMMU_Pro,,*,MMMU-Pro,,=,,HF dataset id (subsets kept: standard_10_options / vision)
+NL2Repo-Bench,,*,NL2Repo,,=,,spelling
+ProgramBench,,*,Program Bench,,=,,spelling
+SimpleQA-Verified,,*,SimpleQA Verified,,=,,spelling
+SWE Verified,,*,SWE-bench Verified,,=,,spelling
+SWE Pro,,*,SWE-bench Pro,,=,,spelling
+SWE Multilingual,,*,SWE-bench Multilingual,,=,,spelling
+Tau2-Airline,,*,Tau2 Airline,,=,,spelling
+Tau2-Telecom,,*,Tau2 Telecom,,=,,spelling
+t2-bench,,*,tau2-bench,,=,,spelling
+hkust-nlp/Toolathlon,,toolathlon_verified,Toolathlon-Verified,,,,HF dataset id; task is the verified set
+hkust-nlp/Toolathlon,,*,Toolathlon,,=,,HF dataset id
+Tool-Decathlon,,*,Toolathlon,,=,,"Toolathlon = ""The Tool Decathlon"""
+Toolathlon Verified,,*,Toolathlon-Verified,,=,,spelling
+truthfulqa,,*,TruthfulQA,,=,,spelling
+internlm/WildClawBench,,*,WildClawBench,,=,,HF dataset id
+likaixin/ScreenSpot-Pro,,*,ScreenSpot-Pro,,=,,HF dataset id
+allenai/IFBench_test,,*,IFBench,,=,,HF dataset id
+mercor/apex-agents,,*,APEX-Agents,,=,,HF dataset id
+Apex Shortlist,,*,MathArena Apex Shortlist,,=,,spelling
+# 2026-11-27 Open LLM Leaderboard / HELM importers
+MATH Level 5,,*,MATH level 5,,=,,case
+musr,,*,MuSR,,=,,case
+Xsum,,*,XSum,,=,,case
+bool q,,*,BoolQ,,=,,spelling
+# 2026-11-27 paper tables (names as printed). Same name != same protocol: format (MC/RC/CF), shots stay on the result row.
+GSM8k,,*,GSM8K,,=,,spelling
+WinoGrande,,*,Winogrande,,=,,case
+AGIEval English,,*,AGI Eval English,,=,,spelling
+NaturalQs,,*,Natural Questions,,=,,spelling
+NQ,,*,Natural Questions,,=,,spelling
+ARC Challenge,,*,ARC-Challenge,,=,,spelling
+ARC - Challenge,,*,ARC-Challenge,,=,,spelling
+ARC Easy,,*,ARC-Easy,,=,,spelling
+ARC - Easy,,*,ARC-Easy,,=,,spelling
+MBPP-Plus,,*,MBPP+,,=,,spelling
+HumanEval-Plus,,*,HumanEval+,,=,,spelling
+MMLU Pro,,*,MMLU-Pro,,=,,spelling
+CEval,,*,C-Eval,,=,,spelling
+CommonSense QA,,*,CommonsenseQA,,=,,spelling
+lambada_openai,,*,LAMBADA (OpenAI),,=,,spelling
+Lambada (OpenAI),,*,LAMBADA (OpenAI),,=,,spelling
+SIQA,,*,SocialIQA,,=,,spelling
+DeepMind Math,,*,Deepmind Math,,=,,case
+BBQ Bias - Disambig,,*,BBQ Bias - Disambig.,,=,,spelling
+Gsm8k_cot,,*,GSM8K,,=,,spelling (CoT variant; protocol on row)
+# junk: table averages are not benchmarks
+Average,,*,!junk,,,,table average
+Avg.,,*,!junk,,,,table average
+Average w/o outliers,,*,!junk,,,,table average
+# HELM scenario ids
+natural_qa,,closedbook,Natural Questions,,,,HELM closed-book NQ = the usual NQ setting in papers
+natural_qa,,*,Natural Questions,,=,,HELM scenario id (open-book subset kept)
+narrativeqa,,*,NarrativeQA,,=,,HELM scenario id
+medqa,,*,MedQA,,=,,HELM scenario id
+omni_math,,*,Omni-MATH,,=,,HELM scenario id
+wildbench,,*,WildBench,,=,,HELM scenario id
+wmt_14,,*,WMT 2014,,=,,HELM scenario id
+xstest,,*,XSTest,,=,,HELM scenario id
+bbq,,*,BBQ,,=,,HELM scenario id
+imdb,,*,IMDB,,=,,HELM scenario id
+quac,,*,QuAC,,=,,HELM scenario id
+raft,,*,RAFT,,=,,HELM scenario id

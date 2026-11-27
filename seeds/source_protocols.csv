@@ -1,0 +1,22 @@
+source,harness,source_kind,origin_class,notes
+# default protocol facts per source; applied only where the row's own field is NULL. origin_class: primary = runs the eval itself or is the vendor; aggregator = copies others
+epoch_benchmarks,Epoch AI (inspect),,primary,Epoch runs + curated external leaderboards
+artificialanalysis,Artificial Analysis harness,,primary,AA independent runs
+lmarena,LMArena human preference,,primary,Elo ratings
+terminal-bench-leaderboard,Terminal-Bench leaderboard (submitter agent),,primary,agent scaffold varies per submission
+swebench-leaderboard,SWE-bench leaderboard (submitter agent),,primary,agent scaffold varies per submission
+swe-rebench,SWE-rebench (Nebius),,primary,
+scale-swebench-pro,Scale SWE-bench Pro,,primary,
+aider-polyglot,Aider,,primary,
+livecodebench-leaderboard,LiveCodeBench,,primary,
+arcprize-leaderboard,ARC Prize,,primary,
+matharena,MathArena,,primary,
+scale-labs-seal,Scale SEAL,,primary,
+scale_seal,Scale SEAL,,primary,
+vals_ai,Vals AI,,primary,
+livebench,LiveBench,,primary,
+model_card_readme,vendor (model card),,primary,vendor-reported
+paper_tables,paper (as printed),,primary,vendor's own harness; competitor columns are third-party runs
+llm-stats,,,aggregator,copies vendor/leaderboard numbers
+hf_eval_results,,,aggregator,HF community evals; mostly copied from model cards
+openrouter,,,aggregator,

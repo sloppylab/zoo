@@ -1,0 +1,872 @@
+{
+ "paper": {
+  "title": "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
+  "url": "https://arxiv.org/abs/2502.02737",
+  "arxiv": "2502.02737",
+  "org": "Hugging Face",
+  "date": "2025-02-04"
+ },
+ "setups": [
+  {
+   "ref": "Table 1",
+   "model_params": 1700000000.0,
+   "train_tokens": 350000000000.0,
+   "arch": "Llama2-style, seq 2048, GPT-2 tokenizer",
+   "harness": "lighteval",
+   "notes": "Web-data ablation: 1.7B models, 350B tokens each, identical hparams. 40/60 and 60/40 denote the FW-Edu/DCLM ratio of the mixture.",
+   "source_quote": "We trained 1.7B parameter Transformers ... Each dataset ablation model is trained on 350B tokens randomly sampled from the full dataset ... Evaluation of models trained on FineWeb-Edu and DCLM for 350B tokens.",
+   "rows": [
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 37.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 57.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 41.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 60.1,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 36.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 76.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 35.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 53.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 40.8,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 62.3,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 40.1,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 76.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "MMLU",
+     "value": 36.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "ARC",
+     "value": 53.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "OpenBookQA",
+     "value": 39.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "HellaSwag",
+     "value": 61.4,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "CommonsenseQA",
+     "value": 39.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 40/60",
+     "benchmark": "PIQA",
+     "value": 75.7,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "MMLU",
+     "value": 37.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "ARC",
+     "value": 56.0,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "OpenBookQA",
+     "value": 41.9,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "HellaSwag",
+     "value": 62.2,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "CommonsenseQA",
+     "value": 38.5,
+     "metric": "acc",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-Edu + DCLM mix",
+     "hf_id": null,
+     "variant": "FW-Edu/DCLM ratio 60/40",
+     "benchmark": "PIQA",
+     "value": 76.4,
+     "metric": "acc",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "ref": "Table 2",
+   "model_params": 1700000000.0,
+   "train_tokens": 200000000000.0,
+   "arch": "Llama2-style SmolLM2 1.7B",
+   "harness": "BigCode-Evaluation-Harness (HumanEval for Python, MultiPL-E for others)",
+   "notes": "Code annealing ablation: start from SmolLM2 mid-training checkpoint at 3T tokens, anneal on 200B tokens uniformly over 15 languages (~14B each) of the dataset under evaluation. train_tokens = annealing budget only (model had 3T tokens before). Only top-4 languages printed.",
+   "source_quote": "For code ablations, we performed annealing on 200B tokens, uniformly distributed across 15 of the most commonly used programming languages ... Table 2 shows the statistics of the top 4 programming languages ... MultiPL-E (Original -> Filtered)",
+   "rows": [
+    {
+     "dataset": "StarCoder2Data",
+     "hf_id": null,
+     "variant": "Python (original)",
+     "benchmark": "HumanEval (Python)",
+     "value": 20.7,
+     "metric": "pass@1 %",
+     "notes": "StarCoder2Data subset size 50.6B tokens"
+    },
+    {
+     "dataset": "Stack-Edu",
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "variant": "Python (edu score>=3 filtered)",
+     "benchmark": "HumanEval (Python)",
+     "value": 25.6,
+     "metric": "pass@1 %",
+     "notes": "Stack-Edu subset size 21.8B tokens"
+    },
+    {
+     "dataset": "StarCoder2Data",
+     "hf_id": null,
+     "variant": "C++ (original)",
+     "benchmark": "MultiPL-E C++",
+     "value": 16.7,
+     "metric": "pass@1 %",
+     "notes": "StarCoder2Data subset size 69.7B tokens"
+    },
+    {
+     "dataset": "Stack-Edu",
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "variant": "C++ (edu score>=3 filtered)",
+     "benchmark": "MultiPL-E C++",
+     "value": 24.8,
+     "metric": "pass@1 %",
+     "notes": "Stack-Edu subset size 16.0B tokens"
+    },
+    {
+     "dataset": "StarCoder2Data",
+     "hf_id": null,
+     "variant": "JavaScript (original)",
+     "benchmark": "MultiPL-E JavaScript",
+     "value": 18.2,
+     "metric": "pass@1 %",
+     "notes": "StarCoder2Data subset size 45.3B tokens"
+    },
+    {
+     "dataset": "Stack-Edu",
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "variant": "JavaScript (edu score>=3 filtered)",
+     "benchmark": "MultiPL-E JavaScript",
+     "value": 22.4,
+     "metric": "pass@1 %",
+     "notes": "Stack-Edu subset size 11.1B tokens"
+    },
+    {
+     "dataset": "StarCoder2Data",
+     "hf_id": null,
+     "variant": "Java (original)",
+     "benchmark": "MultiPL-E Java",
+     "value": 17.6,
+     "metric": "pass@1 %",
+     "notes": "StarCoder2Data subset size 45.6B tokens"
+    },
+    {
+     "dataset": "Stack-Edu",
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "variant": "Java (edu score>=3 filtered)",
+     "benchmark": "MultiPL-E Java",
+     "value": 22.7,
+     "metric": "pass@1 %",
+     "notes": "Stack-Edu subset size 42.1B tokens (threshold 2 for Java per text, Table 2 caption does not say)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 10",
+   "model_params": 1700000000.0,
+   "train_tokens": null,
+   "arch": "SmolLM2-1.7B base, SFT 1 epoch per dataset",
+   "harness": "SmolLM2 post-training evals (IFEval, MT-Bench, GSM8K, MATH, ARC-C, MMLU-Pro)",
+   "notes": "SFT-dataset comparison: SmolLM2 base fine-tuned for 1 epoch on each dataset. train_tokens is NOT stated in the paper for SFT (base was pretrained on 11T tokens); set null. OpenHermes/UltraChat hf ids are the commonly used repos, not stated in the paper. Final SmolLM2-SFT row (2 epochs on SmolTalk: IFEval 57.09, MTB 6.11, GSM8K 47.54, MATH 19.64, ARC-C 42.49, MMLU-Pro 19.06) omitted as a different epoch count.",
+   "source_quote": "All comparisons were performed by fine-tuning the SmolLM2 base model on each dataset for 1 epoch.",
+   "rows": [
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 30.01,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 1.02,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 42.91,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 12.76,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 40.27,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "OpenHermes",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 20.32,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 27.26,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 4.66,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 30.4,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 9.06,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 41.21,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "UltraChat",
+     "hf_id": "HuggingFaceH4/ultrachat_200k",
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 15.79,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 30.45,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 4.31,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 14.56,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 6.64,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 36.01,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 12.19,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 31.66,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.4,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 20.55,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 7.84,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 36.69,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Pro-MT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 11.97,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 35.49,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.22,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 24.34,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 13.56,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 37.71,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 12.01,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 48.16,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.28,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 19.94,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 12.74,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 38.91,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 12.43,
+     "metric": "score",
+     "notes": "MagPie-Ultra combined with Smol-Constraints, Smol-Rewrite, Smol-Summarization"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 47.05,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.43,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 30.1,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 14.0,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 38.99,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MathInstruct",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 13.65,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 44.98,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.02,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 47.08,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 17.56,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 36.77,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + MetaMathQA",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 12.18,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 46.27,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.99,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 25.32,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 18.0,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 37.88,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "MagPie-Ultra+ + NuminaMath-CoT",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 12.58,
+     "metric": "score",
+     "notes": "80% MagPie-Ultra+ + 20% specialized math data"
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 46.67,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "MT-Bench",
+     "value": 5.49,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 43.75,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 18.6,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 40.02,
+     "metric": "score",
+     "notes": null
+    },
+    {
+     "dataset": "SmolTalk",
+     "hf_id": "HuggingFaceTB/smoltalk",
+     "variant": null,
+     "benchmark": "MMLU-Pro",
+     "value": 18.19,
+     "metric": "score",
+     "notes": null
+    }
+   ]
+  }
+ ]
+}

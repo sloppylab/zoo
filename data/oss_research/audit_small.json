@@ -1,0 +1,2116 @@
+{
+ "families": [
+  {
+   "family": "Ornith",
+   "org": "DeepReinforce (HF org ornith-ai)",
+   "homepage": "https://ornith.ai",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-10-16",
+    "last_code_commit": "2026-10-20",
+    "last_data_release": null,
+    "evidence": "Ornith-1.0 released 2026-06-21; Ornith-1.5 (397B 2026-08-18, 122B 2026-10-16) and many quants; GitHub deepreinforce-ai/Ornith-1 last push 2026-10-20"
+   },
+   "models": [
+    {
+     "slug": "ornith-1.0-35b",
+     "hf_id": "ornith-ai/Ornith-1.0-35B",
+     "variant": "reasoning",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "BF16 safetensors, ungated; 35.1B params, qwen3_5_moe arch"
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B/blob/main/LICENSE",
+       "evidence": "MIT; card: 'MIT licensed, globally accessible, and free from regional limitations'"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "Post-trained on top of pretrained Qwen3.5 / Gemma 4 ('Built on top of pretrained Gemma 4 and Qwen 3.5'); base pretraining data never disclosed by Qwen/Google, Ornith publishes none"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://ornith.ai/ornith_1_0.html",
+       "evidence": "Blog describes RL with scaffold co-evolution but names no dataset/environments; no dataset on HF org (only CUDA-L1/L2 unrelated datasets)"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/deepreinforce-ai/Ornith-1",
+       "evidence": "GitHub repo contains only README, LICENSE, assets, badge, bandage, .gitignore; no pipeline code"
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://ornith.ai/ornith_1_0.html",
+       "evidence": "Blog gives algorithmic description (scaffold+solution RL, staleness-weighted pipeline RL, 3-layer reward-hack defence) but no data mix/budgets"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/deepreinforce-ai/Ornith-1",
+       "evidence": "No training/RL code in repo (README + assets only)"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://ornith.ai/ornith_1_0.html",
+       "evidence": "Only symbolic K1,K2,lambda,epsilon; no numeric LR/batch/steps/GPU hours"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0 (inherited, unverified)",
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json + vocab.json public (Qwen3.5 tokenizer)"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "Eval settings (Terminal-Bench 2.1 Harbor/Terminus-2, OpenHands, mini-SWE-agent) described in card; uses third-party public harnesses; modified Harbor patch not published"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://ornith.ai/ornith_1_0.html",
+       "evidence": "Blog only, no paper/arXiv, no numeric configs"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "Only final weights + FP8/GGUF"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+       "evidence": "none; card mentions anti-hacking filters only for NL2Repo eval"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "MIT weights and good eval disclosure, but it is a post-train of Qwen3.5-35B-A3B: pretraining data closed (inherited), no post-training data, no training/RL code, no numeric hyperparameters, no paper. Weights-only open; not true OSS.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "rlvr",
+       "objective": "Co-evolving scaffold+solution RL, asynchronous pipeline-RL with token-level GRPO-style clipped loss and staleness weighting",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://ornith.ai/ornith_1_0.html",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "Qwen/Qwen3.5-35B-A3B",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/deepreinforce-ai/Ornith-1",
+     "name": "Ornith-1",
+     "kind": "inference",
+     "license": "MIT",
+     "language": null,
+     "framework": null,
+     "last_commit": "2026-10-20",
+     "notes": "README, assets, license only; no training code"
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "Model card ID: slug maps to ornith-ai/Ornith-1.0-35B (card links deepreinforce-ai/ path); card says weights serve as 35B-MoE built on Qwen3.5-35B-A3B (inferred from architecture qwen3_5_moe and blog 'Qwen 3.5')",
+    "No training data, environments, RL code, hyperparameters, GPU hours or paper",
+    "Base-model pretraining data closed (Qwen3.5)",
+    "Not true OSS despite MIT license: weights+license only"
+   ]
+  },
+  {
+   "family": "Aion",
+   "org": "Microsoft (Windows Applied Sciences Group)",
+   "homepage": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-18",
+    "last_code_commit": "2026-11-02",
+    "last_data_release": null,
+    "evidence": "Released 2026-11-18; quantized versions and Windows OS SLM planned by Jan 2027"
+   },
+   "models": [
+    {
+     "slug": "aion-1.0-instruct-2.3b",
+     "hf_id": "microsoft/Aion-1.0-Instruct-2.3B",
+     "variant": "instruct",
+     "context_length": 32768,
+     "knowledge_cutoff": "2025-12",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "bf16 safetensors, ungated"
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B/blob/main/LICENSE",
+       "evidence": "MIT"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "'extension of the data used for training Phi Silica'; 'Publicly available documents filtered rigorously' + synthetic; no named sources; ~6% multilingual"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "Not described beyond 'safety alignment was conducted'"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "Only '~6% multilingual'; no mix, tokens, thresholds"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "Only inference custom code (modeling_aion_instruct.py); GitHub microsoft/Aion-Instruct-Preview-Sample is a Windows C# demo app"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "none"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json public; vocab 200,029"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "Uses EleutherAI lm-evaluation-harness + official benchmark repos, GPT-4o judge; per-task configs not published"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "No report; card + TRANSPARENCY_NOTES in demo repo only"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "MIT weights only; training data unnamed (Phi Silica extension), no recipe/code/hyperparameters/report. Open-weights, not OSS.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "Phi Silica (internal, not released)",
+       "relation": "successor"
+      }
+     ]
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/microsoft/Aion-Instruct-Preview-Sample",
+     "name": "Aion-Instruct-Preview-Sample",
+     "kind": "inference",
+     "license": "NOASSERTION",
+     "language": "C#",
+     "framework": null,
+     "last_commit": "2026-11-02",
+     "notes": "WPF sample chat client"
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "Everything beyond weights is undisclosed: data sources, token counts, recipe, hyperparameters, training code",
+    "Context 32K, knowledge cutoff 2025-12 per card"
+   ]
+  },
+  {
+   "family": "Xing4",
+   "org": "China Telecom AI (XingChen AGI Lab, formerly TeleChat)",
+   "homepage": "https://github.com/XingChen-AGI/Xing4.0-29B-A4B",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-09-16",
+    "last_code_commit": "2026-11-18",
+    "last_data_release": null,
+    "evidence": "HF created 2026-09-16, card modified 2026-11-24; GitHub/plugin repos pushed 2026-11-18..26; paper v2 2026-11-23"
+   },
+   "models": [
+    {
+     "slug": "xing4.0-29b-a4b",
+     "hf_id": "XingChen-AGI/Xing4.0-29B-A4B",
+     "variant": "instruct",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "BF16 + FP8 + GGUF weights, ungated"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B/blob/main/LICENSE",
+       "evidence": "Apache-2.0"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "No data named; README disclaimer only: 'We have made every effort to ensure the compliance of the training data'"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://arxiv.org/abs/2611.22115",
+       "evidence": "Paper abstract mentions TeleGym agent platform; no released trajectories/datasets"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "none in repo (LICENSE, README, tutorial/)"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://arxiv.org/abs/2611.22115",
+       "evidence": "Abstract does not disclose sources/tokens (body not verified)"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/XingChen-AGI/Xing4.0-29B-A4B/tree/main/tutorial",
+       "evidence": "Tutorials for MindFormers (MindSpore) training/fine-tuning and FlagOS Triton mHC operators; pretraining stack described as fully in-house; framework MindFormers is open (Apache) but the Xing pretrain scripts/configs are not shown"
+      },
+      "hyperparams": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2611.22115",
+       "evidence": "Paper body not read; abstract reports 8,192 Ascend 910C cards for a 285B model (a different, larger model)"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B/blob/main/tokenizer.model",
+       "evidence": "tokenizer.model + tokenization_xing4_0.py public"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "Harness settings listed (SWE-agent, terminus-2, claw-eval, tau-bench); no scripts"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2611.22115",
+       "evidence": "arXiv 2611.22115 'TeleChat to Xing4' covers Xing 4 series (systems/architecture/post-training); also TeleChat3-MoE report 2512.24157. Data and numbers not disclosed in abstract"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights with a paper and Ascend/MindFormers tutorials, but training data, recipe numbers and pretrain configs are undisclosed. Open-weights; not true OSS.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/XingChen-AGI/Xing4.0-29B-A4B",
+     "name": "Xing4.0-29B-A4B",
+     "kind": "inference",
+     "license": "Apache-2.0",
+     "language": null,
+     "framework": "MindSpore/MindFormers, ms-swift, LLaMA-Factory",
+     "last_commit": "2026-11-18",
+     "notes": "deployment + fine-tuning tutorials, MindFormers training guide"
+    },
+    {
+     "url": "https://github.com/XingChen-AGI/xing4-vllm-plugin",
+     "name": "xing4-vllm-plugin",
+     "kind": "inference",
+     "license": "unknown",
+     "language": null,
+     "framework": "vLLM",
+     "last_commit": "2026-11-26",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks",
+     "arxiv_id": "2611.22115",
+     "url": "https://arxiv.org/abs/2611.22115"
+    },
+    {
+     "title": "Training Report of TeleChat3-MoE",
+     "arxiv_id": "2512.24157",
+     "url": "https://arxiv.org/abs/2512.24157"
+    }
+   ],
+   "gaps": [
+    "No data sources, token counts, hyperparameters for the 29B-A4B verified (paper body not fully read)",
+    "Context 256K native per card"
+   ]
+  },
+  {
+   "family": "Muse Glimmer",
+   "org": "Meta Superintelligence Labs (HF org meta-models)",
+   "homepage": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-09-15",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": null,
+    "evidence": "Glimmer 2026-08-09; Muse-Spark-Open-816B-A42B 2026-09-15; org GitHub cookbooks pushed 2026-11-26"
+   },
+   "models": [
+    {
+     "slug": "muse-glimmer-30b",
+     "hf_id": "meta-models/Muse-Glimmer-30B",
+     "variant": "instruct",
+     "context_length": 131072,
+     "knowledge_cutoff": "2026-01-04",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "BF16 + 4-bit variants + DFlash drafter + perception encoder, ungated"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/LICENSE",
+       "evidence": "Apache-2.0 ('All artifacts are released under Apache 2.0'); a separate Usage Policy (USAGE_POLICY.md, 18+, prohibited uses) accompanies it, which is an extra acceptable-use layer"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "'Multimodal content sourced from publicly available data, data provided by third parties and information from Meta's products and services, curated and enriched by external vendor networks'; no named sources; >100 languages"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "Describes safety SFT / safety RL / synthetic privacy data qualitatively; distilled from Muse Spark (closed teacher); no data released"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "none"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "No training code; github meta-models has cookbooks/SDKs only"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "Architecture table only (52 layers, hidden 6656, etc.); no LR/batch/tokens"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json public (200k BPE + 2,048 special)"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://research.meta.ai/static/muse-glimmer-methodology",
+       "evidence": "Evaluation methodology report linked; no eval scripts"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2610.24628",
+       "evidence": "arXiv 2610.24628 'Muse Glimmer 30B: An On-Device Agentic Model' (v1 2026-10-17); abstract only says trained on >100 languages; body not verified for numeric details"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights (plus Meta usage policy) and a paper, but data is unnamed, distilled from closed Muse Spark, and no recipe/training code. Open-weights, not OSS.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "Muse Spark (closed)",
+       "relation": "distill"
+      }
+     ]
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/meta-models/meta-oss-cookbook",
+     "name": "meta-oss-cookbook",
+     "kind": "inference",
+     "license": "unknown",
+     "language": null,
+     "framework": null,
+     "last_commit": "2026-11-23",
+     "notes": "recipes only"
+    }
+   ],
+   "papers": [
+    {
+     "title": "Muse Glimmer 30B: An On-Device Agentic Model",
+     "arxiv_id": "2610.24628",
+     "url": "https://arxiv.org/abs/2610.24628"
+    }
+   ],
+   "gaps": [
+    "Data, recipe, hyperparameters undisclosed; teacher Muse Spark closed",
+    "Usage Policy is an additional restriction layer on top of Apache-2.0"
+   ]
+  },
+  {
+   "family": "Inkling",
+   "org": "Thinking Machines Lab",
+   "homepage": "https://thinkingmachines.ai/news/introducing-inkling/",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-20",
+    "last_code_commit": "2026-11-25",
+    "last_data_release": null,
+    "evidence": "Inkling 2026-07-14, Inkling-Small 2026-07-27, Inkling-2-Small 2026-11-04, Inkling-2-Mini 2026-11-17; tinker-cookbook pushed 2026-11-25"
+   },
+   "models": [
+    {
+     "slug": "inkling",
+     "hf_id": "thinkingmachines/Inkling",
+     "variant": "instruct",
+     "context_length": 1000000,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "Safetensors ungated (975B total/41B active MoE, BF16 + NVFP4); 45T-token multimodal pretrain per blog"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "Apache-2.0 (license_link apache.org); separate Model Acceptable Use Policy linked"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/training-data-documentation/",
+       "evidence": "'drawn from publicly available sources, acquired from third-parties, generated internally, or synthetically generated'; no named datasets (generic EU-style documentation)"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Bootstrap SFT on synthetic data from open-weights models incl. Kimi K2.5, then large RL on synthetic + human-created environments; none released"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Only total tokens (45T for Inkling 1) and qualitative description"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/thinking-machines-lab/tinker-cookbook",
+       "evidence": "tinker-cookbook is a client SDK/recipes for the hosted Tinker fine-tuning API, not pretraining code"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Inkling 1 blog: Muon+Adam hybrid, WD coupled to LR^2, 30M+ RL rollouts; no LR/batch/steps numbers"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "Tokenizer files public in repo"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "Eval tables only; .eval_results yaml; no scripts"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Blog + short model card; no technical report"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights only; no data, recipe numbers, training code or report. Open-weights, not OSS.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "inkling-2-small",
+     "hf_id": "thinkingmachines/Inkling-2-Small",
+     "variant": "instruct",
+     "context_length": 1000000,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "Safetensors ungated (594B total/17B active, NVFP4 + MXFP8)"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "Apache-2.0 (license_link apache.org); separate Model Acceptable Use Policy linked"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/training-data-documentation/",
+       "evidence": "'drawn from publicly available sources, acquired from third-parties, generated internally, or synthetically generated'; no named datasets (generic EU-style documentation)"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Bootstrap SFT on synthetic data from open-weights models incl. Kimi K2.5, then large RL on synthetic + human-created environments; none released"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Only total tokens (45T for Inkling 1) and qualitative description"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/thinking-machines-lab/tinker-cookbook",
+       "evidence": "tinker-cookbook is a client SDK/recipes for the hosted Tinker fine-tuning API, not pretraining code"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Inkling 1 blog: Muon+Adam hybrid, WD coupled to LR^2, 30M+ RL rollouts; no LR/batch/steps numbers"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "Tokenizer files public in repo"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "Eval tables only; .eval_results yaml; no scripts"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Blog + short model card; no technical report"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights only; Inkling 2 has no blog/report at all in the card beyond a generic training paragraph.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "inkling-2-mini",
+     "hf_id": "thinkingmachines/Inkling-2-Mini",
+     "variant": "instruct",
+     "context_length": 1000000,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "Safetensors ungated (26.4B total/5.4B active, ~20GB mixed NVFP4/MXFP8, released 2026-11-20 per card)"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "Apache-2.0 (license_link apache.org); separate Model Acceptable Use Policy linked"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/training-data-documentation/",
+       "evidence": "'drawn from publicly available sources, acquired from third-parties, generated internally, or synthetically generated'; no named datasets (generic EU-style documentation)"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Bootstrap SFT on synthetic data from open-weights models incl. Kimi K2.5, then large RL on synthetic + human-created environments; none released"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Only total tokens (45T for Inkling 1) and qualitative description"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/thinking-machines-lab/tinker-cookbook",
+       "evidence": "tinker-cookbook is a client SDK/recipes for the hosted Tinker fine-tuning API, not pretraining code"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Inkling 1 blog: Muon+Adam hybrid, WD coupled to LR^2, 30M+ RL rollouts; no LR/batch/steps numbers"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "Tokenizer files public in repo"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "Eval tables only; .eval_results yaml; no scripts"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://thinkingmachines.ai/news/introducing-inkling/",
+       "evidence": "Blog + short model card; no technical report"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights only; no data, recipe numbers, training code or report. Open-weights, not OSS.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/thinking-machines-lab/tinker-cookbook",
+     "name": "tinker-cookbook",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "Tinker API",
+     "last_commit": "2026-11-25",
+     "notes": "post-training recipes for the hosted Tinker service, not pretraining"
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "Only blog posts + model cards; training data documentation is generic",
+    "Inkling-2 pretraining tokens/recipe unknown",
+    "Inkling-2-Small/Mini context 1M per card; Inkling 1M per blog (config max_position not read)"
+   ]
+  },
+  {
+   "family": "MiniCPM5",
+   "org": "OpenBMB / ModelBest / Tsinghua",
+   "homepage": "https://github.com/OpenBMB/MiniCPM",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-09-07",
+    "last_code_commit": "2026-11-09",
+    "last_data_release": "2026-11-02",
+    "evidence": "MiniCPM5-1B 2026-05-19, MiniCPM5-2B 2026-09-07 (card updated 2026-11-09); UltraData-Code updated 2026-11-02; MiniCPM-V repo pushed 2026-11-25"
+   },
+   "models": [
+    {
+     "slug": "minicpm5-2b",
+     "hf_id": "openbmb/MiniCPM5-2B",
+     "variant": "reasoning",
+     "context_length": 131072,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "BF16 ungated; plus -Base, -Midtrain, -SFT checkpoints, GGUF/MLX/GPTQ, DSpark drafter"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "Apache-2.0 for repo and weights"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb",
+       "evidence": "Card lists the pretrain/midtrain corpora released alongside: Ultra-FineWeb (1T en + 120B zh tokens, CC-derived, source corpora named), Ultra-FineWeb-L3 (400B+ en, 200B+ zh synthetic), UltraX-Preview, UltraData-Math (290B+), UltraData-Code (L2 ~400B, L3 ~150B from 192M GitHub repos). Exact mix/token total for MiniCPM5-2B not published"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/datasets/openbmb/UltraData-SFT-2605",
+       "evidence": "UltraData-SFT-2605 (15M+ deep-thinking samples; auto-approved gate, ungated listing for Agent/RL), UltraData-SFT-Agent-2609 (~500K trajectories), UltraData-RL-2609 (85,995 verifiable samples); OPD reuses RL prompts"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UltraData-OpenBMB/UltraData-Math",
+       "evidence": "Code released for UltraData-Math (L0 parser, L1 cleaner, L2 selector, L3 generator) and UltraX (https://github.com/OpenBMB/UltraX, refinement pipeline); classifiers Ultra-FineWeb-classifier and UltraData-Code-L2-Classifier on HF. No GitHub pipeline repo found for Ultra-FineWeb L1 (CC extraction) / UltraData-Code L0-L2 / SFT synthesis"
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "Stage structure published with token budgets: stable -> short decay 4K -> long decay 32K->128K->512K (Base); mid-training 600B tokens @32K then 400B @128K (Midtrain); 400B-token deep-thinking SFT; RL of 16 expert teachers (5 agentic) then on-policy distillation. Per-source mix weights for pretraining not published"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/OpenBMB/ForgeTrain",
+       "evidence": "ForgeTrain (Apache-2.0, 2026-11-12) is an agent-written pretraining framework validated on MiniCPM4-0.5B/8B, not stated for MiniCPM5; MiniCPM repo has finetune/ only; RL algorithm referenced from JustRL II (Notion), OPD described in card"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "No LR/batch/steps/optimizer published for MiniCPM5; only token budgets and sequence lengths"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json public (standard LlamaForCausalLM arch)"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenBMB/UltraEval",
+       "evidence": "Internal reproduction of benchmarks; UltraEval framework exists; MiniCPM5 eval configs not published; some scores from Artificial Analysis"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/pdf/2602.09003",
+       "evidence": "No MiniCPM5-specific report. Card/README 'Training Recipe' + recipe figure, UltraData tiered data paper (arXiv 2602.09003), UltraData-Code tech report PDF, UltraX paper 2607.08646, MiniCPM4 report 2506.07900. Counts as blog+configs under BAR v2 but numbers incomplete"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B-Base",
+       "evidence": "Base, Midtrain, SFT, final = 4 published stage checkpoints (Apache-2.0)"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "none"
+      },
+      "optimizer_state": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "evidence": "not found in card"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Closest to OSS in this batch: Apache-2.0 weights, four stage checkpoints, named+public Apache-2.0 pretrain/mid/SFT/RL datasets, partial pipeline code and stage token budgets. Blocked by missing MiniCPM5 training code (ForgeTrain only validated for MiniCPM4), no hyperparameters, no pretraining mix weights, no dedicated tech report. Not strictly true OSS; best candidate if recipe/hyperparameters are published.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "Base training: stable + short decay (4K) + long decay (32K->128K->512K) -> MiniCPM5-2B-Base",
+       "tokens": null,
+       "seq_len": 4096,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "datasets": [
+        {
+         "hf_id": "openbmb/Ultra-FineWeb",
+         "name": "Ultra-FineWeb",
+         "role": "pretrain",
+         "tokens": 1120000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "openbmb/UltraX-Preview",
+         "name": "UltraX-Preview",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "openbmb/UltraData-Math",
+         "name": "UltraData-Math",
+         "role": "pretrain",
+         "tokens": 290000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "openbmb/UltraData-Code",
+         "name": "UltraData-Code",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "openbmb/Ultra-FineWeb-L3",
+         "name": "Ultra-FineWeb-L3",
+         "role": "anneal",
+         "tokens": 600000000000,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "midtrain",
+       "objective": "Mid-training 32K (600B tokens) then 128K (400B tokens) -> MiniCPM5-2B-Midtrain",
+       "tokens": 1000000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "minicpm5-2b-base",
+       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "datasets": []
+      },
+      {
+       "order": 3,
+       "name": "sft",
+       "objective": "Deep-thinking SFT, 400B tokens -> MiniCPM5-2B-SFT",
+       "tokens": 400000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "minicpm5-2b-midtrain",
+       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "datasets": [
+        {
+         "hf_id": "openbmb/UltraData-SFT-2605",
+         "name": "UltraData-SFT-2605",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "openbmb/UltraData-SFT-Agent-2609",
+         "name": "UltraData-SFT-Agent-2609",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 4,
+       "name": "rlvr",
+       "objective": "16 RL expert teachers (math/code/agent/writing...) with critic-based algorithm of JustRL II",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "minicpm5-2b-sft",
+       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "datasets": [
+        {
+         "hf_id": "openbmb/UltraData-RL-2609",
+         "name": "UltraData-RL-2609",
+         "role": "rl",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "distill",
+       "objective": "On-policy distillation: full-vocab reverse KL student vs. teacher logits, reusing RL prompts",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "minicpm5-2b-sft",
+       "source_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+       "datasets": [
+        {
+         "hf_id": "openbmb/UltraData-RL-2609",
+         "name": "UltraData-RL-2609 (prompts)",
+         "role": "rl",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "Separate HF repos for each stage: Base (pretrain), Midtrain, SFT, final",
+      "count": 4,
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B-Base"
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "openbmb/MiniCPM5-1B",
+       "relation": "successor"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "openbmb/Ultra-FineWeb",
+     "name": "Ultra-FineWeb",
+     "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb",
+     "kind": "pretrain",
+     "license": "Apache-2.0",
+     "tokens": 1120000000000,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "Quality-filtered CC web corpus: L1 (1T+ tokens, ~1.14B docs: main-text extraction, language filter, heuristic filter, sensitive-field replacement, dedup) and L2 selection via Ultra-FineWeb classifier; 1T en + 120B zh tokens",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [
+      {
+       "name": "FineWeb (en)",
+       "hf_id": "HuggingFaceFW/fineweb",
+       "share_pct": null,
+       "tokens": 1000000000000,
+       "note": "English part"
+      },
+      {
+       "name": "Chinese FineWeb-edu-v2 (IndustryCorpus2, MiChao, WuDao, SkyPile, WanJuan, ChineseWebText, TeleChat, CCI3)",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": 120000000000,
+       "note": "Chinese part"
+      }
+     ],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "extract",
+       "tool": "main-text extraction",
+       "params": null,
+       "docs_in": null,
+       "docs_out": 1140000000,
+       "tokens_in": null,
+       "tokens_out": 1000000000000,
+       "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb",
+       "notes": "L1 stage from Common Crawl snapshots"
+      },
+      {
+       "order": 2,
+       "step_type": "language_id",
+       "tool": null,
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": null,
+       "notes": null
+      },
+      {
+       "order": 3,
+       "step_type": "heuristic_filter",
+       "tool": null,
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": null,
+       "notes": "plus sensitive-field replacement"
+      },
+      {
+       "order": 4,
+       "step_type": "dedup_fuzzy",
+       "tool": null,
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": null,
+       "notes": "dedup per card"
+      },
+      {
+       "order": 5,
+       "step_type": "classifier_filter",
+       "tool": "openbmb/Ultra-FineWeb-classifier",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://huggingface.co/openbmb/Ultra-FineWeb-classifier",
+       "notes": "verification-based efficient filtering (L2)"
+      }
+     ]
+    },
+    {
+     "hf_id": "openbmb/Ultra-FineWeb-L3",
+     "name": "Ultra-FineWeb-L3",
+     "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3",
+     "kind": "midtrain",
+     "license": "Apache-2.0",
+     "tokens": 600000000000,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "Synthetic L3 refinement of Ultra-FineWeb via Q&A pair generation + multi-style rewriting with MiniCPM4 and Qwen3; 400B+ en, 200B+ zh tokens; used for MiniCPM5 decay phase",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "synthetic_gen",
+       "tool": "MiniCPM4, Qwen3",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": 600000000000,
+       "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3",
+       "notes": "Q&A generation and multi-style rewriting"
+      }
+     ]
+    },
+    {
+     "hf_id": "openbmb/UltraX-Preview",
+     "name": "UltraX-Preview",
+     "url": "https://huggingface.co/datasets/openbmb/UltraX-Preview",
+     "kind": "pretrain",
+     "license": "Apache-2.0",
+     "tokens": 100000000000,
+     "docs": null,
+     "languages": "en",
+     "description": "Five English corpora (FineWeb, RedPajama-V2, AICC, Ultra-FineWeb, FineWeb-ProX-Doc) refined by function-calling editing model, ~20B tokens each",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/OpenBMB/UltraX",
+     "components": [
+      {
+       "name": "UltraX-FineWeb",
+       "hf_id": "HuggingFaceFW/fineweb",
+       "share_pct": 20.0,
+       "tokens": 20000000000,
+       "note": null
+      },
+      {
+       "name": "UltraX-RedPajama-V2",
+       "hf_id": "togethercomputer/RedPajama-Data-V2",
+       "share_pct": 20.0,
+       "tokens": 20000000000,
+       "note": null
+      },
+      {
+       "name": "UltraX-AICC",
+       "hf_id": "opendatalab/AICC",
+       "share_pct": 20.0,
+       "tokens": 20000000000,
+       "note": null
+      },
+      {
+       "name": "UltraX-Ultra-FineWeb",
+       "hf_id": "openbmb/Ultra-FineWeb",
+       "share_pct": 20.0,
+       "tokens": 20000000000,
+       "note": null
+      },
+      {
+       "name": "UltraX-FineWeb-ProX-Doc",
+       "hf_id": null,
+       "share_pct": 20.0,
+       "tokens": 20000000000,
+       "note": null
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "hf_id": "openbmb/UltraData-Math",
+     "name": "UltraData-Math",
+     "url": "https://huggingface.co/datasets/openbmb/UltraData-Math",
+     "kind": "pretrain",
+     "license": "Apache-2.0",
+     "tokens": 290000000000,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "Math pretraining tiers L1 170.5B web, L2 33.7B selected, L3 88B multi-format synthetic",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/UltraData-OpenBMB/UltraData-Math",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "openbmb/UltraData-Code",
+     "name": "UltraData-Code",
+     "url": "https://huggingface.co/datasets/openbmb/UltraData-Code",
+     "kind": "pretrain",
+     "license": "Apache-2.0",
+     "tokens": 550000000000,
+     "docs": null,
+     "languages": "code (11 languages)",
+     "description": "L2 ~400B tokens algorithmic code + L3 ~150B task-oriented synthesis, 11 languages, from ~192M public GitHub repos (L0 archive)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "openbmb/UltraData-SFT-2605",
+     "name": "UltraData-SFT-2605",
+     "url": "https://huggingface.co/datasets/openbmb/UltraData-SFT-2605",
+     "kind": "sft",
+     "license": "Apache-2.0",
+     "tokens": null,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "Core-domain deep-thinking SFT, 15M+ samples (math, code, knowledge, instruction following); HF gate is auto-approve",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "openbmb/UltraData-SFT-Agent-2609",
+     "name": "UltraData-SFT-Agent-2609",
+     "url": "https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609",
+     "kind": "sft",
+     "license": "Apache-2.0",
+     "tokens": null,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "~500K agent trajectories (tool use, search, code agent, general agent)",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "openbmb/UltraData-RL-2609",
+     "name": "UltraData-RL-2609",
+     "url": "https://huggingface.co/datasets/openbmb/UltraData-RL-2609",
+     "kind": "rl",
+     "license": "Apache-2.0",
+     "tokens": null,
+     "docs": null,
+     "languages": "en, zh",
+     "description": "85,995 verifiable RL samples (math, STEM knowledge, long-context, code); also JustRL II corpus",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/OpenBMB/MiniCPM",
+     "name": "MiniCPM",
+     "kind": "inference",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-09",
+     "notes": "finetune scripts, cookbooks/skills, quantize"
+    },
+    {
+     "url": "https://github.com/OpenBMB/ForgeTrain",
+     "name": "ForgeTrain",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "custom, CuTeDSL",
+     "last_commit": "2026-11-12",
+     "notes": "pretraining framework for MiniCPM4-0.5B/8B (H100), not stated for MiniCPM5"
+    },
+    {
+     "url": "https://github.com/UltraData-OpenBMB/UltraData-Math",
+     "name": "UltraData-Math",
+     "kind": "data_pipeline",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-04-15",
+     "notes": "L0 parser/L1 cleaner/L2 selector/L3 generator"
+    },
+    {
+     "url": "https://github.com/OpenBMB/UltraX",
+     "name": "UltraX",
+     "kind": "data_pipeline",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-07-15",
+     "notes": "function-calling refinement pipeline"
+    }
+   ],
+   "papers": [
+    {
+     "title": "Data Science and Technology Towards AGI Part I: Tiered Data Management (UltraData)",
+     "arxiv_id": "2602.09003",
+     "url": "https://arxiv.org/abs/2602.09003"
+    },
+    {
+     "title": "UltraX: Refining Pre-Training Data at Scale with Adaptive Programmatic Editing",
+     "arxiv_id": "2607.08646",
+     "url": "https://arxiv.org/abs/2607.08646"
+    },
+    {
+     "title": "MiniCPM4: Ultra-Efficient LLMs on End Devices",
+     "arxiv_id": "2506.07900",
+     "url": "https://arxiv.org/abs/2506.07900"
+    },
+    {
+     "title": "ForgeTrain technical report",
+     "arxiv_id": "2609.13645",
+     "url": "https://arxiv.org/abs/2609.13645"
+    }
+   ],
+   "gaps": [
+    "No MiniCPM5-specific tech report; hyperparameters (LR, batch, optimizer, steps), total pretrain tokens and per-source mix weights not published",
+    "No released training code explicitly for MiniCPM5 (ForgeTrain validated on MiniCPM4)",
+    "Ultra-FineWeb L1/UltraData-Code L0-L2/SFT synthesis pipeline code not located on GitHub",
+    "Pretrain datasets partly rely on Qwen3/MiniCPM4 generated synthetic data (teacher outputs; per-source licenses informational)",
+    "UltraData-SFT-2605 HF card hosts under auto gate; 1B model cited in its card",
+    "Token weights in stage 1 datasets are totals of the released corpora, not confirmed usage"
+   ]
+  },
+  {
+   "family": "MiniCPM-V",
+   "org": "OpenBMB",
+   "homepage": "https://github.com/OpenBMB/MiniCPM-V",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-10-07",
+    "last_code_commit": "2026-11-09",
+    "last_data_release": null,
+    "evidence": "HF created 2026-10-07, modified 2026-11-03; repo pushed 2026-11-09"
+   },
+   "models": [
+    {
+     "slug": "minicpm-v-4.7-35b-a3b",
+     "hf_id": "openbmb/MiniCPM-V-4.7-35B-A3B",
+     "variant": "instruct",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "BF16 ungated; DSpark drafter"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "Apache-2.0"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "Card names no training data; base LLM not disclosed (config model_type minicpmv4_7)"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none described"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenBMB/MiniCPM-V",
+       "evidence": "Repo has finetune/ scripts (SWIFT, LLaMA-Factory) and Self-Replay Fine-Tuning blog; no pretraining code"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json public"
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenBMB/MiniCPM-V/tree/main/eval_mm",
+       "evidence": "eval_mm directory in repo (older generation); configs for 4.7 not verified"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "No report; card + LLaVA-UHD v4 reference for ViT compression"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights only; no data, recipe or report for the VLM (unlike MiniCPM5 text models). Open-weights.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/OpenBMB/MiniCPM-V",
+     "name": "MiniCPM-V",
+     "kind": "inference",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-09",
+     "notes": "finetune + eval_mm"
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "Base LLM, data, recipe, context length not stated in card",
+    "Hardware/tokens unknown"
+   ]
+  },
+  {
+   "family": "Ling",
+   "org": "inclusionAI (Ant Group)",
+   "homepage": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-23",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": null,
+    "evidence": "Ling-3.1-flash 2026-10-13, Ling-3.2-air 2026-11-23; sglang/vllm Ling-v3 forks pushed 2026-11-24..26"
+   },
+   "models": [
+    {
+     "slug": "ling-3.1-flash",
+     "hf_id": "inclusionAI/Ling-3.1-flash",
+     "variant": "reasoning",
+     "context_length": 1000000,
+     "knowledge_cutoff": "2026-07",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "FP8 safetensors (572GB), ungated; 560B total/25B active"
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "MIT per card"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/AI-Transparency/resolve/main/Ling-3.1_TDS-Summary.pdf",
+       "evidence": "EU AI Act summary: '>10 trillion tokens', 'publicly available data, data accessed through partnerships, synthetic data, human generated text'; latest data ~July 2026; no named sources"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "none; Ling-3.0 mentions 10,000+ interactive RL environments, not released"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "none"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/inclusionAI/ling-cookbook",
+       "evidence": "cookbook is deployment recipes; Ling-V2 repo (2025) had training/ dir but not for 3.x; linghe kernels repo is separate"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "architecture table only"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash/blob/main/tokenizer.json",
+       "evidence": "tokenizer.json, tokenizer_config.json, special_tokens_map.json public (vocab 157,184)"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "Benchmarks reported; LingCode harness not open-sourced ('considering open-sourcing')"
+      },
+      "tech_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "No Ling-3.x report found (HF card + EU transparency PDF only)"
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "No 3.1 checkpoints (Ling-3.0-flash-base-30T/midtrain exist for 3.0 only)"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "MIT weights only; data closed, no report, no training code. Ling-3.0 releases include base/midtrain checkpoints but 3.1 does not.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none published",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/inclusionAI/ling-cookbook",
+     "name": "ling-cookbook",
+     "kind": "inference",
+     "license": "unknown",
+     "language": null,
+     "framework": "SGLang/vLLM",
+     "last_commit": "2026-11-08",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/inclusionAI/linghe",
+     "name": "linghe",
+     "kind": "training",
+     "license": "unknown",
+     "language": null,
+     "framework": null,
+     "last_commit": "2026-04-28",
+     "notes": "kernel library, relation to 3.x not verified"
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "No tech report for Ling-3.x",
+    "Inclusion of Ling-V2 training repo applies only to earlier generation"
+   ]
+  },
+  {
+   "family": "Hy4",
+   "org": "Tencent Hy Team (Hunyuan)",
+   "homepage": "https://hy.tencent.ai",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-17",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": null,
+    "evidence": "Hy4 2026-10-29, Hy4-flash 2026-11-17, base models; GitHub pushed 2026-11-26"
+   },
+   "models": [
+    {
+     "slug": "hy4",
+     "hf_id": "tencent/Hy4",
+     "variant": "instruct",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "BF16 ungated; plus FP8, base, DFly2 drafter built in; 770B total/49B active"
+      },
+      "license": {
+       "status": "closed",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4/blob/main/LICENSE",
+       "evidence": "Tencent Hy License 1.0, derived from Apache-2.0 but 'not the Apache License'; Section 10 requires a separate paid license for MaaS operators with >US$50M revenue or >100M MAU products. Not OSI-approved"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "Only 'internal code & agent validation' mentioned; no named sources/tokens"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "none"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "none"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4/tree/main/finetune",
+       "evidence": "Fine-tuning scripts only (DeepSpeed, LLaMA-Factory, ms-swift); no pretraining/RL code; GitHub Tencent-Hunyuan/Hy4 license NOASSERTION"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "architecture only"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "Tokenizer in repo (vocab 120,832)"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "benchmark tables only"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://hy.tencent.ai/Hy4_system_card.pdf",
+       "evidence": "Hy4 system card (safety-oriented, page not machine-readable here); no technical report"
+      },
+      "intermediate_ckpts": {
+       "status": "partial",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4-base",
+       "evidence": "Pre-trained base checkpoint released (tencent/Hy4-base); no mid-stage checkpoints"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Non-OSI Tencent Hy License (MaaS revenue/MAU carve-outs) fails the license gate; data/recipe closed. Open-weights with base checkpoint only.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "Pre-trained base model released separately",
+      "count": 1,
+      "url": "https://huggingface.co/tencent/Hy4-base"
+     },
+     "relations": []
+    },
+    {
+     "slug": "hy4-flash",
+     "hf_id": "tencent/Hy4-flash",
+     "variant": "instruct",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "BF16 ungated; plus FP8, base, DFly2 drafter built in; 220B total (incl. 63.5B Engram)/12B active"
+      },
+      "license": {
+       "status": "closed",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4-flash/blob/main/LICENSE",
+       "evidence": "Tencent Hy License 1.0, derived from Apache-2.0 but 'not the Apache License'; Section 10 requires a separate paid license for MaaS operators with >US$50M revenue or >100M MAU products. Not OSI-approved"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "Only 'internal code & agent validation' mentioned; no named sources/tokens"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "none"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "none"
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "none"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash/tree/main/finetune",
+       "evidence": "Fine-tuning scripts only (DeepSpeed, LLaMA-Factory, ms-swift); no pretraining/RL code; GitHub Tencent-Hunyuan/Hy4-flash license NOASSERTION"
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "architecture only"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "Tokenizer in repo (vocab 120,832)"
+      },
+      "eval_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "benchmark tables only"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://hy.tencent.ai/Hy4_system_card.pdf",
+       "evidence": "Hy4 system card (safety-oriented, page not machine-readable here); no technical report"
+      },
+      "intermediate_ckpts": {
+       "status": "partial",
+       "license": "tencent-hy-license",
+       "url": "https://huggingface.co/tencent/Hy4-flash-base",
+       "evidence": "Pre-trained base checkpoint released (tencent/Hy4-flash-base); no mid-stage checkpoints"
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "none"
+      },
+      "contamination_report": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/tencent/Hy4-flash",
+       "evidence": "none"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Non-OSI Tencent Hy License (MaaS revenue/MAU carve-outs) fails the license gate; data/recipe closed. Open-weights with base checkpoint only.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "Pre-trained base model released separately",
+      "count": 1,
+      "url": "https://huggingface.co/tencent/Hy4-flash-base"
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/Tencent-Hunyuan/Hy4",
+     "name": "Hy4",
+     "kind": "training",
+     "license": "NOASSERTION",
+     "language": null,
+     "framework": "DeepSpeed, LLaMA-Factory, ms-swift",
+     "last_commit": "2026-11-26",
+     "notes": "finetune scripts, Tencent Hy license"
+    },
+    {
+     "url": "https://github.com/Tencent-Hunyuan/Hy4-flash",
+     "name": "Hy4-flash",
+     "kind": "training",
+     "license": "NOASSERTION",
+     "language": null,
+     "framework": "DeepSpeed, LLaMA-Factory, ms-swift",
+     "last_commit": "2026-11-26",
+     "notes": null
+    }
+   ],
+   "papers": [],
+   "gaps": [
+    "System card PDF not machine-readable in this audit",
+    "License gate fails (non-OSI, commercial carve-outs under Section 10)",
+    "No data/recipe/tokens disclosed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,753 @@
+{
+ "paper": {
+  "title": "Enhancing Multilingual LLM Pretraining with Model-Based Data Selection",
+  "url": "https://arxiv.org/abs/2502.10361",
+  "arxiv": "2502.10361",
+  "org": "EPFL",
+  "date": "2025-02-14"
+ },
+ "setups": [
+  {
+   "ref": "Table 4",
+   "model_params": 1000000000.0,
+   "train_tokens": 119000000000.0,
+   "arch": "Llama, nanotron",
+   "harness": "lighteval (SmolLM tasks)",
+   "notes": "1B Llama, batch 1.6M tokens, lr 8e-4, WSD; each subset >119B tokens. Average rank over 9 tasks.",
+   "source_quote": "The average rank is computed across SmolLM tasks using 1B-parameter models trained on 119B tokens.",
+   "rows": [
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "Average rank",
+     "value": 3.3333,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "ARC-Challenge",
+     "value": 0.301,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "ARC-Easy",
+     "value": 0.588,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "CommonsenseQA",
+     "value": 0.385,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "HellaSwag",
+     "value": 0.593,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "MMLU",
+     "value": 0.303,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "OpenBookQA",
+     "value": 0.356,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "PIQA",
+     "value": 0.762,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "WinoGrande",
+     "value": 0.555,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb (English, 6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": "6 most recent dumps",
+     "benchmark": "TriviaQA",
+     "value": 0.037,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "Average rank",
+     "value": 2.4444,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "ARC-Challenge",
+     "value": 0.385,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "ARC-Easy",
+     "value": 0.697,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "CommonsenseQA",
+     "value": 0.377,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "HellaSwag",
+     "value": 0.57,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "MMLU",
+     "value": 0.347,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "OpenBookQA",
+     "value": 0.418,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "PIQA",
+     "value": 0.741,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "WinoGrande",
+     "value": 0.566,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "FineWeb-Edu (6 latest dumps subset)",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "6 most recent dumps",
+     "benchmark": "TriviaQA",
+     "value": 0.032,
+     "metric": "acc (fraction, as printed)",
+     "notes": "FW-Edu* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "Average rank",
+     "value": 2.3889,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "ARC-Challenge",
+     "value": 0.353,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "ARC-Easy",
+     "value": 0.647,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "CommonsenseQA",
+     "value": 0.41,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "HellaSwag",
+     "value": 0.596,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "MMLU",
+     "value": 0.316,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "OpenBookQA",
+     "value": 0.384,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "PIQA",
+     "value": 0.751,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "WinoGrande",
+     "value": 0.561,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "DCLM-Baseline (first partition)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "first partition (dclm-baseline-1.0-parquet)",
+     "benchmark": "TriviaQA",
+     "value": 0.124,
+     "metric": "acc (fraction, as printed)",
+     "notes": "DCLM* in paper"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "Average rank",
+     "value": 1.8333,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "ARC-Challenge",
+     "value": 0.355,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "ARC-Easy",
+     "value": 0.667,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "CommonsenseQA",
+     "value": 0.387,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "HellaSwag",
+     "value": 0.604,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "MMLU",
+     "value": 0.34,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "OpenBookQA",
+     "value": 0.386,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "PIQA",
+     "value": 0.751,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "WinoGrande",
+     "value": 0.572,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    },
+    {
+     "dataset": "FineWeb filtered by MLP MKC+ classifier (top 10%)",
+     "hf_id": null,
+     "variant": "top 10% of FineWeb 6-dump subset",
+     "benchmark": "TriviaQA",
+     "value": 0.082,
+     "metric": "acc (fraction, as printed)",
+     "notes": "'Ours' (FineWeb2-HQ method applied to English)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 6",
+   "model_params": 1000000000.0,
+   "train_tokens": 119000000000.0,
+   "arch": "Llama, nanotron",
+   "harness": "lighteval (FineTasks, French)",
+   "notes": "Monolingual French 1B models; Table 6 column order is Ours, OursD, FW-2D, FW-2. The table text extraction was column-ordered; mapping verified by average ranks (2.0556, 2.0556, 2.7222, 3.1667). The 'Ours' French dataset is released as epfml/FineWeb2-HQ (fra_Latn) per the paper's method; repo id from my knowledge of the release, not from the table.",
+   "source_quote": "Average rank is computed across FineTasks for 1B-parameter models trained on 119B tokens.",
+   "rows": [
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "Average rank",
+     "value": 3.1667,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "Belebele",
+     "value": 0.3444,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "HellaSwag",
+     "value": 0.518,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "X-CSQA",
+     "value": 0.287,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "XNLI 2.0",
+     "value": 0.718,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "FQuAD",
+     "value": 0.2401,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "MMLU",
+     "value": 0.2706,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "Mintaka",
+     "value": 0.0712,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "X-CODAH",
+     "value": 0.2633,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, rehydrated (FW-2)",
+     "benchmark": "ARC-Challenge",
+     "value": 0.285,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "Average rank",
+     "value": 2.7222,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "Belebele",
+     "value": 0.3778,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "HellaSwag",
+     "value": 0.518,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "X-CSQA",
+     "value": 0.273,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "XNLI 2.0",
+     "value": 0.707,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "FQuAD",
+     "value": 0.289,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "MMLU",
+     "value": 0.2711,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "Mintaka",
+     "value": 0.0658,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "X-CODAH",
+     "value": 0.28,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2 French",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "fra_Latn, 13-gram decontaminated (FW-2D)",
+     "benchmark": "ARC-Challenge",
+     "value": 0.288,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "Average rank",
+     "value": 2.0556,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "Belebele",
+     "value": 0.3533,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "HellaSwag",
+     "value": 0.538,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "X-CSQA",
+     "value": 0.274,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "XNLI 2.0",
+     "value": 0.74,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "FQuAD",
+     "value": 0.2803,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "MMLU",
+     "value": 0.2895,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "Mintaka",
+     "value": 0.0438,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "X-CODAH",
+     "value": 0.2667,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, not decontaminated (Ours)",
+     "benchmark": "ARC-Challenge",
+     "value": 0.318,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "Average rank",
+     "value": 2.0556,
+     "metric": "average rank across tasks (lower is better)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "Belebele",
+     "value": 0.34,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "HellaSwag",
+     "value": 0.535,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "X-CSQA",
+     "value": 0.281,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "XNLI 2.0",
+     "value": 0.74,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "FQuAD",
+     "value": 0.262,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "MMLU",
+     "value": 0.2875,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "Mintaka",
+     "value": 0.0797,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "X-CODAH",
+     "value": 0.29,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "FineWeb-2-HQ French (MLP MKC+ top 10%)",
+     "hf_id": "epfml/FineWeb2-HQ",
+     "variant": "fra_Latn, decontaminated (OursD)",
+     "benchmark": "ARC-Challenge",
+     "value": 0.311,
+     "metric": "acc (fraction, as printed)",
+     "notes": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3392 @@
+[
+ {
+  "name": "OLMo 7B Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/olmo-7b-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/allenai/OLMo",
+   "Multiple repos with training, architecture and fine-tuning code available"
+  ],
+  "llm_data": [
+   "open",
+   "https://huggingface.co/datasets/allenai/dolma",
+   "Dolma training data released and documented in exemplary way"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/collections/allenai/olmo-suite-65aeaae8fe5b6b2122b46778",
+   "OLMo 7B and many training checkpoints available"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/allenai/ultrafeedback_binarized_cleaned",
+   "Instruction tuning datasets documented and made available in exemplary ways"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/allenai/OLMo-7B-Instruct/tree/main",
+   "Full model weights made available"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/allenai/OLMo-7B-Instruct",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "open",
+   "https://huggingface.co/allenai/OLMo-7B-Instruct#model-sources",
+   "repositories and code well-described, commented and documented"
+  ],
+  "architecture": [
+   "open",
+   "https://huggingface.co/allenai/OLMo-7B-Instruct#model-sources",
+   "Architectured documented in detail in model card, preprint, and technical blog posts"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2402.00838",
+   "Preprint describes model architecture, training and fine-tuning data, and training and SFT pipelines"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "open",
+   "https://huggingface.co/allenai/OLMo-7B-Instruct",
+   "Model card provides broad overview and links to full details"
+  ],
+  "datasheet": [
+   "open",
+   "https://huggingface.co/datasets/allenai/dolma",
+   "Data sheets and documentation available for the datasets used, linked here is Dolma"
+  ],
+  "package": [
+   "open",
+   "https://pypi.org/project/ai2-olmo/",
+   "AI2-olmo available on PyPi"
+  ],
+  "api": [
+   "partial",
+   "https://huggingface.co/allenai/OLMo-7B-hf",
+   "Available through HuggingFace though model is too large to run on free inference API"
+  ]
+ },
+ {
+  "name": "BLOOMZ",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/bloomz.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/bigscience-workshop/xmtf",
+   "Repository provides a guided overview to all components"
+  ],
+  "llm_data": [
+   "open",
+   "https://github.com/bigscience-workshop/xmtf#data",
+   "Data made available & documented in detail in repo and preprint"
+  ],
+  "llm_weights": [
+   "open",
+   "https://github.com/bigscience-workshop/xmtf#models",
+   "Model made available on github"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/bigscience/xP3all",
+   "From the documentation 'xP3 (Crosslingual Public Pool of Prompts) is a collection of prompts & datasets across 46 of languages & 16 NLP tasks'"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/bigscience/bloomz-optimizer-states/tree/main",
+   "Fine-tuned checkpoint available for download"
+  ],
+  "license": [
+   "partial",
+   "https://bigscience.huggingface.co/blog/the-bigscience-rail-license",
+   "Code licensed under Apache 2.0, model under bespoke 'Responsible AI License' which imposes some limitations"
+  ],
+  "code_docs": [
+   "open",
+   "https://github.com/bigscience-workshop/xmtf",
+   "Code well documented and actively maintained"
+  ],
+  "architecture": [
+   "open",
+   "https://github.com/bigscience-workshop/xmtf#create-xp3x",
+   "Architecture described in preprint, code available in github repo, recipe on HuggingFace"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2211.05100",
+   "Preprint (updated June 2023) of 65 pages + 10 page appendix"
+  ],
+  "paper": [
+   "open",
+   "https://aclanthology.org/2023.acl-long.891/",
+   "Peer-reviewed paper of 9 pages + 114 page appendix describes the multitask finetuning (instruction tuning) of BLOOM (see preprint) to form BLOOMZ"
+  ],
+  "modelcard": [
+   "open",
+   "https://huggingface.co/bigscience/bloomz",
+   "Model card"
+  ],
+  "datasheet": [
+   "open",
+   "https://huggingface.co/datasets/bigscience/xP3",
+   "Dataset documented in dataset card at HuggingFace"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No packages published"
+  ],
+  "api": [
+   "open",
+   "https://huggingface.co/spaces/bigscience/petals-api",
+   "Petals API via HuggingFace not always available ('not enough hardware capacity')"
+  ]
+ },
+ {
+  "name": "AmberChat",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/amber.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/LLM360/amber-train/tree/main",
+   "amber-train repository includes code for training and finetuning."
+  ],
+  "llm_data": [
+   "open",
+   "https://huggingface.co/datasets/LLM360/AmberDatasets",
+   "data well-documented and openly available"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/LLM360/Amber",
+   "360 model checkpoints released"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/WizardLM/WizardLM_evol_instruct_V2_196k",
+   "RL and fine-tuning data shared and documented"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/LLM360/AmberChat",
+   "Finetuned model available for download."
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/LLM360/AmberChat",
+   "Everything licensed under Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/LLM360",
+   "Code documented in helpful readme.md files but only partly inline."
+  ],
+  "architecture": [
+   "partial",
+   "https://arxiv.org/abs/2312.06550",
+   "Architecture described in preprint, but not all details documented."
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2312.06550",
+   "Preprint describes architecture, design choices, training and fine-tuning."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper yet."
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/LLM360/AmberChat",
+   "Model card doesn't specify use or limitations"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/LLM360/AmberDatasets",
+   "Concise description (better than most), but doesn't specify funders, purposes, representativeness, legal status as prescribed by datasheets industry standard"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No released package found"
+  ],
+  "api": [
+   "open",
+   "https://huggingface.co/LLM360/AmberChat",
+   "Free Huggingface inference API."
+  ]
+ },
+ {
+  "name": "Open Assistant",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/Open-Assistant.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/LAION-AI/Open-Assistant",
+   "Code includes guide for developers"
+  ],
+  "llm_data": [
+   "open",
+   "https://github.com/LAION-AI/Open-Assistant/tree/main/data/datasets",
+   "Datasets documented in detail and recipes for cleaning up and downloading provided in code notebooks."
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/OpenAssistant",
+   "Model weights in several variants downloadable through HuggingFace"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/OpenAssistant/oasst1",
+   "OpenAssistant Conversations is 'a human-generated, human-annotated assistant-style conversation corpus consisting of 161443 messages distributed across 66497 conversation trees, in 35 different languages, annotated with 461292 quality ratings' (preprint)"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "RLHF weights not separately released"
+  ],
+  "license": [
+   "open",
+   "https://projects.laion.ai/Open-Assistant/docs/faq#what-license-does-open-assistant-use",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "open",
+   "https://projects.laion.ai/Open-Assistant/docs/intro",
+   "Separate website provides entry point to comprehensive documentation"
+  ],
+  "architecture": [
+   "open",
+   "https://github.com/LAION-AI/Open-Assistant/tree/main/model",
+   "Instructions to tune the pipeline on training data"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs//2304.07327",
+   "Preprint describes creation of OpenAssistant Conversations corpus for instruction tuning, but not the base LLM, hence partial."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper or published data audit found"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   ""
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   ""
+  ],
+  "package": [
+   "open",
+   "",
+   ""
+  ],
+  "api": [
+   "open",
+   "https://projects.laion.ai/Open-Assistant/api",
+   ""
+  ]
+ },
+ {
+  "name": "OpenChat 3.5 7B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/OpenChat.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/imoneoi/openchat/tree/master/ochat",
+   "Repository offers a large amount of fairly well-organized code for data curation and model"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Pretraining data for Mistral is nowhere disclosed or documented"
+  ],
+  "llm_weights": [
+   "open",
+   "https://github.com/mistralai/mistral-src#download-the-model",
+   "Mistral 7B weights available via Mistral repository"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Preprint says shareGPT dataset 'collected from sharegpt.com' but not disclosed or made available by this project"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/openchat/openchat_3.5/tree/main",
+   "Instruction-tuned model weights made available via HuggingFace"
+  ],
+  "license": [
+   "open",
+   "https://github.com/imoneoi/openchat/blob/master/LICENSE",
+   "Code and model released under Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/imoneoi/openchat/tree/master/ochat",
+   "There is plenty of code in the github repository but only some of it is documented"
+  ],
+  "architecture": [
+   "open",
+   "https://arxiv.org/abs/2309.11235",
+   "Architecture quite well described in preprint"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2309.11235",
+   "Preprint describes the model architecture and instruction tuning approach, though is hampered by building on notoriously closed Llama2"
+  ],
+  "paper": [
+   "open",
+   "https://openreview.net/forum?id=AOJyfhWYHf",
+   "Paper reviewed and accepted for ICLR 2024"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/openchat/openchat_v3.2",
+   "There is a model card that provides some details on architecture and evaluation"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "open",
+   "https://github.com/imoneoi/openchat/tree/master#installation",
+   "Python package 'ochat' provided through pip"
+  ],
+  "api": [
+   "partial",
+   "",
+   "Model too large to load onto HuggingFace free inference API, so only available through Inference Endpoints or package"
+  ]
+ },
+ {
+  "name": "Pythia-Chat-Base-7B-v0.16",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/pythia-chat-base-7B.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "open",
+   "https://github.com/togethercomputer/OpenDataHub",
+   "Training data curated and shared in separate repository"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B/tree/main",
+   "Model weights available via HuggingFace"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/laion/OIG",
+   "From the documentation 'This is our attempt to create a large instruction dataset of medium quality along with a smaller high quality instruciton dataset (OIG-small-chip2).'"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "RL weights not separately made available"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B#model-details",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "open",
+   "https://github.com/togethercomputer/OpenChatKit",
+   "Actively maintained repository"
+  ],
+  "architecture": [
+   "open",
+   "https://github.com/togethercomputer/OpenChatKit#reproducing-pythia-chat-base-7b",
+   "Architecture and recipe for reproducing model provided"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2304.01373",
+   "Preprint describes LM base (Pythia) but not instruction tuning details"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper or data audit found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/togethercomputer/Pythia-Chat-Base-7B",
+   "Model card partially available but fairly minimally specified"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/laion/OIG",
+   "OIG instruction dataset documented"
+  ],
+  "package": [
+   "open",
+   "",
+   ""
+  ],
+  "api": [
+   "closed",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "Cerebras GPT 111M Instruction",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/cerebras-gpt-111m-instruction.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/Cerebras/gigaGPT",
+   "Some of the training code available in GigaGPT, but fine-tuning"
+  ],
+  "llm_data": [
+   "open",
+   "https://huggingface.co/datasets/EleutherAI/pile",
+   "Eleuther AI's The Pile"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/cerebras/Cerebras-GPT-111M",
+   "base model available via Cerebras"
+  ],
+  "rl_data": [
+   "open",
+   "https://github.com/Instruction-Tuning-with-GPT-4/GPT-4-LLM/blob/main/data/alpaca_gpt4_data.json",
+   "Alpaca GPT4"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/SebastianSchramm/Cerebras-GPT-111M-instruction/tree/main",
+   "Finetuned model weights available"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/SebastianSchramm/Cerebras-GPT-111M-instruction/",
+   "Licensing situation unclear as model page mentions no license (base model is licensed Apache 2.0)"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code only sparsely documented"
+  ],
+  "architecture": [
+   "open",
+   "",
+   "Described in preprint"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2304.03208",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "closed",
+   "https://huggingface.co/cerebras/Cerebras-GPT-111M",
+   "Only serves as as advertising for the model"
+  ],
+  "datasheet": [
+   "open",
+   "https://arxiv.org/abs/2201.07311",
+   "Datasheet available for The Pile"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package found"
+  ],
+  "api": [
+   "open",
+   "",
+   "Available through HuggingFace inference API"
+  ]
+ },
+ {
+  "name": "RedPajama-INCITE-Instruct-7B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/RedPajama-INCITE-Instruct-7B.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/togethercomputer/redpajama.cpp/tree/master/examples/redpajama",
+   "Code for datasets made available in exemplary ways; code for training and tuning harder to find"
+  ],
+  "llm_data": [
+   "open",
+   "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T",
+   "RedPajama-Data-1T made available on HuggingFace"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Base",
+   "Base is RedPajama-INCITE-7B-Base"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-Instruct",
+   "The model was trained on a large collection of diverse data, including Chain-of-Thought (CoT), Public Pool of Prompts (P3) dataset, Natural-Instructions (NI) dataset."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct",
+   "Instruction-tuned version made available in paralle with base version"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct/blob/main/README.md",
+   "Models licensed under Apache 2.0, but note that the data itself is variably licensed and so imposes some limitations."
+  ],
+  "code_docs": [
+   "partial",
+   "",
+   "Code for base LLM and instruction tuning datasets beautifully documented; code specifying training and fine-tuning sparsely documented."
+  ],
+  "architecture": [
+   "partial",
+   "https://together.ai/blog/redpajama",
+   "Architecture detailed on model card, crucial parts appear to be forked from GPT-NeoX"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found"
+  ],
+  "modelcard": [
+   "open",
+   "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct",
+   "Model card and readme provide details on datasets and"
+  ],
+  "datasheet": [
+   "open",
+   "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T",
+   "Data sheet includes links to data and recipes to create from scratch"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No separate package found"
+  ],
+  "api": [
+   "partial",
+   "https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct",
+   "Hosted inference API available through HuggingFace"
+  ]
+ },
+ {
+  "name": "dolly",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/dolly.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_weights": [
+   "open",
+   "",
+   ""
+  ],
+  "rl_data": [
+   "open",
+   "",
+   ""
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   ""
+  ],
+  "license": [
+   "open",
+   "",
+   ""
+  ],
+  "code_docs": [
+   "open",
+   "",
+   ""
+  ],
+  "architecture": [
+   "open",
+   "",
+   ""
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2304.01373",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   ""
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   ""
+  ],
+  "package": [
+   "open",
+   "",
+   ""
+  ],
+  "api": [
+   "closed",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "Tulu V2 DPO 70B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/tulu-2-70b.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/allenai/open-instruct",
+   "Important effort to make available fine-tuning procedure and source code. Not seen a repository for base model training yet."
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Based on Llama2 so nothing known about training data"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://github.com/meta-llama/",
+   "Base model made available via Meta (requires privacy-defying signup)"
+  ],
+  "rl_data": [
+   "open",
+   "https://github.com/allenai/open-instruct",
+   "Codebase used for fine-tuning this model and made available for others"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/allenai/tulu-2-dpo-70b/tree/main",
+   "Fine-tuned weights available"
+  ],
+  "license": [
+   "partial",
+   "https://allenai.org/impact-license",
+   "Meta Community License and AI2 Impact license"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/allenai/open-instruct",
+   "OpenInstruct code well-documented"
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/HuggingFaceH4/zephyr-7b-beta",
+   "Post-llama2 aspects quite well described in papers, e.g. DPO based on Zephyr Beta, but base model is irrevocably closed"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2311.10702",
+   "Preprint covers the training of Tulu2"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed work found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/allenai/tulu-2-70b",
+   "Model card offers little details"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture",
+   "Some datasheets available (for instruction tuning), but base model entirely undocumented."
+  ],
+  "package": [
+   "closed",
+   "",
+   "No separate package found"
+  ],
+  "api": [
+   "open",
+   "",
+   "Available via various APIs"
+  ]
+ },
+ {
+  "name": "MPT-30B Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/MPT-30b-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/mosaicml/llm-foundry/tree/main/llmfoundry/models/mpt",
+   "Codebase part of LLM foundry"
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/datasets/c4",
+   "C4 is part of the dataset but a precise specification of source data is hard to find"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/mosaicml/mpt-30b-instruct/tree/main",
+   "Weights available via HuggingFace"
+  ],
+  "rl_data": [
+   "partial",
+   "https://huggingface.co/datasets/mosaicml/dolly_hhrlhf",
+   "dolly-hhrlhf, combination of Databrick dolly-15k dataset and a filtered subset of Anthropic HH-RLHF"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   ""
+  ],
+  "license": [
+   "open",
+   "",
+   "CC-by-SA 3.0"
+  ],
+  "code_docs": [
+   "open",
+   "https://github.com/mosaicml/llm-foundry/",
+   "LLM Foundry codebase is well-documented and in active development."
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/mosaicml/mpt-30b-instruct",
+   "Architecture reasonably well-documented"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/mosaicml/mpt-30b-instruct",
+   "Modelcard is somewhat lacking in detail"
+  ],
+  "datasheet": [
+   "closed",
+   "https://www.mosaicml.com/blog/mpt-30b",
+   "Datasheet not available; data somewhat documented in blog post at link"
+  ],
+  "package": [
+   "open",
+   "",
+   ""
+  ],
+  "api": [
+   "partial",
+   "",
+   "API via HuggingFace"
+  ]
+ },
+ {
+  "name": "MPT-7B Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/MPT-7b-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/mosaicml/llm-foundry/tree/main/llmfoundry/models/mpt",
+   "Codebase part of LLM foundry"
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/datasets/c4",
+   "C4 is part of the dataset but a precise specification of source data is hard to find"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/mosaicml/mpt-7b-instruct/tree/main",
+   "Weights available via HuggingFace"
+  ],
+  "rl_data": [
+   "partial",
+   "https://huggingface.co/datasets/mosaicml/dolly_hhrlhf",
+   "dolly-hhrlhf, combination of Databrick dolly-15k dataset and a filtered subset of Anthropic HH-RLHF"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   ""
+  ],
+  "license": [
+   "open",
+   "",
+   "CC-by-SA 3.0"
+  ],
+  "code_docs": [
+   "open",
+   "https://github.com/mosaicml/llm-foundry/",
+   "LLM Foundry codebase is well-documented and in active development"
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/mosaicml/mpt-7b-instruct",
+   "Architecture reasonably well-documented"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "open",
+   "https://huggingface.co/mosaicml/mpt-7b-instruct",
+   ""
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   ""
+  ],
+  "package": [
+   "open",
+   "",
+   ""
+  ],
+  "api": [
+   "closed",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "trlx",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/trlx.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_weights": [
+   "open",
+   "",
+   ""
+  ],
+  "rl_data": [
+   "partial",
+   "",
+   ""
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   ""
+  ],
+  "license": [
+   "open",
+   "",
+   ""
+  ],
+  "code_docs": [
+   "open",
+   "",
+   ""
+  ],
+  "architecture": [
+   "partial",
+   "",
+   ""
+  ],
+  "preprint": [
+   "closed",
+   "",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   ""
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   ""
+  ],
+  "package": [
+   "partial",
+   "",
+   ""
+  ],
+  "api": [
+   "open",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "NeuralChat 7B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/neuralchat-7b.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/intel/intel-extension-for-transformers/tree/main/intel_extension_for_transformers/neural_chat/examples/finetuning/finetune_neuralchat_v3",
+   "Mistral base model is not open, but repo gives sample code for fine-tuning based on that"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Mistral has not disclosed anything about its training data"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/mistralai/Mistral-7B-v0.1",
+   "Based on Mistral 7B 0.1"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/Open-Orca/SlimOrca",
+   "RL dataset used for post-training is shared and available"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/Intel/neural-chat-7b-v3-1/tree/main",
+   "finetuned model made openly available by Intel"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/Intel/neural-chat-7b-v3-1/blob/main/LICENSE",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/intel/intel-extension-for-transformers/tree/main/intel_extension_for_transformers/neural_chat/examples/finetuning/finetune_neuralchat_v3#how-to-train-intelneural-chat-7b-v3-1-on-intel-gaudi2",
+   "Mistral remains closed so only documentation pertains to fine-tuning steps, but that code is quite well documented, so partial."
+  ],
+  "architecture": [
+   "partial",
+   "https://medium.com/intel-analytics-software/the-practice-of-supervised-finetuning-and-direct-preference-optimization-on-habana-gaudi2-a1197d8a3cd3",
+   "Described in on HuggingFace model card and a Medium post"
+  ],
+  "preprint": [
+   "closed",
+   "https://medium.com/intel-analytics-software/the-practice-of-supervised-finetuning-and-direct-preference-optimization-on-habana-gaudi2-a1197d8a3cd3",
+   "A medium post is apparently the only scientific documentation of this model"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/Intel/neural-chat-7b-v3-1",
+   "No model card for Mistral base model portion."
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/Open-Orca/OpenOrca",
+   "SlimOrca dataset is described as part of OpenOrca (but partial since Mistral data is incrutable)"
+  ],
+  "package": [
+   "partial",
+   "https://huggingface.co/Intel/neural-chat-7b-v3-1#fp32-inference-with-transformers",
+   "Code for running with transformers provided by Intel"
+  ],
+  "api": [
+   "closed",
+   "",
+   "Provided through HuggingFace but model too large to run via inference API, local deployment or paid access needed"
+  ]
+ },
+ {
+  "name": "Vicuna 13B v 1.3",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/vicuna13B-lmsys.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/lm-sys/FastChat",
+   "Actively maintained repository"
+  ],
+  "llm_data": [
+   "partial",
+   "https://github.com/facebookresearch/llama/blob/main/MODEL_CARD.md#training-dataset",
+   "Vicuna is fine-tuned LLaMA, and LLaMA in turn is based on 'publicly available datasets' that are not all specified or easily downloadable."
+  ],
+  "llm_weights": [
+   "open",
+   "https://github.com/lm-sys/FastChat#vicuna-weights",
+   "Unlike Vicuna 13B v0, these weights do not require applying delta"
+  ],
+  "rl_data": [
+   "closed",
+   "https://github.com/lm-sys/FastChat#fine-tuning",
+   "From the documentation 'We will not release the ShareGPT dataset'. Also 'Vicuna v1.3 is fine-tuned from LLaMA with supervised instruction fine-tuning. The training data is around 140K conversations collected from ShareGPT.com.'"
+  ],
+  "rl_weights": [
+   "closed",
+   "https://github.com/lm-sys/FastChat#fine-tuning",
+   "No model weights are shared for the instruction tuning"
+  ],
+  "license": [
+   "partial",
+   "https://github.com/lm-sys/FastChat#vicuna-weights",
+   "From the documentation 'Vicuna is based on LLaMA and should be used under LLaMA's model license.'"
+  ],
+  "code_docs": [
+   "open",
+   "https://github.com/lm-sys/FastChat",
+   "Code is quite well-documented and released as part of the FastChat framework."
+  ],
+  "architecture": [
+   "closed",
+   "",
+   ""
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/pdf/2306.05685.pdf",
+   "Preprint covers training of the Vicuna model."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper."
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/lmsys/vicuna-13b-v1.3",
+   "Minimal model card, but many details are not provided or have to be pieced together from elsewhere."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet provided."
+  ],
+  "package": [
+   "open",
+   "https://pypi.org/project/fschat/0.1.2/",
+   "Available via pip"
+  ],
+  "api": [
+   "partial",
+   "https://github.com/lm-sys/FastChat#api",
+   "Support provided for several APIs OpenAI restful, HuggingFace, Langchain"
+  ]
+ },
+ {
+  "name": "minChatGPT",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/minChatGPT.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_weights": [
+   "open",
+   "",
+   ""
+  ],
+  "rl_data": [
+   "partial",
+   "",
+   ""
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   ""
+  ],
+  "license": [
+   "open",
+   "",
+   ""
+  ],
+  "code_docs": [
+   "open",
+   "",
+   ""
+  ],
+  "architecture": [
+   "partial",
+   "",
+   ""
+  ],
+  "preprint": [
+   "closed",
+   "",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   ""
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   ""
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   ""
+  ],
+  "package": [
+   "closed",
+   "",
+   ""
+  ],
+  "api": [
+   "open",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "ChatRWKV",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/ChatRWKV.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/BlinkDL/ChatRWKV",
+   "Various community-contributed enhancements available"
+  ],
+  "llm_data": [
+   "partial",
+   "https://pile.eleuther.ai/",
+   "Trained on The Pile. Recent versions also build on Red Pajama (https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T)"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/BlinkDL/rwkv-4-world/tree/main",
+   "Model weights released across different HuggingFace spaces"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Instruction tuning data not separately available. Documentation 'These are RWKV-4-Pile 1.5/3/7/14B models finetuned on Alpaca, CodeAlpaca, Guanaco, GPT4All, ShareGPT and more'"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "Weights not separately available."
+  ],
+  "license": [
+   "open",
+   "https://github.com/BlinkDL/ChatRWKV/blob/main/LICENSE",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "",
+   "Code documentation scattered across github repo and HuggingFace spaces"
+  ],
+  "architecture": [
+   "partial",
+   "",
+   "Architecture described in preprint (LM part) but not all details clearly documented."
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2305.13048",
+   "Preprint covers only LLM (RNN based), not instruction fine-tuning, so partial."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper or published data audit known"
+  ],
+  "modelcard": [
+   "closed",
+   "https://huggingface.co/BlinkDL/rwkv-4-raven",
+   "No modelcard, HuggingFace spaces only used to share files"
+  ],
+  "datasheet": [
+   "closed",
+   "https://huggingface.co/BlinkDL/rwkv-4-raven",
+   "No data sheet, HuggingFac spaces only used to share files"
+  ],
+  "package": [
+   "open",
+   "https://pypi.org/project/rwkv/",
+   "Available through pip install rwkv"
+  ],
+  "api": [
+   "partial",
+   "",
+   "API via HuggingFace"
+  ]
+ },
+ {
+  "name": "BELLE",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/BELLE.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/LianjiaTech/BELLE",
+   "Repository contains a fair bit of code"
+  ],
+  "llm_data": [
+   "partial",
+   "",
+   "Open for variants based on BLOOMZ. Closed for variants based on LLaMA, whose pretraining data is nowhere disclosed or documented."
+  ],
+  "llm_weights": [
+   "partial",
+   "",
+   "LLaMA based but copyright status unclear"
+  ],
+  "rl_data": [
+   "partial",
+   "https://github.com/LianjiaTech/BELLE/tree/main/data/1.5M",
+   "Synthetic BELLE training data in Chinese released in batches"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://github.com/LianjiaTech/BELLE/tree/main/models",
+   "Some models available, most only as delta weights requiring separate access to LLaMA"
+  ],
+  "license": [
+   "closed",
+   "",
+   "Lowest common denominator is non-OSI approved LLaMA licence agreement"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/LianjiaTech/BELLE/blob/main/README_en.md",
+   "Quite some documentation on Github, though not all well-organized"
+  ],
+  "architecture": [
+   "open",
+   "https://github.com/LianjiaTech/BELLE/blob/main/README_en.md",
+   "Specified in a fair bit of detail on github"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2303.14742",
+   ""
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card found"
+  ],
+  "datasheet": [
+   "partial",
+   "",
+   "No data sheet found"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No dedicated package available"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API found"
+  ]
+ },
+ {
+  "name": "Geitje Ultra 7B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/geitje-ultra.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://huggingface.co/BramVanroy/GEITje-7B-ultra#training-procedure",
+   "Mistral has limited source code available. No training code for Geitje found apart from the recipe used with the alignment handbook."
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/Rijgersberg/GEITje-7B#geitje--trained-further-on-dutch-texts",
+   "Mistral provides no documentation of any of its pretraining data. Geitje Ultra 7B is based on Geitje 7B, which does disclose that Dutch pretraining data includes Gigacorpus and MADLAD."
+  ],
+  "llm_weights": [
+   "open",
+   "https://github.com/mistralai/mistral-src#download-the-model",
+   "Mistral base model is available for downloading"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/BramVanroy/ultra_feedback_dutch",
+   "Ultrafeedback Dutch (synthetic)"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/BramVanroy/GEITje-7B-ultra/tree/main",
+   "Instruction-tuned model made available through HuggingFace"
+  ],
+  "license": [
+   "closed",
+   "https://huggingface.co/BramVanroy/GEITje-7B-ultra",
+   "Licensed as CC-BY-ND-4.0 on HuggingFace, though no specific license file or statement found"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Only limited code repositories and no clear centralized documentation of code"
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/BramVanroy/GEITje-7B-ultra",
+   "Some information on architecture provided in github repo and HF model card. Training was done using alignment handbook."
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2312.12852v1",
+   "Preprint documents Dutch language resources but architecture and scientific documentation otherwise lacking due to Mistral base"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/BramVanroy/GEITje-7B-ultra",
+   "Modelcard on HF provides information on fine-tuning but nothing for the Mistral base LLM"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/BramVanroy/ultra_feedback_dutch",
+   "Datasheet available for DPO and for the Dutch portions of pretraining data, but not for original Mistral pretraining data, hence partial."
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package available"
+  ],
+  "api": [
+   "partial",
+   "",
+   "Model available through HuggingFace API"
+  ]
+ },
+ {
+  "name": "Phi 3 Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/phi-3-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No source code found for pretraining, posttraining, or evaluation"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No datasets made available and no information on datasets disclosed except very generic claims about filtering for high quality."
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "No base model of the instruction-tuned Phi-3 was released"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "No post-training datasets made available and no information on datasets disclosed except very generic claims about filtering for high quality."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct/tree/main",
+   "Instruction-tuned model weights shared through HuggingFace"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct/blob/main/LICENSE",
+   "MIT License"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No source code, so no documentation of source code found"
+  ],
+  "architecture": [
+   "open",
+   "https://arxiv.org/abs/2404.14219",
+   "Architecture described in model card and preprint"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2404.14219",
+   "Preprint describes model architecture but not training data, focusing mostly on benchmarks and evalution"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found"
+  ],
+  "modelcard": [
+   "open",
+   "https://huggingface.co/microsoft/Phi-3-mini-128k-instruct/blob/main/LICENSE",
+   "Model card provides reasonable level of detail"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet made available"
+  ],
+  "package": [
+   "partial",
+   "",
+   "Available through development version of transformers"
+  ],
+  "api": [
+   "open",
+   "",
+   "Available through HuggingFace API"
+  ]
+ },
+ {
+  "name": "WizardLM 13B v1.2",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/wizardlm-13B.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/tree/main/WizardLM",
+   "Fast-evolving repository contains WizardLM code"
+  ],
+  "llm_data": [
+   "closed",
+   "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/llama-2-chat.yaml",
+   "Based on LLaMA2, which is claimed to be public but nowhere exactly documented."
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Based on LLaMA2 weights, which are made conditionally available by Meta."
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/WizardLM/WizardLM_evol_instruct_V2_196k",
+   "The Evol-Instruct V2 dataset contains 196k instruction-following sequences generated from Evol-Instruct"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/WizardLM/WizardLM-13B-V1.2",
+   "Model weights offered in HuggingFace repository"
+  ],
+  "license": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/blob/main/WizardLM/MODEL_DIFF_LICENSE",
+   "Restricted for academic research purposes only. Code and Model diff release under CC-BY-NC-4.0, software code under Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/tree/main/WizardLM",
+   "Code is only partially documented, not clearly versioned, and appears to be in flux."
+  ],
+  "architecture": [
+   "open",
+   "https://arxiv.org/abs/2304.12244",
+   "Architecture described in preprint and partly accessible in code repository"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2304.12244",
+   "Preprint describes method for creating large amounts of LLM-based synthetic RLHF data and fine-tuning WizardLM based on it"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper or data audit found"
+  ],
+  "modelcard": [
+   "closed",
+   "https://huggingface.co/WizardLM/WizardLM-13B-V1.2",
+   "Model card is only a placeholder and generates an error (missing yaml metadata)"
+  ],
+  "datasheet": [
+   "closed",
+   "https://huggingface.co/datasets/WizardLM/WizardLM_evol_instruct_V2_196k",
+   "Dataset card for Evol-Instruct generates an error"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package available"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API available"
+  ]
+ },
+ {
+  "name": "Airoboros L2 70B GPT4",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/airoboros.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://gist.github.com/jondurbin/87fc040b92a3073125ed516b04bc6e19",
+   "Repo exists for RL data but only a gist exists for model training and architecture"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Llama2 training data is nowhere documented or disclosed"
+  ],
+  "llm_weights": [
+   "partial",
+   "",
+   "Llama2, made conditionally available by Meta"
+  ],
+  "rl_data": [
+   "open",
+   "https://github.com/jondurbin/airoboros",
+   "Airoboros, an implementation of the Self-Instruct paper"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/jondurbin/airoboros-l2-70b-gpt4-1.4.1/tree/main",
+   "Made available through HuggingFace"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/jondurbin/airoboros-l2-70b-gpt4-1.4.1#licence-and-usage-restrictions",
+   "Licensing left ambiguous because of murky status of OpenAI-derived Self-Instruct data"
+  ],
+  "code_docs": [
+   "partial",
+   "",
+   "What little code available is not very systematically documented"
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/jondurbin/airoboros-l2-70b-gpt4-1.4.1/discussions/2#64c29e4c617b36543dedac9a",
+   "Some info can be gleaned at link but most remains undocumented"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/jondurbin/airoboros-65b-gpt4-1.4",
+   "Instructs reader to look up model card for prior 65B Llama1 version"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/jondurbin/airoboros-gpt4-1.4.1",
+   "Datasheet for RL data only"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package found"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API found"
+  ]
+ },
+ {
+  "name": "ChatGLM-6B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/ChatGLM-6B.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/THUDM/ChatGLM-6B/blob/main/README_en.md#deployment",
+   "Some code made available on Github"
+  ],
+  "llm_data": [
+   "partial",
+   "http://doi.org/10.18653/v1/2022.acl-long.26",
+   "Training data not centrally made available, but described in 2022 ACL paper, appears to be mostly public datasets"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/THUDM/chatglm-6b/tree/main",
+   "Model made available through HuggingFace"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "No weights or checkpoints corresponding to the delta of the LLM vs RLHF provided"
+  ],
+  "rl_weights": [
+   "open",
+   "https://github.com/THUDM/ChatGLM-6B/blob/main/LICENSE",
+   "Apache 2.0"
+  ],
+  "license": [
+   "partial",
+   "https://github.com/THUDM/ChatGLM-6B/blob/main/ptuning/README_en.md",
+   "Some documentation available, but a lot of code is not commented or explained."
+  ],
+  "code_docs": [
+   "partial",
+   "",
+   "Full details of architecture not specified in a single place"
+  ],
+  "architecture": [
+   "closed",
+   "",
+   ""
+  ],
+  "preprint": [
+   "partial",
+   "https://aclanthology.org/2022.acl-long.26/",
+   "ACL 2022 paper describes the training of the GLM base model, but the RLHF portion is more recent (there is also a related ICLR paper for a newer generation https://openreview.net/forum?id=-Aw0rrrPUF)"
+  ],
+  "paper": [
+   "closed",
+   "https://huggingface.co/THUDM/chatglm-6b",
+   "No modelcard; the HuggingFace modelcard spot is used just as the homepage for the model."
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No datasheet"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No package"
+  ],
+  "package": [
+   "open",
+   "https://github.com/THUDM/ChatGLM-6B/blob/main/README_en.md#api-deployment",
+   "API provided through fastapi uvicorn"
+  ]
+ },
+ {
+  "name": "Mistral 7B-Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/mistral-7B.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/mistralai/mistral-src",
+   "repository provides 'minimal code to run our 7B model'"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No information provided on pretraining data"
+  ],
+  "llm_weights": [
+   "open",
+   "https://github.com/mistralai/mistral-src#download-the-model",
+   "Base LLM model made available for download"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1",
+   "No information provided expect that instruction tuning is done using an unspecified 'variety of publicly available conversation datasets'"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/tree/main",
+   "Instruct version of the model made available but no information on fine-tuning procedure provided"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/blob/main/README.md",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "closed",
+   "https://github.com/mistralai/mistral-src",
+   "the little code that is available is uncommented and undocumented"
+  ],
+  "architecture": [
+   "partial",
+   "https://github.com/mistralai/mistral-src",
+   "Some information on architecture provided in github repo"
+  ],
+  "preprint": [
+   "partial",
+   "http://arxiv.org/abs/2310.06825",
+   "Preprint rehashes marketing blurbs also given in blog and provides no details about pretraining datasets, instruction tuning datasets, or fine-tuning process, hence partial."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer reviewed paper available"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card available, HuggingFace modelcard just points to a corporate blog post"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet available"
+  ],
+  "package": [
+   "partial",
+   "https://docs.mistral.ai/quickstart/",
+   "Docker image shared on github"
+  ],
+  "api": [
+   "open",
+   "https://docs.mistral.ai/api",
+   "API specification provided by vLLM"
+  ]
+ },
+ {
+  "name": "WizardLM-7B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/wizardlm-7B-V1.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/tree/main/WizardLM",
+   "Fast-evolving repository contains WizardLM code"
+  ],
+  "llm_data": [
+   "partial",
+   "",
+   "Based on LLaMA, which is claimed to be public but nowhere exactly documented."
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "Based on LLaMA weights, which are not openly available though a leaked versions is in wide circulation."
+  ],
+  "rl_data": [
+   "open",
+   "https://github.com/nlpxucan/WizardLM/tree/main/WizardLM#training-data",
+   "The Evol-Instruct dataset contains 70k instruction-following sequences generated from Evol-Instruct"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/WizardLM/WizardLM-7B-V1.0/tree/main",
+   "Model weights offered as a delta to LLaMA"
+  ],
+  "license": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/blob/main/WizardLM/MODEL_DIFF_LICENSE",
+   "Restricted for academic research purposes only. Code and Model diff release under CC-BY-NC-4.0, software code under Apache 2.0"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/nlpxucan/WizardLM/tree/main/WizardLM",
+   "Code is only partially documented, not clearly versioned, and appears to be in flux."
+  ],
+  "architecture": [
+   "open",
+   "https://arxiv.org/abs/2304.12244",
+   "Architecture described in preprint and partly accessible in code repository"
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2304.12244",
+   "Preprint describes method for creating large amounts of LLM-based synthetic RLHF data and fine-tuning WizardLM based on it"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper or data audit found"
+  ],
+  "modelcard": [
+   "closed",
+   "https://huggingface.co/WizardLM/WizardLM-7B-V1.0",
+   "Model card is only a placeholder and generates an error (missing yaml metadata)"
+  ],
+  "datasheet": [
+   "closed",
+   "https://huggingface.co/datasets/WizardLM/WizardLM_evol_instruct_V2_196k",
+   "Dataset card for Evol-Instruct generates an error"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package available"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API available"
+  ]
+ },
+ {
+  "name": "Mistral NeMo Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/mistral-nemo.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/mistralai/mistral-inference",
+   "repository provides 'minimal code to run our models'"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No information provided on pretraining data"
+  ],
+  "llm_weights": [
+   "open",
+   "https://models.mistralcdn.com/mistral-nemo-2407/mistral-nemo-base-2407.tar",
+   "Base LLM model made available for download"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1",
+   "No information provided expect that instruction tuning is done using an unspecified 'variety of publicly available conversation datasets'"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://models.mistralcdn.com/mistral-nemo-2407/mistral-nemo-instruct-2407.tar",
+   "Instruct version of the model made available but no information on fine-tuning procedure provided"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/blob/main/README.md",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "closed",
+   "https://github.com/mistralai/mistral-inference",
+   "the little code that is available is uncommented and undocumented"
+  ],
+  "architecture": [
+   "partial",
+   "https://github.com/mistralai/mistral-inference",
+   "Some information on architecture provided in github repo and in release blogpost"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer reviewed paper available"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card available"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet available"
+  ],
+  "package": [
+   "partial",
+   "https://docs.mistral.ai/quickstart/",
+   "Docker image shared on github"
+  ],
+  "api": [
+   "open",
+   "https://docs.mistral.ai/api",
+   "API specification provided by vLLM"
+  ]
+ },
+ {
+  "name": "Qwen 1.5",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/qwen-1.5-chat.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/QwenLM/Qwen1.5/",
+   "Repository provides sparse source code and some examples for SFT"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Pretraining data not specified or documented."
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/Qwen/Qwen1.5-72B/tree/main",
+   "Also available in smaller model sizes"
+  ],
+  "rl_data": [
+   "closed",
+   "https://qwen.readthedocs.io/en/latest/training/SFT/llama_factory.html",
+   "Data not specified or documented. Some example code in repo provides directions but no details."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/Qwen/Qwen1.5-72B-Chat/tree/main",
+   "Also available in smaller model sizes"
+  ],
+  "license": [
+   "closed",
+   "",
+   "Qianwen License"
+  ],
+  "code_docs": [
+   "partial",
+   "",
+   "Repository is fairly well-documented."
+  ],
+  "architecture": [
+   "partial",
+   "",
+   "No clear description of architecture found."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found."
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "Model card on HF only serves as a pointer to the model, no actual info provided."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet."
+  ],
+  "package": [
+   "partial",
+   "",
+   "No specific package provided but integrates well with many widely used packages"
+  ],
+  "api": [
+   "open",
+   "",
+   "Available through various APIs"
+  ]
+ },
+ {
+  "name": "StableVicuna-13B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/stablevicuna.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta/tree/main",
+   "Some elements of the code made available through HuggingFace"
+  ],
+  "llm_data": [
+   "closed",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta",
+   "Based on LLaMA whose pretraining data has nowhere been disclosed or documented."
+  ],
+  "llm_weights": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta#apply-delta-weights",
+   "Model not functional out of the box as weights require a delta computation. From the docs 'StableVicuna-13B cannot be used from the CarperAI/stable-vicuna-13b-delta weights alone. To obtain the correct model, one must add back the difference between LLaMA 13B and CarperAI/stable-vicuna-13b-delta weights.'"
+  ],
+  "rl_data": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta",
+   "From the documentation 'The reward model used during RLHF was also trained on OpenAssistant Conversations Dataset (OASST1) along with two other datasets Anthropic HH-RLHF, a dataset of preferences about AI assistant helpfulness and harmlessness; and Stanford Human Preferences Dataset a dataset of 385K collective human preferences over responses to questions/instructions in 18 different subject areas, from cooking to legal advice.'"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta/discussions/7",
+   "The HuggingFace community page has an open question for release of the RL model"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta",
+   "CC-BY-NC-SA-4.0. License for LLaMA is more murky, hence partial. As they say 'License for the base LLaMA model's weights is Meta's non-commercial bespoke license.'"
+  ],
+  "code_docs": [
+   "partial",
+   "https://huggingface.co/CarperAI/stable-vicuna-13b-delta/tree/main",
+   "Code is minimally documented and deployment requires non-trivial configuration, e.g. 'StableVicuna-13B cannot be used from the CarperAI/stable-vicuna-13b-delta weights alone. To obtain the correct model, one must add back the difference between LLaMA 13B and CarperAI/stable-vicuna-13b-delta weights.'"
+  ],
+  "architecture": [
+   "partial",
+   "",
+   "Architecture is described in scattered places, but there is no clear and exhaustive overview."
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2302.13971",
+   "Preprint covers only the LLaMA base model, hence partial."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found."
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/lmsys/vicuna-13b-delta-v0",
+   "Model card provides some information but is not fully worked out as recommended in model card literature."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet found"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package found"
+  ],
+  "api": [
+   "partial",
+   "https://github.com/lm-sys/FastChat/tree/main#api",
+   "Addressable via FastChat / HuggingFace API"
+  ]
+ },
+ {
+  "name": "Falcon-40B-instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/Falcon-40B-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://huggingface.co/tiiuae/falcon-40b-instruct",
+   "No source code shared, even though the term "
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/datasets/tiiuae/falcon-refinedweb",
+   "From the documentation 'The key ingredient for the high quality of the Falcon models is their training data, predominantly based (>80%) on RefinedWeb \u2014 a novel massive web dataset based on CommonCrawl' (https://huggingface.co/blog/falcon). However, only a small sample is made available."
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/tiiuae/falcon-40b-instruct/tree/main",
+   "Model weights available through HuggingFace library"
+  ],
+  "rl_data": [
+   "partial",
+   "https://github.com/project-baize/baize-chatbot",
+   "RL data inherited from Baize but provenance not well-documented. From the documentation 'Falcon-40B-Instruct was finetuned on a 150M tokens from Baize mixed with 5% of RefinedWeb data.'"
+  ],
+  "rl_weights": [
+   "closed",
+   "https://github.com/project-baize/baize-chatbot#v1",
+   "No RL weights or checkpoints made available"
+  ],
+  "license": [
+   "open",
+   "",
+   "First release came with a legally murky license that was swiftly criticised and now generates a 404. Current documentation 'Falcon-40B-Instruct is made available under the Apache 2.0 license.'"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No source code found, therefore no documentation found."
+  ],
+  "architecture": [
+   "partial",
+   "https://arxiv.org/abs/2306.01116",
+   "Preprint covers the creation and curation of RefinedWeb dataset, but not other aspects of the model, hence partial."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No peer-reviewed paper known."
+  ],
+  "paper": [
+   "partial",
+   "https://huggingface.co/tiiuae/falcon-40b-instruct",
+   "Model card on HuggingFace is mostly used to advertise the model, not to document its training and evaluation details."
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "There is no datasheet available."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "There is no package."
+  ],
+  "package": [
+   "closed",
+   "https://huggingface.co/tiiuae/falcon-40b-instruct",
+   "There is no API, and HuggingFace inference API is disabled for this model."
+  ]
+ },
+ {
+  "name": "UltraLM",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/ultraLM.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Based on Llama2, which means pretraining data is nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/datasets/openbmb/UltraFeedback",
+   "UltraFeedback dataset made available along with model release"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/openbmb/UltraLM-13b-v2.0",
+   "Online materials appear to be in flux and several HuggingFace links generate 404 errors, hence partial"
+  ],
+  "license": [
+   "closed",
+   "https://huggingface.co/openbmb/UltraLM-13b#model-details",
+   "Usage requires signing Meta's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code only covers minimal examples; no documentation available."
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/openbmb/UltraLM-13b#model-details",
+   "Architecture sketched in online materials."
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2310.01377",
+   "Preprint describes creation of UltraFeedback dataset but also offers some detail on training and architecture of UltraRM models"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/openbmb/UltraLM-13b#model-details",
+   "Model card on HuggingFace available for 13b (Llama1) model, but not for newer releases, hence partial"
+  ],
+  "datasheet": [
+   "partial",
+   "https://huggingface.co/datasets/openbmb/UltraFeedback",
+   "Datasheet available for RLHF portion, but not for Llama2-based pretraining data, hence partial"
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "closed",
+   "",
+   "API not provided and model too big for HuggingFace inference API"
+  ]
+ },
+ {
+  "name": "Yi 34B Chat",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/yi-chat.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/01-ai/Yi",
+   "repository contains some code for demos and for instruction tuning, but only sparse examples of code for initial training and model architecture"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Training data for base model undocumented, though preprint mentions CommonCrawl as one source"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/01-ai/Yi-34B/tree/main",
+   "Base model weights shared via HuggingFace"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/datasets/BAAI/COIG",
+   "Model docs mention COIG but only as an example. Code also shows rm-static is also used in instruction tuning, but not shared."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/01-ai/Yi-34B-Chat/tree/main",
+   "Instruction-tuned weights shared via HuggingFace"
+  ],
+  "license": [
+   "partial",
+   "",
+   "Model code licensed under Apache 2.0, model weights licensed under Llama-inspired community license with limitations"
+  ],
+  "code_docs": [
+   "closed",
+   "https://github.com/01-ai/Yi/",
+   "Documentation only describes how to deploy, training and fine-tuning code not available or where available not commented or documented"
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "Model architecture only described in the most general terms."
+  ],
+  "preprint": [
+   "open",
+   "https://arxiv.org/abs/2403.04652",
+   "Preprint provides some info on pretraining data (CommonCrawl) but none on instruction tuning dataset."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "Model card used for advertising and navigation purposes, does not follow general model card specifications."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No data sheets found."
+  ],
+  "package": [
+   "closed",
+   "",
+   "no package found"
+  ],
+  "api": [
+   "partial",
+   "",
+   "limited access via HF API, otherwise gated and commercially available"
+  ]
+ },
+ {
+  "name": "Koala 13B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/koala.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/young-geng/EasyLM",
+   "Code scattered across projects and repositories"
+  ],
+  "llm_data": [
+   "partial",
+   "https://github.com/young-geng/koala_data_pipeline",
+   "Repo contains data pipeline for preprocessing. Based on LLaMA which is said to be based on 'publicly available datasets' which are not made directly available."
+  ],
+  "llm_weights": [
+   "partial",
+   "https://drive.google.com/drive/folders/10f7wrlAFoPIy-TECHsx9DKIvbQYunCfl",
+   "Model weights only made available as a diff against LLaMA. OpenLLaMA provides a possible alternative?"
+  ],
+  "rl_data": [
+   "partial",
+   "https://bair.berkeley.edu/blog/2023/04/03/koala/#datasets-and-training",
+   "Datasets described in blog post but not all made available"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "RL weights not made available separately"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/young-geng/koala#license",
+   "Licensing is 'subject to the model License of LLaMA, Terms of Use of the data generated by OpenAI, and Privacy Practices of ShareGPT'"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/young-geng/EasyLM",
+   "Code scattered across various repositories and not systematically documented."
+  ],
+  "architecture": [
+   "partial",
+   "https://github.com/young-geng/EasyLM",
+   "Architecture visually illustrated and described in some detail."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint available"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card available"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No systematic data sheet available"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package available"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API available"
+  ]
+ },
+ {
+  "name": "Llama 3.1",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/llama-3.1.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/meta-llama/llama3",
+   "Repository only offers code for inference pipeline"
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B",
+   "Inspecting the training weights requires signing Meta Llama 3.1's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "No information available on instruction-tuning."
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Inspecting the training weights requires signing Meta Llama 3.1's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "rl_weights": [
+   "closed",
+   "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B",
+   "Inspecting the training weights requires signing Meta Llama 3.1's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "license": [
+   "partial",
+   "",
+   "Code provide only model architecture and an inferencing pipeline examples; some files are documented."
+  ],
+  "code_docs": [
+   "partial",
+   "https://ai.meta.com/research/publications/the-llama-3-herd-of-models/",
+   "Architecture described in paper, energy consumtion and environmental impact disclosed in model card, but not in paper; training process not fully documented"
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "No preprint or any other scientific documentation available."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No peer-reviewed paper available."
+  ],
+  "paper": [
+   "partial",
+   "https://huggingface.co/meta-llama/Meta-Llama-3.1-405B",
+   "There is a model card, but it does not disclose the training process"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "Datasheet not provided at all"
+  ],
+  "datasheet": [
+   "open",
+   "https://pypi.org/project/llama-models/",
+   "Package is provided in Pypi"
+  ],
+  "package": [
+   "partial",
+   "https://www.meta.ai/?utm_source=ai_meta_site&amp;utm_medium=web&amp;utm_content=AI_nav&amp;utm_campaign=April_moment",
+   "API only available behind a privacy-defying signup form"
+  ]
+ },
+ {
+  "name": "Mixtral 8x7B Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/mixtral-8x7B-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No training code for Mixtral 8x7B made available"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No information provided on pretraining data"
+  ],
+  "llm_weights": [
+   "open",
+   "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/tree/main",
+   "Weights shared via torrent and via HuggingFace"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/tree/main",
+   "No information provided online or in the preprint"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/tree/main",
+   "Instruct version of model weights made available but no information on fine-tuning procedure provided"
+  ],
+  "license": [
+   "open",
+   "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1/blob/main/README.md",
+   "Apache 2.0"
+  ],
+  "code_docs": [
+   "closed",
+   "https://github.com/mistralai/mistral-src",
+   "the little code that is available is uncommented and undocumented, and relates to a reference implementation of the 7B version"
+  ],
+  "architecture": [
+   "partial",
+   "https://github.com/mistralai/mistral-src",
+   "Some information on architecture provided in github repo and in preprint"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2401.04088",
+   "Preprint describes mixture of experts and evalutaion but provides no details about pretraining datasets, instruction tuning datasets, or fine-tuning process, hence partial."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer reviewed paper available"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card available, HuggingFace modelcard just points to a corporate blog post"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet available"
+  ],
+  "package": [
+   "partial",
+   "https://docs.mistral.ai/quickstart/",
+   "Docker image shared on github"
+  ],
+  "api": [
+   "closed",
+   "https://console.mistral.ai/",
+   "Only paid API access available"
+  ]
+ },
+ {
+  "name": "Stable Beluga 2",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/StableBeluga2.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No repository with open code related to training, fine-tuning or evaluation found"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Pretraining data nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Says: 'Stable Beluga 2 is trained on our internal Orca-style dataset', 'created synthetically using high-quality instructions' from COT Submix Original, NIV2 Submix Original, FLAN 2021 Submix Original, T0 Submix Original."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/stabilityai/StableBeluga2/tree/main",
+   "Instruction-tuned model weights available"
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/stabilityai/StableBeluga2/blob/main/LICENSE.txt",
+   "Usage requires signing StabilityAI's bespoke 'Stable Beluga Non-Commercial Community License', not an OSI recognised open license"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code on HuggingFace only covers minimal examples; no documentation available."
+  ],
+  "architecture": [
+   "partial",
+   "https://huggingface.co/stabilityai/StableBeluga2#model-details",
+   "Says 'Stable Beluga 2 is a Llama2 70B model finetuned on an Orca style Dataset'."
+  ],
+  "preprint": [
+   "partial",
+   "https://huggingface.co/papers/2306.02707",
+   "Preprint from Microsoft describes Orca method of finetuning using GPT4-derived synthetic data, but no details of this particular architecture"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/stabilityai/StableBeluga2",
+   "There is a model card, but it provides only a minimum of detail"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "partial",
+   "",
+   "model too large to run on HuggingFace free inference API"
+  ]
+ },
+ {
+  "name": "Stanford Alpaca",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/alpaca.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "",
+   ""
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Based on LLaMA, whose pretraining data is nowhere disclosed or documented."
+  ],
+  "llm_weights": [
+   "partial",
+   "",
+   "LLaMA based, copyright status unclear"
+  ],
+  "rl_data": [
+   "partial",
+   "https://github.com/tatsu-lab/stanford_alpaca#data-release",
+   "alpaca_data.json contains 52K instruction-following data we used for fine-tuning the Alpaca model."
+  ],
+  "rl_weights": [
+   "partial",
+   "https://github.com/tatsu-lab/stanford_alpaca#data-release",
+   "LLaMA based"
+  ],
+  "license": [
+   "closed",
+   "https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform",
+   "Pegged to LLaMA licence agreement"
+  ],
+  "code_docs": [
+   "partial",
+   "https://github.com/tatsu-lab/stanford_alpaca",
+   "Insofar as code is made available it is fairly well documented"
+  ],
+  "architecture": [
+   "open",
+   "https://github.com/tatsu-lab/stanford_alpaca#fine-tuning",
+   "Fair bit of documentation available on github repository"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found; uses the release-by-blogpost playbook"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed work found."
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card found"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No data sheet found"
+  ],
+  "package": [
+   "closed",
+   "",
+   ""
+  ],
+  "api": [
+   "closed",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "Falcon-180B-chat",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/Falcon-180B-chat.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://huggingface.co/tiiuae/falcon-180B-chat",
+   "No source code shared anywhere. The over 200 github repositories of TII appear to include no LLM or Falcon related code."
+  ],
+  "llm_data": [
+   "partial",
+   "https://huggingface.co/datasets/tiiuae/falcon-refinedweb",
+   "From the documentation 'The key ingredient for the high quality of the Falcon models is their training data, predominantly based (>80%) on RefinedWeb \u2014 a novel massive web dataset based on CommonCrawl' (https://huggingface.co/blog/falcon). However, only a small sample is made available."
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "No code available, so no code documented."
+  ],
+  "rl_data": [
+   "partial",
+   "https://arxiv.org/abs/2306.01116",
+   "Preprint covers the creation and curation of RefinedWeb dataset, but not other aspects of the model, hence partial."
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "No peer-reviewed paper known."
+  ],
+  "license": [
+   "partial",
+   "https://huggingface.co/tiiuae/falcon-180B-chat",
+   "Model card on HuggingFace is mostly used to advertise the model, not to document its training and evaluation details."
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "There is no datasheet available."
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "There is no package."
+  ],
+  "preprint": [
+   "closed",
+   "https://huggingface.co/tiiuae/falcon-180B-chat",
+   "There is no API, and HuggingFace inference API is disabled for this model."
+  ]
+ },
+ {
+  "name": "Gemma 7B Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/gemma-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "partial",
+   "https://github.com/google-deepmind/gemma",
+   "No pre-training or instructing-tuning code made available. Some developer tools available."
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No details provided on pre-training data."
+  ],
+  "llm_weights": [
+   "partial",
+   "https://www.kaggle.com/models/keras/gemma/frameworks/keras/variations/gemma_7b_en",
+   "Base model weights shared via Kaggle, requires privacy-defying access request."
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Documentation says 'These versions of the model are trained with human language interactions and can respond to conversational input, similar to a chat bot.' "
+  ],
+  "rl_weights": [
+   "partial",
+   "",
+   "Instruction-tuned model weights shared via Kaggle, requires privacy-defying access request"
+  ],
+  "license": [
+   "closed",
+   "https://console.cloud.google.com/vertex-ai/publishers/google/model-garden/335?pli=1",
+   "Bespoke Gemma Community License Agreement and restrictive Terms of Use, neither open in the sense of OSI. Only Inference code shared under Apache 2.0."
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No pretraining or finetuning code found. No code documentation except for deployment of the open weights."
+  ],
+  "architecture": [
+   "partial",
+   "https://www.kaggle.com/models/google/gemma",
+   "Architecture described in very general terms in model card"
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2403.08295",
+   "Preprint released Apr 2024 details architecture and evaluation, but provides no information on pre-training, instruction tuning and SFT datasets"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found"
+  ],
+  "modelcard": [
+   "open",
+   "https://www.kaggle.com/models/google/gemma",
+   "Model card on Kaggle provides some detail on model internals and evaluation"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet found, pre-training and instruction-tuning data nowhere specified."
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package provided, access is gated through Kaggle, Vertex Model Garden, Google Cloud"
+  ],
+  "api": [
+   "closed",
+   "",
+   "No API provided, access gated through Kaggle, Vertex Model Garden, Google Cloud"
+  ]
+ },
+ {
+  "name": "Orca 2",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/orca_2.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No source code made available anywhere for data curation, training, fine-tuning, or evaluation"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Llama pretraining Data nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "Instruction-tuning and explanation-tuning data described in preprint, but not disclosed or made available"
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/microsoft/Orca-2-7b",
+   "7B and 13B finetunes of Llama2 made available through HuggingFace"
+  ],
+  "license": [
+   "closed",
+   "https://github.com/facebookresearch/llama/blob/main/LICENSE",
+   "Licensed under Microsoft Research License and Meta's bespoke community license, neither OSI recognised"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code only covers minimal examples; no documentation available."
+  ],
+  "architecture": [
+   "partial",
+   "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+   "Architecture sketched in corporate preprints, though many details missing."
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/pdf/2311.11045.pdf",
+   "Corporate preprint from Microsoft Research has some detail on instruction-tuning, explanation-tuning and evaluation"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/microsoft/Orca-2-7b",
+   "Model card serves as landing page more than careful model documentation"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "partial",
+   "",
+   "Model too large to load on HuggingFace inference library"
+  ]
+ },
+ {
+  "name": "Command R+",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/command-r.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No codebase available to study or adjust model architecture, training, or inner workings."
+  ],
+  "llm_data": [
+   "closed",
+   "https://docs.cohere.com/docs/data-statement",
+   "No documentation, listing or audit of pre-training data available. Cohere itself identifies it as coheretext-filtered and gives the size as 200Gb."
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "No checkpoint or model prior to SFT and instruction-tuning made available"
+  ],
+  "rl_data": [
+   "open",
+   "https://huggingface.co/collections/CohereForAI/aya-datasets-660415741bd4852f01c81c77",
+   "Aya Collection (Aya Open Science initiative) is a multilingual collection of 513 million instances of promts and completions including instruction-style templates."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/CohereForAI/c4ai-command-r-v01/tree/main",
+   "Fine-tuned model weights made available for download"
+  ],
+  "license": [
+   "partial",
+   "https://docs.cohere.com/docs/c4ai-acceptable-use-policy",
+   "Licensed under CC-BY-NC and requires agreeing to C4AI acceptable use policy"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No source code available, so no documentation of code."
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "Architecture only sparsely documented."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint appears to be made available at this time."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper known to document the Cohere Command R+ model or architecture."
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/CohereForAI/c4ai-command-r-v01-4bit",
+   "Model card on HF document some aspects but provides no data on training data, instruction-tuning methods"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not available."
+  ],
+  "package": [
+   "closed",
+   "",
+   "No separate package available."
+  ],
+  "api": [
+   "closed",
+   "",
+   "API access available only when signing up."
+  ]
+ },
+ {
+  "name": "LLaMA2 Chat",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/llama-2-chat.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://github.com/facebookresearch/llama/tree/main",
+   "Repository only offers 'a minimal example to load Llama 2 models and run inference'; no training, fine-tuning, evaluation code made available"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Data nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "RLHF data including 1 million Meta-specific tuning prompts not made available (even as it incorporates some open RLHF datasets)"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "license": [
+   "closed",
+   "https://github.com/facebookresearch/llama/blob/main/LICENSE",
+   "Usage requires signing Meta's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code only covers minimal examples; no documentation available."
+  ],
+  "architecture": [
+   "partial",
+   "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+   "Architecture sketched in preprint, though many details missing."
+  ],
+  "preprint": [
+   "partial",
+   "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+   "Corporate preprint quite some detail on pretraining, RLHF, and safety measures but none on datasets."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://github.com/facebookresearch/llama/blob/main/MODEL_CARD.md",
+   "There is a model card, but it provides the absolute minimum of detail, and none whatsoever on training data."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "partial",
+   "",
+   "API only available behind a privacy-defying signup form"
+  ]
+ },
+ {
+  "name": "Nanbeige2-Chat",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/nanbeige-chat.yaml",
+  "maker": "",
+  "open_code": [
+   "open",
+   "https://github.com/Nanbeige/Nanbeige",
+   "github repo contains sparse but clear code for training, tuning, and inference"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "No information on pre-training datasets except a claim of 4.5T tokens. Request for information on HF community was closed without comment."
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "Base model not shared"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/Nanbeige/Nanbeige2-8B-Chat/discussions/2#6621e15a4d17641cf788cbd5",
+   "No information on finetuning and DPO datasets. Some information provided on request (see link), but official documentation not updated."
+  ],
+  "rl_weights": [
+   "open",
+   "https://huggingface.co/Nanbeige/Nanbeige2-8B-Chat/tree/main",
+   "Model weights for finetuned model shared"
+  ],
+  "license": [
+   "partial",
+   "",
+   "Apache 2.0 but commercial use requires signup and an additional community license"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No documentation of the codebase"
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "Architecture not clearly specified"
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint found"
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No paper found"
+  ],
+  "modelcard": [
+   "closed",
+   "",
+   "No model card found"
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "No datasheet found"
+  ],
+  "package": [
+   "closed",
+   "",
+   "No package found"
+  ],
+  "api": [
+   "partial",
+   "https://huggingface.co/spaces/Nanbeige/Nanbeige-Plus-Chat-v0.1",
+   "No API, but HuggingFace space available"
+  ]
+ },
+ {
+  "name": "Llama 3 Instruct",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/llama-3-instruct.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://github.com/meta-llama/llama3",
+   "Repository only offers minimal code"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Data nowhere disclosed or documented, and described only in the vaguest terms in a release blog post"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "No information available on instruction-tuning."
+  ],
+  "rl_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "license": [
+   "closed",
+   "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/tree/main",
+   "Even inspecting the model requires signing Meta Llama 3's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code only covers minimal examples; no documentation available."
+  ],
+  "architecture": [
+   "partial",
+   "https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/",
+   "Architecture sketched in glossy blog post."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint or any other scientific documentation available."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper available."
+  ],
+  "modelcard": [
+   "partial",
+   "https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md",
+   "There is a model card, but it provides the absolute minimum of detail, and none whatsoever on training data."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "partial",
+   "",
+   "API only available behind a privacy-defying signup form"
+  ]
+ },
+ {
+  "name": "Solar 70B",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/solar-70B.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "No code repository found"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "Data nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_weights": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "No RLHF datasets specified or shared, docs say 'Orca-style dataset, Alpaca-style dataset'"
+  ],
+  "rl_weights": [
+   "partial",
+   "https://huggingface.co/upstage/SOLAR-0-70b-16bit/tree/main",
+   "Finetuned checkpoints only shared through CC-BY-NC"
+  ],
+  "license": [
+   "closed",
+   "https://huggingface.co/upstage/SOLAR-0-70b-16bit#model-details",
+   "Meta Community License for base model, and CC-BY-NC 4.0 for fine-tuned model weights"
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "HuggingFace code only comprises configuration json; no documentation available."
+  ],
+  "architecture": [
+   "closed",
+   "https://huggingface.co/upstage/SOLAR-0-70b-16bit",
+   "Precise architecture, training, fine-tuning procedures not given."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "No preprint or any form of scientific docuentation found."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper found"
+  ],
+  "modelcard": [
+   "partial",
+   "https://huggingface.co/upstage/SOLAR-0-70b-16bit",
+   "HuggingFace model card used mostly as advertising, omits many details on training, fine-tuning, evaluation."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "api": [
+   "partial",
+   "",
+   "API only available by signing up for 'private LLM' service"
+  ]
+ },
+ {
+  "name": "Xwin-LM",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/Xwin-LM.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "",
+   "Data nowhere disclosed or documented, and described only in the vaguest terms in a corporate preprint released by Meta"
+  ],
+  "llm_data": [
+   "partial",
+   "https://ai.meta.com/resources/models-and-libraries/llama-downloads/",
+   "Download only after requesting access; requires signing a consent form"
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "RLHF data for Llama includes 1 million Meta-specific tuning prompts not made available, no other details known about RLHF and alignment tuning added by Xwin-LM"
+  ],
+  "rl_data": [
+   "closed",
+   "https://huggingface.co/Xwin-LM/Xwin-LM-70B-V0.1/tree/main",
+   "Downloadable model presumably includes RLHF tuning but no documentation available"
+  ],
+  "rl_weights": [
+   "closed",
+   "https://github.com/facebookresearch/llama/blob/main/LICENSE",
+   "Usage requires signing Meta's bespoke 'community license', not an OSI recognised open license"
+  ],
+  "license": [
+   "closed",
+   "",
+   "No documentation available."
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "No peer-reviewed paper available"
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "Datasheet not provided."
+  ],
+  "preprint": [
+   "closed",
+   "",
+   "Package not provided"
+  ],
+  "paper": [
+   "partial",
+   "",
+   "API available through vllm and HuggingFace"
+  ]
+ },
+ {
+  "name": "ChatGPT",
+  "yaml": "https://github.com/opening-up-chatgpt/opening-up-chatgpt.github.io/blob/main/projects/chatgpt.yaml",
+  "maker": "",
+  "open_code": [
+   "closed",
+   "https://chat.openai.com/",
+   "OpenAI has not released any source code related to ChatGPT"
+  ],
+  "llm_data": [
+   "closed",
+   "",
+   "OpenAI has not released or documented any of the source training data"
+  ],
+  "llm_weights": [
+   "closed",
+   "",
+   "OpenAI has not released model weights for GPT3.5"
+  ],
+  "rl_data": [
+   "closed",
+   "",
+   "OpenAI has not released the instruction-tuning data"
+  ],
+  "rl_weights": [
+   "closed",
+   "",
+   "OpenAI has not released details about RLHF models weights"
+  ],
+  "license": [
+   "closed",
+   "",
+   "None of the code is open sourced; license unknown."
+  ],
+  "code_docs": [
+   "closed",
+   "",
+   "Code is not available, documentation level unknown."
+  ],
+  "architecture": [
+   "closed",
+   "",
+   "OpenAI has not clearly documented the LLM+RLHF architecture or its evaluation."
+  ],
+  "preprint": [
+   "partial",
+   "https://arxiv.org/abs/2203.02155",
+   "Preprint describes only the instruction-tuning method; no further papers available."
+  ],
+  "paper": [
+   "closed",
+   "",
+   "No peer-reviewed paper documenting this system is available."
+  ],
+  "modelcard": [
+   "closed",
+   "https://github.com/openai/gpt-3/blob/master/model-card.md",
+   "No modelcard is available for GPT3.5. The linked model card is for GPT3 is dated Sept 2020."
+  ],
+  "datasheet": [
+   "closed",
+   "",
+   "OpenAI has not released a datasheet or any other documentation or evaluation of source data."
+  ],
+  "package": [
+   "closed",
+   "",
+   "Some third party packages exist; support for them is contingent on OpenAI's whims."
+  ],
+  "api": [
+   "closed",
+   "",
+   "API access is only available for commercial users."
+  ]
+ }
+]

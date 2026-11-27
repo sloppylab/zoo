@@ -1,0 +1,28 @@
+[package]
+name = "zoo"
+version = "0.1.0"
+edition = "2024"
+description = "Sloppy Lab registry of models, datasets and benchmarks: builds registry.db and serves the live catalogue"
+license = "Apache-2.0"
+publish = false
+
+# One crate, one binary. Modules map to the Python scripts they replace (docs/PORT_STATUS.md).
+# A new dependency needs a reason in the commit message; prefer one already listed here.
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+print_stdout = "warn"   # stdout is report output: only src/report/* may print, with #[allow] at that fn
+
+# No [profile.*] here: ~/disk/sloppylab/.cargo/config.toml sets profiles, the shared target dir and sccache.

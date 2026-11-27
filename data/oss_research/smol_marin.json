@@ -1,0 +1,2742 @@
+{
+ "families": [
+  {
+   "family": "SmolLM3",
+   "org": "Hugging Face (HuggingFaceTB)",
+   "homepage": "https://huggingface.co/HuggingFaceTB",
+   "alive": {
+    "verdict": "slowing",
+    "last_model_release": "2025-07-08",
+    "last_code_commit": "2026-10-03",
+    "last_data_release": "2025-10-31",
+    "evidence": "SmolLM3-3B created 2025-07-08, base 2025-06-19, checkpoints repo 2025-07-20. No SmolLM4 or newer SmolLM found on HF org or smollm repo README as of 2026-11-26 (only a community forum request for SmolLM4-750M). smollm repo last push 2026-10-06 is dependabot/CI only (real activity much older). HF org 2026 releases are separate: nanowhale-100m(-base) 2026-04-24 (DeepSeek-V4-architecture toy, FineWeb-Edu, not described as SmolLM successor), SmolLM3-3B-GSM8K-SFT 2026-04-03. Data: smoltalk2 last modified 2025-10-31; unrelated small datasets in 2026 (Bushcraft CoT 2026-04-08). datatrove/lighteval/nanotron remain active (pushed 2026-11-24 / 2026-11-18 / 2026-10-08)."
+   },
+   "models": [
+    {
+     "slug": "smollm3-3b-base",
+     "hf_id": "HuggingFaceTB/SmolLM3-3B-Base",
+     "variant": "base",
+     "context_length": 65536,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
+       "evidence": "Safetensors 3.08B params, Apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
+       "evidence": "Model card license: apache-2.0"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/huggingface/datatrove",
+       "evidence": "datatrove (Apache-2.0) used for data processing per model card; FineWeb/FineWeb-Edu/FineWeb2 pipelines are public"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/huggingface/nanotron",
+       "evidence": "nanotron (Apache-2.0) is the pretraining framework; configs in HuggingFaceTB/smollm3-configs and smollm repo text/pretraining/smollm3"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/huggingface/lighteval",
+       "evidence": "lighteval (MIT) + lighteval_tasks.py in smollm3-configs; text/evaluation/smollm3 in smollm repo"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Detailed HF blog 'SmolLM3: smol, multilingual, long-context reasoner' and an 'engineering blueprint'; no arXiv paper found for SmolLM3"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints",
+       "evidence": "133 branches: stage1/2/3-step-*, lc-4k-to-32k-step-*, lc-32k-to-64k-step-*, it-mid-training, it-SFT, it-soup-APO, it-LC-expert"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://wandb.ai/huggingface/SmolLM3-training-logs",
+       "evidence": "Training logs link given by a maintainer in blog comments (not in article body); not independently opened"
+      },
+      "optimizer_state": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints",
+       "evidence": "Not verified whether optimizer states are in checkpoint branches"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "No dedicated contamination/decontamination report found for SmolLM3 pretraining; an EU data-transparency summary space exists (https://huggingface.co/spaces/hfmlsoc/smollm3-eu-data-transparency)"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "mixed: odc-by/cc-by-4.0/other",
+       "url": "https://huggingface.co/collections/HuggingFaceTB/smollm3-pretraining-datasets-685a7353fdc01aecde51b1d9",
+       "evidence": "All named sources public (FineWeb-Edu ODC-By, DCLM CC-BY-4.0, FineWeb2 ODC-By, FineMath ODC-By, Stack-v2 per-file licenses 'other', Stack-Edu, MegaMath, OpenMathReasoning CC-BY-4.0); several are code with mixed per-file licenses"
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk2",
+       "evidence": "N/A for base model (no post-training)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Stage tables: 0-8T 85/12/3 web/code/math; 8-10T 75/15/10; 10-11.1T 63/24/13; 12% multilingual web; configs in HuggingFaceTB/smollm3-configs"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "bs 2.36M tokens, seq 4096, lr 2e-4, AdamW b=(0.9,0.95), wd 0.1, clip 1, WSD 2000 warmup, 10% linear decay, 384 H100 x 24 days"
+      },
+      "tokenizer": {
+       "status": "partial",
+       "license": "llama3.2 (upstream)",
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Llama 3.2 tokenizer used as-is except bos removal (maintainer reply); vocabulary originates under Llama 3.2 Community License (not OSI)"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Very close: weights, Apache-2.0, public datasets, mixes, configs, nanotron/datatrove/lighteval and intermediate checkpoints are open. Not strictly true OSS because (a) the Llama 3.2 tokenizer vocab carries Llama licensing, (b) code data (Stack v2) has per-file licenses, (c) tech report is a blog (no arXiv), (d) no contamination report found. Arguably the nearest 3B-class model to true OSS.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "stage 1 stable: 85% web (12% multilingual), 12% code, 3% math",
+       "tokens": 8000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW(b1=0.9,b2=0.95,clip=1.0)",
+       "lr_peak": 0.0002,
+       "lr_min": null,
+       "lr_schedule": "WSD",
+       "warmup_steps": 2000,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100, ~24 days total (all pretrain stages)",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "Stack v2 etc.",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+/InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "stage 2 stable (8T-10T): 75% web, 15% code, 10% math; adds Stack-Edu, FineMath4+, InfiWebMath4+, MegaMath",
+       "tokens": 2000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0002,
+       "lr_min": null,
+       "lr_schedule": "WSD (stable)",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100",
+       "gpu_hours": null,
+       "init_from_slug": "smollm3-3b-base",
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM-Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "The Stack v2 (+StarCoder2 PRs, notebooks, GitHub issues, StackExchange)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+ / InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/stack-edu",
+         "name": "Stack-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "FineMath4+ / InfiWebMath4+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "MegaMath",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/OpenMathReasoning",
+         "name": "OpenMathReasoning",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 3,
+       "name": "anneal",
+       "objective": "stage 3 decay (10T-11.1T): 63% web, 24% code, 13% math; adds OpenMathReasoning, upsamples math/code",
+       "tokens": 1100000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0002,
+       "lr_min": 0.0,
+       "lr_schedule": "WSD linear decay to 0 over final 10% of steps",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM-Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "The Stack v2 (+StarCoder2 PRs, notebooks, GitHub issues, StackExchange)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+ / InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/stack-edu",
+         "name": "Stack-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "FineMath4+ / InfiWebMath4+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "MegaMath",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/OpenMathReasoning",
+         "name": "OpenMathReasoning",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 4,
+       "name": "long_context",
+       "objective": "4k->32k, RoPE theta 1.5M",
+       "tokens": 50000000000,
+       "seq_len": 32768,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "nanotron",
+       "hardware": "H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": null,
+         "name": "Upsampled long-context mix (details in smollm3-configs long_context_4k_to_32k.yaml)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "long_context",
+       "objective": "32k->64k, RoPE theta 5M; YaRN to 128k at inference",
+       "tokens": 50000000000,
+       "seq_len": 65536,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "nanotron",
+       "hardware": "H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": null,
+         "name": "Upsampled long-context mix (long_context_32k_to_64.yaml)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches stage{1,2,3}-step-N, lc-*-step-N",
+      "count": 133,
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints"
+     },
+     "relations": []
+    },
+    {
+     "slug": "smollm3-3b",
+     "hf_id": "HuggingFaceTB/SmolLM3-3B",
+     "variant": "instruct+reasoning (hybrid think/no_think)",
+     "context_length": 65536,
+     "knowledge_cutoff": "June 2025 (from chat template metadata; not stated on model card)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
+       "evidence": "Safetensors 3.08B params, Apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
+       "evidence": "Model card license: apache-2.0"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/huggingface/datatrove",
+       "evidence": "datatrove (Apache-2.0) used for data processing per model card; FineWeb/FineWeb-Edu/FineWeb2 pipelines are public"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/huggingface/smollm/tree/main/text",
+       "evidence": "Pretraining via nanotron configs open; post-training uses TRL + generic finetuning/train.py in smollm repo; exact SFT/APO/mergekit recipe scripts for SmolLM3 not confirmed"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/huggingface/lighteval",
+       "evidence": "lighteval (MIT) + lighteval_tasks.py in smollm3-configs; text/evaluation/smollm3 in smollm repo"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Detailed HF blog 'SmolLM3: smol, multilingual, long-context reasoner' and an 'engineering blueprint'; no arXiv paper found for SmolLM3"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints",
+       "evidence": "133 branches: stage1/2/3-step-*, lc-4k-to-32k-step-*, lc-32k-to-64k-step-*, it-mid-training, it-SFT, it-soup-APO, it-LC-expert"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://wandb.ai/huggingface/SmolLM3-training-logs",
+       "evidence": "Training logs link given by a maintainer in blog comments (not in article body); not independently opened"
+      },
+      "optimizer_state": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints",
+       "evidence": "Not verified whether optimizer states are in checkpoint branches"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "No dedicated contamination/decontamination report found for SmolLM3 pretraining; an EU data-transparency summary space exists (https://huggingface.co/spaces/hfmlsoc/smollm3-eu-data-transparency)"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "mixed: odc-by/cc-by-4.0/other",
+       "url": "https://huggingface.co/collections/HuggingFaceTB/smollm3-pretraining-datasets-685a7353fdc01aecde51b1d9",
+       "evidence": "All named sources public (FineWeb-Edu ODC-By, DCLM CC-BY-4.0, FineWeb2 ODC-By, FineMath ODC-By, Stack-v2 per-file licenses 'other', Stack-Edu, MegaMath, OpenMathReasoning CC-BY-4.0); several are code with mixed per-file licenses"
+      },
+      "post_train_data": {
+       "status": "partial",
+       "license": "mixed: apache-2.0 + upstream",
+       "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk2",
+       "evidence": "SmolTalk2 (Mid/SFT/Preference configs) public; new Qwen3-32B-generated sets Apache-2.0 but 'for existing public datasets refer to original dataset license' (Tulu3, OpenHermes, Llama-Nemotron R1 traces, LongAlign, etc. with mixed licenses); 2025-07 model card said mid/post data 'will be uploaded later', since released"
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Pretrain stage mix open; SFT split (1.8B tokens, 1B non-reasoning/0.8B reasoning, 12+10 datasets), mid-training token counts and merge weights (0.9/0.1) given; exact per-dataset SFT sampling weights only via smoltalk2 split sizes"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Pretrain + long-context + SFT epochs/packing described; post-training lr/batch/steps not found in blog; training configs partially in smollm repo (finetuning/train.py)"
+      },
+      "tokenizer": {
+       "status": "partial",
+       "license": "llama3.2 (upstream)",
+       "url": "https://huggingface.co/blog/smollm3",
+       "evidence": "Llama 3.2 tokenizer used as-is except bos removal (maintainer reply); vocabulary originates under Llama 3.2 Community License (not OSI)"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Post-training data (SmolTalk2) is public but includes components under mixed upstream licenses; post-training hyperparameters not fully published; Llama 3.2 tokenizer; no arXiv tech report; Qwen3-32B-generated synthetic data (Apache-2.0 model) fine.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "stage 1 stable: 85% web (12% multilingual), 12% code, 3% math",
+       "tokens": 8000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW(b1=0.9,b2=0.95,clip=1.0)",
+       "lr_peak": 0.0002,
+       "lr_min": null,
+       "lr_schedule": "WSD",
+       "warmup_steps": 2000,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100, ~24 days total (all pretrain stages)",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "Stack v2 etc.",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+/InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "stage 2 stable (8T-10T): 75% web, 15% code, 10% math; adds Stack-Edu, FineMath4+, InfiWebMath4+, MegaMath",
+       "tokens": 2000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0002,
+       "lr_min": null,
+       "lr_schedule": "WSD (stable)",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100",
+       "gpu_hours": null,
+       "init_from_slug": "smollm3-3b-base",
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM-Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "The Stack v2 (+StarCoder2 PRs, notebooks, GitHub issues, StackExchange)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+ / InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/stack-edu",
+         "name": "Stack-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "FineMath4+ / InfiWebMath4+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "MegaMath",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/OpenMathReasoning",
+         "name": "OpenMathReasoning",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 3,
+       "name": "anneal",
+       "objective": "stage 3 decay (10T-11.1T): 63% web, 24% code, 13% math; adds OpenMathReasoning, upsamples math/code",
+       "tokens": 1100000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 2360000,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0002,
+       "lr_min": 0.0,
+       "lr_schedule": "WSD linear decay to 0 over final 10% of steps",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "bf16",
+       "framework": "nanotron",
+       "hardware": "384x H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceFW/fineweb-edu",
+         "name": "FineWeb-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM-Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2",
+         "name": "FineWeb2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceFW/fineweb-2-hq",
+         "name": "FineWeb2-HQ",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/the-stack-v2",
+         "name": "The Stack v2 (+StarCoder2 PRs, notebooks, GitHub issues, StackExchange)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath3+ / InfiWebMath3+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/stack-edu",
+         "name": "Stack-Edu",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "FineMath4+ / InfiWebMath4+",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "MegaMath",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/OpenMathReasoning",
+         "name": "OpenMathReasoning",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 4,
+       "name": "long_context",
+       "objective": "4k->32k, RoPE theta 1.5M",
+       "tokens": 50000000000,
+       "seq_len": 32768,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "nanotron",
+       "hardware": "H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": null,
+         "name": "Upsampled long-context mix (details in smollm3-configs long_context_4k_to_32k.yaml)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "long_context",
+       "objective": "32k->64k, RoPE theta 5M; YaRN to 128k at inference",
+       "tokens": 50000000000,
+       "seq_len": 65536,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "nanotron",
+       "hardware": "H100",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": null,
+         "name": "Upsampled long-context mix (long_context_32k_to_64.yaml)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "name": "midtrain",
+       "objective": "reasoning mid-training (ChatML, wrapped packing)",
+       "tokens": 140000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "nanotron",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "smollm3-3b-base",
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceTB/smoltalk2",
+         "name": "OpenThoughts3-1.2M + Llama-Nemotron-Post-Training-Dataset-v1.1 (R1 traces) (SmolTalk2 Mid)",
+         "role": "midtrain",
+         "tokens": 35000000000,
+         "weight": null,
+         "epochs": 4
+        }
+       ]
+      },
+      {
+       "order": 7,
+       "name": "sft",
+       "objective": "dual-mode (think/no_think) SFT; loss masked on user turns/tool results; BFD packing",
+       "tokens": 8000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "TRL",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceTB/smoltalk2",
+         "name": "SmolTalk2 SFT config (12 non-reasoning + 10 reasoning sets; 1.8B tokens unique: 1B non-reasoning, 0.8B reasoning)",
+         "role": "sft",
+         "tokens": 1800000000,
+         "weight": null,
+         "epochs": 4
+        }
+       ]
+      },
+      {
+       "order": 8,
+       "name": "dpo",
+       "objective": "Anchored Preference Optimization (APO); max 24k tokens",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "TRL",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceTB/smoltalk2",
+         "name": "SmolTalk2 Preference: Tulu3 8B pref mix (no_think, 230,501 pairs) + Qwen3-32B chosen/Qwen3-0.6B rejected think pairs (216,385)",
+         "role": "preference",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 9,
+       "name": "merge",
+       "objective": "MergeKit: soup of APO checkpoints, then linear 0.9*soup + 0.1*mid-training (long-context) checkpoint to restore RULER up to 128k",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "MergeKit",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/blog/smollm3",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "branches it-mid-training, it-SFT, it-soup-APO, it-LC-expert in SmolLM3-3B-checkpoints",
+      "count": 133,
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints"
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "smollm3-3b-base",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "name": "FineWeb-Edu",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+     "kind": "pretrain",
+     "license": "odc-by",
+     "tokens": null,
+     "docs": null,
+     "languages": "en",
+     "description": "Educational-quality filtered FineWeb (classifier-based)",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/huggingface/datatrove",
+     "components": [],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "classifier_filter",
+       "tool": "datatrove + edu classifier",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+       "notes": "details in FineWeb paper; not re-verified here"
+      }
+     ]
+    },
+    {
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "name": "FineWeb2",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+     "kind": "pretrain",
+     "license": "odc-by",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Multilingual Common Crawl dataset (~1000 languages)",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/huggingface/fineweb-2",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceFW/fineweb-2-hq",
+     "name": "FineWeb2-HQ",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2-hq",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Quality-filtered FineWeb2 subset (license not verified via API)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "name": "DCLM-Baseline",
+     "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+     "kind": "pretrain",
+     "license": "cc-by-4.0",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "fastText-filtered Common Crawl from DCLM",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "bigcode/the-stack-v2",
+     "name": "The Stack v2",
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-v2",
+     "kind": "pretrain",
+     "license": "other (per-file source licenses)",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Permissively licensed code from Software Heritage",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "name": "Stack-Edu",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/stack-edu",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Educational-quality-filtered StarCoder2 data, 15 languages",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceTB/finemath",
+     "name": "FineMath (+InfiWebMath3+/4+)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "kind": "pretrain",
+     "license": "odc-by",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Math-focused web pages filtered by classifier",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/OpenMathReasoning",
+     "name": "OpenMathReasoning",
+     "url": "https://huggingface.co/datasets/nvidia/OpenMathReasoning",
+     "kind": "pretrain",
+     "license": "cc-by-4.0",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Synthetic math reasoning used in stage 3",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceTB/smollm3-configs",
+     "name": "smollm3-configs",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs",
+     "kind": "tokenizer",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "nanotron configs, data mixture yaml and lighteval tasks (kind approximate: configs)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceTB/smoltalk2",
+     "name": "SmolTalk2",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk2",
+     "kind": "sft",
+     "license": "apache-2.0 (new subsets) + upstream licenses",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Mid-training (OpenThoughts3-1.2M, Llama-Nemotron R1: 3.64M + 1.14M examples), SFT (~25+ splits e.g. OpenThoughts3_1.2M_think 1.13M, smol_magpie_ultra 407k, smoltalk_multilingual8 245k, OpenHermes_2.5 385k) and Preference (Tulu3 pref no_think 230,501; Qwen3-32B vs 0.6B think 216,385) configs",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [
+      {
+       "name": "Mid: Llama_Nemotron_Post_Training_Dataset_reasoning_r1",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "3,644,790 examples"
+      },
+      {
+       "name": "Mid: OpenThoughts3_1.2M",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "1,135,104 examples"
+      },
+      {
+       "name": "Preference: tulu_3_8b_pref_mix no_think",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "230,501"
+      },
+      {
+       "name": "Preference: Qwen3_32B vs Qwen3_0.6B think",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "216,385"
+      },
+      {
+       "name": "SFT: 25+ subsets incl. OpenThoughts3, s1k-1.1, smolagents traces, xlam, hermes function calling, LongAlign, aya, table-gpt",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "see card"
+      }
+     ],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/huggingface/smollm",
+     "name": "smollm",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "nanotron/TRL",
+     "last_commit": "2026-10-03",
+     "notes": "text/pretraining, text/finetuning (train.py), text/evaluation/smollm3; last substantive commits older"
+    },
+    {
+     "url": "https://github.com/huggingface/nanotron",
+     "name": "nanotron",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2026-10-08",
+     "notes": "pretraining framework"
+    },
+    {
+     "url": "https://github.com/huggingface/datatrove",
+     "name": "datatrove",
+     "kind": "data_pipeline",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-24",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/huggingface/lighteval",
+     "name": "lighteval",
+     "kind": "eval",
+     "license": "MIT",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-18",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/huggingface/trl",
+     "name": "TRL",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": null,
+     "notes": "SFT/APO post-training (not commit-checked)"
+    },
+    {
+     "url": "https://github.com/arcee-ai/mergekit",
+     "name": "MergeKit",
+     "kind": "training",
+     "license": "LGPL-3.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": null,
+     "notes": "merge step; license from memory, not verified"
+    }
+   ],
+   "papers": [
+    {
+     "title": "SmolLM3: smol, multilingual, long-context reasoner (blog)",
+     "arxiv_id": null,
+     "url": "https://huggingface.co/blog/smollm3"
+    },
+    {
+     "title": "SmolLM2: When Smol Goes Big (predecessor)",
+     "arxiv_id": "2502.02737",
+     "url": "https://arxiv.org/abs/2502.02737"
+    }
+   ],
+   "gaps": [
+    "No arXiv tech report for SmolLM3 (blog only)",
+    "Post-training hyperparameters (lr, batch size, steps for SFT/APO) not found",
+    "Knowledge cutoff not on model card; 'June 2025' only in chat template",
+    "Per-stage GPU hours/token split of 24 days not published; FineWeb2-HQ, Stack-Edu licenses not verified",
+    "optimizer states and contamination report unverified",
+    "W&B log URL only from a maintainer comment",
+    "Tokenizer is Llama 3.2 vocabulary (Llama license upstream)",
+    "SmolTalk2 includes third-party datasets with mixed licenses",
+    "Exact long-context data mix weights only in yaml configs, not parsed",
+    "12 SFT datasets etc.: counts from blog, per-dataset token counts only partially in card"
+   ]
+  },
+  {
+   "family": "Marin",
+   "org": "Marin community (Stanford CRFM / marin-community)",
+   "homepage": "https://marin.community",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-03",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": "2026-11-05",
+    "evidence": "marin repo (Apache-2.0) pushed 2026-11-26 with multiple commits that day (SFT exp3 mix, executor cache fixes); HF org marin-community: Delphi scaling suite (from 2026-05-05, plus 1e21-1e23 seeds, latest delphi-3e18 seed 2026-10-23), marin-tokenizer-tools 2026-09-18, atlantic-cc classifiers 2026-11-03, Atlantic-CC-Sample dataset 2026-11-03/05, many 2026 SFT/RL rollout datasets (GLM-5.2, Kimi K2.5, Qwen3 distillation logprobs), marin-8b-base repo itself modified 2026-11-03 (checkpoint pruning). No new general-purpose flagship base LM (e.g. 32B) found on HF in 2026 besides marin-8b-multilingual-base (2025-11-11) and an 8B DPO-LoRA run (2026-04-13)."
+   },
+   "models": [
+    {
+     "slug": "marin-8b-base",
+     "hf_id": "marin-community/marin-8b-base",
+     "variant": "base",
+     "context_length": 4096,
+     "knowledge_cutoff": "about July 2024 (model card)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "8.03B params Safetensors (F32), many pretraining revisions"
+      },
+      "license": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Apache 2.0 (code and model)"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "mixed",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "All sources public: DCLM (CC-BY-4.0), Dolma/Dolmino (ODC-By), FineMath (ODC-By), Nemotron-CC (NVIDIA Open Data License + CC ToU, not OSI), StarCoder Data (per-file licenses), Proof-Pile-2 (mixed), Marin markdown sets (CC-BY-SA/original licenses)"
+      },
+      "post_train_data": {
+       "status": "partial",
+       "license": "mixed incl. non-commercial",
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Base model has none; Instruct SFT list public (9 datasets) but includes facebook/natural_reasoning (cc-by-nc-4.0) and dolphin-r1; no mix weights"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/marin-community/marin",
+       "evidence": "Marin executor + Datashop + markdownification code in monorepo (Apache-2.0)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Retrospective gives mix percentages for Kestrel (92.6/6.1/1.3), Jellyfish (10 sources), Starling (19 sources w/ oversampling); Phoenix is 'Nemotron-CC subsets ~ proportional to token count + StarCoder'; exact code: experiments/tootsie/exp600_tootsie.py"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/stanford-crfm/levanter",
+       "evidence": "Levanter (JAX) + marin experiments/tootsie/exp600_tootsie.py pinned commits per phase"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Batch (4Mi/12Mi/16Mi), lr (1e-3, 1.7e-3, decays), wd 0.05, z-loss 1e-4, EMA beta 0.995 given; warmup steps for initial phase, Adam betas not stated in retro (may be in code)"
+      },
+      "tokenizer": {
+       "status": "partial",
+       "license": "llama3 (upstream)",
+       "url": "https://huggingface.co/stanford-crfm/marin-tokenizer",
+       "evidence": "Llama 3 tokenizer variant with chat template; underlying vocab from Llama 3 (Llama license)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT/apache",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "LM Eval Harness default setups + AlpacaEval; Marin eval scripts in monorepo"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Marin 8B Retrospective (docs), plus Delphi blog (openathena.ai/blog/delphi); no arXiv paper for the 8B model found"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Revisions kestrel/ocelot/jellyfish/phoenix/starling/deeper-starling + step-N tags; 2026-11-03 pruned 32 intermediates, 44 retained, retention manifest provided"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://wandb.ai/stanford-mercury/marin/reports/Tootsie-8B---VmlldzoxMTY3MzU3OA",
+       "evidence": "Public W&B report and GitHub issue #600"
+      },
+      "optimizer_state": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Not verified; Levanter checkpoints normally include optimizer state but HF release is model weights"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/marin-community/marin/issues/1321",
+       "evidence": "Retro admits benchmarks are likely contaminated; contamination tracked in GH#1321, no formal report"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Among the most open 8B bases (full data sources, mix percentages, Levanter + executor code, logs, intermediate checkpoints, Apache-2.0). Not strictly true OSS: Nemotron-CC uses NVIDIA Open Data License, StarCoder/Proof-Pile data have mixed per-file licenses, Llama 3 tokenizer vocab, no arXiv tech report, no formal contamination report, Phoenix mix only approximately specified. context_length 4096 is the training seq len (card does not state context).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "Kestrel: DCLM WSD-S",
+       "tokens": 2700000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 4194304,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.001,
+       "lr_min": null,
+       "lr_schedule": "WSD-S (decay cycle every 10k steps for 1k, then every 20k for 2k after step 200k)",
+       "warmup_steps": null,
+       "weight_decay": 0.05,
+       "precision": "fp32 params/opt, bf16 compute",
+       "framework": "Levanter (JAX)",
+       "hardware": "2x TPU v5e-256 multislice (TPU Research Cloud)",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.926,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.061,
+         "epochs": null
+        },
+        {
+         "hf_id": "EleutherAI/proof-pile-2",
+         "name": "Proof-Pile-2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.013,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "Ocelot: DCLM WSD with EMA monitoring (beta 0.995); Llama3 rotary",
+       "tokens": 1080000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": null,
+       "lr_schedule": "WSD (constant high lr)",
+       "warmup_steps": null,
+       "weight_decay": 0.05,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": "marin-8b-base",
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM mix (same ratios)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 3,
+       "name": "anneal",
+       "objective": "Jellyfish: first cooldown with HQ data",
+       "tokens": 1000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": 79500,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": 0.00017,
+       "lr_schedule": "linear decay",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "allenai/dolmino-mix-1124",
+         "name": "Dolmino DCLM HQ",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.678,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/dolma",
+         "name": "Dolma peS2o",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.108,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath 3+",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.063,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Arxiv",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma StackExchange",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.032,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.022,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Algebraic Stack",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.021,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Open Web Math",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.009,
+         "epochs": null
+        },
+        {
+         "hf_id": "hltcoe/megawika",
+         "name": "Dolma MegaWika",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.008,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Wikipedia",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.007,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 4,
+       "name": "pretrain",
+       "objective": "Phoenix: rapid rewarm (2000 steps, ~25.2B tokens, 1.7e-4 to 1.7e-3) then Nemotron-CC + StarCoder, constant lr",
+       "tokens": 6320000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": 0.00017,
+       "lr_schedule": "2000-step linear rewarm then constant",
+       "warmup_steps": 2000,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC",
+         "name": "Nemotron-CC (subsets ~ proportional to token count)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "anneal",
+       "objective": "Starling: second cooldown (70% Nemotron-CC, 30% HQ with oversampling), z-loss 1e-4, deeper decay",
+       "tokens": 1340000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 16777216,
+       "steps": 80000,
+       "optimizer": "AdamW (+z-loss 1e-4)",
+       "lr_peak": 0.0017,
+       "lr_min": 1.7e-05,
+       "lr_schedule": "linear decay",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC",
+         "name": "NemoTron CC (Medium 22.1, HQ Synth 17.8, Medium Low 10.1, HQ Actual 6.0, Medium High 5.4, Low Actual 4.6, Low Synth 4.1 =70.1%)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.701,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/ar5iv-noproblem-markdown",
+         "name": "Marin Arxiv Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/dolmino-mix-1124",
+         "name": "Dolmino peS2o (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.045,
+         "epochs": null
+        },
+        {
+         "hf_id": "EleutherAI/proof-pile-2",
+         "name": "Proofpile 2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.045,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath 3+ (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.03,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino FLAN (10x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.03,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino StackExchange (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.015,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/stackexchange-markdown",
+         "name": "Marin StackExchange Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.015,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino Math (10x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.008,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/wikipedia-markdown",
+         "name": "Marin Wikipedia Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.003,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino Wiki (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.003,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/datashop-science-qa",
+         "name": "Marin Datashop Science QA (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.001,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "name": "anneal",
+       "objective": "Deeper Starling dessert: constant lr 1.7e-5, same mix",
+       "tokens": 300000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 16777216,
+       "steps": null,
+       "optimizer": "AdamW (+z-loss)",
+       "lr_peak": 1.7e-05,
+       "lr_min": 1.7e-05,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "revisions kestrel, ocelot, jellyfish, phoenix, starling, deeper-starling + step-N tags (44 retained after 2026-11-03 prune of 32)",
+      "count": 44,
+      "url": "https://huggingface.co/marin-community/marin-8b-base"
+     },
+     "relations": []
+    },
+    {
+     "slug": "marin-8b-instruct",
+     "hf_id": "marin-community/marin-8b-instruct",
+     "variant": "instruct (SFT-only)",
+     "context_length": 4096,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "8.03B params Safetensors (F32), many pretraining revisions"
+      },
+      "license": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Apache 2.0 (code and model)"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "mixed",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "All sources public: DCLM (CC-BY-4.0), Dolma/Dolmino (ODC-By), FineMath (ODC-By), Nemotron-CC (NVIDIA Open Data License + CC ToU, not OSI), StarCoder Data (per-file licenses), Proof-Pile-2 (mixed), Marin markdown sets (CC-BY-SA/original licenses)"
+      },
+      "post_train_data": {
+       "status": "partial",
+       "license": "mixed incl. non-commercial",
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Base model has none; Instruct SFT list public (9 datasets) but includes facebook/natural_reasoning (cc-by-nc-4.0) and dolphin-r1; no mix weights"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/marin-community/marin",
+       "evidence": "Marin executor + Datashop + markdownification code in monorepo (Apache-2.0)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Retrospective gives mix percentages for Kestrel (92.6/6.1/1.3), Jellyfish (10 sources), Starling (19 sources w/ oversampling); Phoenix is 'Nemotron-CC subsets ~ proportional to token count + StarCoder'; exact code: experiments/tootsie/exp600_tootsie.py"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://github.com/stanford-crfm/levanter",
+       "evidence": "Levanter (JAX) + marin experiments/tootsie/exp600_tootsie.py pinned commits per phase"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Batch (4Mi/12Mi/16Mi), lr (1e-3, 1.7e-3, decays), wd 0.05, z-loss 1e-4, EMA beta 0.995 given; warmup steps for initial phase, Adam betas not stated in retro (may be in code)"
+      },
+      "tokenizer": {
+       "status": "partial",
+       "license": "llama3 (upstream)",
+       "url": "https://huggingface.co/stanford-crfm/marin-tokenizer",
+       "evidence": "Llama 3 tokenizer variant with chat template; underlying vocab from Llama 3 (Llama license)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT/apache",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "LM Eval Harness default setups + AlpacaEval; Marin eval scripts in monorepo"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "evidence": "Marin 8B Retrospective (docs), plus Delphi blog (openathena.ai/blog/delphi); no arXiv paper for the 8B model found"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": "apache-2.0",
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Revisions kestrel/ocelot/jellyfish/phoenix/starling/deeper-starling + step-N tags; 2026-11-03 pruned 32 intermediates, 44 retained, retention manifest provided"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://wandb.ai/stanford-mercury/marin/reports/Tootsie-8B---VmlldzoxMTY3MzU3OA",
+       "evidence": "Public W&B report and GitHub issue #600"
+      },
+      "optimizer_state": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://huggingface.co/marin-community/marin-8b-base",
+       "evidence": "Not verified; Levanter checkpoints normally include optimizer state but HF release is model weights"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/marin-community/marin/issues/1321",
+       "evidence": "Retro admits benchmarks are likely contaminated; contamination tracked in GH#1321, no formal report"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "SFT data includes cc-by-nc natural_reasoning and distilled sets of mixed provenance; no mix weights.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "Kestrel: DCLM WSD-S",
+       "tokens": 2700000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 4194304,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.001,
+       "lr_min": null,
+       "lr_schedule": "WSD-S (decay cycle every 10k steps for 1k, then every 20k for 2k after step 200k)",
+       "warmup_steps": null,
+       "weight_decay": 0.05,
+       "precision": "fp32 params/opt, bf16 compute",
+       "framework": "Levanter (JAX)",
+       "hardware": "2x TPU v5e-256 multislice (TPU Research Cloud)",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM Baseline",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.926,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.061,
+         "epochs": null
+        },
+        {
+         "hf_id": "EleutherAI/proof-pile-2",
+         "name": "Proof-Pile-2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.013,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "Ocelot: DCLM WSD with EMA monitoring (beta 0.995); Llama3 rotary",
+       "tokens": 1080000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": null,
+       "lr_schedule": "WSD (constant high lr)",
+       "warmup_steps": null,
+       "weight_decay": 0.05,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": "marin-8b-base",
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "mlfoundations/dclm-baseline-1.0",
+         "name": "DCLM mix (same ratios)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 3,
+       "name": "anneal",
+       "objective": "Jellyfish: first cooldown with HQ data",
+       "tokens": 1000000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": 79500,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": 0.00017,
+       "lr_schedule": "linear decay",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "allenai/dolmino-mix-1124",
+         "name": "Dolmino DCLM HQ",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.678,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/dolma",
+         "name": "Dolma peS2o",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.108,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath 3+",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.063,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Arxiv",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma StackExchange",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.032,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.022,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Algebraic Stack",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.021,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Open Web Math",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.009,
+         "epochs": null
+        },
+        {
+         "hf_id": "hltcoe/megawika",
+         "name": "Dolma MegaWika",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.008,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolma Wikipedia",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.007,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 4,
+       "name": "pretrain",
+       "objective": "Phoenix: rapid rewarm (2000 steps, ~25.2B tokens, 1.7e-4 to 1.7e-3) then Nemotron-CC + StarCoder, constant lr",
+       "tokens": 6320000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 12582912,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.0017,
+       "lr_min": 0.00017,
+       "lr_schedule": "2000-step linear rewarm then constant",
+       "warmup_steps": 2000,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC",
+         "name": "Nemotron-CC (subsets ~ proportional to token count)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "anneal",
+       "objective": "Starling: second cooldown (70% Nemotron-CC, 30% HQ with oversampling), z-loss 1e-4, deeper decay",
+       "tokens": 1340000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 16777216,
+       "steps": 80000,
+       "optimizer": "AdamW (+z-loss 1e-4)",
+       "lr_peak": 0.0017,
+       "lr_min": 1.7e-05,
+       "lr_schedule": "linear decay",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC",
+         "name": "NemoTron CC (Medium 22.1, HQ Synth 17.8, Medium Low 10.1, HQ Actual 6.0, Medium High 5.4, Low Actual 4.6, Low Synth 4.1 =70.1%)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.701,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/ar5iv-noproblem-markdown",
+         "name": "Marin Arxiv Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/dolmino-mix-1124",
+         "name": "Dolmino peS2o (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.052,
+         "epochs": null
+        },
+        {
+         "hf_id": "bigcode/starcoderdata",
+         "name": "StarCoder Data",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.045,
+         "epochs": null
+        },
+        {
+         "hf_id": "EleutherAI/proof-pile-2",
+         "name": "Proofpile 2",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": 0.045,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/finemath",
+         "name": "FineMath 3+ (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.03,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino FLAN (10x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.03,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino StackExchange (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.015,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/stackexchange-markdown",
+         "name": "Marin StackExchange Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.015,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino Math (10x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.008,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/wikipedia-markdown",
+         "name": "Marin Wikipedia Markdown (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.003,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "Dolmino Wiki (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.003,
+         "epochs": null
+        },
+        {
+         "hf_id": "marin-community/datashop-science-qa",
+         "name": "Marin Datashop Science QA (5x)",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": 0.001,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "name": "anneal",
+       "objective": "Deeper Starling dessert: constant lr 1.7e-5, same mix",
+       "tokens": 300000000000,
+       "seq_len": 4096,
+       "global_batch_tokens": 16777216,
+       "steps": null,
+       "optimizer": "AdamW (+z-loss)",
+       "lr_peak": 1.7e-05,
+       "lr_min": 1.7e-05,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU v4-2048",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": []
+      },
+      {
+       "order": 1,
+       "name": "sft",
+       "objective": "Marin 8B Instruct SFT from Deeper Starling",
+       "tokens": 5300000000,
+       "seq_len": null,
+       "global_batch_tokens": 524288,
+       "steps": 10227,
+       "optimizer": "AdamW",
+       "lr_peak": 0.00017,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Levanter",
+       "hardware": "TPU",
+       "gpu_hours": null,
+       "init_from_slug": "marin-8b-base",
+       "source_url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "datasets": [
+        {
+         "hf_id": "TIGER-Lab/AceCode-89K",
+         "name": "AceCode-89K",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "bespokelabs/Bespoke-Stratos-17k",
+         "name": "Bespoke-Stratos-17k",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "cognitivecomputations/dolphin-r1",
+         "name": "dolphin-r1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "tuenguyen/dolphin_r1_reasoning",
+         "name": "dolphin_r1_reasoning",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "facebook/natural_reasoning",
+         "name": "natural_reasoning (cc-by-nc-4.0)",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "open-r1/OpenThoughts-114k-math",
+         "name": "OpenThoughts-114k-math",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceTB/smoltalk",
+         "name": "smoltalk",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/tulu-3-sft-mixture",
+         "name": "tulu-3-sft-mixture",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "PrimeIntellect/verifiable-math-problems",
+         "name": "verifiable-math-problems",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "revision deeper-starling-05-15 only",
+      "count": null,
+      "url": "https://huggingface.co/marin-community/marin-8b-instruct"
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "marin-8b-base",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "name": "DCLM Baseline",
+     "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+     "kind": "pretrain",
+     "license": "cc-by-4.0",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Phase 1-2 main web source",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-CC",
+     "name": "Nemotron-CC",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC",
+     "kind": "pretrain",
+     "license": "NVIDIA Open Data License (not OSI)",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Phoenix/Starling web source; subsets Medium, HQ Synth, Medium Low, HQ Actual, Medium High, Low Actual, Low Synth",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "bigcode/starcoderdata",
+     "name": "StarCoder Data",
+     "url": "https://huggingface.co/datasets/bigcode/starcoderdata",
+     "kind": "pretrain",
+     "license": "other (per-file)",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Code",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "EleutherAI/proof-pile-2",
+     "name": "Proof-Pile-2",
+     "url": "https://huggingface.co/datasets/EleutherAI/proof-pile-2",
+     "kind": "pretrain",
+     "license": "mixed",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Math/code/papers",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "allenai/dolmino-mix-1124",
+     "name": "Dolmino-Mix-1124",
+     "url": "https://huggingface.co/datasets/allenai/dolmino-mix-1124",
+     "kind": "midtrain",
+     "license": "odc-by",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "HQ cooldown sources (DCLM HQ, peS2o, FLAN, math etc.)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceTB/finemath",
+     "name": "FineMath 3+",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "kind": "midtrain",
+     "license": "odc-by",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Math web",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/ar5iv-noproblem-markdown",
+     "name": "Marin Arxiv Markdown (ar5iv no-problem/warning)",
+     "url": "https://huggingface.co/datasets/marin-community/ar5iv-noproblem-markdown",
+     "kind": "midtrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Markdownified ar5iv HTML; original document licenses",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/marin-community/marin",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/stackexchange-markdown",
+     "name": "Marin StackExchange Markdown",
+     "url": "https://huggingface.co/datasets/marin-community/stackexchange-markdown",
+     "kind": "midtrain",
+     "license": "cc",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Markdownified StackExchange",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/marin-community/marin",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/wikipedia-markdown",
+     "name": "Marin Wikipedia Markdown",
+     "url": "https://huggingface.co/datasets/marin-community/wikipedia-markdown",
+     "kind": "midtrain",
+     "license": "cc-by-sa-4.0",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Markdownified Wikipedia Enterprise HTML dumps",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/marin-community/marin",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/datashop-science-qa",
+     "name": "Marin Datashop Science QA",
+     "url": "https://huggingface.co/datasets/marin-community/datashop-science-qa",
+     "kind": "midtrain",
+     "license": "CC-BY-SA 4.0 per card text",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "12.6B-token-ish mostly science QA rephrased from web via Marin Datashop (LLM annotate subset -> train quality filter -> select -> rephrase)",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/marin-community/marin",
+     "components": [],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "classifier_filter",
+       "tool": "Marin Datashop",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "notes": "LLM annotates small subset, trained filter scores full corpus"
+      },
+      {
+       "order": 2,
+       "step_type": "rewrite",
+       "tool": "LLM rephrase",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": 12600000000,
+       "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html",
+       "notes": "'12.6B' per retro (unit tokens assumed; not verified)"
+      }
+     ]
+    },
+    {
+     "hf_id": "marin-community/Atlantic-CC-Sample",
+     "name": "Atlantic-CC Sample",
+     "url": "https://huggingface.co/datasets/marin-community/Atlantic-CC-Sample",
+     "kind": "pretrain",
+     "license": "mixed Creative Commons (CC-BY, CC-BY-SA, CC0)",
+     "tokens": 281000000,
+     "docs": 75330,
+     "languages": "en",
+     "description": "75,330 docs, ~281M Llama-3 tokens from 16,032 WARCs across 131 crawls (2013-2026); full Atlantic-CC pipeline in github.com/marin-community/atlantic-cc; companion classifiers atlantic-cc-fasttext/modernbert/pooled-transformer (2026-11-03)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [
+      {
+       "name": "Wikimedia projects",
+       "hf_id": "",
+       "share_pct": 56,
+       "tokens": null,
+       "note": "35,048 docs, CC BY-SA"
+      },
+      {
+       "name": "Stack Exchange network",
+       "hf_id": null,
+       "share_pct": 25,
+       "tokens": null,
+       "note": "34,578 docs"
+      },
+      {
+       "name": "Open-access journals",
+       "hf_id": null,
+       "share_pct": 19,
+       "tokens": null,
+       "note": "5,704 docs"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/delphi-blog-data",
+     "name": "Delphi blog data",
+     "url": "https://huggingface.co/datasets/marin-community/delphi-blog-data",
+     "kind": "eval",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Data tables behind Delphi scaling-law blog (configs first-ladder, delphi-ladder, lucky-seeds, overtraining-forecast, hparam-scaling, mmlu-emergence)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/grug-moe-mix-swarm",
+     "name": "grug-moe-mix-swarm",
+     "url": "https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "2026-07 data-mix swarm data (not examined in detail)",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/identity-data",
+     "name": "identity-data",
+     "url": "https://huggingface.co/datasets/marin-community/identity-data",
+     "kind": "sft",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "2026-07-30; not examined",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "marin-community/glm-5.2-kernelgym-rollouts",
+     "name": "glm-5.2 kernelgym rollouts",
+     "url": "https://huggingface.co/datasets/marin-community/glm-5.2-kernelgym-rollouts",
+     "kind": "rl",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "2026-07-28 RL rollouts; not examined",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/marin-community/marin",
+     "name": "marin",
+     "kind": "data_pipeline",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "executor / Ray / JAX",
+     "last_commit": "2026-11-26",
+     "notes": "Executor framework, experiments/ (incl. tootsie/exp600_tootsie.py), data processing, markdownification, Datashop, SFT, RL"
+    },
+    {
+     "url": "https://github.com/stanford-crfm/levanter",
+     "name": "levanter",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "JAX",
+     "last_commit": null,
+     "notes": "training code used for 8B; license/commit not API-verified (GitHub API returned no license field)"
+    },
+    {
+     "url": "https://github.com/marin-community/atlantic-cc",
+     "name": "atlantic-cc",
+     "kind": "data_pipeline",
+     "license": "unknown",
+     "language": null,
+     "framework": null,
+     "last_commit": null,
+     "notes": "Creative-Commons Common Crawl pipeline; not inspected"
+    },
+    {
+     "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+     "name": "lm-evaluation-harness",
+     "kind": "eval",
+     "license": "MIT",
+     "language": "Python",
+     "framework": null,
+     "last_commit": null,
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "Marin 8B Retrospective",
+     "arxiv_id": null,
+     "url": "https://marin.readthedocs.io/en/latest/reports/marin-8b-retro.html"
+    },
+    {
+     "title": "Scaling Laws That Extrapolate 300x Past the Fit (Delphi blog)",
+     "arxiv_id": null,
+     "url": "https://openathena.ai/blog/delphi"
+    },
+    {
+     "title": "Fantastic Pretraining Optimizers? / WSD-S: Understanding Warmup-Stable-Decay Learning Rates",
+     "arxiv_id": "2410.05192",
+     "url": "https://arxiv.org/abs/2410.05192"
+    }
+   ],
+   "gaps": [
+    "No arXiv tech report for Marin 8B (docs retrospective only; docs say 'may contain minor inaccuracies')",
+    "Retro internal inconsistency: Starling ends 12.4T on HF vs 12.75T in retro text; I used HF table (12.4T) plus Deeper Starling to 12.7T",
+    "Phoenix mix only 'approximately proportional to token count'; exact in code exp600_tootsie.py (not parsed)",
+    "Adam betas, initial warmup steps not stated in retro",
+    "context length not stated in card; 4096 is training sequence length",
+    "Nemotron-CC, StarCoder, Proof-Pile-2 licenses not OSI/permissive uniformly",
+    "Instruct SFT mix weights not published and includes CC-BY-NC data",
+    "No formal contamination report (GH#1321 tracking only)",
+    "Delphi suite details (Qwen3-architecture, 3e18-1e23 FLOPs, 25B/600B-token top run) taken from model card; exact data mix/hparams not extracted; Delphi models marked research-only",
+    "Optimizer states unverified; 2026 activity on MoE ('grug') and RL datasets not examined",
+    "32 intermediate checkpoints pruned 2026-11-03 (44 kept)",
+    "Levanter license/commit date not verified via API"
+   ]
+  }
+ ]
+}

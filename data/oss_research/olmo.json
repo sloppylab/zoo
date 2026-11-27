@@ -1,0 +1,2554 @@
+{
+ "family": "Ai2 OLMo (Olmo 3 / 3.1 / Olmo-Hybrid; Dolma 3, Dolci)",
+ "org": "Allen Institute for AI (Ai2)",
+ "homepage": "https://allenai.org/olmo",
+ "alive": {
+  "verdict": "active",
+  "last_model_release": "2026-02-28",
+  "last_code_commit": "2026-11-26",
+  "last_data_release": "2026-11-03",
+  "evidence": "Latest OLMo LM release is Olmo-Hybrid-Think-SFT-7B (HF created 2026-02-28); Olmo-3.1-32B-Think repo updated 2026-10-13. Code very active: open-instruct latest commit 2026-11-26, OLMo-core 2026-11-23, decon 2026-11-08, duplodocus 2026-11-07. Data: Dolci-Think-SFT-Clean-v1 (2026-10-14) / Clean-v2 (2026-11-03), dolma3.5_pool (2026-03-25). No new LM family since Feb 2026 (~9 months)."
+ },
+ "models": [
+  {
+   "slug": "olmo-3-7b-instruct",
+   "hf_id": "allenai/Olmo-3-7B-Instruct",
+   "variant": "instruct",
+   "context_length": 65536,
+   "knowledge_cutoff": "Dec 2024 (model card 'Date cutoff')",
+   "openness": {
+    "weights": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+     "evidence": "Safetensors weights on HF, Apache-2.0"
+    },
+    "license": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+     "evidence": "Model card: 'This model is licensed under Apache 2.0.' (plus non-binding Responsible Use Guidelines note)"
+    },
+    "pretrain_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+     "evidence": "Dolma 3 pool, 6T mix, Dolmino and Longmino mixes all on HF under ODC-By; pre-tokenized copies at olmo-data.org; 7B uses the 7B-specific mix dolma3_mix-6T-1025-7B"
+    },
+    "post_train_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT",
+     "evidence": "Dolci-Instruct-SFT/DPO/RL and Dolci-Think-SFT-7B (warm start) are public under ODC-By-1.0 with prompt-source tables (Table 30). Caveat: many Dolci responses are synthetic outputs of third-party models (Think: DeepSeek R1/R1-0528, QwQ-32B, Qwen3-32B/0.6B, GPT-4.1 for test cases; Instruct: GPT-4.1, GPT-4o/3.5, GPT-5 for tool trajectories/judging; midtrain also Gemini reasoning traces), so provenance is not purely permissive-teacher."
+    },
+    "data_pipeline_code": {
+     "status": "partial",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/dolma3",
+     "evidence": "dolma3 repo 'contains descriptions and code necessary for reconstructing the Dolma 3 datasets' but 'S3 paths in config refer to internal Ai2 buckets'; tools datamap-rs, duplodocus, olmocr, decon are Apache-2.0 public; quality-classifier/synthetic-gen code only partly public"
+    },
+    "data_recipe": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/tree/main/src/olmo_core/data/mixes",
+     "evidence": "Exact mix manifests (OLMo-mix-0625-official.txt, OLMo-mix-0925-official.txt, midtraining/longmino mixes) in OLMo-core; per-source tokens/docs in paper Tables 4,5,11; open-instruct scripts give post-training mixer lists with counts"
+    },
+    "train_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/OLMo-core",
+     "evidence": "OLMo-core (pretrain/midtrain/long-context/SFT) + open-instruct (DPO/RLVR), both Apache-2.0, official scripts under src/scripts/official/OLMo3 and scripts/train/olmo3"
+    },
+    "hyperparams": {
+     "status": "open",
+     "license": "CC-BY-4.0",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Paper Tables 33-35 (base), 47 (SFT), 48 (DPO), 49 (RL) + launch scripts with exact flags"
+    },
+    "tokenizer": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/dolma2-tokenizer",
+     "evidence": "Same tokenizer as OLMo 2 (cl100k-derived, vocab 100,278 in config for Olmo 3), released on HF"
+    },
+    "eval_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/olmes",
+     "evidence": "OLMES eval suite + decon decontamination tool + mcp-tool-eval, Apache-2.0"
+    },
+    "tech_report": {
+     "status": "open",
+     "license": "arXiv",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Olmo 3 technical report arXiv:2512.13961 (covers 3.1 32B Think/Instruct)"
+    },
+    "intermediate_ckpts": {
+     "status": "open",
+     "license": null,
+     "url": "https://huggingface.co/allenai/Olmo-3-1025-7B/tree/main?show_file_info=",
+     "evidence": "HF revisions stage1-stepXXX/stage2-stepXXX/stage3-stepXXX for bases; step_XXX for post-training"
+    },
+    "train_logs": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/README.md",
+     "evidence": "README links W&B reports for 7B/32B Think & Instruct SFT/DPO/RL, but HF model cards still say 'logs (coming soon)'; pretraining loss/grad-norm only as paper figures (Fig 28). W&B accessibility not verified by me."
+    },
+    "optimizer_state": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo3/README.md",
+     "evidence": "OLMo-core-format base checkpoints incl. model_and_optim at olmo-checkpoints.org (load_model_and_optim_state shown for hybrid); post-training optimizer states not documented"
+    },
+    "contamination_report": {
+     "status": "partial",
+     "license": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Sec 3.5.3 + App A.5: decon tool run against all OLMES benchmark splits, applied to midtrain (Round 5) and long-context; pretrain (Dolma 3 Mix) decontamination not described as applied in same way; post-training prompts have DECON in dataset names but no standalone report"
+    }
+   },
+   "true_oss": true,
+   "true_oss_reason": "All 11 required components public: Apache-2.0 weights, ODC-By data (Dolma 3 + Dolci), data recipes, OLMo-core/open-instruct training code with exact hyperparams, tokenizer, OLMES eval, arXiv report; bonus intermediate checkpoints. Caveats: data-pipeline code only partial (internal S3 paths) and Dolci responses are partly generated by proprietary-API models (GPT-4.1/4o/5, Gemini traces in midtrain).",
+   "stages": [
+    {
+     "order": 1,
+     "name": "pretrain",
+     "objective": "next-token LM on Dolma 3 Mix (7B variant); 8192 ctx; SWA 4096 in 3/4 layers",
+     "tokens": 5930000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0003,
+     "lr_min": 3e-05,
+     "lr_schedule": "modified cosine (cosine over 5T, extended to ~5.93T; see paper Fig 3)",
+     "warmup_steps": 2000,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core",
+     "hardware": "512x H100 (DP-rep 64 x DP-shard 8), ~7.7K tok/s/GPU",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1025-7B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_mix-6T-1025-7B",
+       "name": "Dolma 3 Mix (7B)",
+       "role": "pretrain",
+       "tokens": 5930000000000,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "midtrain",
+     "objective": "anneal on Dolma 3 Dolmino Mix (math/code/QA/instruction/thinking); single run (no souping at 7B)",
+     "tokens": 100000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 2097152,
+     "steps": 47684,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002074,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 0,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "128x H100",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1025-7B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_dolmino_mix-100B-1025",
+       "name": "Dolma 3 Dolmino Mix 100B (7B)",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "long_context",
+     "objective": "extend context 8,192 -> 65,536 with YaRN on full-attention layers; 8-way context parallelism",
+     "tokens": 50000000000,
+     "seq_len": 65536,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002074,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 200,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "256x H100 (CP=8), ~4.0K tok/s/GPU",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1025-7B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_longmino_mix-50B-1025",
+       "name": "Dolma 3 Longmino Mix 50B",
+       "role": "midtrain",
+       "tokens": 50000000000,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "sft",
+     "objective": "Think SFT (reasoning traces) used as warm-start for Instruct: 'We train the SFT stage of Olmo 3 Instruct starting from the Olmo 3 Think SFT model'; 2 epochs, packing; 2,268,468 prompts / 2,253,916 samples (Table 17)",
+     "tokens": 45400000000,
+     "seq_len": 32768,
+     "global_batch_tokens": 1048576,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 5e-05,
+     "lr_min": null,
+     "lr_schedule": null,
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "OLMo-core",
+     "hardware": "64x H100 (Table 47)",
+     "gpu_hours": null,
+     "init_from_slug": "allenai/Olmo-3-1025-7B",
+     "source_url": "https://arxiv.org/abs/2512.13961",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Think-SFT-7B",
+       "name": "Dolci-Think-SFT-7B",
+       "role": "sft",
+       "tokens": 45400000000,
+       "weight": 1.0,
+       "epochs": 2.0
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "sft",
+     "objective": "Instruct SFT (chat, precise IF, math, code, safety, tool use/function calling), 2 epochs, packing",
+     "tokens": 3400000000,
+     "seq_len": 32768,
+     "global_batch_tokens": 1048576,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 8e-05,
+     "lr_min": null,
+     "lr_schedule": null,
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "OLMo-core (olmo-sft script)",
+     "hardware": "8-64 H100 (Table 47); script uses 4 nodes x 8 GPUs",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-7B-Think-SFT (allenai/Olmo-3-7B-Think-SFT)",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/7b_instruct_sft.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-SFT",
+       "name": "Dolci-Instruct-SFT",
+       "role": "sft",
+       "tokens": 3400000000,
+       "weight": 1.0,
+       "epochs": 2.0
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "dpo",
+     "objective": "length-normalized DPO, beta=5, delta-learning pairs (Qwen3-32B chosen vs Qwen3-0.6B rejected, non-thinking) + GPT-4.1-judged pairs + multi-turn synthetic; chosen/rejected length gap capped at 100 tokens; 1 epoch, batch 128 pairs, warmup ratio 0.1",
+     "tokens": null,
+     "seq_len": 16384,
+     "global_batch_tokens": null,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 1e-06,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay",
+     "warmup_steps": null,
+     "weight_decay": 0.0,
+     "precision": "bf16",
+     "framework": "open-instruct (DeepSpeed ZeRO-3)",
+     "hardware": "16x H100 (Table 48; script uses 32)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-7B-Instruct-SFT",
+     "source_url": "https://arxiv.org/abs/2512.13961",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-DPO",
+       "name": "Dolci-Instruct-DPO (259,922 pairs; Table 48 says 260K)",
+       "role": "preference",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "rlvr",
+     "objective": "OlmoRL (GRPO-style, beta/KL=0, clip-higher 0.272, active sampling) on math/code/precise-IF/chat with verifiers + Qwen3-32B LLM judge; response length 8K; 64 unique prompts x 8 rollouts per step, 4 minibatches, max prompt 2048",
+     "tokens": null,
+     "seq_len": null,
+     "global_batch_tokens": null,
+     "steps": 450,
+     "optimizer": null,
+     "lr_peak": 1e-06,
+     "lr_min": null,
+     "lr_schedule": "constant",
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "open-instruct (vLLM actors + DeepSpeed learners)",
+     "hardware": "8 learner + 56 actor H100 GPUs (Table 49)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-7B-Instruct-DPO",
+     "source_url": "https://arxiv.org/abs/2512.13961",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-RL",
+       "name": "Dolci-Instruct-RL (HF 169,964 prompts; paper Table 49 says 171,950)",
+       "role": "rl",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    }
+   ],
+   "checkpoints": {
+    "intermediate": true,
+    "how": "Base: HF branches stage1-stepN / stage2-stepN / stage3-stepN on allenai/Olmo-3-1025-7B (1,487 branches); post-training: step_XXX branches on this repo (9 branches incl. main); OLMo-core-format ckpts at olmo-checkpoints.org",
+    "count": 9,
+    "url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct/tree/main"
+   },
+   "relations": [
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-7B-Instruct-DPO",
+     "relation": "finetune"
+    },
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-1025-7B",
+     "relation": "continued_pretrain"
+    },
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-7B-Think-SFT",
+     "relation": "finetune"
+    }
+   ]
+  },
+  {
+   "slug": "olmo-3.1-32b-think",
+   "hf_id": "allenai/Olmo-3.1-32B-Think",
+   "variant": "reasoning",
+   "context_length": 65536,
+   "knowledge_cutoff": "Dec 2024 (model card 'Date cutoff')",
+   "openness": {
+    "weights": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
+     "evidence": "Safetensors weights on HF, Apache-2.0"
+    },
+    "license": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
+     "evidence": "Model card: 'This model is licensed under Apache 2.0.' (plus non-binding Responsible Use Guidelines note)"
+    },
+    "pretrain_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+     "evidence": "Dolma 3 pool, 6T mix, Dolmino and Longmino mixes all on HF under ODC-By; pre-tokenized copies at olmo-data.org"
+    },
+    "post_train_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/Dolci-Think-SFT-32B",
+     "evidence": "Dolci-Think-SFT-32B, Dolci-Think-DPO-32B, Dolci-Think-RL(-32B) public under ODC-By-1.0 (Dolci-Think-RL card lists no license in metadata; paper/collection state ODC-By). Caveat: many Dolci responses are synthetic outputs of third-party models (Think: DeepSeek R1/R1-0528, QwQ-32B, Qwen3-32B/0.6B, GPT-4.1 for test cases; Instruct: GPT-4.1, GPT-4o/3.5, GPT-5 for tool trajectories/judging; midtrain also Gemini reasoning traces), so provenance is not purely permissive-teacher."
+    },
+    "data_pipeline_code": {
+     "status": "partial",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/dolma3",
+     "evidence": "dolma3 repo 'contains descriptions and code necessary for reconstructing the Dolma 3 datasets' but 'S3 paths in config refer to internal Ai2 buckets'; tools datamap-rs, duplodocus, olmocr, decon are Apache-2.0 public; quality-classifier/synthetic-gen code only partly public"
+    },
+    "data_recipe": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/tree/main/src/olmo_core/data/mixes",
+     "evidence": "Exact mix manifests (OLMo-mix-0625-official.txt, OLMo-mix-0925-official.txt, midtraining/longmino mixes) in OLMo-core; per-source tokens/docs in paper Tables 4,5,11; open-instruct scripts give post-training mixer lists with counts"
+    },
+    "train_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/OLMo-core",
+     "evidence": "OLMo-core (pretrain/midtrain/long-context/SFT) + open-instruct (DPO/RLVR), both Apache-2.0, official scripts under src/scripts/official/OLMo3 and scripts/train/olmo3"
+    },
+    "hyperparams": {
+     "status": "open",
+     "license": "CC-BY-4.0",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Paper Tables 33-35 (base), 47 (SFT), 48 (DPO), 49 (RL) + launch scripts with exact flags"
+    },
+    "tokenizer": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/dolma2-tokenizer",
+     "evidence": "Same tokenizer as OLMo 2 (cl100k-derived, vocab 100,278 in config for Olmo 3), released on HF"
+    },
+    "eval_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/olmes",
+     "evidence": "OLMES eval suite + decon decontamination tool + mcp-tool-eval, Apache-2.0"
+    },
+    "tech_report": {
+     "status": "open",
+     "license": "arXiv",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Olmo 3 technical report arXiv:2512.13961 (covers 3.1 32B Think/Instruct)"
+    },
+    "intermediate_ckpts": {
+     "status": "open",
+     "license": null,
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think/tree/main",
+     "evidence": "Post-training step_XXXX branches on this repo (47 branches, up to step_2300) plus base-model stage1/2/3 branches on allenai/Olmo-3-1125-32B (719 branches)"
+    },
+    "train_logs": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/README.md",
+     "evidence": "README links W&B reports for 7B/32B Think & Instruct SFT/DPO/RL, but HF model cards still say 'logs (coming soon)'; pretraining loss/grad-norm only as paper figures (Fig 28). W&B accessibility not verified by me."
+    },
+    "optimizer_state": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo3/README.md",
+     "evidence": "OLMo-core-format base checkpoints incl. model_and_optim at olmo-checkpoints.org (load_model_and_optim_state shown for hybrid); post-training optimizer states not documented"
+    },
+    "contamination_report": {
+     "status": "partial",
+     "license": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Sec 3.5.3 + App A.5: decon tool run against all OLMES benchmark splits, applied to midtrain (Round 5) and long-context; pretrain (Dolma 3 Mix) decontamination not described as applied in same way; post-training prompts have DECON in dataset names but no standalone report"
+    }
+   },
+   "true_oss": true,
+   "true_oss_reason": "Same openness as Olmo 3 family: Apache-2.0 weights, ODC-By Dolma 3/Dolci data, recipes, open training code and hyperparameters, tokenizer, OLMES, tech report, intermediate ckpts. Caveats: data-pipeline code partial (internal S3 paths); SFT/DPO traces generated by DeepSeek R1, QwQ, Qwen3 (permissive) with GPT-4.1 used for code-test synthesis; the exact 3.1 extended-RL hyperparams (beyond step count/GPUs) are not tabulated.",
+   "stages": [
+    {
+     "order": 1,
+     "name": "pretrain",
+     "objective": "next-token LM on Dolma 3 Mix (OLMo-mix-0925); cosine planned over one epoch (5.93T) truncated at 5.5T; GQA 40q/8kv",
+     "tokens": 5500000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 8388608,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0006,
+     "lr_min": 6.21e-05,
+     "lr_schedule": "cosine over 5.93T tokens, truncated at 5.5T (final LR 6.21e-5)",
+     "warmup_steps": 2000,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core",
+     "hardware": "1024x H100 (HSDP 16x64), ~2.0K tok/s/GPU; first ~9.5 days on 512 GPUs, then ~35 days on 1024",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_mix-6T",
+       "name": "Dolma 3 Mix (6T)",
+       "role": "pretrain",
+       "tokens": 5930000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "midtrain",
+     "objective": "two independent 100B-token Dolmino runs (different data-order seeds) with weights averaged (model soup); total tokens reported as '100B (twice)'",
+     "tokens": 100000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002071,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 0,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "512x H100 per run (two parallel runs, ~1.5 days incl merge+eval)",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_dolmino_mix-100B-1125",
+       "name": "Dolma 3 Dolmino Mix 100B (32B, x2 subsets)",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "long_context",
+     "objective": "extend 8,192 -> 65,536 ctx (YaRN on full-attn layers, CP=8); final = average of last 3 ckpts (steps 10,000, 11,000, 11,921)",
+     "tokens": 100000000000,
+     "seq_len": 65536,
+     "global_batch_tokens": 8388608,
+     "steps": 11921,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002071,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 200,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "1024x H100 (CP=8), ~1.3K tok/s/GPU, ~1 day",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_longmino_mix-100B-1125",
+       "name": "Dolma 3 Longmino Mix 100B",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "sft",
+     "objective": "Think SFT with reasoning traces; two LRs (1e-4 and 5e-5) trained and weight-merged ('souped'); 2 epochs, packing; second LR 5e-5",
+     "tokens": 45200000000,
+     "seq_len": 32768,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 0.0001,
+     "lr_min": null,
+     "lr_schedule": null,
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "OLMo-core (olmo-sft script)",
+     "hardware": "256x H100 (32 nodes x 8)",
+     "gpu_hours": null,
+     "init_from_slug": "allenai/Olmo-3-1125-32B",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/32b_think_sft.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Think-SFT-32B",
+       "name": "Dolci-Think-SFT-32B (~2.25M samples)",
+       "role": "sft",
+       "tokens": 45200000000,
+       "weight": 1.0,
+       "epochs": 2.0
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "dpo",
+     "objective": "length-normalized DPO beta=5 on delta-learning pairs (chosen Qwen3-32B thinking, rejected Qwen3-0.6B thinking); 200K pairs, 1 epoch, batch 128; script sweeps LR 7e-8/8e-8/9e-8",
+     "tokens": null,
+     "seq_len": 8192,
+     "global_batch_tokens": null,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 7e-08,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay, warmup ratio 0.1",
+     "warmup_steps": null,
+     "weight_decay": 0.0,
+     "precision": "bf16",
+     "framework": "open-instruct (DeepSpeed ZeRO-3)",
+     "hardware": "64-128x H100 (Table 48)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-32B-Think-SFT",
+     "source_url": "https://arxiv.org/abs/2512.13961",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Think-DPO-32B",
+       "name": "Dolci-Think-DPO-32B (200K pairs)",
+       "role": "preference",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "rlvr",
+     "objective": "OlmoRL: initial Olmo 3 32B Think RL for 750 steps (~5 days); Olmo 3.1 continued the same run to 2,300 steps (+21 days on 224 GPUs), i.e. more epochs over Dolci-Think-RL; gains +4 AIME, +4 ZebraLogic, +4 IFEval, +20 IFBench vs 3.0; 128 unique prompts x 8 rollouts, response len 32,768, TIS cap 2.0, clip 0.2/0.272, beta 0",
+     "tokens": null,
+     "seq_len": null,
+     "global_batch_tokens": null,
+     "steps": 2300,
+     "optimizer": null,
+     "lr_peak": 2e-06,
+     "lr_min": null,
+     "lr_schedule": "constant",
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "open-instruct (vLLM + DeepSpeed ZeRO-3)",
+     "hardware": "64 learner + 160 actor H100 GPUs for 3.0 run (Table 49); 224 GPUs for 3.1 extension",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-32B-Think-DPO",
+     "source_url": "https://arxiv.org/abs/2512.13961",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Think-RL-32B",
+       "name": "Dolci-Think-RL (HF 102,026 prompts; paper Table 49 says 104,869)",
+       "role": "rl",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    }
+   ],
+   "checkpoints": {
+    "intermediate": true,
+    "how": "step_XXX HF branches (47 incl main, up to step_2300) for RL; base stage1/2/3 branches on Olmo-3-1125-32B (719); OLMo-core format ckpts at olmo-checkpoints.org",
+    "count": 47,
+    "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think/tree/main"
+   },
+   "relations": [
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-32B-Think-DPO",
+     "relation": "finetune"
+    },
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-32B-Think",
+     "relation": "successor"
+    },
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-1125-32B",
+     "relation": "continued_pretrain"
+    }
+   ]
+  },
+  {
+   "slug": "olmo-3.1-32b-instruct",
+   "hf_id": "allenai/Olmo-3.1-32B-Instruct",
+   "variant": "instruct",
+   "context_length": 65536,
+   "knowledge_cutoff": "Dec 2024 (Olmo 3 model-card cutoff; 3.1 card not independently checked)",
+   "openness": {
+    "weights": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct",
+     "evidence": "Safetensors weights on HF, Apache-2.0"
+    },
+    "license": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct",
+     "evidence": "Model card: 'This model is licensed under Apache 2.0.' (plus non-binding Responsible Use Guidelines note)"
+    },
+    "pretrain_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+     "evidence": "Dolma 3 pool, 6T mix, Dolmino and Longmino mixes all on HF under ODC-By; pre-tokenized copies at olmo-data.org"
+    },
+    "post_train_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT",
+     "evidence": "Dolci-Instruct-SFT / Dolci-Instruct-DPO / Dolci-Instruct-RL and Dolci-Think-SFT-32B (warm start) public under ODC-By-1.0. Caveat: many Dolci responses are synthetic outputs of third-party models (Think: DeepSeek R1/R1-0528, QwQ-32B, Qwen3-32B/0.6B, GPT-4.1 for test cases; Instruct: GPT-4.1, GPT-4o/3.5, GPT-5 for tool trajectories/judging; midtrain also Gemini reasoning traces), so provenance is not purely permissive-teacher."
+    },
+    "data_pipeline_code": {
+     "status": "partial",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/dolma3",
+     "evidence": "dolma3 repo 'contains descriptions and code necessary for reconstructing the Dolma 3 datasets' but 'S3 paths in config refer to internal Ai2 buckets'; tools datamap-rs, duplodocus, olmocr, decon are Apache-2.0 public; quality-classifier/synthetic-gen code only partly public"
+    },
+    "data_recipe": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/tree/main/src/olmo_core/data/mixes",
+     "evidence": "Exact mix manifests (OLMo-mix-0625-official.txt, OLMo-mix-0925-official.txt, midtraining/longmino mixes) in OLMo-core; per-source tokens/docs in paper Tables 4,5,11; open-instruct scripts give post-training mixer lists with counts"
+    },
+    "train_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/OLMo-core",
+     "evidence": "OLMo-core (pretrain/midtrain/long-context/SFT) + open-instruct (DPO/RLVR), both Apache-2.0, official scripts under src/scripts/official/OLMo3 and scripts/train/olmo3"
+    },
+    "hyperparams": {
+     "status": "partial",
+     "license": "CC-BY-4.0",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Paper tables 47-49 tabulate 7B Instruct and 32B Think only; 32B Instruct hyperparams are available only from open-instruct scripts (32b_instruct_sft/dpo/rl.sh): SFT LR 8e-5, DPO LR 1e-6, RL LR 2e-6, 16K response. No step counts."
+    },
+    "tokenizer": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/dolma2-tokenizer",
+     "evidence": "Same tokenizer as OLMo 2 (cl100k-derived, vocab 100,278 in config for Olmo 3), released on HF"
+    },
+    "eval_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/olmes",
+     "evidence": "OLMES eval suite + decon decontamination tool + mcp-tool-eval, Apache-2.0"
+    },
+    "tech_report": {
+     "status": "open",
+     "license": "arXiv",
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Olmo 3 technical report arXiv:2512.13961 (covers 3.1 32B Think/Instruct)"
+    },
+    "intermediate_ckpts": {
+     "status": "partial",
+     "license": null,
+     "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct/tree/main",
+     "evidence": "Only 'main' branch on this repo; SFT/DPO stage models released as separate repos (Olmo-3.1-32B-Instruct-SFT/-DPO); base stage1/2/3 branches on Olmo-3-1125-32B (719)"
+    },
+    "train_logs": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/README.md",
+     "evidence": "README links W&B reports for 7B/32B Think & Instruct SFT/DPO/RL, but HF model cards still say 'logs (coming soon)'; pretraining loss/grad-norm only as paper figures (Fig 28). W&B accessibility not verified by me."
+    },
+    "optimizer_state": {
+     "status": "partial",
+     "license": null,
+     "url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo3/README.md",
+     "evidence": "OLMo-core-format base checkpoints incl. model_and_optim at olmo-checkpoints.org (load_model_and_optim_state shown for hybrid); post-training optimizer states not documented"
+    },
+    "contamination_report": {
+     "status": "partial",
+     "license": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "evidence": "Sec 3.5.3 + App A.5: decon tool run against all OLMES benchmark splits, applied to midtrain (Round 5) and long-context; pretrain (Dolma 3 Mix) decontamination not described as applied in same way; post-training prompts have DECON in dataset names but no standalone report"
+    }
+   },
+   "true_oss": true,
+   "true_oss_reason": "All required components public (weights Apache-2.0, ODC-By data, recipes, code, tokenizer, OLMES, report). Weaker points: 32B Instruct hyperparameters/step counts exist only in launch scripts (not paper tables), data-pipeline code partial, and synthetic data uses GPT-4.1/4o/5 outputs.",
+   "stages": [
+    {
+     "order": 1,
+     "name": "pretrain",
+     "objective": "next-token LM on Dolma 3 Mix (OLMo-mix-0925); cosine planned over one epoch (5.93T) truncated at 5.5T; GQA 40q/8kv",
+     "tokens": 5500000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 8388608,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0006,
+     "lr_min": 6.21e-05,
+     "lr_schedule": "cosine over 5.93T tokens, truncated at 5.5T (final LR 6.21e-5)",
+     "warmup_steps": 2000,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core",
+     "hardware": "1024x H100 (HSDP 16x64), ~2.0K tok/s/GPU; first ~9.5 days on 512 GPUs, then ~35 days on 1024",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_mix-6T",
+       "name": "Dolma 3 Mix (6T)",
+       "role": "pretrain",
+       "tokens": 5930000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "midtrain",
+     "objective": "two independent 100B-token Dolmino runs (different data-order seeds) with weights averaged (model soup); total tokens reported as '100B (twice)'",
+     "tokens": 100000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002071,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 0,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "512x H100 per run (two parallel runs, ~1.5 days incl merge+eval)",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_dolmino_mix-100B-1125",
+       "name": "Dolma 3 Dolmino Mix 100B (32B, x2 subsets)",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "long_context",
+     "objective": "extend 8,192 -> 65,536 ctx (YaRN on full-attn layers, CP=8); final = average of last 3 ckpts (steps 10,000, 11,000, 11,921)",
+     "tokens": 100000000000,
+     "seq_len": 65536,
+     "global_batch_tokens": 8388608,
+     "steps": 11921,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0002071,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 200,
+     "weight_decay": 0.1,
+     "precision": "bf16",
+     "framework": "OLMo-core",
+     "hardware": "1024x H100 (CP=8), ~1.3K tok/s/GPU, ~1 day",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://huggingface.co/allenai/Olmo-3-1125-32B",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_longmino_mix-100B-1125",
+       "name": "Dolma 3 Longmino Mix 100B",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 4,
+     "name": "sft",
+     "objective": "Think SFT (same as 32B Think SFT) used as warm-start for Instruct; per script init checkpoint is 'olmo3-32b-reasoning-sft'; exact identity with released Olmo-3-32B-Think-SFT not verified",
+     "tokens": 45200000000,
+     "seq_len": 32768,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 0.0001,
+     "lr_min": null,
+     "lr_schedule": null,
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "OLMo-core",
+     "hardware": "256x H100",
+     "gpu_hours": null,
+     "init_from_slug": "allenai/Olmo-3-1125-32B",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/32b_think_sft.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Think-SFT-32B",
+       "name": "Dolci-Think-SFT-32B",
+       "role": "sft",
+       "tokens": 45200000000,
+       "weight": 1.0,
+       "epochs": 2.0
+      }
+     ]
+    },
+    {
+     "order": 5,
+     "name": "sft",
+     "objective": "Instruct SFT, 2 epochs, packing, 32K seq",
+     "tokens": null,
+     "seq_len": 32768,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 8e-05,
+     "lr_min": null,
+     "lr_schedule": null,
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "OLMo-core (olmo-sft script)",
+     "hardware": "64x H100 (8 nodes x 8)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3-32B Think SFT checkpoint",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/32b_instruct_sft.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-SFT",
+       "name": "Dolci-Instruct-SFT",
+       "role": "sft",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": 2.0
+      }
+     ]
+    },
+    {
+     "order": 6,
+     "name": "dpo",
+     "objective": "DPO, same recipe as 7B Instruct (delta-learning heuristic + GPT-judged + multi-turn pairs, length-controlled), 125K+125K main mixes + multi-turn subsets",
+     "tokens": null,
+     "seq_len": 8192,
+     "global_batch_tokens": null,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 1e-06,
+     "lr_min": null,
+     "lr_schedule": "linear decay",
+     "warmup_steps": null,
+     "weight_decay": 0.0,
+     "precision": "bf16",
+     "framework": "open-instruct (DeepSpeed ZeRO-3)",
+     "hardware": "64x H100 (8 nodes)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3.1-32B-Instruct-SFT",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/32b_instruct_dpo.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-DPO",
+       "name": "Dolci-Instruct-DPO",
+       "role": "preference",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 7,
+     "name": "rlvr",
+     "objective": "OlmoRL on Instruct RL mix (math/code/IF/chat), 16K response length, 64 unique prompts x 8 rollouts, beta 0, kl3 estimator, Qwen3-32B judge; step count not published",
+     "tokens": null,
+     "seq_len": null,
+     "global_batch_tokens": null,
+     "steps": null,
+     "optimizer": null,
+     "lr_peak": 2e-06,
+     "lr_min": null,
+     "lr_schedule": "constant",
+     "warmup_steps": null,
+     "weight_decay": null,
+     "precision": null,
+     "framework": "open-instruct",
+     "hardware": "12 nodes x 8 H100 (4 learner nodes + 16 vLLM engines TP4)",
+     "gpu_hours": null,
+     "init_from_slug": "Olmo-3.1-32B-Instruct-DPO",
+     "source_url": "https://github.com/allenai/open-instruct/blob/main/scripts/train/olmo3/32b_instruct_rl.sh",
+     "datasets": [
+      {
+       "hf_id": "allenai/Dolci-Instruct-RL",
+       "name": "Dolci-Instruct-RL",
+       "role": "rl",
+       "tokens": null,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    }
+   ],
+   "checkpoints": {
+    "intermediate": true,
+    "how": "Pretrain/midtrain/long-context branches on allenai/Olmo-3-1125-32B (719 branches); post-training stage models released as separate HF repos (SFT, DPO, final); no step_ branches on the final repo",
+    "count": 719,
+    "url": "https://huggingface.co/allenai/Olmo-3-1125-32B/tree/main"
+   },
+   "relations": [
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3.1-32B-Instruct-DPO",
+     "relation": "finetune"
+    },
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-1125-32B",
+     "relation": "continued_pretrain"
+    }
+   ]
+  },
+  {
+   "slug": "olmo-hybrid-7b",
+   "hf_id": "allenai/Olmo-Hybrid-7B",
+   "variant": "base",
+   "context_length": 65536,
+   "knowledge_cutoff": "Dec 2024 (model card 'Date cutoff')",
+   "openness": {
+    "weights": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B",
+     "evidence": "Safetensors weights on HF, Apache-2.0"
+    },
+    "license": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B",
+     "evidence": "Model card: 'This model is licensed under Apache 2.0.' (plus non-binding Responsible Use Guidelines note)"
+    },
+    "pretrain_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T",
+     "evidence": "Dolma 3 Mix 6T (the 32B mix 'OLMo-mix-0925'), ODC-By on HF; midtrain/long-context use Dolmino 100B-1125 & Longmino 100B-1125"
+    },
+    "post_train_data": {
+     "status": "open",
+     "license": "ODC-By-1.0",
+     "url": "https://huggingface.co/datasets/allenai/Dolci-Think-SFT-Olmo-Hybrid",
+     "evidence": "N/A for base slug; related hybrid post-training data released: allenai/Dolci-Think-SFT-Olmo-Hybrid (2026-03-03)"
+    },
+    "data_pipeline_code": {
+     "status": "partial",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/dolma3",
+     "evidence": "Reuses Dolma 3 pipeline (see dolma3 repo, internal S3 paths) -- partial"
+    },
+    "data_recipe": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo-hybrid/README.md",
+     "evidence": "pretrain = OLMo-mix-0925.txt (Dolma 3 6T mix), midtrain = OLMo3-32B-midtraining-modelnamefilter.yaml (2 runs x 100B, souped), long-context = OLMo-longmino-mix-0925.txt (100B)"
+    },
+    "train_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/tree/main/src/scripts/official/OLMo-hybrid",
+     "evidence": "pretrain/midtrain/long-context/SFT scripts + README; caveat: midtrain/long-context scripts have load_path pointing to internal weka/GCS with TODO to publish; public ckpts at olmo-checkpoints.org"
+    },
+    "hyperparams": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/Olmo-core/tree/main/src/scripts/official/OLMo-hybrid",
+     "evidence": "LR/batch/warmup/wd/betas in scripts (pretrain 3e-4 cosine; midtrain & LC 2.0712e-4 linear); paper App A.1-A.3"
+    },
+    "tokenizer": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://huggingface.co/allenai/dolma2-tokenizer",
+     "evidence": "Same tokenizer as OLMo 2 (cl100k-derived, vocab 100,278 in config for Olmo 3), released on HF"
+    },
+    "eval_code": {
+     "status": "open",
+     "license": "Apache-2.0",
+     "url": "https://github.com/allenai/olmes",
+     "evidence": "OLMES eval suite + decon decontamination tool + mcp-tool-eval, Apache-2.0"
+    },
+    "tech_report": {
+     "status": "open",
+     "license": "arXiv",
+     "url": "https://arxiv.org/abs/2604.03444",
+     "evidence": "'Olmo Hybrid: From Theory to Practice and Back' arXiv:2604.03444 (v4 2026-06-15) + Olmo 3 report"
+    },
+    "intermediate_ckpts": {
+     "status": "open",
+     "license": null,
+     "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B/tree/main",
+     "evidence": "1,497 HF branches (stage1-stepN, stage2-stepN, stage2-ingredient2-stepN, stage3-stepN); CSV of OLMo-core ckpts in repo (OLMo-hybrid-0326-7B.csv)"
+    },
+    "train_logs": {
+     "status": "unknown",
+     "license": null,
+     "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B",
+     "evidence": "Model card mentions 'logs (coming soon)'; paper has spike-score figure; no W&B link found for hybrid"
+    },
+    "optimizer_state": {
+     "status": "open",
+     "license": null,
+     "url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo-hybrid/CHECKPOINTS.md",
+     "evidence": "CHECKPOINTS.md loads 'model_and_optim' from olmo-checkpoints.org/ai2-llm/Olmo-Hybrid-7B/stage3/step23842"
+    },
+    "contamination_report": {
+     "status": "partial",
+     "license": null,
+     "url": "https://arxiv.org/abs/2604.03444",
+     "evidence": "Reuses Olmo 3 data pipeline incl. decon-based decontamination of Dolmino/Longmino; hybrid paper has no separate contamination report"
+    }
+   },
+   "true_oss": true,
+   "true_oss_reason": "Apache-2.0 base weights, ODC-By Dolma 3 data, recipes, OLMo-core scripts with hyperparams, tokenizer, OLMES, arXiv paper, 1,497 intermediate checkpoints with optimizer state. Caveats: midtrain/LC script load_paths are internal (published ckpts substitute), data pipeline partial, train logs not found, HF card token count (5.50T) conflicts with checkpoint step arithmetic (~5.93T). This slug is base only: the post-trained hybrids (Think-SFT, Instruct-SFT/DPO) are separate and have no RLVR stage.",
+   "stages": [
+    {
+     "order": 1,
+     "name": "pretrain",
+     "objective": "LM pretraining of 7B hybrid: 3 Gated-DeltaNet layers per 1 full-attention layer (24 GDN + 8 attn), 30 heads, d_model 3840; Olmo 3 7B recipe except standard cosine to 10% LR and the Olmo 3 32B data mix. NOTE: HF card says 5.50T tokens, but mid-train init ckpt is step 1,414,078 (= ~5.93T at 4,194,304 tok/step) and paper says 'up to 6T'; tokens set to HF card value",
+     "tokens": 5500000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 4194304,
+     "steps": null,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.0003,
+     "lr_min": 3e-05,
+     "lr_schedule": "cosine decay to 10% of peak",
+     "warmup_steps": 2000,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core + flash-linear-attention (Gated DeltaNet)",
+     "hardware": "512 GPUs: H100 initially, migrated to 512 B200 roughly halfway",
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo-hybrid/OLMo-hybrid-7B-pretrain.py",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_mix-6T",
+       "name": "Dolma 3 Mix (6T, 32B mix)",
+       "role": "pretrain",
+       "tokens": 5930000000000,
+       "weight": 1.0,
+       "epochs": 1.0
+      }
+     ]
+    },
+    {
+     "order": 2,
+     "name": "midtrain",
+     "objective": "two separate 100B-token midtraining runs on different subsets of Dolmino mix (ingredient 1 & 2, seeds differ), final checkpoints merged (soup); batch doubled vs Olmo 3 7B midtraining",
+     "tokens": 100000000000,
+     "seq_len": 8192,
+     "global_batch_tokens": 4194304,
+     "steps": 23842,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.00020712352850360292,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 0,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core",
+     "hardware": null,
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo-hybrid/OLMo-hybrid-7B-midtrain.py",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_dolmino_mix-100B-1125",
+       "name": "Dolma 3 Dolmino Mix 100B-1125 (OLMo3-32B midtraining yaml)",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    },
+    {
+     "order": 3,
+     "name": "long_context",
+     "objective": "extend to 65,536 ctx by dropping RoPE entirely (DroPE) from all attention layers, Ulysses context parallelism (degree 2); YaRN variant also evaluated but DroPE released; a few steps (961-976) skipped due to varlen FLA errors",
+     "tokens": 100000000000,
+     "seq_len": 65536,
+     "global_batch_tokens": 4194304,
+     "steps": 23842,
+     "optimizer": "AdamW (OLMo-core SkipStepAdamW, betas 0.9/0.95)",
+     "lr_peak": 0.00020712352850360292,
+     "lr_min": 0.0,
+     "lr_schedule": "linear decay to 0",
+     "warmup_steps": 200,
+     "weight_decay": 0.1,
+     "precision": "bf16 params, fp32 reduce",
+     "framework": "OLMo-core",
+     "hardware": null,
+     "gpu_hours": null,
+     "init_from_slug": null,
+     "source_url": "https://github.com/allenai/Olmo-core/blob/main/src/scripts/official/OLMo-hybrid/OLMo-hybrid-7B-long-context.py",
+     "datasets": [
+      {
+       "hf_id": "allenai/dolma3_longmino_mix-100B-1125",
+       "name": "Dolma 3 Longmino Mix 100B",
+       "role": "midtrain",
+       "tokens": 100000000000,
+       "weight": 1.0,
+       "epochs": null
+      }
+     ]
+    }
+   ],
+   "checkpoints": {
+    "intermediate": true,
+    "how": "HF branches stage1-stepN/stage2-stepN/stage2-ingredient{1,2}-stepN/stage3-stepN + OLMo-core ckpts (OLMo-hybrid-0326-7B.csv)",
+    "count": 1497,
+    "url": "https://huggingface.co/allenai/Olmo-Hybrid-7B/tree/main"
+   },
+   "relations": [
+    {
+     "parent_slug_or_hf_id": "allenai/Olmo-3-1025-7B",
+     "relation": "successor"
+    }
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "hf_id": "allenai/dolma3_pool",
+   "name": "Dolma 3 Pool",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+   "kind": "pretrain",
+   "license": "ODC-By-1.0",
+   "tokens": 9310000000000,
+   "docs": 9970000000,
+   "languages": "en",
+   "description": "9.31T-token pool of web, olmOCR science PDFs, Stack-Edu, arXiv, FineMath, Wikipedia from which Dolma 3 Mix was sampled",
+   "synthetic": false,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [
+    {
+     "name": "Common Crawl",
+     "hf_id": null,
+     "share_pct": 87.4,
+     "tokens": 8140000000000,
+     "note": null
+    },
+    {
+     "name": "olmOCR science PDFs",
+     "hf_id": null,
+     "share_pct": 10.4,
+     "tokens": 972000000000,
+     "note": null
+    },
+    {
+     "name": "Stack-Edu (rebalanced)",
+     "hf_id": null,
+     "share_pct": 1.47,
+     "tokens": 137000000000,
+     "note": null
+    },
+    {
+     "name": "arXiv",
+     "hf_id": null,
+     "share_pct": 0.23,
+     "tokens": 21400000000,
+     "note": null
+    },
+    {
+     "name": "FineMath 3+",
+     "hf_id": null,
+     "share_pct": 0.37,
+     "tokens": 34100000000,
+     "note": null
+    },
+    {
+     "name": "Wikipedia & Wikibooks",
+     "hf_id": null,
+     "share_pct": 0.04,
+     "tokens": 3690000000,
+     "note": null
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "Common Crawl WET (104 dumps CC-MAIN-2013-20..2024-51)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 252600000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "initial pool after linearization: 252.6B docs"
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "Resiliparse",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 252600000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "WET linearization"
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "datamap-rs (DCLM-style rules)",
+     "params": {
+      "url_blacklist": "FineWeb/RefinedWeb",
+      "filters": "length, symbol/alnum ratio, internal repetition, line modifiers, MADLAD-400 rules 2 and 5 (remove doc if <5 sentences or >=20% questionable)"
+     },
+     "docs_in": 252600000000,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "heuristics remove 76% of pool; ~1,030 i4i.32xlarge hours"
+    },
+    {
+     "order": 4,
+     "step_type": "language_id",
+     "tool": "fastText lid.176",
+     "params": {
+      "lang": "en",
+      "threshold": 0.65
+     },
+     "docs_in": null,
+     "docs_out": 38700000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "English filter removes a further 2.5%; survival 15.1% -> 38.7B docs"
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_exact",
+     "tool": "duplodocus",
+     "params": {
+      "hash": "128-bit text hash",
+      "scope": "per-dump then global"
+     },
+     "docs_in": 38700000000,
+     "docs_out": 12800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "exact dedup removes ~67% (paper A.2.2 says 66%, 12.7B)"
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_fuzzy",
+     "tool": "duplodocus MinHash",
+     "params": {
+      "tokenizer": "p50k",
+      "ngram": 5,
+      "bands": 26,
+      "band_size": 11,
+      "jaccard_threshold": 0.8,
+      "shards": 32,
+      "keep": "most recent by crawl date"
+     },
+     "docs_in": 12800000000,
+     "docs_out": 9800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "23% removed"
+    },
+    {
+     "order": 7,
+     "step_type": "dedup_fuzzy",
+     "tool": "bsade (fuzzy suffix array)",
+     "params": {
+      "min_substring_bytes": 500,
+      "shards": 57,
+      "note": "keeps one occurrence of each repeated substring"
+     },
+     "docs_in": 9800000000,
+     "docs_out": 9700000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "removes 14% of text bytes; 36.5T bytes remain"
+    },
+    {
+     "order": 8,
+     "step_type": "classifier_filter",
+     "tool": "WebOrganizer topic fastText (24 topics) + quality classifier (quality-aware upsampling, max upsample 7x)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "topics x quality buckets; token-constrained mixing"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_mix-6T",
+   "name": "Dolma 3 Mix (6T, 32B/hybrid mix)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T",
+   "kind": "pretrain",
+   "license": "ODC-By-1.0",
+   "tokens": 5930000000000,
+   "docs": 3870000000,
+   "languages": "en",
+   "description": "Pretraining mix for Olmo 3 32B and Olmo Hybrid; 5.93T tokens/3.87B docs",
+   "synthetic": false,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [
+    {
+     "name": "Common Crawl",
+     "hf_id": null,
+     "share_pct": 76.1,
+     "tokens": 4510000000000,
+     "note": "3.15B docs; quality-aware upsampling"
+    },
+    {
+     "name": "olmOCR science PDFs",
+     "hf_id": null,
+     "share_pct": 13.6,
+     "tokens": 805000000000,
+     "note": "83.8M docs"
+    },
+    {
+     "name": "Stack-Edu (Rebalanced)",
+     "hf_id": null,
+     "share_pct": 6.89,
+     "tokens": 409000000000,
+     "note": "526M docs"
+    },
+    {
+     "name": "FineMath 3+",
+     "hf_id": null,
+     "share_pct": 2.56,
+     "tokens": 152000000000,
+     "note": null
+    },
+    {
+     "name": "arXiv",
+     "hf_id": null,
+     "share_pct": 0.86,
+     "tokens": 50800000000,
+     "note": null
+    },
+    {
+     "name": "Wikipedia & Wikibooks",
+     "hf_id": null,
+     "share_pct": 0.04,
+     "tokens": 2510000000,
+     "note": null
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "Common Crawl WET (104 dumps CC-MAIN-2013-20..2024-51)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 252600000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "initial pool after linearization: 252.6B docs"
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "Resiliparse",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 252600000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "WET linearization"
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "datamap-rs (DCLM-style rules)",
+     "params": {
+      "url_blacklist": "FineWeb/RefinedWeb",
+      "filters": "length, symbol/alnum ratio, internal repetition, line modifiers, MADLAD-400 rules 2 and 5 (remove doc if <5 sentences or >=20% questionable)"
+     },
+     "docs_in": 252600000000,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "heuristics remove 76% of pool; ~1,030 i4i.32xlarge hours"
+    },
+    {
+     "order": 4,
+     "step_type": "language_id",
+     "tool": "fastText lid.176",
+     "params": {
+      "lang": "en",
+      "threshold": 0.65
+     },
+     "docs_in": null,
+     "docs_out": 38700000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "English filter removes a further 2.5%; survival 15.1% -> 38.7B docs"
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_exact",
+     "tool": "duplodocus",
+     "params": {
+      "hash": "128-bit text hash",
+      "scope": "per-dump then global"
+     },
+     "docs_in": 38700000000,
+     "docs_out": 12800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "exact dedup removes ~67% (paper A.2.2 says 66%, 12.7B)"
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_fuzzy",
+     "tool": "duplodocus MinHash",
+     "params": {
+      "tokenizer": "p50k",
+      "ngram": 5,
+      "bands": 26,
+      "band_size": 11,
+      "jaccard_threshold": 0.8,
+      "shards": 32,
+      "keep": "most recent by crawl date"
+     },
+     "docs_in": 12800000000,
+     "docs_out": 9800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "23% removed"
+    },
+    {
+     "order": 7,
+     "step_type": "dedup_fuzzy",
+     "tool": "bsade (fuzzy suffix array)",
+     "params": {
+      "min_substring_bytes": 500,
+      "shards": 57,
+      "note": "keeps one occurrence of each repeated substring"
+     },
+     "docs_in": 9800000000,
+     "docs_out": 9700000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "removes 14% of text bytes; 36.5T bytes remain"
+    },
+    {
+     "order": 8,
+     "step_type": "classifier_filter",
+     "tool": "WebOrganizer topic fastText (24 topics) + quality classifier (quality-aware upsampling, max upsample 7x)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "topics x quality buckets; token-constrained mixing"
+    },
+    {
+     "order": 9,
+     "step_type": "mix",
+     "tool": "token-constrained mixing + quality-aware upsampling",
+     "params": {
+      "max_upsample": 7
+     },
+     "docs_in": null,
+     "docs_out": 3870000000,
+     "tokens_in": 9310000000000,
+     "tokens_out": 5930000000000,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "9.31T pool -> 5.93T mix; olmOCR PDFs linearized with olmOCR"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_mix-6T-1025-7B",
+   "name": "Dolma 3 Mix (6T, 7B mix)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025-7B",
+   "kind": "pretrain",
+   "license": "ODC-By-1.0",
+   "tokens": null,
+   "docs": null,
+   "languages": "en",
+   "description": "7B-specific variant of the 6T mix used for Olmo 3 7B (OLMo-mix-0625-official in OLMo-core). Exact token composition of this variant not tabulated by me; paper Table 4 describes the 32B/final mix.",
+   "synthetic": false,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/dolma3_dolmino_pool",
+   "name": "Dolma 3 Dolmino Pool",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_pool",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 2190000000000,
+   "docs": 2520000000,
+   "languages": "en",
+   "description": "2.19T-token pool for midtraining sampling",
+   "synthetic": null,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/dolma3_dolmino_mix-100B-1125",
+   "name": "Dolma 3 Dolmino Mix 100B (32B/hybrid, 1125)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1125",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 99950000000,
+   "docs": 236000000,
+   "languages": "en",
+   "description": "100B-token midtraining mix targeting math, code, QA, instruction, thinking; 32B run used two seeds and souped. The 100B-1025 (7B) release is a different version of the same recipe.",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [
+    {
+     "name": "Common Crawl (HQ subset)",
+     "hf_id": null,
+     "share_pct": 22.5,
+     "tokens": 22400000000,
+     "note": null
+    },
+    {
+     "name": "Dolmino 1 Math",
+     "hf_id": null,
+     "share_pct": 10.7,
+     "tokens": 10700000000,
+     "note": "reused from OLMo 2"
+    },
+    {
+     "name": "StackEdu (FIM)",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": null
+    },
+    {
+     "name": "CraneCode (synthetic Python)",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": "synthetic"
+    },
+    {
+     "name": "Reddit To Flashcards",
+     "hf_id": null,
+     "share_pct": 5.9,
+     "tokens": 5900000000,
+     "note": "synthetic"
+    },
+    {
+     "name": "CraneMath",
+     "hf_id": null,
+     "share_pct": 5.63,
+     "tokens": 5620000000,
+     "note": "synthetic math rewrite"
+    },
+    {
+     "name": "Nemotron Synth QA",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": null
+    },
+    {
+     "name": "Dolmino 1 Flan",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": null
+    },
+    {
+     "name": "olmOCR science PDFs (HQ)",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": null
+    },
+    {
+     "name": "STEM-Heavy Crawl",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": null
+    },
+    {
+     "name": "Wiki To RCQA",
+     "hf_id": null,
+     "share_pct": 3.0,
+     "tokens": 3000000000,
+     "note": "synthetic"
+    },
+    {
+     "name": "QWQ Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": "QwQ-32B"
+    },
+    {
+     "name": "General Reasoning Mix",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": null
+    },
+    {
+     "name": "MegaMatt",
+     "hf_id": null,
+     "share_pct": 1.73,
+     "tokens": 1730000000,
+     "note": null
+    },
+    {
+     "name": "Llama Nemotron Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": null
+    },
+    {
+     "name": "OpenThoughts2 Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": null
+    },
+    {
+     "name": "Tulu 3 SFT",
+     "hf_id": null,
+     "share_pct": 1.1,
+     "tokens": 1100000000,
+     "note": null
+    },
+    {
+     "name": "TinyMATH Mind",
+     "hf_id": null,
+     "share_pct": 0.9,
+     "tokens": 898000000,
+     "note": null
+    },
+    {
+     "name": "OMR Rewrite FullThoughts",
+     "hf_id": null,
+     "share_pct": 0.85,
+     "tokens": 850000000,
+     "note": null
+    },
+    {
+     "name": "Math Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.38,
+     "tokens": 381000000,
+     "note": null
+    },
+    {
+     "name": "Code Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.46,
+     "tokens": 459000000,
+     "note": null
+    },
+    {
+     "name": "Gemini Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 0.25,
+     "tokens": 246000000,
+     "note": "Gemini outputs (proprietary-API provenance)"
+    },
+    {
+     "name": "TinyMATH PoT",
+     "hf_id": null,
+     "share_pct": 0.24,
+     "tokens": 241000000,
+     "note": null
+    },
+    {
+     "name": "Program-Verifiable",
+     "hf_id": null,
+     "share_pct": 0.16,
+     "tokens": 159000000,
+     "note": null
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "various LLM rewrites/generators",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Sec 3.5.2 synthetic sources (CraneCode, CraneMath, Reddit-to-Flashcards, meta-reasoning)"
+    },
+    {
+     "order": 2,
+     "step_type": "decontaminate",
+     "tool": "decon",
+     "params": {
+      "benchmarks": "all OLMES suite splits"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/allenai/decon",
+     "notes": "Round 5 mix; e.g. removed >60,000 DROP train examples from Flan"
+    },
+    {
+     "order": 3,
+     "step_type": "mix",
+     "tool": null,
+     "params": {
+      "integration_rounds": 5,
+      "microanneal": "5B target + 5B web vs 10B web baseline"
+     },
+     "docs_in": null,
+     "docs_out": 236000000,
+     "tokens_in": 2190000000000,
+     "tokens_out": 99950000000,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "final Round 5 mix"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_dolmino_mix-100B-1025",
+   "name": "Dolma 3 Dolmino Mix 100B (7B, 1025)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 100000000000,
+   "docs": null,
+   "languages": "en",
+   "description": "7B midtraining mix (OLMo-midtraining-mix-0625-100B); component table for this exact version not separately verified.",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/dolma3_longmino_pool",
+   "name": "Dolma 3 Longmino Pool",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_longmino_pool",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 639000000000,
+   "docs": 22300000,
+   "languages": "en",
+   "description": "639B-token pool of long documents (olmOCR PDFs by length bucket 8K-1M+, plus synthetic CWE/REX)",
+   "synthetic": null,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/dolma3_longmino_mix-50B-1025",
+   "name": "Dolma 3 Longmino Mix 50B (7B)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_longmino_mix-50B-1025",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 50000000000,
+   "docs": 80000000,
+   "languages": "en",
+   "description": "50B long-context extension mix (34% long data, 66% midtraining data) used for 7B; the 100B mix for 32B/hybrid keeps same proportions",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [
+    {
+     "name": "olmOCR PDFs 8K-16K",
+     "hf_id": null,
+     "share_pct": 4.55,
+     "tokens": 2270000000,
+     "note": null
+    },
+    {
+     "name": "olmOCR PDFs 16K-32K",
+     "hf_id": null,
+     "share_pct": 3.7,
+     "tokens": 1850000000,
+     "note": null
+    },
+    {
+     "name": "olmOCR PDFs 32K-64K",
+     "hf_id": null,
+     "share_pct": 9.63,
+     "tokens": 4810000000,
+     "note": null
+    },
+    {
+     "name": "olmOCR PDFs + synth CWE 32K-64K",
+     "hf_id": null,
+     "share_pct": 3.88,
+     "tokens": 1940000000,
+     "note": "synthetic common-word-extraction"
+    },
+    {
+     "name": "olmOCR PDFs + synth REX 32K-64K",
+     "hf_id": null,
+     "share_pct": 12.2,
+     "tokens": 6080000000,
+     "note": "synthetic aggregation task"
+    },
+    {
+     "name": "Midtraining data mix (replay)",
+     "hf_id": null,
+     "share_pct": 66.1,
+     "tokens": 33000000000,
+     "note": null
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "decontaminate",
+     "tool": "decon",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/allenai/decon",
+     "notes": "same pools as midtraining"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_longmino_mix-100B-1125",
+   "name": "Dolma 3 Longmino Mix 100B (32B/hybrid)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_longmino_mix-100B-1125",
+   "kind": "midtrain",
+   "license": "ODC-By-1.0",
+   "tokens": 100000000000,
+   "docs": null,
+   "languages": "en",
+   "description": "100B long-context mix for Olmo 3 32B and Olmo Hybrid; same proportions as 50B mix",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/dolma3",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/Dolci-Think-SFT-32B",
+   "name": "Dolci-Think-SFT (7B/32B)",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Think-SFT-32B",
+   "kind": "sft",
+   "license": "ODC-By-1.0",
+   "tokens": 45200000000,
+   "docs": 2253916,
+   "languages": "en",
+   "description": "~2.25M reasoning SFT samples with <think> traces: math, code, chat/safety, precise IF, science, multilingual. 7B version: allenai/Dolci-Think-SFT-7B (2,268,178 rows)",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [
+    {
+     "name": "OpenThoughts 3 (Apache-2.0, extended to 32K)",
+     "hf_id": "open-thoughts/OpenThoughts3-1.2M",
+     "share_pct": null,
+     "tokens": null,
+     "note": "941,166 prompts; QwQ-32B traces"
+    },
+    {
+     "name": "SYNTHETIC-2 SFT-verified",
+     "hf_id": "PrimeIntellect/SYNTHETIC-2-SFT-verified",
+     "share_pct": null,
+     "tokens": null,
+     "note": "104,569 prompts"
+    },
+    {
+     "name": "Nemotron Post-training v1 (code split)",
+     "hf_id": "nvidia/Nemotron-Post-Training-Dataset-v1",
+     "share_pct": null,
+     "tokens": null,
+     "note": "113,777 prompts"
+    },
+    {
+     "name": "Dolci Think Persona IF",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "223,123 prompts; QwQ-32B"
+    },
+    {
+     "name": "Dolci Precise IF",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "135,792 prompts"
+    },
+    {
+     "name": "Dolci Think Python Algorithms",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "466,677 prompts; QwQ-32B + GPT-4.1 synthetic tests"
+    },
+    {
+     "name": "WildChat (R1 traces)",
+     "hf_id": "allenai/WildChat-1M",
+     "share_pct": null,
+     "tokens": null,
+     "note": "83,054"
+    },
+    {
+     "name": "OpenAssistant (R1 traces)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "6,800"
+    },
+    {
+     "name": "CoCoNot",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "10,227"
+    },
+    {
+     "name": "WildGuardMix/WildJailbreak",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "38,315 / 41,100"
+    },
+    {
+     "name": "Aya",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "98,597"
+    },
+    {
+     "name": "TableGPT",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "4,981"
+    },
+    {
+     "name": "Olmo Identity Prompts",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "290"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "DeepSeek R1 / R1-0528, QwQ-32B",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "reasoning traces"
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "open-instruct scripts/data/filtering_and_updates",
+     "params": {
+      "filters": "non-commercial licenses, incomplete chains, model-identity mentions, repetition, >=5% Chinese characters, topic filter via OpenAI query taxonomy"
+     },
+     "docs_in": 2268468,
+     "docs_out": 2253916,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/allenai/open-instruct",
+     "notes": "Table 17 totals"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Instruct-SFT",
+   "name": "Dolci-Instruct-SFT",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT",
+   "kind": "sft",
+   "license": "ODC-By-1.0",
+   "tokens": 3400000000,
+   "docs": 2152112,
+   "languages": "en",
+   "description": "~2.15M chat/instruction SFT samples incl. function-calling (real MCP + simulated SimFC trajectories), precise IF, math, code, safety, science, multilingual",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [
+    {
+     "name": "WildChat",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "302,406"
+    },
+    {
+     "name": "Dolci Instruct Precise IF",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "136,833"
+    },
+    {
+     "name": "Tulu 3 Persona MATH/Algebra/GSM",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "149,958 / 19,999 / 49,980"
+    },
+    {
+     "name": "OpenMathInstruct 2",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "50,000"
+    },
+    {
+     "name": "Dolci Instruct Python Algorithms",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "186,345"
+    },
+    {
+     "name": "Evol CodeAlpaca",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "107,270"
+    },
+    {
+     "name": "Dolci Instruct Tool Use",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "227,579"
+    },
+    {
+     "name": "Verifiable Reasoning",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "310,572"
+    },
+    {
+     "name": "Logic Puzzles",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "159,882"
+    },
+    {
+     "name": "FLAN",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "89,981"
+    },
+    {
+     "name": "OpenThoughts3+ Science",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "99,268"
+    },
+    {
+     "name": "Aya",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "99,987"
+    },
+    {
+     "name": "WildGuardMix / WildJailbreak / CoCoNot",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "49,373 / 49,965 / 10,957"
+    },
+    {
+     "name": "others (OpenAssistant, SciRIFF, TableGPT, Hardcoded)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "7,132 / 4,557 / 5,000 / 69"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-4.1 / GPT-5 / GPT-4o agents",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "tool-use trajectories (Serper web search, ASC MCP), SimFC simulated; older GPT-3.5/4 completions replaced by GPT-4.1"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Think-DPO-32B",
+   "name": "Dolci-Think-DPO (7B 150K / 32B 200K)",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Think-DPO-32B",
+   "kind": "preference",
+   "license": "ODC-By-1.0",
+   "tokens": null,
+   "docs": 200000,
+   "languages": "en",
+   "description": "Delta-learning preference pairs: chosen = Qwen3-32B (thinking), rejected = Qwen3-0.6B (thinking); prompts from Dolci Instruct SFT + DaringAnteater + UltraFeedback",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [
+    {
+     "name": "Dolci-Think-DPO-7B",
+     "hf_id": "allenai/Dolci-Think-DPO-7B",
+     "share_pct": null,
+     "tokens": 150000,
+     "note": null
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen3-32B vs Qwen3-0.6B",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 200000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "delta learning heuristic; topic+identity filtering on chosen only"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Instruct-DPO",
+   "name": "Dolci-Instruct-DPO",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO",
+   "kind": "preference",
+   "license": "ODC-By-1.0",
+   "tokens": null,
+   "docs": 259922,
+   "languages": "en",
+   "description": "259,922 preference pairs: delta-learning (Qwen3-32B vs Qwen3-0.6B non-thinking), GPT-4.1-judged pairs, multi-turn synthetic (self-talk, synthetic-context), length-controlled to 100-token gap; WildChat capped at 35%",
+   "synthetic": true,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "decontaminate",
+     "tool": "decon / keyword filters",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/allenai/open-instruct",
+     "notes": "dataset names carry DECON-tpc-kwd-ch-dedup5-lbc100"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Think-RL-32B",
+   "name": "Dolci-Think-RL (aliases Dolci-Think-RL, Dolci-Think-RL-7B variant)",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Think-RL-32B",
+   "kind": "rl",
+   "license": "ODC-By-1.0",
+   "tokens": null,
+   "docs": 102026,
+   "languages": "en",
+   "description": "RLVR prompts: IF multi-constraint, math (OMEGA, ORZ, DAPO-Math, AceReason-Math, DeepScaler, MathSub-30K), code (AceCoder, KlearReasoner, SYNTHETIC-2, Nemotron), general chat (Tulu 3 rewritten, WildChat, Multi-Subject RLVR). Paper Table 20 totals 104,869 (7B/32B) -- HF 32B card shows 102,026; HF license metadata missing",
+   "synthetic": false,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [
+    {
+     "name": "IF Multi-Constraint",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "29,847"
+    },
+    {
+     "name": "OMEGA Math",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "15,000"
+    },
+    {
+     "name": "AceCoder",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "10,107"
+    },
+    {
+     "name": "Multi-Subject RLVR",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "8,129"
+    },
+    {
+     "name": "Tulu 3 Rewritten",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "8,040"
+    },
+    {
+     "name": "AceReason-Math",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "6,599"
+    },
+    {
+     "name": "KlearReasoner Code",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "6,176"
+    },
+    {
+     "name": "WildChat English",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "4,539"
+    },
+    {
+     "name": "ORZ Math",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "3,000"
+    },
+    {
+     "name": "SYNTHETIC-2",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "3,000"
+    },
+    {
+     "name": "MathSub-30K",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "2,999"
+    },
+    {
+     "name": "DAPO-Math",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "2,584"
+    },
+    {
+     "name": "Llama-Nemotron Post-Training",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "2,006"
+    }
+   ],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/Dolci-Instruct-RL",
+   "name": "Dolci-Instruct-RL (alias Dolci-Instruct-RL-7B)",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-RL",
+   "kind": "rl",
+   "license": "ODC-By-1.0",
+   "tokens": null,
+   "docs": 169964,
+   "languages": "en",
+   "description": "RL prompts for Instruct models (easier math/code, no offline difficulty filtering): per script mix acecoder 20K, OMEGA 20K, ORZ 14K, Polaris 14K, MathSub 9K, DAPO 7K, IF multi-constraint 38K, general mix 50K. Paper Table 49 says 171,950; HF 169,964; HF license metadata missing",
+   "synthetic": false,
+   "built_by_code_repo": "https://github.com/allenai/open-instruct",
+   "components": [],
+   "pipeline": []
+  },
+  {
+   "hf_id": "allenai/dolma2-tokenizer",
+   "name": "dolma2-tokenizer",
+   "url": "https://huggingface.co/allenai/dolma2-tokenizer",
+   "kind": "tokenizer",
+   "license": "Apache-2.0",
+   "tokens": null,
+   "docs": null,
+   "languages": "en",
+   "description": "cl100k-derived BPE tokenizer shared with OLMo 2 / Olmo 3 / Hybrid (vocab 100,278 in Olmo 3 config; hybrid config vocab 100,352)",
+   "synthetic": null,
+   "built_by_code_repo": null,
+   "components": [],
+   "pipeline": []
+  }
+ ],
+ "code_repos": [
+  {
+   "url": "https://github.com/allenai/OLMo-core",
+   "name": "OLMo-core",
+   "kind": "training",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": "PyTorch",
+   "last_commit": "2026-11-23",
+   "notes": "pretrain/midtrain/long-context/SFT; official scripts OLMo3/ and OLMo-hybrid/"
+  },
+  {
+   "url": "https://github.com/allenai/open-instruct",
+   "name": "open-instruct",
+   "kind": "rl",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": "PyTorch, DeepSpeed, vLLM, Ray",
+   "last_commit": "2026-11-26",
+   "notes": "DPO, RLVR (OlmoRL), data filtering scripts; scripts/train/olmo3"
+  },
+  {
+   "url": "https://github.com/allenai/olmes",
+   "name": "OLMES",
+   "kind": "eval",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": "2026-03-24",
+   "notes": "eval suite used for Olmo 3 (oe-eval tasks)"
+  },
+  {
+   "url": "https://github.com/allenai/OLMo-Eval",
+   "name": "OLMo-Eval",
+   "kind": "eval",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": "2026-11-25",
+   "notes": "listed in model cards as eval repo"
+  },
+  {
+   "url": "https://github.com/allenai/dolma3",
+   "name": "dolma3",
+   "kind": "data_pipeline",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": "2026-04-20",
+   "notes": "data recipes/config for Dolma 3 mixes; internal S3 paths, s3_to_hf.py helper"
+  },
+  {
+   "url": "https://github.com/allenai/datamap-rs",
+   "name": "datamap-rs",
+   "kind": "data_pipeline",
+   "license": "Apache-2.0",
+   "language": "Rust",
+   "framework": null,
+   "last_commit": "2026-03-25",
+   "notes": "heuristic filtering/data mapping"
+  },
+  {
+   "url": "https://github.com/allenai/duplodocus",
+   "name": "duplodocus",
+   "kind": "data_pipeline",
+   "license": "Apache-2.0",
+   "language": "Rust",
+   "framework": null,
+   "last_commit": "2026-11-07",
+   "notes": "exact + MinHash dedup at trillion-token scale"
+  },
+  {
+   "url": "https://github.com/allenai/decon",
+   "name": "decon",
+   "kind": "data_pipeline",
+   "license": "Apache-2.0",
+   "language": "Rust",
+   "framework": null,
+   "last_commit": "2026-11-08",
+   "notes": "benchmark decontamination (n-gram detect + cluster expansion)"
+  },
+  {
+   "url": "https://github.com/allenai/olmocr",
+   "name": "olmOCR",
+   "kind": "data_pipeline",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": "2026-03-25",
+   "notes": "PDF-to-text for olmOCR science PDFs"
+  },
+  {
+   "url": "https://github.com/allenai/mcp-tool-eval",
+   "name": "mcp-tool-eval",
+   "kind": "eval",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": null,
+   "notes": "tool-use eval referenced in paper; license/commit not verified"
+  },
+  {
+   "url": "https://github.com/allenai/olmo-cookbook",
+   "name": "olmo-cookbook",
+   "kind": "training",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "framework": null,
+   "last_commit": "2026-03-30",
+   "notes": "recipes/experiment tooling"
+  }
+ ],
+ "papers": [
+  {
+   "title": "Olmo 3",
+   "arxiv_id": "2512.13961",
+   "url": "https://arxiv.org/abs/2512.13961"
+  },
+  {
+   "title": "Olmo Hybrid: From Theory to Practice and Back",
+   "arxiv_id": "2604.03444",
+   "url": "https://arxiv.org/abs/2604.03444"
+  },
+  {
+   "title": "2 OLMo 2 Furious",
+   "arxiv_id": "2501.00656",
+   "url": "https://arxiv.org/abs/2501.00656"
+  }
+ ],
+ "gaps": [
+  "Data-pipeline code is only partial: dolma3 repo configs reference internal Ai2 S3 buckets; quality-classifier training and some synthetic-data generation code not confirmed public.",
+  "Post-training data contains outputs of proprietary-API models (GPT-4.1, GPT-4o, GPT-3.5, GPT-5 for Instruct SFT/DPO/tool-use/test-case synthesis; Gemini reasoning traces in Dolmino) and Think traces from DeepSeek R1/QwQ/Qwen3 -- licensed ODC-By by Ai2 but teacher-model terms not fully permissive/OSI-style.",
+  "Olmo 3.1 32B Instruct: paper does not tabulate its hyperparams or RL step count; only open-instruct scripts (SFT 8e-5, DPO 1e-6, RL 2e-6/16K); tokens and steps null.",
+  "Olmo 3.1 32B Think: extended RL (750 -> 2,300 steps, +21 days on 224 GPUs) documented in prose/footnote only; no separate hyperparam table.",
+  "GPU-hours per stage are not published as numbers (only wall-clock/GPU counts); gpu_hours left null.",
+  "Dataset size discrepancies: Dolci-Think-RL 104,869 (paper) vs 102,026 (HF); Dolci-Instruct-RL 171,950 (paper) vs 169,964 (HF); Dolci-Think-RL / Instruct-RL HF metadata lacks license field (card text only).",
+  "Olmo Hybrid 7B token count: HF card/README say 5.50T, but midtrain init checkpoint step 1,414,078 x 4,194,304 = ~5.93T and paper says 'up to 6T'; unresolved.",
+  "Hybrid midtrain/long-context OLMo-core scripts have load_path pointing to internal weka/GCS paths (TODO to make public); published checkpoints at olmo-checkpoints.org substitute.",
+  "Training logs: HF cards say 'logs (coming soon)'; W&B report links exist in open-instruct README but I did not verify they are publicly viewable; no W&B for hybrid found.",
+  "Base-model decontamination of Dolma 3 Mix (stage 1) is not described as thoroughly as for Dolmino/Longmino; no standalone contamination report.",
+  "Olmo-3-7B-Instruct 'Date cutoff Dec. 2024' is from card; 3.1 32B cards not independently checked for a different cutoff.",
+  "Table values in Olmo 3 paper: 7B pretraining step count not stated (derive 5.93T/4,194,304 ~ 1.41M); not asserted.",
+  "Midtrain table for dolma3_dolmino_mix-100B-1025 (7B) and composition of dolma3_mix-6T-1025-7B not extracted; components given only for the final 32B-era mixes (paper Tables 4,5,11).",
+  "No new OLMo language model since Olmo-Hybrid post-trained variants (2026-02-28); dolma3.5_pool (2026-03) and 'dolma2-tokenizer-olmo35' references suggest an Olmo 3.5 in preparation but nothing released as of 2026-11-26."
+ ]
+}

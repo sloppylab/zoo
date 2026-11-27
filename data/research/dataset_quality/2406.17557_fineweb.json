@@ -1,0 +1,60 @@
+{
+ "paper": {
+  "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+  "url": "https://arxiv.org/abs/2406.17557",
+  "arxiv": "2406.17557",
+  "org": "Hugging Face",
+  "date": "2024-06-25"
+ },
+ "setups": [
+  {
+   "ref": "Sec 4 text (Fig. 10/11 are plots only)",
+   "model_params": 1710000000.0,
+   "train_tokens": 350000000000.0,
+   "arch": "Llama, seq 2048, GPT-2 tokenizer",
+   "harness": "lighteval",
+   "notes": "ONLY the numbers stated in the prose are captured. All dataset-comparison figures (Fig. 10, 11, 16 vs RefinedWeb, C4, Dolma, SlimPajama, RedPajama2, The Pile, Matrix; Fig. 17 Edu threshold 28B ablation) are plots with no printed values and were skipped. Paper states 1.71B params (not 1.82B).",
+   "source_quote": "we conducted a larger ablation training a 1.71B model on 350 billion tokens ... MMLU score increases from 33% to 37%, a relative improvement of approximately 12%, and ARC score goes from 46% to 57%",
+   "rows": [
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 33,
+     "n_shot": 0,
+     "metric": "acc %",
+     "notes": "Rounded value printed in text of Sec. 3.x/4; exact values only in Fig. 10/11/16 plots"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "edu score>=3",
+     "benchmark": "MMLU",
+     "value": 37,
+     "n_shot": 0,
+     "metric": "acc %",
+     "notes": "Rounded value in text"
+    },
+    {
+     "dataset": "FineWeb",
+     "hf_id": "HuggingFaceFW/fineweb",
+     "variant": null,
+     "benchmark": "ARC",
+     "value": 46,
+     "metric": "acc %",
+     "notes": "Rounded value in text"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "edu score>=3",
+     "benchmark": "ARC",
+     "value": 57,
+     "metric": "acc %",
+     "notes": "Rounded value in text"
+    }
+   ]
+  }
+ ]
+}

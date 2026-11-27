@@ -1,0 +1,3448 @@
+{
+ "families": [
+  {
+   "family": "OpenCoder",
+   "org": "INF / M-A-P (infly, OpenCoder-LLM)",
+   "homepage": "https://opencoder-llm.github.io",
+   "alive": {
+    "verdict": "dormant",
+    "last_model_release": "2024-11-14",
+    "last_code_commit": "2024-12-08",
+    "last_data_release": "2024-11-24",
+    "evidence": "HF models last modified Nov 2024; GitHub last push 2024-12-08; no newer releases found."
+   },
+   "models": [
+    {
+     "slug": "opencoder-8b-base",
+     "hf_id": "infly/OpenCoder-8B-Base",
+     "variant": "base",
+     "context_length": 8192,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Weights ungated on HF, safetensors"
+      },
+      "license": {
+       "status": "partial",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct/raw/main/LICENSE",
+       "evidence": "HF tag license:other, license_name 'inf'. Custom 'Agreement' (Version Release Date July 16, 2024): royalty-free, commercial sale allowed (Sec 2.4), no field-of-use restrictions found, but requires passing the Agreement to recipients (3.1). Not OSI-approved; permissive in effect."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/datasets/OpenCoder-LLM/RefineCode-code-corpus-meta",
+       "evidence": "RefineCode meta (file lists/URLs; raw code must be fetched from GitHub) plus opc-fineweb-code-corpus, both MIT-tagged, ungated; paper: RefineCode 960B tokens, 607 languages"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct",
+       "evidence": "Base model; no post-training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Repo (MIT) hosts RefineCode rule sets/filters and README; not every pipeline step verified runnable end to end"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper gives data mix (raw code ~90% / code-related web), dedup (file-level exact + fuzzy, repo-level), heuristic filter rules per language, annealing mix"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Training uses Megatron-LM; repo does not appear to ship a complete turnkey training launcher/configs (not fully verified)"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper lists key hyperparameters (batch, lr schedule, seq len) but not every number checked here"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "96640-vocab tokenizer files in repo (vocab size from model card memory; verify)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Evaluation scripts (HumanEval, MBPP, BigCodeBench, LiveCodeBench) in repo"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "OpenCoder: The Open Cookbook for Top-Tier Code LLMs"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Authors state intermediate checkpoints released (not independently verified here)"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper describes decontamination vs benchmarks"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights/data/recipe/paper largely open, but weights license is a custom non-OSI 'inf' Agreement (not an OSI license), and train code is not a complete launcher. Borderline: permissive in effect, so false only on the strict OSI-equivalence gate.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "causal LM",
+       "tokens": 2500000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2411.04905",
+       "datasets": [
+        {
+         "hf_id": "OpenCoder-LLM/RefineCode-code-corpus-meta",
+         "name": "RefineCode",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "OpenCoder-LLM/opc-fineweb-code-corpus",
+         "name": "opc-fineweb-code-corpus",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "anneal",
+       "objective": "annealing on high-quality code + synthetic data (Algorithmic corpus, synthetic QA)",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "opencoder-8b-base",
+       "source_url": "https://arxiv.org/abs/2411.04905",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "authors state intermediate checkpoints released; not verified",
+      "count": null,
+      "url": "https://huggingface.co/infly"
+     },
+     "relations": []
+    },
+    {
+     "slug": "opencoder-8b-instruct",
+     "hf_id": "infly/OpenCoder-8B-Instruct",
+     "variant": "instruct",
+     "context_length": 8192,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Weights ungated on HF, safetensors"
+      },
+      "license": {
+       "status": "partial",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct/raw/main/LICENSE",
+       "evidence": "HF tag license:other, license_name 'inf'. Custom 'Agreement' (Version Release Date July 16, 2024): royalty-free, commercial sale allowed (Sec 2.4), no field-of-use restrictions found, but requires passing the Agreement to recipients (3.1). Not OSI-approved; permissive in effect."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/datasets/OpenCoder-LLM/RefineCode-code-corpus-meta",
+       "evidence": "RefineCode meta (file lists/URLs; raw code must be fetched from GitHub) plus opc-fineweb-code-corpus, both MIT-tagged, ungated; paper: RefineCode 960B tokens, 607 languages"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/datasets/OpenCoder-LLM/opc-sft-stage1",
+       "evidence": "opc-sft-stage1/stage2 SFT datasets public (HF card tags: dataset:opc-sft-stage1, stage2); license per card MIT"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Repo (MIT) hosts RefineCode rule sets/filters and README; not every pipeline step verified runnable end to end"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper gives data mix (raw code ~90% / code-related web), dedup (file-level exact + fuzzy, repo-level), heuristic filter rules per language, annealing mix"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Training uses Megatron-LM; repo does not appear to ship a complete turnkey training launcher/configs (not fully verified)"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper lists key hyperparameters (batch, lr schedule, seq len) but not every number checked here"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "96640-vocab tokenizer files in repo (vocab size from model card memory; verify)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Evaluation scripts (HumanEval, MBPP, BigCodeBench, LiveCodeBench) in repo"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "OpenCoder: The Open Cookbook for Top-Tier Code LLMs"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Authors state intermediate checkpoints released (not independently verified here)"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper describes decontamination vs benchmarks"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights/data/recipe/paper largely open, but weights license is a custom non-OSI 'inf' Agreement (not an OSI license), and train code is not a complete launcher. Borderline: permissive in effect, so false only on the strict OSI-equivalence gate.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "sft",
+       "objective": "stage1 general instruction (realistic user queries, theory)",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "opencoder-8b-base",
+       "source_url": "https://arxiv.org/abs/2411.04905",
+       "datasets": [
+        {
+         "hf_id": "OpenCoder-LLM/opc-sft-stage1",
+         "name": "opc-sft-stage1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "sft",
+       "objective": "stage2 code-focused instruction",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "opencoder-8b-instruct",
+       "source_url": "https://arxiv.org/abs/2411.04905",
+       "datasets": [
+        {
+         "hf_id": "OpenCoder-LLM/opc-sft-stage2",
+         "name": "opc-sft-stage2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "opencoder-8b-base",
+       "relation": "finetune"
+      }
+     ]
+    },
+    {
+     "slug": "opencoder-1.5b-base",
+     "hf_id": "infly/OpenCoder-1.5B-Base",
+     "variant": "base",
+     "context_length": 4096,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Weights ungated on HF, safetensors"
+      },
+      "license": {
+       "status": "partial",
+       "license": "LicenseRef-inf",
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct/raw/main/LICENSE",
+       "evidence": "HF tag license:other, license_name 'inf'. Custom 'Agreement' (Version Release Date July 16, 2024): royalty-free, commercial sale allowed (Sec 2.4), no field-of-use restrictions found, but requires passing the Agreement to recipients (3.1). Not OSI-approved; permissive in effect."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/datasets/OpenCoder-LLM/RefineCode-code-corpus-meta",
+       "evidence": "RefineCode meta (file lists/URLs; raw code must be fetched from GitHub) plus opc-fineweb-code-corpus, both MIT-tagged, ungated; paper: RefineCode 960B tokens, 607 languages"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Instruct",
+       "evidence": "Base model; no post-training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Repo (MIT) hosts RefineCode rule sets/filters and README; not every pipeline step verified runnable end to end"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper gives data mix (raw code ~90% / code-related web), dedup (file-level exact + fuzzy, repo-level), heuristic filter rules per language, annealing mix"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Training uses Megatron-LM; repo does not appear to ship a complete turnkey training launcher/configs (not fully verified)"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper lists key hyperparameters (batch, lr schedule, seq len) but not every number checked here"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "96640-vocab tokenizer files in repo (vocab size from model card memory; verify)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+       "evidence": "Evaluation scripts (HumanEval, MBPP, BigCodeBench, LiveCodeBench) in repo"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "OpenCoder: The Open Cookbook for Top-Tier Code LLMs"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/infly/OpenCoder-8B-Base",
+       "evidence": "Authors state intermediate checkpoints released (not independently verified here)"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "evidence": "Paper describes decontamination vs benchmarks"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights/data/recipe/paper largely open, but weights license is a custom non-OSI 'inf' Agreement (not an OSI license), and train code is not a complete launcher. Borderline: permissive in effect, so false only on the strict OSI-equivalence gate. Same pipeline as 8B.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": null,
+       "tokens": 2500000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2411.04905",
+       "datasets": [
+        {
+         "hf_id": "OpenCoder-LLM/RefineCode-code-corpus-meta",
+         "name": "RefineCode",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "OpenCoder-LLM/RefineCode-code-corpus-meta",
+     "name": "RefineCode",
+     "url": "https://huggingface.co/datasets/OpenCoder-LLM/RefineCode-code-corpus-meta",
+     "kind": "pretrain",
+     "license": "MIT",
+     "tokens": 960000000000,
+     "docs": null,
+     "languages": "607 programming languages",
+     "description": "960B-token raw-code corpus across 607 languages (metadata/URLs from GitHub), heuristically filtered per language",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+     "components": [],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "heuristic_filter",
+       "tool": "RefineCode rules",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "notes": "language-specific heuristic filters"
+      },
+      {
+       "order": 2,
+       "step_type": "dedup_exact",
+       "tool": "SHA256 repo/file level",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "notes": null
+      },
+      {
+       "order": 3,
+       "step_type": "dedup_fuzzy",
+       "tool": "MinHash+LSH file level",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2411.04905",
+       "notes": null
+      }
+     ]
+    },
+    {
+     "hf_id": "OpenCoder-LLM/opc-fineweb-code-corpus",
+     "name": "opc-fineweb-code-corpus",
+     "url": "https://huggingface.co/datasets/OpenCoder-LLM/opc-fineweb-code-corpus",
+     "kind": "pretrain",
+     "license": "MIT",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Code-related web pages recalled from FineWeb etc. via fastText classifier",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "OpenCoder-LLM/opc-sft-stage1",
+     "name": "opc-sft-stage1",
+     "url": "https://huggingface.co/datasets/OpenCoder-LLM/opc-sft-stage1",
+     "kind": "sft",
+     "license": "MIT",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "General + educational instruction data (partly synthetic)",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "OpenCoder-LLM/opc-sft-stage2",
+     "name": "opc-sft-stage2",
+     "url": "https://huggingface.co/datasets/OpenCoder-LLM/opc-sft-stage2",
+     "kind": "sft",
+     "license": "MIT",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Code-focused instruction data (educational instruct, evol, package-instruct, large-scale diverse)",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/OpenCoder-llm/OpenCoder-llm",
+     "name": "OpenCoder-llm",
+     "kind": "data_pipeline",
+     "license": "MIT",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2024-12-08",
+     "notes": "hosts data-process rules + eval; Megatron-LM fork for training referenced"
+    }
+   ],
+   "papers": [
+    {
+     "title": "OpenCoder: The Open Cookbook for Top-Tier Code Large Language Models",
+     "arxiv_id": "2411.04905",
+     "url": "https://arxiv.org/abs/2411.04905"
+    }
+   ],
+   "gaps": [
+    "Weights license is custom 'inf' Agreement, not OSI.",
+    "Full per-stage hyperparams and turnkey train launcher not verified.",
+    "Dataset sizes of opc-sft-stage1/2 and exact token counts for anneal not verified; HF API for opc-sft-stage1 query returned error (maybe name casing).",
+    "Seed numbers (vocab size, context 1.5B) from memory/unverified."
+   ]
+  },
+  {
+   "family": "StarCoder2 / StarCoderBase",
+   "org": "BigCode (HF + ServiceNow)",
+   "homepage": "https://www.bigcode-project.org",
+   "alive": {
+    "verdict": "dormant",
+    "last_model_release": "2024-06-05",
+    "last_code_commit": "2024-08-20",
+    "last_data_release": "2026-08-03",
+    "evidence": "StarCoder2 released Feb 2024; repos not touched since Aug 2024; Stack v2 HF metadata refreshed 2026-08-03 only administratively."
+   },
+   "models": [
+    {
+     "slug": "starcoder2-15b",
+     "hf_id": "bigcode/starcoder2-15b",
+     "variant": "base",
+     "context_length": 16384,
+     "knowledge_cutoff": "2023-09 (Stack v2 snapshot, approx)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "BigCode-OpenRAIL-M",
+       "url": "https://huggingface.co/bigcode/starcoder2-15b",
+       "evidence": "Ungated download after accepting? card: license bigcode-openrail-m"
+      },
+      "license": {
+       "status": "partial",
+       "license": "BigCode-OpenRAIL-M",
+       "url": "https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement",
+       "evidence": "OpenRAIL-M v1: royalty-free but includes use-based behavioral restrictions (Attachment A) that must flow downstream. Not OSI-approved (fails OSD field-of-use clause 6)."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "other (per-file licenses)",
+       "url": "https://huggingface.co/datasets/bigcode/the-stack-v2",
+       "evidence": "The Stack v2: ids + Software Heritage S3 fetch; gated auto-accept; permissive/unlicensed code filtered by per-file license"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/bigcode/starcoder2-15b",
+       "evidence": "Base model only (instruct variant separate)"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/bigcode-dataset",
+       "evidence": "bigcode-dataset repo: near-dedup, PII (StarPII), license detection, decontam"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "Paper tables give language mix/weights, epochs (e.g. 4-5 epochs), 3.3-4.3T tokens"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/starcoder2",
+       "evidence": "Repo has finetune/inference; pretraining used NVIDIA NeMo/Megatron forks (bigcode Megatron-LM license NOASSERTION); no turnkey 15B launcher"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "Paper gives architecture (GQA, sliding window 4k, FIM), seq len, lr schedule, batch tokens (exact numbers not extracted here)"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/bigcode/starcoder2-15b",
+       "evidence": "49152 BPE tokenizer files public"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/bigcode-evaluation-harness",
+       "evidence": "bigcode-evaluation-harness"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "StarCoder 2 and The Stack v2"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "decontam against HumanEval/MBPP/DS-1000 described"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights under BigCode OpenRAIL-M, which is NOT OSI-approved (use-based restrictions). Data/pipeline/paper are exemplary, so only the license gate fails.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "causal LM + FIM",
+       "tokens": null,
+       "seq_len": 4096,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "NVIDIA NeMo/Megatron",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2402.19173",
+       "datasets": [
+        {
+         "hf_id": "bigcode/the-stack-v2-train-full-ids",
+         "name": "The Stack v2 + extras (Arxiv, Wikipedia, OpenWebMath, Kaggle, PR/issues)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "long_context",
+       "objective": "extend to 16k context with RoPE theta change",
+       "tokens": null,
+       "seq_len": 16384,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2402.19173",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "starcoderbase",
+     "hf_id": "bigcode/starcoderbase",
+     "variant": "base",
+     "context_length": 8192,
+     "knowledge_cutoff": "2022-12 (approx)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "BigCode-OpenRAIL-M",
+       "url": "https://huggingface.co/bigcode/starcoderbase",
+       "evidence": "gated click-through on HF"
+      },
+      "license": {
+       "status": "partial",
+       "license": "BigCode-OpenRAIL-M",
+       "url": "https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement",
+       "evidence": "OpenRAIL-M v1: royalty-free but includes use-based behavioral restrictions (Attachment A) that must flow downstream. Not OSI-approved (fails OSD field-of-use clause 6)."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "other (per-file licenses)",
+       "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+       "evidence": "The Stack v1 dedup (opt-out honored)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/bigcode/starcoder2-15b",
+       "evidence": "Base model only (instruct variant separate)"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/bigcode-dataset",
+       "evidence": "bigcode-dataset repo: near-dedup, PII (StarPII), license detection, decontam"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "Paper tables give language mix/weights, epochs (e.g. 4-5 epochs), 3.3-4.3T tokens"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/starcoder2",
+       "evidence": "Repo has finetune/inference; pretraining used NVIDIA NeMo/Megatron forks (bigcode Megatron-LM license NOASSERTION); no turnkey 15B launcher"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "Paper gives architecture (GQA, sliding window 4k, FIM), seq len, lr schedule, batch tokens (exact numbers not extracted here)"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/bigcode/starcoderbase",
+       "evidence": "49152 BPE"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/bigcode-project/bigcode-evaluation-harness",
+       "evidence": "bigcode-evaluation-harness"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2305.06161",
+       "evidence": "StarCoder: may the source be with you!"
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "evidence": "decontam against HumanEval/MBPP/DS-1000 described"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights under BigCode OpenRAIL-M, which is NOT OSI-approved (use-based restrictions). Data/pipeline/paper are exemplary, so only the license gate fails. Gated download agreement.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": null,
+       "tokens": 1000000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM (bigcode fork)",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2305.06161",
+       "datasets": [
+        {
+         "hf_id": "bigcode/the-stack-dedup",
+         "name": "The Stack v1 dedup (86 languages)",
+         "role": "pretrain",
+         "tokens": 1000000000000,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "bigcode/the-stack-v2",
+     "name": "The Stack v2",
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-v2",
+     "kind": "pretrain",
+     "license": "other (per-file licenses, ToU)",
+     "tokens": 900000000000,
+     "docs": null,
+     "languages": "619 programming languages",
+     "description": "Software Heritage-derived code, 600+ languages; full ~900B tokens deduplicated, train set 3.3-4.3T tokens with multiple epochs",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/bigcode-project/bigcode-dataset",
+     "components": [
+      {
+       "name": "Stack v2 source",
+       "hf_id": "bigcode/the-stack-v2-train-full-ids",
+       "share_pct": null,
+       "tokens": null,
+       "note": "+ pull requests, Kaggle notebooks, Arxiv, Wikipedia, OpenWebMath etc."
+      }
+     ],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "heuristic_filter",
+       "tool": "license detection (ScanCode) + permissive filter",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "notes": null
+      },
+      {
+       "order": 2,
+       "step_type": "dedup_fuzzy",
+       "tool": "MinHash near-dedup",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "notes": null
+      },
+      {
+       "order": 3,
+       "step_type": "pii_scrub",
+       "tool": "StarPII",
+       "params": null,
+       "docs_in": null,
+       "docs_out": null,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2402.19173",
+       "notes": null
+      }
+     ]
+    },
+    {
+     "hf_id": "bigcode/the-stack-dedup",
+     "name": "The Stack v1 dedup",
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+     "kind": "pretrain",
+     "license": "other (per-file licenses)",
+     "tokens": null,
+     "docs": null,
+     "languages": "358 programming languages",
+     "description": "Permissively licensed code, 358 languages",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/bigcode-project/starcoder2",
+     "name": "starcoder2",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "transformers/PEFT",
+     "last_commit": "2024-03-21",
+     "notes": "finetune and inference only"
+    },
+    {
+     "url": "https://github.com/bigcode-project/bigcode-dataset",
+     "name": "bigcode-dataset",
+     "kind": "data_pipeline",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2024-08-15",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/bigcode-project/Megatron-LM",
+     "name": "Megatron-LM fork",
+     "kind": "training",
+     "license": "NOASSERTION (Megatron BSD-style)",
+     "language": "Python",
+     "framework": "Megatron",
+     "last_commit": "2024-08-20",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "StarCoder 2 and The Stack v2: The Next Generation",
+     "arxiv_id": "2402.19173",
+     "url": "https://arxiv.org/abs/2402.19173"
+    },
+    {
+     "title": "StarCoder: may the source be with you!",
+     "arxiv_id": "2305.06161",
+     "url": "https://arxiv.org/abs/2305.06161"
+    }
+   ],
+   "gaps": [
+    "Exact token counts/hyperparams not re-extracted from paper tables.",
+    "No intermediate checkpoints found for 15B; some StarCoder2 ckpt branches may exist (unverified).",
+    "OSI decision: OpenRAIL-M is not OSI-approved (use restrictions), so true_oss=false despite open data."
+   ]
+  },
+  {
+   "family": "Seed-Coder",
+   "org": "ByteDance Seed",
+   "homepage": "https://github.com/ByteDance-Seed/Seed-Coder",
+   "alive": {
+    "verdict": "slowing",
+    "last_model_release": "2025-06-06",
+    "last_code_commit": "2025-06-06",
+    "last_data_release": null,
+    "evidence": "HF last modified 2025-06-06; repo last push 2025-06-06."
+   },
+   "models": [
+    {
+     "slug": "seed-coder-8b-base",
+     "hf_id": "ByteDance-Seed/Seed-Coder-8B-Base",
+     "variant": "base",
+     "context_length": 32768,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base",
+       "evidence": "license mit, ungated"
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+       "evidence": "MIT for weights and code"
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.03524",
+       "evidence": "~6T tokens from GitHub, commits, code-related web; not released"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base",
+       "evidence": "base model (Instruct/Reasoning variants exist; their data closed)"
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+       "evidence": "repo has inference/eval only; LLM-filter prompts described in paper"
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.03524",
+       "evidence": "paper describes categories, not complete mix weights"
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+       "evidence": "not released"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.03524",
+       "evidence": "some hyperparameters in paper"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base",
+       "evidence": "files public"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+       "evidence": "eval scripts in repo"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.03524",
+       "evidence": "Seed-Coder: Let the Code Model Curate Data for Itself"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Weights/code MIT but pretraining data, pipeline and train code are not released (decision: data not publicly accessible).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": null,
+       "tokens": 6000000000000,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2506.03524",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/ByteDance-Seed/Seed-Coder",
+     "name": "Seed-Coder",
+     "kind": "eval",
+     "license": "MIT",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2025-06-06",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "Seed-Coder: Let the Code Model Curate Data for Itself",
+     "arxiv_id": "2506.03524",
+     "url": "https://arxiv.org/abs/2506.03524"
+    }
+   ],
+   "gaps": [
+    "All pretraining/post-training data closed; token count (~6T) from memory, unverified here."
+   ]
+  },
+  {
+   "family": "OWSM v4 (ESPnet)",
+   "org": "CMU WAVLab / ESPnet",
+   "homepage": "https://www.wavlab.org/activities/2024/owsm/",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-06",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": "2025-09-01",
+    "evidence": "HF model last modified 2026-11-06; espnet repo pushed 2026-11-26; yodas_owsmv4 dataset 2025-09-01."
+   },
+   "models": [
+    {
+     "slug": "owsm_v4_medium_1b",
+     "hf_id": "espnet/owsm_v4_medium_1B",
+     "variant": "asr/st encoder-decoder (E-Branchformer)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "CC-BY-4.0",
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "license cc-by-4.0; ungated"
+      },
+      "license": {
+       "status": "open",
+       "license": "CC-BY-4.0",
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "CC-BY-4.0 weights; ESPnet code Apache-2.0 (CC-BY is OSI-equivalent permissive for data/weights)"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "CC-BY-3.0 / mixed per-source",
+       "url": "https://huggingface.co/datasets/espnet/yodas_owsmv4",
+       "evidence": "'320k hours of public speech data': OWSM v3.2 mix + curated YODAS (yodas_owsmv4); per-source breakdown not on card"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "single-stage supervised training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/espnet/espnet",
+       "evidence": "YODAS cleaning/segmentation scripts in ESPnet recipes (egs2/owsm*); exact v4 curation script not verified"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.00338",
+       "evidence": "Paper describes data cleaning of YODAS (langID, CTC alignment filtering) and data mix"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/espnet/espnet",
+       "evidence": "ESPnet owsm recipe configs"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "config.yaml shipped with checkpoint; exact numbers not extracted"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "BPE tokenizer model shipped (size not verified)"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/espnet/espnet",
+       "evidence": "ESPnet scoring recipes"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2506.00338",
+       "evidence": "OWSM v4: Improving Open Whisper-Style Speech Models via Data Scaling and Cleaning"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/espnet/owsm_v4_medium_1B",
+       "evidence": "card: 'training logs are publicly released'"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "CC-BY-4.0 weights, Apache-2.0 code, public data (YODAS CC-BY + public corpora), training logs and paper all public; some hyperparams only inside shipped configs.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "joint CTC/attention ASR+ST",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "ESPnet",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2506.00338",
+       "datasets": [
+        {
+         "hf_id": "espnet/yodas_owsmv4",
+         "name": "YODAS OWSM v4 curated",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": null,
+         "name": "OWSM v3.2 public corpora (LibriSpeech, GigaSpeech, MLS, CommonVoice, etc.)",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "not found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "espnet/yodas_owsmv4",
+     "name": "yodas_owsmv4",
+     "url": "https://huggingface.co/datasets/espnet/yodas_owsmv4",
+     "kind": "pretrain",
+     "license": "CC-BY-3.0",
+     "tokens": null,
+     "docs": null,
+     "languages": "multilingual",
+     "description": "Cleaned multilingual YODAS subset for OWSM v4",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/espnet/espnet",
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/espnet/espnet",
+     "name": "ESPnet",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2026-11-26",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "OWSM v4: Improving Open Whisper-Style Speech Models via Data Scaling and Cleaning",
+     "arxiv_id": "2506.00338",
+     "url": "https://arxiv.org/abs/2506.00338"
+    },
+    {
+     "title": "OWSM v3.1: Better and Faster Open Whisper-Style Speech Models based on E-Branchformer",
+     "arxiv_id": "2401.16658",
+     "url": "https://arxiv.org/abs/2401.16658"
+    }
+   ],
+   "gaps": [
+    "Hours per source, tokenizer size, batch/lr not extracted.",
+    "Intermediate checkpoints not found.",
+    "Other sizes (base/small) not audited; 1B medium only."
+   ]
+  },
+  {
+   "family": "OLMoASR",
+   "org": "Ai2",
+   "homepage": "https://allenai.org/blog/olmoasr",
+   "alive": {
+    "verdict": "slowing",
+    "last_model_release": "2026-03-20",
+    "last_code_commit": "2025-10-29",
+    "last_data_release": "2026-03-23",
+    "evidence": "HF model/dataset touched Mar 2026; GitHub last push 2025-10-29."
+   },
+   "models": [
+    {
+     "slug": "olmoasr",
+     "hf_id": "allenai/OLMoASR",
+     "variant": "asr (Whisper-architecture, 39M-1.5B)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/allenai/OLMoASR",
+       "evidence": "license apache-2.0; tiny.en .. large.en-v1/v2"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/allenai/OLMoASR",
+       "evidence": "weights Apache-2.0, code MIT, data ODC-By"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "ODC-By",
+       "url": "https://huggingface.co/datasets/allenai/OLMoASR-Mix",
+       "evidence": "OLMoASR-Pool (web audio-transcript pairs, ~3M h per paper) and curated Mix (card: ~1M hours) both ODC-BY"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/allenai/OLMoASR",
+       "evidence": "single-stage weakly supervised training"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/allenai/OLMoASR",
+       "evidence": "blog: 'data processing and filtering code' released"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2508.20869",
+       "evidence": "paper gives filtering heuristics (alignment WER, langID, etc.) and thresholds"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/allenai/OLMoASR",
+       "evidence": "training pipeline released"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2508.20869",
+       "evidence": "paper tables (exact numbers not extracted here)"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/allenai/OLMoASR",
+       "evidence": "uses Whisper GPT-2 style multilingual/English BPE tokenizer files"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/allenai/OLMoASR",
+       "evidence": "short- and long-form eval scripts"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2508.20869",
+       "evidence": "OLMoASR: Open Models and Data for Training Robust Speech Recognition Models"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights, MIT code, ODC-By public data with pipeline code, and paper. Pool/Mix card hours inconsistent with paper (1M vs 3M).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "weakly supervised seq2seq ASR",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "PyTorch",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2508.20869",
+       "datasets": [
+        {
+         "hf_id": "allenai/OLMoASR-Mix",
+         "name": "OLMoASR-Mix",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "allenai/OLMoASR-Pool",
+     "name": "OLMoASR-Pool",
+     "url": "https://huggingface.co/datasets/allenai/OLMoASR-Pool",
+     "kind": "pretrain",
+     "license": "ODC-By",
+     "tokens": null,
+     "docs": null,
+     "languages": "en",
+     "description": "Web-scraped English audio-transcript pool",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/allenai/OLMoASR",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "allenai/OLMoASR-Mix",
+     "name": "OLMoASR-Mix",
+     "url": "https://huggingface.co/datasets/allenai/OLMoASR-Mix",
+     "kind": "pretrain",
+     "license": "ODC-By",
+     "tokens": null,
+     "docs": null,
+     "languages": "en",
+     "description": "Curated subset of Pool used for training; card ~1M hours",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/allenai/OLMoASR",
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/allenai/OLMoASR",
+     "name": "OLMoASR",
+     "kind": "training",
+     "license": "MIT",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2025-10-29",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "OLMoASR: Open Models and Data for Training Robust Speech Recognition Models",
+     "arxiv_id": "2508.20869",
+     "url": "https://arxiv.org/abs/2508.20869"
+    }
+   ],
+   "gaps": [
+    "Hyperparameters, source list of Pool not on card; Pool/Mix sizes inconsistent across sources.",
+    "English only."
+   ]
+  },
+  {
+   "family": "Molmo2",
+   "org": "Ai2",
+   "homepage": "https://allenai.org/blog/molmo2",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-01-23",
+    "last_code_commit": "2026-03-18",
+    "last_data_release": "2026-03-17",
+    "evidence": "Model modified Jan 2026; repo push Mar 2026; Molmo2-Cap dataset Mar 2026."
+   },
+   "models": [
+    {
+     "slug": "molmo2-8b",
+     "hf_id": "allenai/Molmo2-8B",
+     "variant": "vlm (image/video/multi-image)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/allenai/Molmo2-8B",
+       "evidence": "apache-2.0"
+      },
+      "license": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/allenai/Molmo2-8B",
+       "evidence": "Apache-2.0 model but card says 'research and educational use' under Ai2 Responsible Use Guidelines and some third-party training data is academic/non-commercial only; components Qwen3-8B (Apache-2.0) + SigLIP 2 (Apache-2.0)"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "ODC-By + third-party",
+       "url": "https://huggingface.co/datasets/allenai/Molmo2-Cap",
+       "evidence": "Molmo2 datasets (Cap, VideoCapQA, VideoPoint, VideoTrack, MultiImageQA, ...) public ODC-By; SigLIP 2 vision encoder trained on closed WebLI (vision-encoder data issue)"
+      },
+      "post_train_data": {
+       "status": "partial",
+       "license": "ODC-By + third-party",
+       "url": "https://huggingface.co/allenai/Molmo2-8B",
+       "evidence": "Ai2 SFT sets public; third-party datasets used with non-commercial terms"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/allenai/molmo2",
+       "evidence": "data collection described in paper; scripts partly in repo (unverified)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://allenai.org/blog/molmo2",
+       "evidence": "paper/blog give mixture"
+      },
+      "train_code": {
+       "status": "unknown",
+       "license": "Apache-2.0",
+       "url": "https://github.com/allenai/molmo2",
+       "evidence": "HF card at fetch: 'Training code, evaluations, intermediate checkpoints... will be made available at a later date'; repo has since been pushed (2026-03-18), status not verified"
+      },
+      "hyperparams": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://allenai.org/blog/molmo2",
+       "evidence": "not extracted"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/allenai/Molmo2-8B",
+       "evidence": "Qwen3 tokenizer files"
+      },
+      "eval_code": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://github.com/allenai/molmo2",
+       "evidence": "not verified"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://allenai.org/blog/molmo2",
+       "evidence": "Ai2 blog + paper"
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Base encoder SigLIP 2 trained on closed WebLI, card says train code not yet released, and some SFT sources are non-commercial; so not fully open.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "dense captioning pretrain",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://allenai.org/blog/molmo2",
+       "datasets": [
+        {
+         "hf_id": "allenai/Molmo2-Cap",
+         "name": "Molmo2-Cap",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "sft",
+       "objective": null,
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "molmo2-8b",
+       "source_url": "https://allenai.org/blog/molmo2",
+       "datasets": [
+        {
+         "hf_id": "allenai/Molmo2-VideoCapQA",
+         "name": "Molmo2-VideoCapQA",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/Molmo2-VideoPoint",
+         "name": "Molmo2-VideoPoint",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/Molmo2-VideoTrack",
+         "name": "Molmo2-VideoTrack",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/Molmo2-MultiImageQA",
+         "name": "Molmo2-MultiImageQA",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "allenai/Molmo2-AskModelAnything",
+         "name": "Molmo2-AskModelAnything",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "Qwen/Qwen3-8B",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "allenai/Molmo2-Cap",
+     "name": "Molmo2-Cap",
+     "url": "https://huggingface.co/datasets/allenai/Molmo2-Cap",
+     "kind": "pretrain",
+     "license": "ODC-By",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Dense video/image captions",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "allenai/pixmo-cap",
+     "name": "PixMo-Cap",
+     "url": "https://huggingface.co/datasets/allenai/pixmo-cap",
+     "kind": "pretrain",
+     "license": "ODC-By",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Molmo 1 caption data (PixMo)",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/allenai/molmo2",
+     "name": "molmo2",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-03-18",
+     "notes": "content not verified"
+    }
+   ],
+   "papers": [
+    {
+     "title": "Molmo2",
+     "arxiv_id": "",
+     "url": ""
+    }
+   ],
+   "gaps": [
+    "Paper arXiv id not looked up.",
+    "Train code status unverified; hyperparams, context length, token counts not extracted.",
+    "Third-party SFT data includes non-commercial sources.",
+    "Vision encoder SigLIP 2 pretraining data (WebLI) closed."
+   ]
+  },
+  {
+   "family": "OpenVision 1/2/3",
+   "org": "UCSC-VLAA (UC Santa Cruz)",
+   "homepage": "https://ucsc-vlaa.github.io/OpenVision/",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-01-27",
+    "last_code_commit": "2026-08-22",
+    "last_data_release": "2025-01-09",
+    "evidence": "OV1 May 2025, OV2 Aug-Sep 2025, OV3 Jan 2026; repo push 2026-08-22."
+   },
+   "models": [
+    {
+     "slug": "openvision-vit-large-patch14-224",
+     "hf_id": "UCSC-VLAA/openvision-vit-large-patch14-224",
+     "variant": "vision encoder (CLIP-style)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "apache-2.0 tag"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "Apache-2.0 code + weights"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "CC-BY-4.0",
+       "url": "https://huggingface.co/datasets/UCSC-VLAA/Recap-DataComp-1B",
+       "evidence": "Recap-DataComp-1B: DataComp-1B re-captioned by LLaMA-3-LLaVA (URLs + captions)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "encoder; no post-training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "recaption described in Recap-DataComp-1B; DataComp download tooling external"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "progressive resolution schedule, mix of original/recap captions"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "JAX/TPU training code in repo"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "paper tables"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "CLIP BPE tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "eval via LLaVA/OpenCLIP"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "OpenVision paper"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights+code, public CC-BY recaptioned DataComp-1B (URLs fetchable), JAX training code and paper all open.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "CLIPS-style contrastive + captioning, progressive resolution",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "JAX/TPU",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2505.04601",
+       "datasets": [
+        {
+         "hf_id": "UCSC-VLAA/Recap-DataComp-1B",
+         "name": "Recap-DataComp-1B",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "openvision2-vit-large-patch14-224-vision-only",
+     "hf_id": "UCSC-VLAA/openvision2-vit-large-patch14-224-vision-only",
+     "variant": "vision encoder (caption-only generative)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "apache-2.0 tag"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "Apache-2.0 code + weights"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "CC-BY-4.0",
+       "url": "https://huggingface.co/datasets/UCSC-VLAA/Recap-DataComp-1B",
+       "evidence": "Recap-DataComp-1B: DataComp-1B re-captioned by LLaMA-3-LLaVA (URLs + captions)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "encoder; no post-training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "recaption described in Recap-DataComp-1B; DataComp download tooling external"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "progressive resolution schedule, mix of original/recap captions"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "JAX/TPU training code in repo"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "paper tables"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "CLIP BPE tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "eval via LLaVA/OpenCLIP"
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2509.01644",
+       "evidence": "OpenVision 2 paper (arXiv id from memory, verify)"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Same open stack as OV1; caption-only objective with text decoder dropped for efficiency.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "generative captioning only",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "JAX/TPU",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/UCSC-VLAA/OpenVision",
+       "datasets": [
+        {
+         "hf_id": "UCSC-VLAA/Recap-DataComp-1B",
+         "name": "Recap-DataComp-1B",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "openvision-vit-large-patch14-224",
+       "relation": "successor"
+      }
+     ]
+    },
+    {
+     "slug": "openvision3-vit-large-patch2-32",
+     "hf_id": "UCSC-VLAA/openvision3-vit-large-patch2-32",
+     "variant": "unified encoder (FLUX VAE + ViT, understanding+generation)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "apache-2.0 tag"
+      },
+      "license": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "Apache-2.0 ViT but depends on frozen FLUX.1 VAE (separate license, not verified)"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "CC-BY-4.0",
+       "url": "https://huggingface.co/datasets/UCSC-VLAA/Recap-DataComp-1B",
+       "evidence": "Recap-DataComp-1B: DataComp-1B re-captioned by LLaMA-3-LLaVA (URLs + captions)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "encoder; no post-training"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "recaption described in Recap-DataComp-1B; DataComp download tooling external"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "progressive resolution schedule, mix of original/recap captions"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "Jan 2026 README: 'full training code will be released soon'; repo has since updated, status unverified"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2505.04601",
+       "evidence": "paper tables"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/UCSC-VLAA",
+       "evidence": "CLIP BPE tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/UCSC-VLAA/OpenVision",
+       "evidence": "eval via LLaVA/OpenCLIP"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2601.15369",
+       "evidence": "OpenVision 3 paper"
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Training code release for OV3 and FLUX VAE license not verified.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "reconstruction + contrastive + captioning on frozen VAE latents",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2601.15369",
+       "datasets": [
+        {
+         "hf_id": "UCSC-VLAA/Recap-DataComp-1B",
+         "name": "Recap-DataComp-1B",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "openvision2-vit-large-patch14-224-vision-only",
+       "relation": "successor"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "UCSC-VLAA/Recap-DataComp-1B",
+     "name": "Recap-DataComp-1B",
+     "url": "https://huggingface.co/datasets/UCSC-VLAA/Recap-DataComp-1B",
+     "kind": "pretrain",
+     "license": "CC-BY-4.0",
+     "tokens": null,
+     "docs": 1000000000,
+     "languages": "en",
+     "description": "DataComp-1B with LLaVA-Llama-3 recaptions",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [
+      {
+       "name": "DataComp-1B",
+       "hf_id": "mlfoundations/datacomp_1b",
+       "share_pct": null,
+       "tokens": null,
+       "note": "original alt-texts + recaptions"
+      }
+     ],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/UCSC-VLAA/OpenVision",
+     "name": "OpenVision",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "JAX/TPU + PyTorch",
+     "last_commit": "2026-08-22",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "OpenVision: A Fully-Open, Cost-Effective Family of Advanced Vision Encoders",
+     "arxiv_id": "2505.04601",
+     "url": "https://arxiv.org/abs/2505.04601"
+    },
+    {
+     "title": "OpenVision 3: A Family of Unified Visual Encoder",
+     "arxiv_id": "2601.15369",
+     "url": "https://arxiv.org/abs/2601.15369"
+    }
+   ],
+   "gaps": [
+    "OV2 arXiv id from memory (2509.01644), unverified.",
+    "OV3 train code and FLUX VAE license unverified.",
+    "Underlying images are web URLs (link rot).",
+    "Exact tokens/samples seen not extracted."
+   ]
+  },
+  {
+   "family": "OpenCLIP / DataComp",
+   "org": "LAION / ML Foundations / UW",
+   "homepage": "https://www.datacomp.ai",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2023-05-16",
+    "last_code_commit": "2026-11-21",
+    "last_data_release": "2023-08-21",
+    "evidence": "open_clip pushed 2026-11-21 (new models added continuously); flagship DataComp model from 2023."
+   },
+   "models": [
+    {
+     "slug": "clip-vit-l-14-datacomp.xl-s13b-b90k",
+     "hf_id": "laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+     "variant": "contrastive image-text",
+     "context_length": 77,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+       "evidence": "license mit"
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/mlfoundations/open_clip",
+       "evidence": "MIT-style LICENSE (GitHub reports NOASSERTION due to file formatting)"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "CC-BY-4.0 (metadata)",
+       "url": "https://huggingface.co/datasets/mlfoundations/datacomp_1b",
+       "evidence": "DataComp-1B subset of CommonPool 12.8B image-URL/text pairs; images fetched from web (link rot)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+       "evidence": "none"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/mlfoundations/datacomp",
+       "evidence": "download, CLIP-score/dedup filtering baselines"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.14108",
+       "evidence": "DataComp-1B = 'CLIP score L/14 top 30%' filter of 12.8B pool"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/mlfoundations/open_clip",
+       "evidence": "open_clip training"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+       "evidence": "card: 13B samples seen, global batch 90k; lr etc. in paper"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/mlfoundations/open_clip",
+       "evidence": "CLIP BPE vocab"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/mlfoundations/open_clip",
+       "evidence": "clip_benchmark / datacomp eval (38 tasks)"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.14108",
+       "evidence": "DataComp: In search of the next generation of multimodal datasets"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "MIT weights/code, public URL dataset + filtering code, full recipe and paper. Images themselves are URLs.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "CLIP contrastive",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "open_clip",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://huggingface.co/laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K",
+       "datasets": [
+        {
+         "hf_id": "mlfoundations/datacomp_1b",
+         "name": "DataComp-1B",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "mlfoundations/datacomp_1b",
+     "name": "DataComp-1B",
+     "url": "https://huggingface.co/datasets/mlfoundations/datacomp_1b",
+     "kind": "pretrain",
+     "license": "CC-BY-4.0",
+     "tokens": null,
+     "docs": 1400000000,
+     "languages": "en",
+     "description": "1.4B image-text pairs filtered from CommonPool by CLIP score",
+     "synthetic": false,
+     "built_by_code_repo": "https://github.com/mlfoundations/datacomp",
+     "components": [],
+     "pipeline": [
+      {
+       "order": 1,
+       "step_type": "crawl",
+       "tool": "Common Crawl",
+       "params": null,
+       "docs_in": null,
+       "docs_out": 12800000000,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2304.14108",
+       "notes": "CommonPool XL 12.8B"
+      },
+      {
+       "order": 2,
+       "step_type": "classifier_filter",
+       "tool": "OpenAI CLIP L/14 score + language ID",
+       "params": {
+        "clip_score_top_pct": 30
+       },
+       "docs_in": 12800000000,
+       "docs_out": 1400000000,
+       "tokens_in": null,
+       "tokens_out": null,
+       "url": "https://arxiv.org/abs/2304.14108",
+       "notes": null
+      }
+     ]
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/mlfoundations/open_clip",
+     "name": "open_clip",
+     "kind": "training",
+     "license": "MIT",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2026-11-21",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/mlfoundations/datacomp",
+     "name": "datacomp",
+     "kind": "data_pipeline",
+     "license": "MIT",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2025-04-28",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "DataComp: In search of the next generation of multimodal datasets",
+     "arxiv_id": "2304.14108",
+     "url": "https://arxiv.org/abs/2304.14108"
+    }
+   ],
+   "gaps": [
+    "DataComp filtering uses OpenAI's closed CLIP weights as a scorer.",
+    "Link rot of images; LR/hardware not extracted."
+   ]
+  },
+  {
+   "family": "LLaVA-OneVision-1.5",
+   "org": "LMMs-Lab / EvolvingLMMs-Lab",
+   "homepage": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-07-16",
+    "last_code_commit": "2026-11-18",
+    "last_data_release": null,
+    "evidence": "HF model modified 2026-07-16; repo pushed 2026-11-18."
+   },
+   "models": [
+    {
+     "slug": "llava-onevision-1.5-8b-instruct",
+     "hf_id": "lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+     "variant": "instruct vlm",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+       "evidence": "apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+       "evidence": "Apache-2.0; base Qwen3-8B? and RICE-ViT (DeepGlint) per model tree"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/lmms-lab/LLaVA-One-Vision-1.5-Mid-Training-85M",
+       "evidence": "85M concept-balanced mid-training set; card at fetch marked 'Uploading...'; HF API lookup by that id failed"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/lmms-lab/LLaVA-OneVision-1.5-Insturct-Data",
+       "evidence": "instruct data + FineVision listed on card"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+       "evidence": "concept-balancing described; scripts unverified"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2509.23661",
+       "evidence": "paper"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+       "evidence": "Megatron-LM-based framework with configs/recipes"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+       "evidence": "configs in repo; not extracted"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+       "evidence": "LLM tokenizer files"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+       "evidence": "lmms-eval"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2509.23661",
+       "evidence": "LLaVA-OneVision-1.5"
+      },
+      "train_logs": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+       "evidence": "card: TensorBoard logs released"
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Looks open (Apache code/weights, data, configs, logs, ~$16k A100 cost) but mid-training dataset upload completeness and backbone/ViT data provenance (RICE-ViT, Qwen3-8B closed data) unverified.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "midtrain",
+       "objective": null,
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM",
+       "hardware": "A100 (about $16,000 total cost per card)",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2509.23661",
+       "datasets": [
+        {
+         "hf_id": "lmms-lab/LLaVA-One-Vision-1.5-Mid-Training-85M",
+         "name": "Mid-Training-85M",
+         "role": "midtrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "sft",
+       "objective": null,
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2509.23661",
+       "datasets": [
+        {
+         "hf_id": "lmms-lab/LLaVA-OneVision-1.5-Insturct-Data",
+         "name": "Instruct-Data",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceM4/FineVision",
+         "name": "FineVision",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "Qwen/Qwen3-8B",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "lmms-lab/LLaVA-One-Vision-1.5-Mid-Training-85M",
+     "name": "LLaVA-OV-1.5 Mid-Training 85M",
+     "url": "https://huggingface.co/datasets/lmms-lab/LLaVA-One-Vision-1.5-Mid-Training-85M",
+     "kind": "midtrain",
+     "license": null,
+     "tokens": null,
+     "docs": 85000000,
+     "languages": null,
+     "description": "85M concept-balanced image-text samples",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "lmms-lab/LLaVA-OneVision-1.5-Insturct-Data",
+     "name": "LLaVA-OV-1.5 Instruct Data",
+     "url": "https://huggingface.co/datasets/lmms-lab/LLaVA-OneVision-1.5-Insturct-Data",
+     "kind": "sft",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Instruction tuning set",
+     "synthetic": null,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5",
+     "name": "LLaVA-OneVision-1.5",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "Megatron-LM",
+     "last_commit": "2026-11-18",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "LLaVA-OneVision-1.5: Fully Open Framework for Democratized Multimodal Training",
+     "arxiv_id": "2509.23661",
+     "url": "https://arxiv.org/abs/2509.23661"
+    }
+   ],
+   "gaps": [
+    "Backbone LLM and exact ViT not confirmed from card text (model tree shows rice-vit-large-patch14-560).",
+    "Mid-training data completeness, token counts, context length not verified.",
+    "Dataset API IDs returned errors; may use different casing."
+   ]
+  },
+  {
+   "family": "SmolVLM",
+   "org": "Hugging Face (HuggingFaceTB / M4)",
+   "homepage": "https://huggingface.co/blog/smolvlm",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2025-04-07",
+    "last_code_commit": "2026-10-06",
+    "last_data_release": "2025-04-07",
+    "evidence": "SmolVLM2 released Feb 2025; HF repo metadata touched 2026-11-13; smollm repo pushed 2026-10-06."
+   },
+   "models": [
+    {
+     "slug": "smolvlm-instruct",
+     "hf_id": "HuggingFaceTB/SmolVLM-Instruct",
+     "variant": "instruct vlm (2.25B)",
+     "context_length": 16384,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct",
+       "evidence": "apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct",
+       "evidence": "Apache-2.0; backbone SmolLM2-1.7B + SigLIP"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": "mixed",
+       "url": "https://arxiv.org/abs/2504.05299",
+       "evidence": "Public datasets: The Cauldron, Docmatix (MIT), etc.; several with per-source non-permissive terms; PDF/OCR pretraining mix partly unreleased (unverified)"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "mixed",
+       "url": "https://huggingface.co/datasets/HuggingFaceM4/the_cauldron",
+       "evidence": "Cauldron + Docmatix public"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/huggingface/smollm",
+       "evidence": "vision/ dir (smolvlm2, m4, data, finetuning) in smollm repo"
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2504.05299",
+       "evidence": "SmolVLM paper details; 2B original mix details limited (blog)"
+      },
+      "train_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/huggingface/smollm",
+       "evidence": "finetuning scripts and m4 code (Idefics training stack) present; full pretraining launcher not verified"
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2504.05299",
+       "evidence": "paper"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct",
+       "evidence": "SmolLM2 tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/huggingface/smollm",
+       "evidence": "evaluation dir"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2504.05299",
+       "evidence": "SmolVLM: Redefining small and efficient multimodal models"
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Weights/code Apache and datasets mostly public, but full pretraining recipe/launcher and pretrain mix completeness unverified; SigLIP encoder data (WebLI) closed.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "sft",
+       "objective": null,
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2504.05299",
+       "datasets": [
+        {
+         "hf_id": "HuggingFaceM4/the_cauldron",
+         "name": "The Cauldron",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "HuggingFaceM4/Docmatix",
+         "name": "Docmatix",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "HuggingFaceM4/the_cauldron",
+     "name": "The Cauldron",
+     "url": "https://huggingface.co/datasets/HuggingFaceM4/the_cauldron",
+     "kind": "sft",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "50 vision-language SFT sets",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "HuggingFaceM4/Docmatix",
+     "name": "Docmatix",
+     "url": "https://huggingface.co/datasets/HuggingFaceM4/Docmatix",
+     "kind": "sft",
+     "license": "MIT",
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Document VQA, 2.4M images/9.5M QA, synthetic Q/A from PDFA OCR",
+     "synthetic": true,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/huggingface/smollm",
+     "name": "smollm",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-10-06",
+     "notes": "vision/ subdir covers SmolVLM"
+    }
+   ],
+   "papers": [
+    {
+     "title": "SmolVLM: Redefining small and efficient multimodal models",
+     "arxiv_id": "2504.05299",
+     "url": "https://arxiv.org/abs/2504.05299"
+    }
+   ],
+   "gaps": [
+    "Context 16384 and sizes from memory.",
+    "Full pretrain data list, exact hyperparams not verified."
+   ]
+  },
+  {
+   "family": "Nomic Embed",
+   "org": "Nomic AI",
+   "homepage": "https://www.nomic.ai/blog/posts/nomic-embed-text-v1",
+   "alive": {
+    "verdict": "slowing",
+    "last_model_release": "2025-04-01",
+    "last_code_commit": "2025-03-26",
+    "last_data_release": "2025-01-31",
+    "evidence": "v2-moe Feb 2025; contrastors last push 2025-03-26; v1.5 card touched 2026-04-07."
+   },
+   "models": [
+    {
+     "slug": "nomic-embed-text-v1.5",
+     "hf_id": "nomic-ai/nomic-embed-text-v1.5",
+     "variant": "embedding (matryoshka)",
+     "context_length": 8192,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+       "evidence": "apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+       "evidence": "Apache-2.0 weights; contrastors code Apache-2.0"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-unsupervised-data",
+       "evidence": "unsupervised pairs released (100M-1B rows); card: 'Training data ... released in its entirety'"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-supervised-data",
+       "evidence": "supervised finetune data public"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/nomic-ai/contrastors",
+       "evidence": "consistency filtering described in paper; scripts in contrastors partly"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.01613",
+       "evidence": "dataset mix in paper"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/nomic-ai/contrastors",
+       "evidence": "contrastors training code + configs"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.01613",
+       "evidence": "paper appendix"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+       "evidence": "BERT / XLM-R tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/embeddings-benchmark/mteb",
+       "evidence": "MTEB"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2402.01613",
+       "evidence": "paper"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache weights/code, full data and code released per card; the underlying nomic-bert init data also open.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "contrastive weakly supervised",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "contrastors",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2402.01613",
+       "datasets": [
+        {
+         "hf_id": "nomic-ai/nomic-embed-unsupervised-data",
+         "name": "unsupervised pairs",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "sft",
+       "objective": "contrastive finetune w/ hard negatives",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2402.01613",
+       "datasets": [
+        {
+         "hf_id": "nomic-ai/nomic-embed-supervised-data",
+         "name": "supervised pairs",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "nomic-embed-text-v2-moe",
+     "hf_id": "nomic-ai/nomic-embed-text-v2-moe",
+     "variant": "multilingual MoE embedding (475M, 305M active)",
+     "context_length": 512,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+       "evidence": "apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+       "evidence": "Apache-2.0 weights; contrastors code Apache-2.0"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-unsupervised-data",
+       "evidence": "unsupervised/supervised data on HF (nomic-embed-*-data, arXiv 2402.01613); multilingual v2 mix (1.6B pairs per paper) completeness not verified"
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-supervised-data",
+       "evidence": "supervised finetune data public"
+      },
+      "data_pipeline_code": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://github.com/nomic-ai/contrastors",
+       "evidence": "consistency filtering described in paper; scripts in contrastors partly"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2502.07972",
+       "evidence": "dataset mix in paper"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/nomic-ai/contrastors",
+       "evidence": "contrastors training code + configs"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2502.07972",
+       "evidence": "paper appendix"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+       "evidence": "BERT / XLM-R tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/embeddings-benchmark/mteb",
+       "evidence": "MTEB"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2502.07972",
+       "evidence": "paper"
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Open Apache weights/code and public data repos, but multilingual v2 data completeness and exact recipe not fully verified.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "contrastive pretrain on ~1.6B multilingual pairs (per paper)",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2502.07972",
+       "datasets": []
+      },
+      {
+       "order": 2,
+       "name": "sft",
+       "objective": null,
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nomic-embed-text-v2-moe-unsupervised",
+       "source_url": "https://arxiv.org/abs/2502.07972",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "none found",
+      "count": null,
+      "url": null
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "nomic-ai/nomic-embed-text-v2-moe-unsupervised",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "nomic-ai/nomic-embed-unsupervised-data",
+     "name": "nomic-embed-unsupervised-data",
+     "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-unsupervised-data",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": "en",
+     "description": "~470M+ weakly supervised text pairs (100M-1B bucket)",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nomic-ai/nomic-embed-supervised-data",
+     "name": "nomic-embed-supervised-data",
+     "url": "https://huggingface.co/datasets/nomic-ai/nomic-embed-supervised-data",
+     "kind": "sft",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": "en",
+     "description": "Supervised finetune pairs with hard negatives",
+     "synthetic": false,
+     "built_by_code_repo": null,
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/nomic-ai/contrastors",
+     "name": "contrastors",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2025-03-26",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "Nomic Embed: Training a Reproducible Long Context Text Embedder",
+     "arxiv_id": "2402.01613",
+     "url": "https://arxiv.org/abs/2402.01613"
+    },
+    {
+     "title": "Training Sparse Mixture Of Experts Text Embedding Models",
+     "arxiv_id": "2502.07972",
+     "url": "https://arxiv.org/abs/2502.07972"
+    }
+   ],
+   "gaps": [
+    "Dataset licenses are null on HF cards; mixed per-source licenses.",
+    "v2 context 512 and sizes from memory.",
+    "v2 data release completeness unverified."
+   ]
+  },
+  {
+   "family": "i1",
+   "org": "Princeton (zlab, Zhuang Liu)",
+   "homepage": "https://zlab-princeton.github.io/i1/",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-06-27",
+    "last_code_commit": "2026-08-16",
+    "last_data_release": "2026-06-27",
+    "evidence": "Paper 2026-06-09; HF i1-1B 2026-06-27; repo pushed 2026-08-16."
+   },
+   "models": [
+    {
+     "slug": "i1-3b",
+     "hf_id": "zlab-princeton/i1-3B",
+     "variant": "text-to-image diffusion (DiT, 3B, 1024px)",
+     "context_length": null,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/zlab-princeton/i1-3B",
+       "evidence": "PyTorch + JAX 1024px checkpoint public; HF license tag not read (verify)"
+      },
+      "license": {
+       "status": "partial",
+       "license": "MIT",
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "code MIT; weights license not read; text encoder / VAE dependencies have own licenses (unverified)"
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "per-source",
+       "url": "https://huggingface.co/datasets/zlab-princeton/i1-captions",
+       "evidence": "captions + TFRecords: ImageNet-22k, iNaturalist, Places365, Pexels, MidjourneyV6, TextAtlas, FluxReason, GPT-Edit (i1-*-tfrecord datasets)"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "single recipe; no separate post-training reported"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "data_processing/: download, recaption, TFRecord creation"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.11289",
+       "evidence": "equal weighting of curated datasets finding; 300+ controlled experiments"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "JAX (TPU/GPU) and PyTorch training code"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.11289",
+       "evidence": "paper + code configs (not extracted)"
+      },
+      "tokenizer": {
+       "status": "na",
+       "license": null,
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "image model; text encoder is third-party LLM"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/zlab-princeton/i1",
+       "evidence": "benchmark_eval: GenEval, DPG, PRISM, CVTG-2K, LongText"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.11289",
+       "evidence": "i1: A Simple and Fully Open Recipe for Strong Text-to-Image Models"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/zlab-princeton/i1-3B/tree/main",
+       "evidence": "256/512 res checkpoints released"
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Strong claim: weights, code, data, pipeline all released; weights license, pretrained text-encoder/VAE dependency licenses and generated-data (Midjourney/GPT edits) terms not verified.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "diffusion, progressive 256-512-1024 resolution",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "JAX/TPU (TRC) + PyTorch",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://arxiv.org/abs/2606.11289",
+       "datasets": [
+        {
+         "hf_id": "zlab-princeton/i1-captions",
+         "name": "i1 captions + curated image sets",
+         "role": "pretrain",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "256 and 512 resolution checkpoints in HF repo",
+      "count": null,
+      "url": "https://huggingface.co/zlab-princeton/i1-3B/tree/main"
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "zlab-princeton/i1-captions",
+     "name": "i1-captions",
+     "url": "https://huggingface.co/datasets/zlab-princeton/i1-captions",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": null,
+     "docs": null,
+     "languages": null,
+     "description": "Recaptions for public image datasets",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/zlab-princeton/i1",
+     "components": [
+      {
+       "name": "imagenet22k",
+       "hf_id": "zlab-princeton/i1-imagenet22k-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "inaturalist",
+       "hf_id": "zlab-princeton/i1-inaturalist-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "places365-challenge2016",
+       "hf_id": "zlab-princeton/i1-places365-challenge2016-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "pexels",
+       "hf_id": "zlab-princeton/i1-pexels-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "midjourneyv6",
+       "hf_id": "zlab-princeton/i1-midjourneyv6-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "textatlas",
+       "hf_id": "zlab-princeton/i1-textatlas-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "fluxreason",
+       "hf_id": "zlab-princeton/i1-fluxreason-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      },
+      {
+       "name": "gptedit",
+       "hf_id": "zlab-princeton/i1-gptedit-tfrecord",
+       "share_pct": null,
+       "tokens": null,
+       "note": null
+      }
+     ],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/zlab-princeton/i1",
+     "name": "i1",
+     "kind": "training",
+     "license": "MIT",
+     "language": "Python",
+     "framework": "JAX + PyTorch",
+     "last_commit": "2026-08-16",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "i1: A Simple and Fully Open Recipe for Strong Text-to-Image Models",
+     "arxiv_id": "2606.11289",
+     "url": "https://arxiv.org/abs/2606.11289"
+    }
+   ],
+   "gaps": [
+    "Weights license tag, hyperparameters, token/steps counts, hardware hours not extracted.",
+    "Multi-aspect-ratio checkpoint still unchecked in README roadmap.",
+    "Midjourney/GPT-generated training images may carry ToS limits."
+   ]
+  }
+ ]
+}

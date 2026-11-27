@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [".opencode/README.md"],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "permission": {
+    "bash": {
+      "git push*": "deny",
+      "ssh *": "deny",
+      "rm -rf *": "ask"
+    }
+  }
+}

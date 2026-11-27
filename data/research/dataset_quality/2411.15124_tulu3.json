@@ -1,0 +1,1331 @@
+{
+ "paper": {
+  "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+  "url": "https://arxiv.org/abs/2411.15124",
+  "arxiv": "2411.15124",
+  "org": "Allen Institute for AI",
+  "date": "2024-11-22"
+ },
+ "setups": [
+  {
+   "ref": "Table 9 (8B)",
+   "model_params": 8000000000.0,
+   "train_tokens": null,
+   "arch": "Llama 3 / 3.1 base, full SFT",
+   "harness": "OLMES (Tulu 3 Eval dev suite)",
+   "notes": "SFT-mixture comparison. train_tokens not stated in paper (null). Paper says all models 'trained on either Llama 3.0 or 3.1'; baseline mixtures (RLHFlow, MAmmoTH2) are released models with their own hyperparameters, so this is NOT a controlled same-hparams comparison. Tulu 2 SFT also uses Llama 3 base here.",
+   "source_quote": "Summary of the performance of our Tulu 3 SFT models against comparable baselines. ... All models, including Tulu 2 SFT, were trained on either Llama 3.0 or 3.1.",
+   "rows": [
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 48.3,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 61.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 49.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 23.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 57.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 66.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 63.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 60.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 61.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 14.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 42.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 8.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 70.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 8B SFT'"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 56.0,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 65.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 56.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 29.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 69.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 86.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 80.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 81.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 57.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 35.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 52.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 13.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "RLHFlow SFT V2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 43.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released RLHFlow SFT V2 model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 46.4,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 63.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 42.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 20.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 63.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 72.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 66.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 63.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 43.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 30.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 34.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 6.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "MAmmoTH2 mixture",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 47.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "released MAmmoTH2 8B model; its own recipe"
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 60.1,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 62.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 46.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 29.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 67.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 86.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 81.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 76.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 61.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 31.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 72.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 12.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 93.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "ref": "Table 9 (70B)",
+   "model_params": 70000000000.0,
+   "train_tokens": null,
+   "arch": "Llama 3 / 3.1 base, full SFT",
+   "harness": "OLMES (Tulu 3 Eval dev suite)",
+   "notes": "Same caveats as 8B; only Tulu 2 SFT vs Tulu 3 SFT for 70B.",
+   "source_quote": "Summary of the performance of our Tulu 3 SFT models against comparable baselines.",
+   "rows": [
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 63.6,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 76.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 57.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 44.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 79.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 86.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 83.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 83.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 75.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 33.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 57.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 17.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 2 SFT mixture",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 68.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": "SFT model 'Tulu 2 70B SFT'"
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 72.6,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 79.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "TruthfulQA",
+     "value": 55.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "PopQA",
+     "value": 48.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "BBH",
+     "value": 82.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval",
+     "value": 92.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "HumanEval+",
+     "value": 87.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "GSM8K",
+     "value": 91.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "DROP",
+     "value": 77.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "MATH",
+     "value": 53.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "IFEval",
+     "value": 82.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "AlpacaEval 2",
+     "value": 26.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": null,
+     "benchmark": "Safety",
+     "value": 94.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "ref": "Table 10",
+   "model_params": 8000000000.0,
+   "train_tokens": null,
+   "arch": "Llama 3 / 3.1 base, full SFT",
+   "harness": "OLMES (Tulu 3 Eval dev suite)",
+   "notes": "Leave-one-component-out ablation of the Tulu 3 SFT mix on Llama-3.1-8B, 2 epochs, same hparams (Table 11: lr 5e-6, bs 128, max len 4096). train_tokens not stated (null). Preference-data mix ablations (Table 16) omitted: reported only as ticks + average.",
+   "source_quote": "Performance during our SFT ablations, showing the effect of removing safety, WildChat, Persona, and Math data in isolation.",
+   "rows": [
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "Aggregate",
+     "value": 60.1,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "MMLU",
+     "value": 62.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "TruthfulQA",
+     "value": 46.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "PopQA",
+     "value": 29.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "BBH",
+     "value": 67.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "HumanEval",
+     "value": 86.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "HumanEval+",
+     "value": 81.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "GSM8K",
+     "value": 76.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "DROP",
+     "value": 61.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "MATH",
+     "value": 31.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "IFEval",
+     "value": 72.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "AlpacaEval 2",
+     "value": 12.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "full",
+     "benchmark": "Safety",
+     "value": 93.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "Aggregate",
+     "value": 58.9,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "MMLU",
+     "value": 61.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "TruthfulQA",
+     "value": 45.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "PopQA",
+     "value": 28.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "BBH",
+     "value": 65.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "HumanEval",
+     "value": 85.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "HumanEval+",
+     "value": 80.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "GSM8K",
+     "value": 75.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "DROP",
+     "value": 59.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "MATH",
+     "value": 31.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "IFEval",
+     "value": 70.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "AlpacaEval 2",
+     "value": 7.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o WildChat",
+     "benchmark": "Safety",
+     "value": 95.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "Aggregate",
+     "value": 58.0,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "MMLU",
+     "value": 62.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "TruthfulQA",
+     "value": 45.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "PopQA",
+     "value": 29.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "BBH",
+     "value": 68.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "HumanEval",
+     "value": 84.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "HumanEval+",
+     "value": 79.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "GSM8K",
+     "value": 76.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "DROP",
+     "value": 59.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "MATH",
+     "value": 32.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "IFEval",
+     "value": 71.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "AlpacaEval 2",
+     "value": 12.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Safety data",
+     "benchmark": "Safety",
+     "value": 74.7,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "Aggregate",
+     "value": 58.6,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "MMLU",
+     "value": 62.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "TruthfulQA",
+     "value": 48.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "PopQA",
+     "value": 29.4,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "BBH",
+     "value": 68.3,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "HumanEval",
+     "value": 84.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "HumanEval+",
+     "value": 79.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "GSM8K",
+     "value": 76.8,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "DROP",
+     "value": 62.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "MATH",
+     "value": 30.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "IFEval",
+     "value": 53.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "AlpacaEval 2",
+     "value": 13.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Persona data",
+     "benchmark": "Safety",
+     "value": 93.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "Aggregate",
+     "value": 58.2,
+     "metric": "avg of 11-12 tasks (as printed)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "MMLU",
+     "value": 62.2,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "TruthfulQA",
+     "value": 47.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "PopQA",
+     "value": 29.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "BBH",
+     "value": 68.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "HumanEval",
+     "value": 86.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "HumanEval+",
+     "value": 80.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "GSM8K",
+     "value": 64.1,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "DROP",
+     "value": 60.9,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "MATH",
+     "value": 23.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "IFEval",
+     "value": 70.6,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "AlpacaEval 2",
+     "value": 12.0,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    },
+    {
+     "dataset": "Tulu 3 SFT mixture",
+     "hf_id": "allenai/tulu-3-sft-mixture",
+     "variant": "w/o Math data",
+     "benchmark": "Safety",
+     "value": 93.5,
+     "metric": "task metric (Tulu 3 eval suite)",
+     "notes": null
+    }
+   ]
+  }
+ ]
+}

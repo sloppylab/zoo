@@ -1,0 +1,21 @@
+//! The one integration binary. Each file here is a module; tests run the real `zoo` binary on scratch databases.
+
+mod init;
+
+use std::path::Path;
+use std::process::Command;
+
+/// Runs `zoo --db <db> <args>` and fails the test with its stderr if it exits non-zero.
+pub fn zoo(db: &Path, args: &[&str]) -> anyhow::Result<String> {
+    let out = Command::new(env!("CARGO_BIN_EXE_zoo"))
+        .arg("--db")
+        .arg(db)
+        .args(args)
+        .output()?;
+    anyhow::ensure!(
+        out.status.success(),
+        "zoo {args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    Ok(String::from_utf8(out.stdout)?)
+}

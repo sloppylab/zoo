@@ -1,0 +1,5512 @@
+{
+ "family": "dataset-contents-pretrain",
+ "org": "various",
+ "datasets": [
+  {
+   "hf_id": "bigcode/starcoderdata",
+   "name": "StarCoder (StarCoderData)",
+   "url": "https://huggingface.co/datasets/bigcode/starcoderdata",
+   "kind": "pretrain",
+   "license": "Per-file permissive licenses (gated; BigCode OpenRAIL-M terms)",
+   "tokens": 250000000000,
+   "docs": null,
+   "languages": "86 programming languages + GitHub issues, commits, Jupyter",
+   "description": "Training set of StarCoder/StarCoderBase: 783GB of code in 86 languages plus 54GB GitHub issues, 13GB Jupyter notebooks (scripts and text-code pairs) and 32GB Git commits, about 250B tokens (card). Derived from The Stack v1.2 with filters, near-deduplication and PII redaction.",
+   "components": [
+    {
+     "name": "java",
+     "hf_id": null,
+     "share_pct": 11.336,
+     "tokens": null,
+     "note": "86.94 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "markdown",
+     "hf_id": null,
+     "share_pct": 9.77,
+     "tokens": null,
+     "note": "74.93 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "javascript",
+     "hf_id": null,
+     "share_pct": 8.437,
+     "tokens": null,
+     "note": "64.71 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "php",
+     "hf_id": null,
+     "share_pct": 7.939,
+     "tokens": null,
+     "note": "60.89 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "python",
+     "hf_id": null,
+     "share_pct": 7.875,
+     "tokens": null,
+     "note": "60.40 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "c",
+     "hf_id": null,
+     "share_pct": 7.027,
+     "tokens": null,
+     "note": "53.89 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "cpp",
+     "hf_id": null,
+     "share_pct": 6.379,
+     "tokens": null,
+     "note": "48.92 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "c-sharp",
+     "hf_id": null,
+     "share_pct": 5.823,
+     "tokens": null,
+     "note": "44.66 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "html",
+     "hf_id": null,
+     "share_pct": 3.828,
+     "tokens": null,
+     "note": "29.36 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "typescript",
+     "hf_id": null,
+     "share_pct": 3.458,
+     "tokens": null,
+     "note": "26.52 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "go",
+     "hf_id": null,
+     "share_pct": 3.101,
+     "tokens": null,
+     "note": "23.78 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "sql",
+     "hf_id": null,
+     "share_pct": 1.446,
+     "tokens": null,
+     "note": "11.09 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "rust",
+     "hf_id": null,
+     "share_pct": 1.188,
+     "tokens": null,
+     "note": "9.11 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "ruby",
+     "hf_id": null,
+     "share_pct": 0.888,
+     "tokens": null,
+     "note": "6.81 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "kotlin",
+     "hf_id": null,
+     "share_pct": 0.741,
+     "tokens": null,
+     "note": "5.68 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "tex",
+     "hf_id": null,
+     "share_pct": 0.678,
+     "tokens": null,
+     "note": "5.20 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "scala",
+     "hf_id": null,
+     "share_pct": 0.612,
+     "tokens": null,
+     "note": "4.69 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "dart",
+     "hf_id": null,
+     "share_pct": 0.477,
+     "tokens": null,
+     "note": "3.66 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "restructuredtext",
+     "hf_id": null,
+     "share_pct": 0.433,
+     "tokens": null,
+     "note": "3.32 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "shell",
+     "hf_id": null,
+     "share_pct": 0.403,
+     "tokens": null,
+     "note": "3.09 GB after dedup+filters; percent of GB-weighted training data (paper Table 1/2 https://arxiv.org/abs/2305.06161)"
+    },
+    {
+     "name": "Other 68 programming languages/formats",
+     "hf_id": null,
+     "share_pct": 5.19,
+     "tokens": null,
+     "note": "56.1 GB combined; includes json/yaml (limited volume)"
+    },
+    {
+     "name": "GitHub issues",
+     "hf_id": null,
+     "share_pct": 7.093,
+     "tokens": null,
+     "note": "54.4 GB; ~30.9M files; names/usernames anonymized"
+    },
+    {
+     "name": "Git commits",
+     "hf_id": null,
+     "share_pct": 4.172,
+     "tokens": null,
+     "note": "32 GB weight (64 GB raw); single-file commits with commit-message filters"
+    },
+    {
+     "name": "Jupyter notebooks (scripts)",
+     "hf_id": null,
+     "share_pct": 0.928,
+     "tokens": null,
+     "note": "7.12 GB"
+    },
+    {
+     "name": "Jupyter notebooks (structured)",
+     "hf_id": null,
+     "share_pct": 0.782,
+     "tokens": null,
+     "note": "6.0 GB; 668,743 notebooks"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "The Stack v1.2 (permissively licensed GitHub code, opt-outs removed)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "Select 86 of 358 languages (>500MB or top-50 Githut/TIOBE, plus dialects)."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "visual inspection + XML filter + alpha filter + long-line filter",
+     "params": {
+      "alpha_min_pct": 25,
+      "max_line_len": 1000,
+      "xml_check": "'<?xml version=' in first 100 chars",
+      "excluded_extensions": 36
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "18 annotators inspected 300 extensions; JSON/YAML volume limited."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash + LSH near-deduplication",
+     "params": {
+      "ngram": 5,
+      "jaccard": 0.7
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "Applied to all languages and Jupyter; not to commits or issues."
+    },
+    {
+     "order": 4,
+     "step_type": "pii_scrub",
+     "tool": "StarPII NER model + regex (keys, emails, IPs)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "Names, emails, keys, passwords, IP addresses redacted; usernames anonymized in issues."
+    },
+    {
+     "order": 5,
+     "step_type": "decontaminate",
+     "tool": "exact docstring/solution matching",
+     "params": {
+      "benchmarks": [
+       "HumanEval",
+       "MBPP",
+       "DS-1000",
+       "GSM8K"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "Removed files containing benchmark docstrings or solutions (e.g. 558 Python files)."
+    },
+    {
+     "order": 6,
+     "step_type": "mix",
+     "tool": "language weights from Table 1/2",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2305.06161",
+     "notes": "815.68 GB after dedup, 799.37 GB after filters/decont. (paper table); issues/commits/notebooks added."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceTB/finemath",
+   "name": "finemath",
+   "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 54000000000,
+   "docs": 35300000,
+   "languages": "English",
+   "description": "Mathematical educational web content from Common Crawl (FineMath-3+ 34B tokens, FineMath-4+ 9.6B) plus a re-classified English subset of InfiMM-WebMath (3+ 20.5B, 4+ 8.5B), scored by a Llama-3.1-70B-annotated classifier.",
+   "components": [
+    {
+     "name": "finemath-3plus",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 34000000000,
+     "note": "21.4M docs; 3+ classifier score. 34B/(34B+20.5B)=62.4% of the 54B combined 3+ pool. https://huggingface.co/datasets/HuggingFaceTB/finemath"
+    },
+    {
+     "name": "finemath-4plus",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 9600000000,
+     "note": "6.7M docs; subset of finemath-3plus (not additive)"
+    },
+    {
+     "name": "infiwebmath-3plus",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 20500000000,
+     "note": "13.9M docs; filtered English text portion of InfiMM-WebMath-40B"
+    },
+    {
+     "name": "infiwebmath-4plus",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 8500000000,
+     "note": "6.3M docs; subset of infiwebmath-3plus (not additive)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "Resiliparse on Common Crawl WARCs from FineWeb URLs (latest + largest page versions)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Phase 1 extraction; Resiliparse chosen over Trafilatura to keep forum Q&A."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "Llama-3.1-70B-Instruct annotations -> multilingual-e5-small classifier (3-point scale)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "notes": "Initial scoring; underperformed OpenWebMath so recall expanded."
+    },
+    {
+     "order": 3,
+     "step_type": "crawl",
+     "tool": "candidate recall",
+     "params": {
+      "domain_rule": ">=10% pages with score>=2"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "notes": "Added domains passing rule, OpenWebMath and InfiMM-WebMath URLs, and FineWeb C4-'{'-rule rejected URLs."
+    },
+    {
+     "order": 4,
+     "step_type": "extract",
+     "tool": "OpenWebMath pipeline",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/keirp/OpenWebMath",
+     "notes": "Re-extraction preserving LaTeX/math notation."
+    },
+    {
+     "order": 5,
+     "step_type": "classifier_filter",
+     "tool": "Llama-3.1-70B 5-point annotations -> finemath-classifier",
+     "params": {
+      "min_score": 3
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/HuggingFaceTB/finemath-classifier",
+     "notes": "Keep score>=3 (3+) and >=4 (4+)."
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_fuzzy",
+     "tool": "single-band MinHash-LSH",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "notes": "Yields FineMath-3+ 34B tokens."
+    },
+    {
+     "order": 7,
+     "step_type": "language_id",
+     "tool": "FineWeb language classification pipeline",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath",
+     "notes": "English only."
+    },
+    {
+     "order": 8,
+     "step_type": "decontaminate",
+     "tool": "13-gram overlap (Qwen2.5-Math approach)",
+     "params": {
+      "n": 13,
+      "benchmarks": [
+       "GSM8K",
+       "MATH",
+       "MMLU",
+       "ARC"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/finemath_contamination_report",
+     "notes": "Decontamination logs published."
+    }
+   ]
+  },
+  {
+   "hf_id": "mlfoundations/dclm-baseline-1.0",
+   "name": "DCLM-Baseline",
+   "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+   "kind": "pretrain",
+   "license": "CC-BY-4.0",
+   "tokens": 3800000000000,
+   "docs": 3000000000,
+   "languages": "English",
+   "description": "DCLM-Baseline: about 3.8-4T tokens / 3B documents of English web text, the fastText-top-10% subset of the 240T-token, 200B-document DCLM-Pool (all Common Crawl before 2023). Built via RefinedWeb-style heuristics, Bloom-filter dedup and an OH-2.5+ELI5 fastText quality classifier.",
+   "components": [
+    {
+     "name": "Common Crawl (DCLM-Pool filtered)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 3800000000000,
+     "note": "Single-source: filtered Common Crawl snapshots before 2023; DCLM-Pool is 200B docs / 240T tokens. https://arxiv.org/abs/2406.11794"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "resiliparse",
+     "params": null,
+     "docs_in": 200000000000,
+     "docs_out": null,
+     "tokens_in": 240000000000000,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.11794",
+     "notes": "Re-extract text from WARC HTML instead of CC WET; DCLM-Pool 200B docs, 240T GPT-NeoX tokens."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "RefinedWeb heuristic reproduction",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.11794",
+     "notes": "Heuristic cleaning and filtering."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "modified Bloom filter (BFF), paragraph+document",
+     "params": {
+      "min_ngram": 13,
+      "max_ngram": 13,
+      "shards": 10
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.11794",
+     "notes": "Near-duplicate Bloom filtering used for DCLM-Baseline (MinHash used in other experiments)."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "fastText OH-2.5 + ELI5 classifier",
+     "params": {
+      "keep_top_pct": 10,
+      "positives": "OpenHermes-2.5 + high-scoring r/ExplainLikeImFive",
+      "negatives": "RefinedWeb reproduction sample"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": 3800000000000,
+     "url": "https://arxiv.org/abs/2406.11794",
+     "notes": "Top 10% of docs -> DCLM-Baseline, 3.8T tokens."
+    },
+    {
+     "order": 5,
+     "step_type": "decontaminate",
+     "tool": "DCLM-Pool decontamination",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.11794",
+     "notes": "Pool decontaminated against eval sets (Section 3.1)."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolmino-mix-1124",
+   "name": "Dolmino-Mix-1124",
+   "url": "https://huggingface.co/datasets/allenai/dolmino-mix-1124",
+   "kind": "midtrain",
+   "license": "ODC-BY",
+   "tokens": 843000000000,
+   "docs": 732000000,
+   "languages": "English",
+   "description": "Midtraining (stage 2 annealing) pool for OLMo 2: high-quality DCLM web (fastText top 7%), Flan, peS2o, Wikipedia, StackExchange and a synthetic math mix. 50B, 100B or 300B token samples are drawn from the pool at roughly 50% DCLM and 50% other sources.",
+   "components": [
+    {
+     "name": "DCLM-Baseline (fastText top 7%, FineWeb>=2 filter)",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "share_pct": 50.2,
+     "tokens": 752000000000,
+     "note": "100B mix %; 606M docs; source total 752B; 50B/300B mixes use 47.2%/51.9%. https://huggingface.co/datasets/allenai/dolmino-mix-1124"
+    },
+    {
+     "name": "Flan (Dolma 1.7, decontaminated)",
+     "hf_id": null,
+     "share_pct": 16.7,
+     "tokens": 17000000000,
+     "note": "100B mix %; 57.3M docs; source used 100% (200% = 2x repeat in the 100B mix)"
+    },
+    {
+     "name": "peS2o",
+     "hf_id": null,
+     "share_pct": 9.52,
+     "tokens": 58600000000,
+     "note": "100B mix %; 38.8M docs; 16.7% of source used"
+    },
+    {
+     "name": "Wikipedia & Wikibooks",
+     "hf_id": null,
+     "share_pct": 3.57,
+     "tokens": 3700000000,
+     "note": "100B mix %; 6.17M docs; source used 100% (repeated)"
+    },
+    {
+     "name": "StackExchange (2024-09-30 dump, curated Q&A)",
+     "hf_id": null,
+     "share_pct": 2.47,
+     "tokens": 1260000000,
+     "note": "100B mix %; 2.48M docs"
+    },
+    {
+     "name": "Stage 2 Math (aggregate of 7 math sources below)",
+     "hf_id": null,
+     "share_pct": 17.5,
+     "tokens": 10700000000,
+     "note": "100B mix %; 21.37M docs; source used 200%"
+    },
+    {
+     "name": "  TuluMath (Personahub math v5/interm/grade)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 230000000,
+     "note": "GPT-4o persona-driven synthetic math; 220K docs; part of Math aggregate"
+    },
+    {
+     "name": "  DolminoSynthMath (BasicMathMJ, GSM8K-synth, GSM_MIND)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 28700000,
+     "note": "725K docs; part of Math aggregate"
+    },
+    {
+     "name": "  TinyGSM-MIND",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 6480000000,
+     "note": "17M docs; Qwen2.5-7B-Instruct MIND rewrites of TinyGSM; part of Math aggregate"
+    },
+    {
+     "name": "  MathCoder2-Synthetic (synth books)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 3870000000,
+     "note": "2.83M docs; Ajibawa-2023 + M-A-P Matrix textbooks filtered by math fastText; part of Math aggregate"
+    },
+    {
+     "name": "  Metamath (OWM-filtered)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 84200000,
+     "note": "383K docs; part of Math aggregate"
+    },
+    {
+     "name": "  CodeSearchNet (OWM-filtered)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1780000,
+     "note": "7.27K docs; part of Math aggregate"
+    },
+    {
+     "name": "  GSM8K train",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 2740000,
+     "note": "17.6K docs; part of Math aggregate"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "classifier_filter",
+     "tool": "fastText quality classifier (DCLM) + FineWeb-edu classifier",
+     "params": {
+      "dclm_fasttext_top_pct": 7,
+      "fineweb_edu_score_min": 2
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Selected DCLM-Baseline top 7% by fastText score and kept FineWeb-edu score >=2 (FT7 + FW2 chosen over FW3). 752B tokens / 606M docs."
+    },
+    {
+     "order": 2,
+     "step_type": "mix",
+     "tool": "curated non-web sources",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Flan from Dolma 1.7 (decontaminated), peS2o, Wikipedia+Wikibooks, StackExchange 2024-09-30 dump Q&A."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-4o persona prompts; Qwen2.5-7B-Instruct MIND rewriting",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "TuluMath via PersonaHub + GPT-4o; DolminoSynthMath; TinyGSM-MIND rewrites ('Two Students' and 'Problem Solving' prompts) of executable variable-assignment-only TinyGSM answers."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "fastText math classifier trained on GPT-4o labels of 10k OpenWebMath docs",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Applied to Ajibawa-2023 synthetic textbooks, M-A-P Matrix, Metamath and CodeSearchNet to keep math-relevant docs."
+    },
+    {
+     "order": 5,
+     "step_type": "mix",
+     "tool": "microanneals + souping",
+     "params": {
+      "mix_sizes_B": [
+       50,
+       100,
+       300
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Source % / Mix % table (Table 13) of the OLMo 2 report; mix selection by microanneal experiments."
+    }
+   ]
+  },
+  {
+   "hf_id": "cerebras/SlimPajama-627B",
+   "name": "SlimPajama-627B",
+   "url": "https://huggingface.co/datasets/cerebras/SlimPajama-627B",
+   "kind": "pretrain",
+   "license": "Apache-2.0 (underlying sources per RedPajama)",
+   "tokens": 627000000000,
+   "docs": null,
+   "languages": "English (+code)",
+   "description": "627B-token cleaned and globally deduplicated version of RedPajama (1.21T tokens; 49.6% of bytes removed). Source shares from the dataset card.",
+   "components": [
+    {
+     "name": "CommonCrawl",
+     "hf_id": null,
+     "share_pct": 52.2,
+     "tokens": 327294000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "C4",
+     "hf_id": null,
+     "share_pct": 26.7,
+     "tokens": 167409000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "GitHub",
+     "hf_id": null,
+     "share_pct": 5.2,
+     "tokens": 32604000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "ArXiv",
+     "hf_id": null,
+     "share_pct": 4.6,
+     "tokens": 28842000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "Books",
+     "hf_id": null,
+     "share_pct": 4.2,
+     "tokens": 26334000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "Wikipedia",
+     "hf_id": null,
+     "share_pct": 3.8,
+     "tokens": 23826000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    },
+    {
+     "name": "StackExchange",
+     "hf_id": null,
+     "share_pct": 3.3,
+     "tokens": 20691000000,
+     "note": "Percent of tokens per dataset card; tokens derived from 627B. https://huggingface.co/datasets/cerebras/SlimPajama-627B"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "short-document filter after stripping punctuation/spaces/newlines/tabs",
+     "params": {
+      "min_chars": 200
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://www.cerebras.ai/blog/slimpajama-a-627b-token-cleaned-and-deduplicated-version-of-redpajama",
+     "notes": "Applied to all corpora except Books and GitHub; removed 1.86% of docs."
+    },
+    {
+     "order": 2,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHashLSH over lowercased 13-grams, within and between sources",
+     "params": {
+      "jaccard": 0.8,
+      "ngram": 13
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://www.cerebras.ai/blog/slimpajama-a-627b-token-cleaned-and-deduplicated-version-of-redpajama",
+     "notes": "Preprocessing: NFC normalization, removal of punctuation/consecutive spaces; 1.21T -> 627B tokens (49.6% bytes removed); 2.5 days on 64 cores, 1.4TB peak RAM."
+    },
+    {
+     "order": 3,
+     "step_type": "decontaminate",
+     "tool": "validation/test deduplicated against train",
+     "params": {
+      "val_test_tokens": "500M each"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://www.cerebras.ai/blog/slimpajama-a-627b-token-cleaned-and-deduplicated-version-of-redpajama",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_longmino_mix-100B-1125",
+   "name": "Dolma 3 Longmino 100B",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_longmino_mix-100B-1125",
+   "kind": "midtrain",
+   "license": "ODC-BY",
+   "tokens": 100000000000,
+   "docs": null,
+   "languages": "English",
+   "description": "Long-context extension mix for Olmo 3 32B (100B tokens; same proportions as the 50B mix used for 7B). Roughly 34% long olmOCR science PDFs (8K-64K, plus synthetic CWE/REX augmentation) and 66% Dolmino midtraining data.",
+   "components": [
+    {
+     "name": "olmOCR PDFs 8K-16K",
+     "hf_id": null,
+     "share_pct": 4.55,
+     "tokens": 2270000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens 144000000000; 235K docs in mix. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    },
+    {
+     "name": "olmOCR PDFs 16K-32K",
+     "hf_id": null,
+     "share_pct": 3.7,
+     "tokens": 1850000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens 115000000000; 110K docs in mix. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    },
+    {
+     "name": "olmOCR PDFs 32K-64K",
+     "hf_id": null,
+     "share_pct": 9.63,
+     "tokens": 4810000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens 106000000000; 177K docs in mix. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    },
+    {
+     "name": "olmOCR PDFs + synth CWE 32K-64K",
+     "hf_id": null,
+     "share_pct": 3.88,
+     "tokens": 1940000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens 8770000000; 71.3K docs; synthetic aggregation tasks (CWE) injected into PDFs. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    },
+    {
+     "name": "olmOCR PDFs + synth REX 32K-64K",
+     "hf_id": null,
+     "share_pct": 12.2,
+     "tokens": 6080000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens 24100000000; 217K docs; synthetic aggregation tasks (REX) injected into PDFs. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    },
+    {
+     "name": "Midtraining data mix (Dolma 3 Dolmino)",
+     "hf_id": null,
+     "share_pct": 66.1,
+     "tokens": 33000000000,
+     "note": "Percent of 50B-mix tokens (100B keeps proportions); pool tokens n/a; 79.2M docs; short-context data. Paper Table 11 https://arxiv.org/abs/2512.13961"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "olmOCR science PDFs pool (Section 3.4.2)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Pool of >600B tokens (639B, 22.3M docs) split into length buckets 8K..1M+ in Dolma 3 tokens."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "gzip compressibility filter",
+     "params": {
+      "drop_most_compressible_pct": 20,
+      "drop_least_compressible_pct": 20
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "LongPPL-based filters tested and not used."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "CLIPPER-inspired aggregation task injection (CWE, REX)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Synthetic tasks injected into 32K-64K PDFs at random intervals; code github.com/allenai/dolma3 longmino_synthetic_cwe_rex."
+    },
+    {
+     "order": 4,
+     "step_type": "mix",
+     "tool": "34% long / 66% short context",
+     "params": {
+      "total": "50B (7B) / 100B (32B)"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Short-context part sampled from Dolma 3 Dolmino Mix; best-fit document packing and intra-document masking during training."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-Pretraining-Code-v1",
+   "name": "Nemotron-Pretraining-Code-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1",
+   "kind": "pretrain",
+   "license": "NVIDIA Open Data License Agreement (gated)",
+   "tokens": null,
+   "docs": null,
+   "languages": "Code (11 programming languages in Q&A part)",
+   "description": "Curated GitHub source code (metadata to reproduce a 747.4B-token code corpus) plus 174.9B tokens of synthetic code Q&A generated with Mixtral-8x22B-v0.1, for Nemotron Nano 2 pretraining. Gated; 246GB.",
+   "components": [
+    {
+     "name": "Curated GitHub source code (reproduction metadata)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 747400000000,
+     "note": "Metadata to reproduce curated code corpus; https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1"
+    },
+    {
+     "name": "Synthetic Code (Q&A)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 174900000000,
+     "note": "All generated by Mixtral-8x22B-v0.1; covers 11 programming languages"
+    },
+    {
+     "name": "Code SFT (release-level category)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 58500000000,
+     "note": "Listed in release-level token table (3.5% of 6,585.8B together with Synthetic Code is 233.4B)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "license filtering (BigCode-inspired, stricter license set)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1",
+     "notes": "Remove files by license."
+    },
+    {
+     "order": 2,
+     "step_type": "dedup_exact",
+     "tool": "exact dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "fuzzy dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1",
+     "notes": "Parameters not stated."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "OpenCoder heuristic filters",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.14444",
+     "notes": "Filters adapted from OpenCoder (RefineCode); file metadata annotation."
+    },
+    {
+     "order": 5,
+     "step_type": "synthetic_gen",
+     "tool": "Mixtral-8x22B-v0.1",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.14444",
+     "notes": "Prompt LLM with curated code snippets to write problems, generate solutions, then correctness filter (method unspecified)."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-CC-Math-v1",
+   "name": "Nemotron-CC-Math-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1",
+   "kind": "pretrain",
+   "license": "NVIDIA Open Data License Agreement (gated; Phi-4 license may apply)",
+   "tokens": 133000000000,
+   "docs": 101150000,
+   "languages": "English",
+   "description": "133B-token math corpus from 98 Common Crawl snapshots (2014-2024, >980K domains): HTML rendered with Lynx, cleaned/standardized to LaTeX by Phi-4, scored by the FineMath classifier. Subsets 3 (score 3), 4plus (scores 4-5), 4plus_MIND (MIND-rewritten 4plus).",
+   "components": [
+    {
+     "name": "3 (quality score 3)",
+     "hf_id": null,
+     "share_pct": 60.9,
+     "tokens": 81000000000,
+     "note": "~56.05M docs (derived: 3plus minus 4plus). https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1"
+    },
+    {
+     "name": "4plus (scores 4 and 5)",
+     "hf_id": null,
+     "share_pct": 39.1,
+     "tokens": 52000000000,
+     "note": "45.10M docs"
+    },
+    {
+     "name": "4plus_MIND (MIND-rewritten 4plus)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 73000000000,
+     "note": "nemotron-mind-v1: 73B unique tokens, 88.73M docs per card (126B regenerated -> 73B unique); additional to 3plus"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "Common Crawl, 98 snapshots 2014-2024",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": ">980,000 unique domains."
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "Lynx text rendering",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "Structured text without DOM parsing; preserves equations/layout."
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "Phi-4 (14B) cleaning",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "Remove boilerplate, standardize math to LaTeX, improve formatting."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "FineMath classifier (1-5)",
+     "params": {
+      "3plus": ">=3",
+      "4plus": ">=4"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "Score thresholds."
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash LSH (NeMo-Curator)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": null
+    },
+    {
+     "order": 6,
+     "step_type": "decontaminate",
+     "tool": "LLM-based overlap detection",
+     "params": {
+      "benchmarks": [
+       "MATH",
+       "GSM8K",
+       "MMLU",
+       "MMLU-Pro"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "Detection model not named."
+    },
+    {
+     "order": 7,
+     "step_type": "rewrite",
+     "tool": "MIND-style regeneration (4plus_MIND)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2410.12881",
+     "notes": "Generates 126B -> 73B unique tokens."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-CC-v2",
+   "name": "Nemotron-CC-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
+   "kind": "pretrain",
+   "license": "NVIDIA Data Agreement for Model Training (gated; Qwen/DeepSeek license obligations may apply)",
+   "tokens": 6585800000000,
+   "docs": null,
+   "languages": "English (+ Diverse QA translated into 15 languages)",
+   "description": "Updated English Common Crawl corpus built on Nemotron-CC adding eight 2024-2025 snapshots, globally deduplicated, with Qwen3-30B-A3B synthetic rephrasings (five prompts), Diverse QA and translated Diverse QA. The card shows the token table of the whole Nemotron-Pre-Training-Dataset-v1 release (6,585.8B); category membership of this specific repo is not itemized.",
+   "components": [
+    {
+     "name": "English Common Crawl",
+     "hf_id": null,
+     "share_pct": 51.0,
+     "tokens": 3359800000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "English Synthetic CC",
+     "hf_id": null,
+     "share_pct": 19.1,
+     "tokens": 1257300000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Diverse QA",
+     "hf_id": null,
+     "share_pct": 10.5,
+     "tokens": 692900000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Translated Diverse QA",
+     "hf_id": null,
+     "share_pct": 8.5,
+     "tokens": 558200000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Math",
+     "hf_id": null,
+     "share_pct": 3.1,
+     "tokens": 206200000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Math SFT",
+     "hf_id": null,
+     "share_pct": 2.9,
+     "tokens": 190600000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Synthetic Code",
+     "hf_id": null,
+     "share_pct": 2.7,
+     "tokens": 174900000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "MMLU SFT",
+     "hf_id": null,
+     "share_pct": 1.2,
+     "tokens": 81600000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "Code SFT",
+     "hf_id": null,
+     "share_pct": 0.9,
+     "tokens": 58500000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    },
+    {
+     "name": "General SFT",
+     "hf_id": null,
+     "share_pct": 0.1,
+     "tokens": 5700000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). https://huggingface.co/datasets/nvidia/Nemotron-CC-v2"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "Justext (vs Trafilatura)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "notes": "Justext yields more high-quality tokens (127B vs 104B)."
+    },
+    {
+     "order": 2,
+     "step_type": "language_id",
+     "tool": "pycld2 + fastText lid176",
+     "params": {
+      "threshold": 0.3
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "notes": "English only."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "global fuzzy dedup (NeMo Curator) + exact substring dedup over eighths of snapshots",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "notes": "Nemotron-CC: 99 snapshots CC-MAIN-2013-20..2024-30, 6.3T tokens (4.4T unique, 1.9T synthetic)."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "ensemble of 3 quality classifiers (FineWeb-Edu-style on Mistral 8x22B and Nemotron-340B annotations, DCLM fastText)",
+     "params": {
+      "buckets": "20 -> 5 quality levels"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "notes": "Token share: High 12.63%, Medium-High 11.52%, Medium 46.24%, Medium-Low 20.43%, Low 9.18% of 4.4T."
+    },
+    {
+     "order": 5,
+     "step_type": "synthetic_gen",
+     "tool": "Mistral NeMo 12B Instruct (v1); Qwen3-30B-A3B (v2 additions)",
+     "params": {
+      "top_p": 0.9,
+      "temperature": 0.5,
+      "prompts": [
+       "Wikipedia-style",
+       "Diverse QA",
+       "Distill",
+       "Extract Knowledge",
+       "Knowledge List"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "notes": "Low-quality docs rewritten Wikipedia style; high-quality docs: DQA, Distill, Extract Knowledge, Knowledge List (1.8T tokens in v1)."
+    },
+    {
+     "order": 6,
+     "step_type": "crawl",
+     "tool": "8 additional Common Crawl snapshots 2024-2025",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
+     "notes": "Added in v2; filtered for English and globally deduplicated."
+    }
+   ]
+  },
+  {
+   "hf_id": "EleutherAI/proof-pile-2",
+   "name": "Proof-Pile-2",
+   "url": "https://huggingface.co/datasets/EleutherAI/proof-pile-2",
+   "kind": "pretrain",
+   "license": "Underlying licenses unchanged (mixed)",
+   "tokens": 55000000000,
+   "docs": null,
+   "languages": "English (+math code)",
+   "description": "55B-token mixture of scientific papers (arXiv from RedPajama, 29B), OpenWebMath (15B) and the AlgebraicStack (11B tokens of math-related code in 17 languages), used to train Llemma.",
+   "components": [
+    {
+     "name": "arxiv",
+     "hf_id": null,
+     "share_pct": 52.7,
+     "tokens": 29000000000,
+     "note": "ArXiv subset of RedPajama (LaTeX). https://huggingface.co/datasets/EleutherAI/proof-pile-2"
+    },
+    {
+     "name": "open-web-math",
+     "hf_id": null,
+     "share_pct": 27.3,
+     "tokens": 15000000000,
+     "note": "OpenWebMath"
+    },
+    {
+     "name": "algebraic-stack",
+     "hf_id": null,
+     "share_pct": 20.0,
+     "tokens": 11000000000,
+     "note": "10,955.7M Llama tokens in 17 languages; sub-breakdown below"
+    },
+    {
+     "name": "  algebraic-stack/Agda",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 35200000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/C",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 25100000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/C++",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 954100000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Coq",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 281900000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Fortran",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 724900000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/GAP",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 3600000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Haskell",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 9100000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Idris",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 10900000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Isabelle",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1089700000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Julia",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 531000000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Jupyter",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 199100000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Lean",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 285600000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Maple",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 2000000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Matlab",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 65800000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Python",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 6098800000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/R",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 71300000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    },
+    {
+     "name": "  algebraic-stack/Tex",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 567700000,
+     "note": "Llama tokenizer; part of algebraic-stack (Table 9 https://arxiv.org/abs/2310.10631)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "language-specific hand-crafted heuristics (math keywords)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2310.10631",
+     "notes": "AlgebraicStack: filtered code from The Stack, public GitHub repos (Coq, Isabelle, Lean, Matlab etc. via GitHub API) and formal proofstep data (Lean, Isabelle)."
+    },
+    {
+     "order": 2,
+     "step_type": "decontaminate",
+     "tool": "theorem-name blacklist (PISA, LeanDojo, ProofNet, MiniF2F repos)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2310.10631",
+     "notes": "Removes Lean/Isabelle items overlapping test sets."
+    },
+    {
+     "order": 3,
+     "step_type": "mix",
+     "tool": "three-subset concatenation",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2310.10631",
+     "notes": "Knowledge cutoff April 2023 except Lean proofsteps."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceFW/fineweb-edu",
+   "name": "FineWeb-Edu score-3",
+   "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 1300000000000,
+   "docs": null,
+   "languages": "English",
+   "description": "1.3T tokens of educational web pages: FineWeb pages scored >=3 (0-5) by an educational-quality classifier distilled from Llama-3-70B-Instruct annotations. Removed 92% of FineWeb; score-2 variant keeps 5.4T tokens.",
+   "components": [
+    {
+     "name": "FineWeb Common Crawl snapshots (score>=3)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 1300000000000,
+     "note": "Single source: filtered CommonCrawl dumps 2013-2025 (card v1.4.0 adds snapshots through CC-MAIN-2025-26). Score-2 variant: 5.4T tokens. https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "trafilatura on WARC",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.17557",
+     "notes": "FineWeb text extraction."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "URL blocklist, fastText lang filter, MassiveText quality/repetition, C4 filters, custom filters",
+     "params": {
+      "lang_score_min": 0.65
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.17557",
+     "notes": "FineWeb base filtering."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash per snapshot",
+     "params": {
+      "ngram": 5,
+      "hashes": 112,
+      "buckets": 14,
+      "hashes_per_bucket": 8,
+      "similarity": 0.75
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.17557",
+     "notes": "Per-snapshot dedup."
+    },
+    {
+     "order": 4,
+     "step_type": "pii_scrub",
+     "tool": "regex anonymization",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2406.17557",
+     "notes": "Emails and public IPs anonymized."
+    },
+    {
+     "order": 5,
+     "step_type": "classifier_filter",
+     "tool": "Snowflake-arctic-embed-m regression head on 500k Llama3-70B-Instruct annotations (0-5 additive scale)",
+     "params": {
+      "threshold": 3,
+      "f1_at_threshold_3": 0.82,
+      "compute": "6k H100 hours"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": 1300000000000,
+     "url": "https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier",
+     "notes": "Keep score>=3; removed 92% of FineWeb -> 1.3T tokens."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceFW/fineweb-2",
+   "name": "fineweb-2",
+   "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 5027794270,
+   "languages": "1,868 language-script pairs (non-English)",
+   "description": "Multilingual successor of FineWeb: about 20TB, 5B docs, >3T words from 96 Common Crawl snapshots (2013 to April 2024), covering 1,868 language-script pairs identified by GlotLID. Deduplicated globally per language with per-language tuned filters.",
+   "components": [
+    {
+     "name": "Russian (rus_Cyrl)",
+     "hf_id": null,
+     "share_pct": 17.62,
+     "tokens": null,
+     "note": "words 588,579,493,780; docs 699,083,579. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Mandarin Chinese (cmn_Hani)",
+     "hf_id": null,
+     "share_pct": 16.28,
+     "tokens": null,
+     "note": "words 543,543,038,750; docs 636,058,984. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Japanese (jpn_Jpan)",
+     "hf_id": null,
+     "share_pct": 9.92,
+     "tokens": null,
+     "note": "words 331,144,301,801; docs 400,138,563. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "German (deu_Latn)",
+     "hf_id": null,
+     "share_pct": 7.85,
+     "tokens": null,
+     "note": "words 262,271,052,199; docs 495,964,485. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Spanish (spa_Latn)",
+     "hf_id": null,
+     "share_pct": 7.83,
+     "tokens": null,
+     "note": "words 261,523,749,595; docs 441,287,261. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "French (fra_Latn)",
+     "hf_id": null,
+     "share_pct": 6.61,
+     "tokens": null,
+     "note": "words 220,662,584,640; docs 360,058,973. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Italian (ita_Latn)",
+     "hf_id": null,
+     "share_pct": 4.17,
+     "tokens": null,
+     "note": "words 139,116,026,491; docs 238,984,437. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Portuguese (por_Latn)",
+     "hf_id": null,
+     "share_pct": 3.28,
+     "tokens": null,
+     "note": "words 109,536,087,117; docs 199,737,979. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Dutch (nld_Latn)",
+     "hf_id": null,
+     "share_pct": 2.23,
+     "tokens": null,
+     "note": "words 74,634,633,118; docs 147,301,270. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Polish (pol_Latn)",
+     "hf_id": null,
+     "share_pct": 2.19,
+     "tokens": null,
+     "note": "words 73,119,437,217; docs 151,966,724. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Indonesian (ind_Latn)",
+     "hf_id": null,
+     "share_pct": 1.8,
+     "tokens": null,
+     "note": "words 60,264,322,142; docs 100,238,529. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Vietnamese (vie_Latn)",
+     "hf_id": null,
+     "share_pct": 1.52,
+     "tokens": null,
+     "note": "words 50,886,874,358; docs 61,064,248. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Korean (kor_Hang)",
+     "hf_id": null,
+     "share_pct": 1.46,
+     "tokens": null,
+     "note": "words 48,613,120,582; docs 60,874,355. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Turkish (tur_Latn)",
+     "hf_id": null,
+     "share_pct": 1.26,
+     "tokens": null,
+     "note": "words 41,933,799,420; docs 95,129,129. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Persian (fas_Arab)",
+     "hf_id": null,
+     "share_pct": 1.19,
+     "tokens": null,
+     "note": "words 39,705,799,658; docs 58,843,652. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Swedish (swe_Latn)",
+     "hf_id": null,
+     "share_pct": 1.07,
+     "tokens": null,
+     "note": "words 35,745,969,364; docs 59,485,306. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Czech (ces_Latn)",
+     "hf_id": null,
+     "share_pct": 1.06,
+     "tokens": null,
+     "note": "words 35,479,428,809; docs 66,067,904. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Romanian (ron_Latn)",
+     "hf_id": null,
+     "share_pct": 1.05,
+     "tokens": null,
+     "note": "words 35,017,893,659; docs 58,303,671. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Standard Arabic (arb_Arab)",
+     "hf_id": null,
+     "share_pct": 0.98,
+     "tokens": null,
+     "note": "words 32,812,858,120; docs 61,977,525. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Norwegian Bokmål (nob_Latn)",
+     "hf_id": null,
+     "share_pct": 0.96,
+     "tokens": null,
+     "note": "words 32,008,904,934; docs 38,144,343. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Hungarian (hun_Latn)",
+     "hf_id": null,
+     "share_pct": 0.93,
+     "tokens": null,
+     "note": "words 30,919,839,164; docs 49,935,986. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Danish (dan_Latn)",
+     "hf_id": null,
+     "share_pct": 0.84,
+     "tokens": null,
+     "note": "words 28,055,948,840; docs 45,391,655. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Ukrainian (ukr_Cyrl)",
+     "hf_id": null,
+     "share_pct": 0.77,
+     "tokens": null,
+     "note": "words 25,586,457,655; docs 53,101,726. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Thai (tha_Thai)",
+     "hf_id": null,
+     "share_pct": 0.74,
+     "tokens": null,
+     "note": "words 24,662,748,945; docs 35,897,202. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Modern Greek (1453-) (ell_Grek)",
+     "hf_id": null,
+     "share_pct": 0.68,
+     "tokens": null,
+     "note": "words 22,827,957,288; docs 47,421,073. Share is percent of words in filtered train splits (total 3,339,546,727,515 words over 1913 language-script subsets). https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv"
+    },
+    {
+     "name": "Other 1888 language-script subsets",
+     "hf_id": null,
+     "share_pct": 5.72,
+     "tokens": null,
+     "note": "words 190,894,399,869"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "trafilatura + FineWeb URL filters",
+     "params": {
+      "source": "non-English data (<0.65 English score) from FineWeb processing"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+     "notes": "96 CC snapshots; start from FineWeb's non-English remainder."
+    },
+    {
+     "order": 2,
+     "step_type": "language_id",
+     "tool": "GlotLID (2000+ labels, script aware)",
+     "params": {
+      "min_confidence": "per-language"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2506.20920",
+     "notes": "Per-language minimum confidence."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash, global per language",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+     "notes": "Keeps one doc per cluster, stores cluster size in minhash_cluster_size (rehydration weights)."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "FineWeb filters, per-language thresholds/stopwords",
+     "params": {
+      "char_dup_ratio": 0.1,
+      "short_line_thr": "removed",
+      "gopher_paragraph_filters": "disabled",
+      "c4_filters": "not used"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/huggingface/fineweb-2/blob/main/fineweb-2-pipeline.py",
+     "notes": "Per-language configs in /configs/{iso3}_{script}.yml; removed docs kept in *_removed subsets."
+    },
+    {
+     "order": 5,
+     "step_type": "pii_scrub",
+     "tool": "regex anonymization + FTFY",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+     "notes": "Emails and IPs anonymized; FTFY encoding fix; trafilatura table artifact fixes."
+    }
+   ]
+  },
+  {
+   "hf_id": "EleutherAI/pile",
+   "name": "The Pile",
+   "url": "https://pile.eleuther.ai/",
+   "kind": "pretrain",
+   "license": "Mixed per component (card: other); see datasheet",
+   "tokens": null,
+   "docs": null,
+   "languages": "English (mostly)",
+   "description": "825 GiB (raw) English language-modeling corpus of 22 component datasets; epoch size 1254 GiB after up/down-sampling. Includes web (Pile-CC, OpenWebText2), academic (PMC, ArXiv, PubMed, FreeLaw, USPTO), books, code, dialogue and math.",
+   "components": [
+    {
+     "name": "Pile-CC",
+     "hf_id": null,
+     "share_pct": 18.11,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 227.12 GiB; 1.0 epochs per Pile epoch; effective size 227.12 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "PubMed Central",
+     "hf_id": null,
+     "share_pct": 14.4,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 90.27 GiB; 2.0 epochs per Pile epoch; effective size 180.54 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Books3",
+     "hf_id": null,
+     "share_pct": 12.07,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 100.96 GiB; 1.5 epochs per Pile epoch; effective size 151.44 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "OpenWebText2",
+     "hf_id": null,
+     "share_pct": 10.01,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 62.77 GiB; 2.0 epochs per Pile epoch; effective size 125.54 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "ArXiv",
+     "hf_id": null,
+     "share_pct": 8.96,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 56.21 GiB; 2.0 epochs per Pile epoch; effective size 112.42 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Github",
+     "hf_id": null,
+     "share_pct": 7.59,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 95.16 GiB; 1.0 epochs per Pile epoch; effective size 95.16 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "FreeLaw",
+     "hf_id": null,
+     "share_pct": 6.12,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 51.15 GiB; 1.5 epochs per Pile epoch; effective size 76.72 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Stack Exchange",
+     "hf_id": null,
+     "share_pct": 5.13,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 32.2 GiB; 2.0 epochs per Pile epoch; effective size 64.40 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "USPTO Backgrounds",
+     "hf_id": null,
+     "share_pct": 3.65,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 22.9 GiB; 2.0 epochs per Pile epoch; effective size 45.80 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "PubMed Abstracts",
+     "hf_id": null,
+     "share_pct": 3.07,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 19.26 GiB; 2.0 epochs per Pile epoch; effective size 38.52 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Gutenberg (PG-19)",
+     "hf_id": null,
+     "share_pct": 2.17,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 10.88 GiB; 2.5 epochs per Pile epoch; effective size 27.20 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "OpenSubtitles",
+     "hf_id": null,
+     "share_pct": 1.55,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 12.98 GiB; 1.5 epochs per Pile epoch; effective size 19.47 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Wikipedia (en)",
+     "hf_id": null,
+     "share_pct": 1.53,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 6.38 GiB; 3.0 epochs per Pile epoch; effective size 19.14 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "DM Mathematics",
+     "hf_id": null,
+     "share_pct": 1.24,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 7.75 GiB; 2.0 epochs per Pile epoch; effective size 15.50 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Ubuntu IRC",
+     "hf_id": null,
+     "share_pct": 0.88,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 5.52 GiB; 2.0 epochs per Pile epoch; effective size 11.04 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "BookCorpus2",
+     "hf_id": null,
+     "share_pct": 0.75,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 6.3 GiB; 1.5 epochs per Pile epoch; effective size 9.45 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "EuroParl",
+     "hf_id": null,
+     "share_pct": 0.73,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 4.59 GiB; 2.0 epochs per Pile epoch; effective size 9.18 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "HackerNews",
+     "hf_id": null,
+     "share_pct": 0.62,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 3.9 GiB; 2.0 epochs per Pile epoch; effective size 7.80 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "YoutubeSubtitles",
+     "hf_id": null,
+     "share_pct": 0.6,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 3.73 GiB; 2.0 epochs per Pile epoch; effective size 7.46 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "PhilPapers",
+     "hf_id": null,
+     "share_pct": 0.38,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 2.38 GiB; 2.0 epochs per Pile epoch; effective size 4.76 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "NIH ExPorter",
+     "hf_id": null,
+     "share_pct": 0.3,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 1.89 GiB; 2.0 epochs per Pile epoch; effective size 3.78 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    },
+    {
+     "name": "Enron Emails",
+     "hf_id": null,
+     "share_pct": 0.14,
+     "tokens": null,
+     "note": "Weight = % of bytes in final dataset; raw size 0.88 GiB; 2.0 epochs per Pile epoch; effective size 1.76 GiB. Paper Table 1 https://arxiv.org/abs/2101.00027"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "jusText (Pile-CC), pycld2 language id",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2101.00027",
+     "notes": "Pile-CC from Common Crawl WARC; OpenWebText2 via Newspaper extraction of Reddit-submitted URLs with score>=3."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "fastText bigram classifier, OpenWebText2 as positive class",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2101.00027",
+     "notes": "Quality filter for Pile-CC following GPT-3 (Brown et al.)."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHashLSH (Datasketch)",
+     "params": {
+      "hash_functions": 10,
+      "approx_jaccard": 0.5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2101.00027",
+     "notes": "Applied within OpenWebText2 (28% duplicates) and Pile-CC (26% duplicates) only; no Pile-wide dedup."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "per-component extraction and filtering (Appendix C)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2101.00027",
+     "notes": "E.g. GitHub repos >100 stars <1GB, Hacker News, Enron body extraction; some components (Books3, Gutenberg, OpenSubtitles, Wikipedia, DM Math, EuroParl, Enron) used with minimal preprocessing from prior work."
+    },
+    {
+     "order": 5,
+     "step_type": "mix",
+     "tool": "weighted upsampling",
+     "params": {
+      "epochs_per_component": "see components"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2101.00027",
+     "notes": "Datasets repeated by epoch weights to reach 1254 GiB effective size; held-out validation/test sets split off."
+    }
+   ]
+  },
+  {
+   "hf_id": "OpenCoder-LLM/RefineCode-code-corpus-meta",
+   "name": "RefineCode",
+   "url": "https://huggingface.co/datasets/OpenCoder-LLM/RefineCode-code-corpus-meta",
+   "kind": "pretrain",
+   "license": "MIT (metadata only)",
+   "tokens": 960000000000,
+   "docs": null,
+   "languages": "607 programming languages (+ code-related web text)",
+   "description": "960B-token code pretraining corpus over 607 programming languages plus ~75B tokens of code-related web recalled from Common Crawl/FineWeb/SkyPile/AutoMathText, with >130 language-specific filter rules. HF repo contains only repo/file-path metadata for the portion covered by The Stack v2 (~50% of file volume).",
+   "components": [
+    {
+     "name": "GitHub code",
+     "hf_id": null,
+     "share_pct": 78.4,
+     "tokens": 755000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "Jupyter notebooks",
+     "hf_id": null,
+     "share_pct": 1.1,
+     "tokens": 11000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "The Stack v2",
+     "hf_id": null,
+     "share_pct": 12.5,
+     "tokens": 120000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "Processed CC (code-related web)",
+     "hf_id": null,
+     "share_pct": 1.4,
+     "tokens": 13000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "Processed SkyPile",
+     "hf_id": null,
+     "share_pct": 0.3,
+     "tokens": 3000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "Processed FineWeb",
+     "hf_id": null,
+     "share_pct": 5.7,
+     "tokens": 55000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    },
+    {
+     "name": "Processed AutoMathText",
+     "hf_id": null,
+     "share_pct": 0.3,
+     "tokens": 3000000000,
+     "note": "Table 2 of OpenCoder paper https://arxiv.org/abs/2411.04905"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "preprocessing",
+     "params": {
+      "max_file_MB": 8,
+      "languages": 607
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "Drop files >8MB; keep file types of 607 programming languages per linguist."
+    },
+    {
+     "order": 2,
+     "step_type": "dedup_exact",
+     "tool": "SHA256 file hash",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "~75% of files exact duplicates; keep highest star count and latest commit."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash 2048 functions on 5-grams + LSH",
+     "params": {
+      "bands": 16,
+      "rows": 128
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "File-level dedup; removes 6% of file volume."
+    },
+    {
+     "order": 4,
+     "step_type": "rewrite",
+     "tool": "copyright notice removal + regex PII replacement",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "Copyright header removal (>15% of files); PII (emails, IPs, passwords) replaced with placeholders."
+    },
+    {
+     "order": 5,
+     "step_type": "heuristic_filter",
+     "tool": "130+ language-specific rules (natural-language, general code, language-specific)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "Rules extend StarCoder/RedPajama rules."
+    },
+    {
+     "order": 6,
+     "step_type": "mix",
+     "tool": "downsampling",
+     "params": {
+      "java_GB": "449->200",
+      "html_GB": "474->64"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "~730B tokens used in pretraining stage."
+    },
+    {
+     "order": 7,
+     "step_type": "classifier_filter",
+     "tool": "fastText code-related web recall (seed 500k docs, domain discovery, URL annotation)",
+     "params": {
+      "domain_threshold_pct": 10,
+      "iterations": 3
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2411.04905",
+     "notes": "Recall ~220GB from Common Crawl, 330GB from FineWeb/SkyPile/AutoMathText, +178GB from GitHub text classifier."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceTB/stack-edu",
+   "name": "Stack-Edu",
+   "url": "https://huggingface.co/datasets/HuggingFaceTB/stack-edu",
+   "kind": "pretrain",
+   "license": "Per-file licenses of The Stack v2 / Software Heritage (metadata only; SWHIDs)",
+   "tokens": 125000000000,
+   "docs": null,
+   "languages": "15 programming languages",
+   "description": "Educational-quality subset of StarCoder2Data (The Stack v2): 15 largest languages filtered by language-specific classifiers. Dataset ships only SWHIDs; contents fetched from Software Heritage S3. Card headline says 125B tokens, while its per-language table sums to about 156.8B (SmolLM2 tokenizer).",
+   "components": [
+    {
+     "name": "Java",
+     "hf_id": null,
+     "share_pct": 26.85,
+     "tokens": 42100000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Python",
+     "hf_id": null,
+     "share_pct": 13.9,
+     "tokens": 21800000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Cpp",
+     "hf_id": null,
+     "share_pct": 10.2,
+     "tokens": 16000000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Markdown",
+     "hf_id": null,
+     "share_pct": 8.93,
+     "tokens": 14000000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "C",
+     "hf_id": null,
+     "share_pct": 7.08,
+     "tokens": 11100000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "JavaScript",
+     "hf_id": null,
+     "share_pct": 7.08,
+     "tokens": 11100000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "SQL",
+     "hf_id": null,
+     "share_pct": 6.13,
+     "tokens": 9620000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "PHP",
+     "hf_id": null,
+     "share_pct": 5.78,
+     "tokens": 9070000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "C-Sharp",
+     "hf_id": null,
+     "share_pct": 5.66,
+     "tokens": 8870000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Shell",
+     "hf_id": null,
+     "share_pct": 2.0,
+     "tokens": 3130000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "TypeScript",
+     "hf_id": null,
+     "share_pct": 1.93,
+     "tokens": 3030000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Swift",
+     "hf_id": null,
+     "share_pct": 1.17,
+     "tokens": 1830000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Go",
+     "hf_id": null,
+     "share_pct": 1.15,
+     "tokens": 1800000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Rust",
+     "hf_id": null,
+     "share_pct": 1.12,
+     "tokens": 1750000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    },
+    {
+     "name": "Ruby",
+     "hf_id": null,
+     "share_pct": 1.03,
+     "tokens": 1610000000,
+     "note": "Share of the per-language table total (156.8B tokens, SmolLM2 tokenizer); card headline total is 125B. https://huggingface.co/datasets/HuggingFaceTB/stack-edu"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "The Stack v2 / StarCoder2Data (Software Heritage)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.19173",
+     "notes": "Source corpus; 15 largest languages selected."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "StarEncoder-based classifiers, 15 per-language, trained on Llama3-70B-Instruct annotations",
+     "params": {
+      "threshold": 3,
+      "scale": "0-5",
+      "java_threshold": 2
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/stack-edu",
+     "notes": "Keep educational score >=3 (Java >=2). Classifiers: huggingface.co/collections/HuggingFaceTB/the-ultimate-collection-of-code-classifiers-67b5aa3eb8994a4b71453005"
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/olmo-mix-1124",
+   "name": "OLMo-mix-1124",
+   "url": "https://huggingface.co/datasets/allenai/olmo-mix-1124",
+   "kind": "pretrain",
+   "license": "ODC-BY (subject to CommonCrawl ToU)",
+   "tokens": 3900000000000,
+   "docs": 3080000000,
+   "languages": "English (+code)",
+   "description": "Pretraining data for OLMo 2 (Nov 2024): about 95% DCLM-Baseline web text plus StarCoder code, peS2o papers, arXiv, OpenWebMath, Algebraic Stack and Wikipedia/Wikibooks. Same data as the OLMoE mix.",
+   "components": [
+    {
+     "name": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "share_pct": 95.0,
+     "tokens": 3700000000000,
+     "note": "2.95B docs, 21.3TB; no additional filtering over DCLM-Baseline 1.0. Share computed from tokens 3.70T/3.90T. https://huggingface.co/datasets/allenai/olmo-mix-1124"
+    },
+    {
+     "name": "StarCoder (filtered)",
+     "hf_id": null,
+     "share_pct": 2.13,
+     "tokens": 83000000000,
+     "note": "78.7M docs; filtered version from OLMoE mix"
+    },
+    {
+     "name": "peS2o",
+     "hf_id": null,
+     "share_pct": 1.5,
+     "tokens": 58600000000,
+     "note": "38M docs; academic papers from Dolma 1.7"
+    },
+    {
+     "name": "arXiv (RedPajama via ProofPile-2)",
+     "hf_id": null,
+     "share_pct": 0.53,
+     "tokens": 20800000000,
+     "note": "3.95M docs"
+    },
+    {
+     "name": "OpenWebMath",
+     "hf_id": null,
+     "share_pct": 0.31,
+     "tokens": 12200000000,
+     "note": "2.89M docs"
+    },
+    {
+     "name": "Algebraic Stack",
+     "hf_id": null,
+     "share_pct": 0.3,
+     "tokens": 11800000000,
+     "note": "2.83M docs"
+    },
+    {
+     "name": "Wikipedia & Wikibooks",
+     "hf_id": null,
+     "share_pct": 0.09,
+     "tokens": 3660000000,
+     "note": "6.17M docs; from Dolma 1.7"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "DCLM-Baseline 1.0 (fastText top-10% classifier selection)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 2950000000,
+     "tokens_in": null,
+     "tokens_out": 3710000000000,
+     "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+     "notes": "Web portion taken as-is from DCLM-Baseline with no additional filtering."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "custom code filters on StarCoder",
+     "params": {
+      "min_github_stars": 2,
+      "max_top1_word_frac": 0.3,
+      "max_top2_words_frac": 0.5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Removed docs from repos with <2 stars; removed docs whose most frequent word >30% of doc or top-2 words >50% (binary/numeric content)."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "repeated n-gram filter",
+     "params": {
+      "min_repeated_ngram_len": 32
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Removed documents with repeated sequences of 32+ n-grams to mitigate loss spikes (Section 3.1)."
+    },
+    {
+     "order": 4,
+     "step_type": "mix",
+     "tool": "OLMo 2 Mix 1124",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": 3900000000000,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2501.00656",
+     "notes": "Combine DCLM-Baseline with Dolma 1.7 peS2o/Wiki, RedPajama arXiv, ProofPile-2 OWM/Algebraic Stack and StarCoder; total 3.90T tokens / 3.08B docs."
+    }
+   ]
+  },
+  {
+   "hf_id": "tiiuae/falcon-refinedweb",
+   "name": "Falcon RefinedWeb",
+   "url": "https://huggingface.co/datasets/tiiuae/falcon-refinedweb",
+   "kind": "pretrain",
+   "license": "ODC-BY 1.0",
+   "tokens": 600000000000,
+   "docs": 968000000,
+   "languages": "English",
+   "description": "Public 600GT extract (about 968M pages, 2.8TB) of the ~5T-token / ~10B-document RefinedWeb: English CommonCrawl processed with the Macrodata Refinement pipeline (trafilatura, rule-based filtering, MinHash + suffix-array dedup).",
+   "components": [
+    {
+     "name": "CommonCrawl (English)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 600000000000,
+     "note": "Single-source web corpus; public extract is 600GT of 5,000GT full RefinedWeb. https://arxiv.org/abs/2306.01116"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "warcio + trafilatura",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2306.01116",
+     "notes": "Text extraction from WARC; URL filtering with aggregated blocklist and URL scoring."
+    },
+    {
+     "order": 2,
+     "step_type": "language_id",
+     "tool": "fastText CCNet classifier",
+     "params": {
+      "min_top_lang_score": 0.65
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2306.01116",
+     "notes": "Language filter keeps English; RW-Raw keeps 48% of docs."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "MassiveWeb repetition + quality heuristics; line-wise corrections",
+     "params": {
+      "line_correction_max_doc_pct": 5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2306.01116",
+     "notes": "Document-wise and line-wise filtering; RW-Filtered keeps ~23% of CommonCrawl docs."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash",
+     "params": {
+      "ngram": 5,
+      "buckets": 20,
+      "hashes_per_bucket": 450
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2306.01116",
+     "notes": "Fuzzy document dedup."
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_exact",
+     "tool": "suffix-array exact substring",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2306.01116",
+     "notes": "Exact substring removal; overall dedup removes ~50% and total pipeline removes nearly 90% of docs; plus URL dedup across dumps."
+    }
+   ]
+  },
+  {
+   "hf_id": "bigcode/the-stack-dedup",
+   "name": "The Stack v1 dedup",
+   "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+   "kind": "pretrain",
+   "license": "Per-file permissive licenses (193 licenses); gated, BigCode terms",
+   "tokens": null,
+   "docs": null,
+   "languages": "358 programming languages",
+   "description": "Near-deduplicated permissively licensed GitHub source code (v1.1: 358 languages, 193 licenses, ~3TB; v1.2: 2.7TB with stronger dedup and later opt-outs). Collected from 137.36M public repositories (51.76B files downloaded, 5.28B unique, 92.36TB uncompressed).",
+   "components": [
+    {
+     "name": "GitHub source files, 358 languages",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "Single source (public GitHub repos, files downloaded Nov 2021 - Jun 2022). Per-language table not on card (see programming-languages.json in repo). https://huggingface.co/datasets/bigcode/the-stack-dedup"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "GHArchive repo names (2015-Mar 2022); git clone",
+     "params": {
+      "repos_collected": 220920000.0,
+      "repos_accessible": 137360000.0,
+      "files_downloaded": 51760000000.0,
+      "unique_files": 5280000000.0
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2211.15533",
+     "notes": "92.36TB uncompressed unique-file storage."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "license detection (GHArchive + go-license-detector); size/binary filters",
+     "params": {
+      "max_file_MB": 1
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+     "notes": "~81% of repos had no detected license and were excluded; file kept if any containing repo permissive. Binary/empty/undecodable files dropped."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_exact",
+     "tool": "exact file dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+     "notes": "Applied before near-dedup."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash (256 permutations) + LSH, Jaccard verify",
+     "params": {
+      "jaccard_threshold": 0.85
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+     "notes": "~40% of permissively licensed files were (near-)duplicates."
+    },
+    {
+     "order": 5,
+     "step_type": "heuristic_filter",
+     "tool": "opt-out removal",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+     "notes": "Opt-outs submitted by cut-off dates removed (v1.1, v1.2); stronger near-dedup in v1.2."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-Pretraining-Legal-v1",
+   "name": "Nemotron-Pretraining-Legal-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+   "kind": "pretrain",
+   "license": "CC-BY-4.0",
+   "tokens": 4934200000,
+   "docs": 9600000,
+   "languages": "English",
+   "description": "Synthetic and reformatted legal pretraining data for Nemotron 3 (14 subsets, 9.6M samples, 7.0GB), mostly generated with Qwen3-235B-A22B-Instruct-2507 from caselaw, eCFR, CUAD, ToS corpora; boosted a proxy LegalBench average from 64.6 to 74.7 in one Nano ablation.",
+   "components": [
+    {
+     "name": "California Code of Regulations",
+     "hf_id": null,
+     "share_pct": 0.71,
+     "tokens": 34900000,
+     "note": "token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "Case Law Summary",
+     "hf_id": null,
+     "share_pct": 81.61,
+     "tokens": 4026900000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; 5.4M summaries of filtered Caselaw; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "CaseHOLD",
+     "hf_id": null,
+     "share_pct": 0.59,
+     "tokens": 29300000,
+     "note": "token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "Contract NLI",
+     "hf_id": null,
+     "share_pct": 0.03,
+     "tokens": 1700000,
+     "note": "token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "Definition Classification",
+     "hf_id": null,
+     "share_pct": 0.03,
+     "tokens": 1400000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "Diversity Jurisdiction",
+     "hf_id": null,
+     "share_pct": 0.02,
+     "tokens": 900000,
+     "note": "templates + Qwen3 rephrase; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "eCFR",
+     "hf_id": null,
+     "share_pct": 2.67,
+     "tokens": 131500000,
+     "note": "token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "eCFR QA",
+     "hf_id": null,
+     "share_pct": 12.02,
+     "tokens": 593200000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "Function Of Decision",
+     "hf_id": null,
+     "share_pct": 0.48,
+     "tokens": 23800000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "GlobalCit",
+     "hf_id": null,
+     "share_pct": 0.15,
+     "tokens": 7500000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "LegalBench CUAD v2",
+     "hf_id": null,
+     "share_pct": 1.08,
+     "tokens": 53400000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "NYCourts Judicial Ethics Opinions",
+     "hf_id": null,
+     "share_pct": 0.09,
+     "tokens": 4600000,
+     "note": "token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "ToS Clause Understanding",
+     "hf_id": null,
+     "share_pct": 0.01,
+     "tokens": 500000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; placeholder <CLAUSE>; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    },
+    {
+     "name": "ToSDR QA",
+     "hf_id": null,
+     "share_pct": 0.5,
+     "tokens": 24600000,
+     "note": "Qwen3-235B-A22B-Instruct-2507; placeholder <DOCUMENT>; token count in millions from card (sum 4934.2M). https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "HTML extraction (CA regs, NY ethics opinions, eCFR)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+     "notes": "Source documents scraped as HTML."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "Qwen3-235B-A22B-Instruct-2507",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+     "notes": "Case-law summaries from filtered Caselaw (common-pile/caselaw_access_project_filtered)."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen3-235B-A22B-Instruct-2507 + templates",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+     "notes": "QA/classification tasks: definition, jurisdiction, function of decision, GlobalCit, CUAD clause, ToS, eCFR QA (answers verified by the LLM)."
+    },
+    {
+     "order": 4,
+     "step_type": "rewrite",
+     "tool": "format conversion",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+     "notes": "CaseHOLD to multiple choice; ContractNLI hypotheses appended to documents."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-Pretraining-Specialized-v1",
+   "name": "Nemotron-Pretraining-Specialized v1 (extends Pretraining-SFT-v1)",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+   "kind": "pretrain",
+   "license": "CC-BY-4.0 (Wiki-Rewrite and Scientific-Coding: CC-BY-SA-4.0 / GFDL-1.3)",
+   "tokens": 270700000000,
+   "docs": 60700000,
+   "languages": "English",
+   "description": "Synthetic STEM reasoning, scientific coding, textbook and Wikipedia-rewrite datasets for Nemotron 3 Nano pretraining (60.7M records, 351GB, ~270.7B tokens). Extends Nemotron-Pretraining-SFT-v1 under updated naming; v1.1/v1.2 subset tables were not found on the card.",
+   "components": [
+    {
+     "name": "Nemotron-Pretraining-RQA",
+     "hf_id": null,
+     "share_pct": 49.7,
+     "tokens": 134600000000,
+     "note": "Qwen3-235B-A22B-Thinking-2507, gpt-oss-120b; long-form STEM reasoning QA. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    },
+    {
+     "name": "InfiniByte-Reasoning",
+     "hf_id": null,
+     "share_pct": 7.2,
+     "tokens": 19400000000,
+     "note": "QwQ-32B, Qwen3-235B-A22B-Thinking-2507; cross-bred code/math/physics/chemistry problems. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    },
+    {
+     "name": "Wiki-Rewrite",
+     "hf_id": null,
+     "share_pct": 2.9,
+     "tokens": 7900000000,
+     "note": "Qwen3-30B-A3B-Instruct-2507; CC-BY-SA/GFDL. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    },
+    {
+     "name": "Scientific-Coding",
+     "hf_id": null,
+     "share_pct": 0.4,
+     "tokens": 1200000000,
+     "note": "Qwen3-235B-A22B; CC-BY-SA/GFDL. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    },
+    {
+     "name": "Math-Textbooks",
+     "hf_id": null,
+     "share_pct": 9.3,
+     "tokens": 25100000000,
+     "note": "Qwen3-30B-A3B, Qwen3-235B-A22B; from Nemotron-CC-Math. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    },
+    {
+     "name": "STEM-SFT",
+     "hf_id": null,
+     "share_pct": 30.5,
+     "tokens": 82500000000,
+     "note": "DeepSeek-R1-0528, Qwen2.5-32B. Share of 270.7B sum of listed subsets. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen3 / DeepSeek / gpt-oss / QwQ teacher models",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+     "notes": "RQA: contiguous chunks from topic-stratified STEM docs -> questions -> context-free reasoning+answer rollouts."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "Qwen3-30B-A3B-Instruct-2507",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+     "notes": "Wikipedia articles revised for clarity/formatting; disambiguation/redirect pages and non-article sections dropped."
+    },
+    {
+     "order": 3,
+     "step_type": "classifier_filter",
+     "tool": "educational-level classification of Nemotron-CC-Math",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+     "notes": "Undergraduate+ documents seed Math-Textbooks sections."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-CC-Code-v1",
+   "name": "Nemotron-CC-Code-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1",
+   "kind": "pretrain",
+   "license": "NVIDIA Data Access Agreement for Model Training (gated)",
+   "tokens": 427900000000,
+   "docs": 216300000,
+   "languages": "Code (web pages with code)",
+   "description": "427.9B tokens (216.3M records, 563GB) of code-related Common Crawl pages processed with the Nemotron-CC-Math Lynx + Phi-4 pipeline and filtered by a Qwen3-30B-A3B-Instruct-2507 1-3 quality score, part of Nemotron Pretraining Dataset v2.1 for Nemotron 3.",
+   "components": [
+    {
+     "name": "Common Crawl code pages",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 427900000000,
+     "note": "Single source: Common Crawl Code pages; generation model phi-4. https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "Lynx",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "HTML to structured text preserving code, equations and layout."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "Phi-4 (14B)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2508.15096",
+     "notes": "Boilerplate removal, LaTeX standardization, formatting."
+    },
+    {
+     "order": 3,
+     "step_type": "classifier_filter",
+     "tool": "Qwen3-30B-A3B-Instruct-2507 quality score 1-3",
+     "params": {
+      "drop_score": 1
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+     "notes": "1 no programming content, 2 limited/incomplete code, 3 clear complete code with context."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-Pretraining-SFT-v1",
+   "name": "Nemotron-Pretraining-SFT-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1",
+   "kind": "pretrain",
+   "license": "NVIDIA Open Data License Agreement (gated)",
+   "tokens": null,
+   "docs": null,
+   "languages": "English and multilingual (STEM, academic, reasoning)",
+   "description": "Synthetically generated and curated SFT-style pretraining data (STEM, academic QA, code, math, MMLU-style QA, reasoning), 316GB, generated mainly with DeepSeek-R1-0528, DeepSeek-R1, Qwen2.5-Math-72B and Qwen2.5-32B-Instruct. Card gives only the release-wide category table (shown) and per-generator token counts.",
+   "components": [
+    {
+     "name": "English Common Crawl",
+     "hf_id": null,
+     "share_pct": 51.0,
+     "tokens": 3359800000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "English Synthetic CC",
+     "hf_id": null,
+     "share_pct": 19.1,
+     "tokens": 1257300000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Diverse QA",
+     "hf_id": null,
+     "share_pct": 10.5,
+     "tokens": 692900000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Translated Diverse QA",
+     "hf_id": null,
+     "share_pct": 8.5,
+     "tokens": 558200000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Math",
+     "hf_id": null,
+     "share_pct": 3.1,
+     "tokens": 206200000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Math SFT",
+     "hf_id": null,
+     "share_pct": 2.9,
+     "tokens": 190600000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Synthetic Code",
+     "hf_id": null,
+     "share_pct": 2.7,
+     "tokens": 174900000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "Code SFT",
+     "hf_id": null,
+     "share_pct": 0.9,
+     "tokens": 58500000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    },
+    {
+     "name": "General SFT",
+     "hf_id": null,
+     "share_pct": 1.3,
+     "tokens": 87500000000,
+     "note": "Category table of the Nemotron-Pre-Training-Dataset-v1 release (total 6585.8B). Release-wide table, not repo-specific. https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "DeepSeek-R1-0528 (100.8B tok), DeepSeek-R1 (59.8B), Qwen2.5-Math-72B (55.7B), Qwen2.5-32B-Instruct (41.6B), Mixtral-8x22B-v0.1 (17.6B), Qwen3-30B-A3B (15.2B), others",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-SFT-v1",
+     "notes": "STEM data expanded from high-quality math/science seeds with multi-iteration generation (varied, harder, multiple-choice questions with solutions); academic QA synthesized from undergraduate/graduate texts; billions of tokens of code, math, MMLU-style, reasoning data from DeepSeek-V3 and Qwen3."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceTB/smoltalk",
+   "name": "smoltalk",
+   "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk",
+   "kind": "sft",
+   "license": "Apache-2.0 for new subsets; others per source",
+   "tokens": null,
+   "docs": 1000000,
+   "languages": "English",
+   "description": "1M-sample synthetic SFT mix for SmolLM2-Instruct: four new distilabel-generated datasets (Smol-Magpie-Ultra, Smol-constraints, Smol-rewrite, Smol-summarize) plus tuned subsets of public math, code, system-prompt, long-context, function-calling datasets.",
+   "components": [
+    {
+     "name": "Smol-Magpie-Ultra",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "400K; Magpie pipeline with Llama-3.1-405B-Instruct, heavily filtered; Apache-2.0. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Smol-constraints",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "36K; decontaminated against IFEval. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Smol-rewrite",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "50K. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Smol-summarize",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "100K email/news summarization. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "OpenHermes2.5",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "100K samples. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "MetaMathQA",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "50K random samples. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "NuminaMath-CoT",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "100K (numina-cot-100k). Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Self-OSS-Starcoder2-Instruct",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "exec-filtered 50k set. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "SystemChats2.0",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "30K. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "LongAlign (English <16k tokens)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "LongAlign-10k subset. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Everyday-conversations",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "~2K multi-turn. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "APIGen-Function-Calling",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "80K. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    },
+    {
+     "name": "Explore-Instruct-Rewriting",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "30K. Sample counts per card, no token counts. https://huggingface.co/datasets/HuggingFaceTB/smoltalk"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "distilabel + Llama-3.1-405B-Instruct (Magpie)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/huggingface/smollm/tree/main/text/data/smoltalk",
+     "notes": "Generation code for new subsets."
+    },
+    {
+     "order": 2,
+     "step_type": "decontaminate",
+     "tool": "IFEval decontamination of Smol-constraints",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "mix",
+     "tool": "ablation-tuned ratios at SmolLM2-1.7B",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Public datasets subsampled by capability ablations."
+    }
+   ]
+  },
+  {
+   "hf_id": "marin-community/datashop-science-qa",
+   "name": "Marin Datashop Science QA",
+   "url": "https://huggingface.co/datasets/marin-community/datashop-science-qa",
+   "kind": "midtrain",
+   "license": "CC (card: cc)",
+   "tokens": 12600000000,
+   "docs": null,
+   "languages": "English",
+   "description": "Science-focused QA rewrite of DCLM-Baseline: ~40B Llama-3 tokens of science content selected by an LLM-annotated quality classifier (top 10% of 400B DCLM tokens), rewritten into QA pairs by Llama-3.1-8B-Instruct, yielding ~12.6B tokens; +4 points on MMLU-STEM vs plain DCLM.",
+   "components": [
+    {
+     "name": "DCLM-Baseline science subset rewritten as QA",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "share_pct": 100.0,
+     "tokens": 12600000000,
+     "note": "Single source: mlfoundations/dclm-baseline-1.0 (400B-token pool scored, top 10% kept ~40B Llama-3 tokens). https://huggingface.co/datasets/marin-community/datashop-science-qa"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "classifier_filter",
+     "tool": "LLM annotation (MEDU-style prompt, Great/Good/Okay/Poor/Useless) of ~500K docs -> trained quality filter",
+     "params": {
+      "keep_top_pct": 10,
+      "scored_tokens": "400B"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/datashop-science-qa",
+     "notes": "Stage 1 science extraction ~40B Llama-3 tokens."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "Llama-3.1-8B-Instruct with Rephrase-the-Web QA prompt",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/datashop-science-qa",
+     "notes": "Stage 2: ~12.6B Llama-3 tokens of QA text."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/OLMoE-mix-0924",
+   "name": "OLMoE-mix-0924",
+   "url": "https://huggingface.co/datasets/allenai/OLMoE-mix-0924",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 4070000000000,
+   "docs": 3080000000,
+   "languages": "English (+code)",
+   "description": "4.07T-token mix used for OLMoE-1B-7B: DCLM-Baseline 1.0 (95%), StarCoder, peS2o, arXiv, OpenWebMath, Algebraic Stack, Wikipedia+Wikibooks.",
+   "components": [
+    {
+     "name": "DCLM Baseline 1.0",
+     "hf_id": null,
+     "share_pct": 94.88,
+     "tokens": 3860000000000,
+     "note": "2950M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "StarCoder",
+     "hf_id": null,
+     "share_pct": 2.48,
+     "tokens": 101000000000,
+     "note": "78.7M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "peS2o",
+     "hf_id": null,
+     "share_pct": 1.41,
+     "tokens": 57200000000,
+     "note": "38.8M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "arXiv (RedPajama via Proof-Pile-2)",
+     "hf_id": null,
+     "share_pct": 0.52,
+     "tokens": 21100000000,
+     "note": "1.55M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "OpenWebMath",
+     "hf_id": null,
+     "share_pct": 0.31,
+     "tokens": 12700000000,
+     "note": "2.91M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "Algebraic Stack",
+     "hf_id": null,
+     "share_pct": 0.31,
+     "tokens": 12600000000,
+     "note": "2.83M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    },
+    {
+     "name": "Wikipedia + Wikibooks",
+     "hf_id": null,
+     "share_pct": 0.09,
+     "tokens": 3690000000,
+     "note": "6.17M docs. Share of source-table sum 4068B (card total 4.07T). https://huggingface.co/datasets/allenai/OLMoE-mix-0924"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "repeated n-gram removal",
+     "params": {
+      "ngram_len": "1-13 tokens",
+      "min_repeated_sequence": 32
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/allenai/OLMoE-mix-0924",
+     "notes": "Applied to all subsets using the model tokenizer."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "StarCoder extra rules",
+     "params": {
+      "min_stars": 2,
+      "top1_word_max": 0.3,
+      "top2_words_max": 0.5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/allenai/OLMoE-mix-0924",
+     "notes": "Drop repos <2 stars, docs dominated by few words."
+    }
+   ]
+  },
+  {
+   "hf_id": "uonlp/CulturaX",
+   "name": "CulturaX",
+   "url": "https://huggingface.co/datasets/uonlp/CulturaX",
+   "kind": "pretrain",
+   "license": "Follows mC4 and OSCAR licenses (gated)",
+   "tokens": 6300000000000,
+   "docs": null,
+   "languages": "167 languages",
+   "description": "6.3T tokens in 167 languages (46.48% of initial documents removed) from mC4 3.1.0 and OSCAR 20.19/21.09/22.01/23.01 after language re-identification, URL filtering, metric-based cleaning, document refinement and per-language MinHash+URL dedup.",
+   "components": [
+    {
+     "name": "English (en)",
+     "hf_id": null,
+     "share_pct": 45.13,
+     "tokens": 2846970000000,
+     "note": "3241.07M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Russian (ru)",
+     "hf_id": null,
+     "share_pct": 11.69,
+     "tokens": 737200000000,
+     "note": "799.31M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Spanish (es)",
+     "hf_id": null,
+     "share_pct": 5.93,
+     "tokens": 373850000000,
+     "note": "450.94M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "German (de)",
+     "hf_id": null,
+     "share_pct": 5.66,
+     "tokens": 357030000000,
+     "note": "420.02M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "French (fr)",
+     "hf_id": null,
+     "share_pct": 5.06,
+     "tokens": 319330000000,
+     "note": "363.75M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Chinese (zh)",
+     "hf_id": null,
+     "share_pct": 3.6,
+     "tokens": 227060000000,
+     "note": "218.62M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Italian (it)",
+     "hf_id": null,
+     "share_pct": 2.62,
+     "tokens": 165450000000,
+     "note": "211.31M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Portuguese (pt)",
+     "hf_id": null,
+     "share_pct": 2.17,
+     "tokens": 136940000000,
+     "note": "190.29M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Polish (pl)",
+     "hf_id": null,
+     "share_pct": 1.86,
+     "tokens": 117270000000,
+     "note": "142.17M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Japanese (ja)",
+     "hf_id": null,
+     "share_pct": 1.71,
+     "tokens": 107870000000,
+     "note": "111.19M documents after all steps. Table 1 https://arxiv.org/abs/2309.09400"
+    },
+    {
+     "name": "Other 157 languages",
+     "hf_id": null,
+     "share_pct": 14.57,
+     "tokens": 911030000000,
+     "note": "remainder"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "language_id",
+     "tool": "fastText re-prediction (mC4 originally cld3, conf>=0.95)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Drop mC4 docs where fastText disagrees with cld3 label; drop languages unsupported by fastText."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "URL blocklist (toxic/harmful sources)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Removes pages from known toxic sources."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "metric-based cleaning with per-language percentile thresholds",
+     "params": {
+      "metrics": [
+       "number of words",
+       "char repetition",
+       "word repetition",
+       "special char ratio",
+       "stop word ratio",
+       "flagged word ratio",
+       "language ID confidence",
+       "KenLM perplexity (5-gram on Wikipedia 20230501)"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Thresholds selected per language via quantiles/native speaker review; lines <100 chars treated as short."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "document refinement",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Remove short end-of-document lines, JS-keyword lines, etc."
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHashLSH (text-dedup)",
+     "params": {
+      "ngram": 5,
+      "jaccard": 0.8
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Per language, only languages with >100K docs after cleaning."
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_exact",
+     "tool": "URL dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2309.09400",
+     "notes": "Remove docs sharing identical URLs."
+    }
+   ]
+  },
+  {
+   "hf_id": "BabyLM-community/BabyLM-2026-Strict",
+   "name": "BabyLM-2026-Strict",
+   "url": "https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict",
+   "kind": "pretrain",
+   "license": "MIT",
+   "tokens": 100000000,
+   "docs": null,
+   "languages": "English",
+   "description": "Detoxified 100M-token BabyLM 2026 strict-track training set: BNC spoken, CHILDES, Gutenberg, OpenSubtitles, Simple Wikipedia and Switchboard, debiased by a hate-speech/sentiment/emotion detection and slur/gender/race lexicon filter.",
+   "components": [
+    {
+     "name": "bnc_spoken",
+     "hf_id": null,
+     "share_pct": 7.62,
+     "tokens": 7620671,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    },
+    {
+     "name": "childes",
+     "hf_id": null,
+     "share_pct": 28.41,
+     "tokens": 28410878,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    },
+    {
+     "name": "gutenberg",
+     "hf_id": null,
+     "share_pct": 25.58,
+     "tokens": 25576896,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    },
+    {
+     "name": "open_subtitles",
+     "hf_id": null,
+     "share_pct": 22.83,
+     "tokens": 22828747,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    },
+    {
+     "name": "simple_wiki",
+     "hf_id": null,
+     "share_pct": 15.31,
+     "tokens": 15314317,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    },
+    {
+     "name": "switchboard",
+     "hf_id": null,
+     "share_pct": 0.25,
+     "tokens": 248491,
+     "note": "train file tokens. https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "precorpus debiasing pipeline: hate speech detection, sentiment, emotion analysis, gender/race word lists, slur lexicon",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/BabyLM-community/BabyLM-2026-Strict",
+     "notes": "Flagged sentences filtered (Salhan et al 2025; Trhlik et al 2026)."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceTB/smollm-corpus",
+   "name": "SmolLM-Corpus (FineWeb-Edu dedup, Cosmopedia v2, Python-Edu)",
+   "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 252000000000,
+   "docs": null,
+   "languages": "English (+Python)",
+   "description": "Pretraining corpus of SmolLM/SmolLM2: Cosmopedia v2 (28B tokens synthetic textbooks, stories and posts generated by Mixtral-8x7B-Instruct), FineWeb-Edu-dedup (220B tokens) and Python-Edu (4B tokens). Token counts from the SmolLM blog.",
+   "components": [
+    {
+     "name": "fineweb-edu-dedup",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "share_pct": 87.3,
+     "tokens": 220000000000,
+     "note": "190.2M docs; deduplicated FineWeb-Edu (https://huggingface.co/blog/smollm)"
+    },
+    {
+     "name": "cosmopedia-v2",
+     "hf_id": null,
+     "share_pct": 11.1,
+     "tokens": 28000000000,
+     "note": "39.134M docs; synthetic, Mixtral-8x7B-Instruct; 34k BISAC topics; seeds from FineWeb CC-MAIN-2024-10/2023-50; audiences 40% middle-school, 30% college, 30% other"
+    },
+    {
+     "name": "python-edu",
+     "hf_id": null,
+     "share_pct": 1.6,
+     "tokens": 4000000000,
+     "note": "7.678M files; Python files with edu score>=4 from stack-v2-train (from ~40B Python tokens)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Mixtral-8x7B-Instruct-v0.1",
+     "params": {
+      "topics": 34000,
+      "seed_pages": "34M FineWeb pages"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/blog/smollm",
+     "notes": "Cosmopedia v2: 34k BISAC topics (5k topics/51 categories expanded by Mixtral), up to 1000 FineWeb seed pages per query; code textbooks (1B tokens) seeded from AutoMathText Python."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "python-edu-scorer (Llama3-annotated, 500k samples)",
+     "params": {
+      "min_score": 4
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/blog/smollm",
+     "notes": "From ~40B Python tokens keep score>=4 -> 4B tokens."
+    },
+    {
+     "order": 3,
+     "step_type": "classifier_filter",
+     "tool": "FineWeb-Edu classifier (Llama3-70B annotations)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+     "notes": "FineWeb-Edu 1.3T -> 220B tokens deduplicated subset."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_fuzzy",
+     "tool": "deduplication of FineWeb-Edu",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus",
+     "notes": "Method not detailed on card; no performance impact in 1.8B/350B ablation."
+    }
+   ]
+  },
+  {
+   "hf_id": "m-a-p/Matrix",
+   "name": "Matrix (MAP-Neo)",
+   "url": "https://huggingface.co/datasets/m-a-p/Matrix",
+   "kind": "pretrain",
+   "license": "Apache-2.0",
+   "tokens": 4690000000000,
+   "docs": null,
+   "languages": "English and Chinese (+code)",
+   "description": "4.69T-token (card) bilingual pretraining corpus of MAP-Neo: 52.55% Common Crawl, 22.29% code, remainder papers, books, instruction, exam, news, wiki and patent data. English web re-processed from RedPajama-V2, Dolma CC, CulturaX, Amber/RefinedWeb, SlimPajama, Falcon; Chinese web mostly crawled from scratch.",
+   "components": [
+    {
+     "name": "Common Crawl (English + Chinese web)",
+     "hf_id": null,
+     "share_pct": 52.55,
+     "tokens": null,
+     "note": "Percent from paper text; English web subset sources (by bytes): RedPajama-V2 head/middle 92.38%, Dolma CC 2.96%, Amber RefinedWeb 1.95%, SlimPajama 1.12%, CulturaX EN 0.55%, CulturaY EN 0.57%, Falcon 0.47%; Chinese web: crawled 80.6%, ChineseWebText 7.89%, SkyPile 3.41%, Wanjuan 3.19%, Yayi2 2.76%, CulturaX ZH 1.56%, CCI 0.59%. https://arxiv.org/abs/2405.19327"
+    },
+    {
+     "name": "Code",
+     "hf_id": null,
+     "share_pct": 22.29,
+     "tokens": null,
+     "note": "Percent per paper text"
+    },
+    {
+     "name": "Paper / Book / Instruction / Exam / News / Wiki / Patent (remainder)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "Remaining ~25.16% split not given in text (Figure 2 of paper); card lists these categories"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "heuristic_filter",
+     "tool": "document/sentence-level heuristic filters, sensitive-word blacklist",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2405.19327",
+     "notes": "Rules per source adapted from RedPajama-V2 quality signals and Dolma subsets."
+    },
+    {
+     "order": 2,
+     "step_type": "dedup_exact",
+     "tool": "exact document dedup (Spark) + paragraph SHA256 dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2405.19327",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash LSH",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2405.19327",
+     "notes": "Near-duplicate removal."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_exact",
+     "tool": "exact substring dedup",
+     "params": {
+      "k_chars": 50
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2405.19327",
+     "notes": "Sliding 50-char windows hashed by SHA256."
+    },
+    {
+     "order": 5,
+     "step_type": "crawl",
+     "tool": "Chinese web crawled from scratch (14.3TB) + HTML cleaning + MinHash",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2405.19327",
+     "notes": "Section 4.2; plus OCR-based document pipeline (4.3) and domain recall (4.4)."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_dolmino_mix-100B-1025",
+   "name": "Dolma 3 Dolmino Mix 100B (7B, 1025)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025",
+   "kind": "midtrain",
+   "license": "ODC-BY",
+   "tokens": 99950000000,
+   "docs": 236000000,
+   "languages": "English (+code)",
+   "description": "The 100B-token midtraining mix for Olmo 3 7B: 24 sources spanning synthetic math, code, QA, reasoning traces, instruction data, high-quality PDFs and web. Shares are percent of mix tokens.",
+   "components": [
+    {
+     "name": "TinyMATH Mind",
+     "hf_id": null,
+     "share_pct": 0.9,
+     "tokens": 898000000,
+     "note": "Math (synth); mix docs 1,520,000; pool tokens 899,000,000 / docs 1,420,000. conversational English discussing solutions to 100 new similar problems per MATH train example. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "TinyMATH PoT",
+     "hf_id": null,
+     "share_pct": 0.24,
+     "tokens": 241000000,
+     "note": "Math (synth); mix docs 758,000; pool tokens 241,000,000 / docs 729,000. Python-code solutions to synthetic MATH-like problems. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "CraneMath",
+     "hf_id": null,
+     "share_pct": 5.63,
+     "tokens": 5620000000,
+     "note": "Math (synth); mix docs 7,240,000; pool tokens 5,620,000,000 / docs 6,550,000. SwallowMath-prompt rewrite of FineMath4+ with Qwen3. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "MegaMatt",
+     "hf_id": null,
+     "share_pct": 1.73,
+     "tokens": 1730000000,
+     "note": "Math (synth); mix docs 3,230,000; pool tokens 3,880,000,000 / docs 6,790,000. Qwen3 rewrite of MegaMath-Web-Pro (post June 2023, Pro-Max filtering). https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Dolmino Math",
+     "hf_id": null,
+     "share_pct": 10.7,
+     "tokens": 10700000000,
+     "note": "Math (synth); mix docs 22,300,000; pool tokens 10,700,000,000 / docs 21,000,000. Full OLMo 2 Dolmino math subset, extra decontamination. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "StackEdu (FIM)",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": "Code; mix docs 16,200,000; pool tokens 21,400,000,000 / docs 32,000,000. Stack-Edu with 50% FIM transform; top 20% edu-score buckets per language. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "CraneCode",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": "Python (synth); mix docs 11,700,000; pool tokens 18,800,000,000 / docs 19,700,000. SwallowCode-style two-stage rewrite of the-stack-v2-smol Python. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Reddit To Flashcards",
+     "hf_id": null,
+     "share_pct": 5.9,
+     "tokens": 5900000000,
+     "note": "QA (synth); mix docs 101,000,000; pool tokens 21,600,000,000 / docs 370,000,000. GPT-4o-mini rewrites of academic subreddit submission-comment pairs into MCQ. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Wiki To RCQA",
+     "hf_id": null,
+     "share_pct": 3.0,
+     "tokens": 3000000000,
+     "note": "QA (synth); mix docs 16,300,000; pool tokens 4,219,999,999 / docs 22,300,000. Qwen2.5-32B-Instruct QA over Wikipedia passages. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Nemotron Synth QA",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": "QA (synth); mix docs 10,600,000; pool tokens 487,000,000,000 / docs 972,000,000. Nemotron-CC diverse QA pairs subset. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Math Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.38,
+     "tokens": 381000000,
+     "note": "Thinking (synth); mix docs 401,000; pool tokens 1,050,000,000 / docs 984,000. GPT-4.1 / o4-mini traces. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Code Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.46,
+     "tokens": 459000000,
+     "note": "Thinking (synth); mix docs 398,000; pool tokens 1,270,000,000 / docs 910,000. GPT-4.1 / o4-mini traces. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Program-Verifiable",
+     "hf_id": null,
+     "share_pct": 0.16,
+     "tokens": 159000000,
+     "note": "Thinking (synth); mix docs 158,000; pool tokens 438,000,000 / docs 384,000. program-verifiable tasks, GPT-4.1/o4-mini traces filtered by verifier. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "OMR Rewrite FullThoughts",
+     "hf_id": null,
+     "share_pct": 0.85,
+     "tokens": 850000000,
+     "note": "Thinking (synth); mix docs 394,000; pool tokens 850,000,000 / docs 291,000. GPT-4.1 light rewrite of OpenMathReasoning. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "QWQ Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": "Thinking (synth); mix docs 401,000; pool tokens 4,770,000,000 / docs 438,000. existing QwQ traces, filtered. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "General Reasoning Mix",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": "Thinking (synth); mix docs 732,000; pool tokens 2,480,000,000 / docs 668,000. existing reasoning datasets, filtered. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Gemini Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 0.25,
+     "tokens": 246000000,
+     "note": "Thinking (synth); mix docs 85,100; pool tokens 246,000,000 / docs 55,200. existing Gemini traces. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Llama Nemotron Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": "Thinking (synth); mix docs 368,000; pool tokens 20,900,000,000 / docs 3,910,000. existing traces, filtered. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "OpenThoughts2 Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": "Thinking (synth); mix docs 402,000; pool tokens 5,600,000,000 / docs 1,110,000. existing traces, filtered. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Tulu 3 SFT",
+     "hf_id": null,
+     "share_pct": 1.1,
+     "tokens": 1100000000,
+     "note": "Instruction (synth); mix docs 1,450,000; pool tokens 1,610,000,000 / docs 1,950,000. Tulu 3 SFT incl. previously filtered examples; messages joined with double newlines. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Dolmino 1 Flan",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": "Instruction (synth); mix docs 14,800,000; pool tokens 16,800,000,000 / docs 56,900,000. OLMo 2 Flan subset. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "olmOCR Science PDFs (High Q.)",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": "PDFs; mix docs 1,200,000; pool tokens 240,000,000,000 / docs 28,700,000. HQ subset of Dolma 3 PDFs. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "STEM-Heavy Crawl",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": "Web pages; mix docs 5,530,000; pool tokens 5,210,000,000 / docs 5,160,000. AI2 own crawl 2024-09-12..2025-06-03; quality classifier score >=0.6 (top 2.83%). https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    },
+    {
+     "name": "Common Crawl (High Q.)",
+     "hf_id": null,
+     "share_pct": 22.5,
+     "tokens": 22400000000,
+     "note": "Web pages; mix docs 18,300,000; pool tokens 1,320,000,000,000 / docs 965,000,000. Top two quality buckets (top 10%) of stage 1 web, natural distribution. https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "classifier_filter",
+     "tool": "fastText quality classifier on stage-1 web",
+     "params": {
+      "keep": "top two quality buckets (top 10%)",
+      "stem_crawl_threshold": 0.6
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Common Crawl (HQ) and STEM-heavy crawl selection."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-4.1, o4-mini, GPT-4o-mini, Qwen3, Qwen2.5-32B-Instruct",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "New synthetic sets: TinyMATH, CraneMath, MegaMatt, CraneCode, Reddit-to-Flashcards, Wiki-to-RCQA, Meta-reasoning, Program-verifiable, OMR rewrite."
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "SwallowMath/SwallowCode prompts with Qwen3",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "CraneMath from FineMath4+, CraneCode from the-stack-v2-smol Python (syntax + linter filtered, 2-stage rewrite)."
+    },
+    {
+     "order": 4,
+     "step_type": "decontaminate",
+     "tool": "decon (n-gram detect + cluster expansion)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Removes matches against any split of the eval-suite benchmarks; https://github.com/allenai/decon"
+    },
+    {
+     "order": 5,
+     "step_type": "mix",
+     "tool": "microanneal-guided mixing",
+     "params": {
+      "total_tokens": "100B"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Table 5; 100B mix from 2.19T/2.52B-doc pool; 236M docs in mix."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_mix-6T-1025-7B",
+   "name": "Dolma 3 Mix (6T, 7B mix)",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025-7B",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 5930000000000,
+   "docs": 3870000000,
+   "languages": "English (+code)",
+   "description": "The 6T-token pretraining mix used to train Olmo 3 7B (reconstruction of sampled data). About 76% Common Crawl, 13.6% olmOCR science PDFs, 6.9% Stack-Edu, 2.6% FineMath 3+, 0.9% arXiv, 0.04% Wikipedia.",
+   "components": [
+    {
+     "name": "Common Crawl",
+     "hf_id": null,
+     "share_pct": 76.07,
+     "tokens": 4510000000000,
+     "note": "3.15B docs, 18.0TB; 9T pool 8.14T tokens/9.67B docs. Web quality/topic-upsampled."
+    },
+    {
+     "name": "olmOCR science PDFs",
+     "hf_id": null,
+     "share_pct": 13.57,
+     "tokens": 805000000000,
+     "note": "83.8M docs; 9T pool 972B/101M docs. NOTE: some PDFs redacted after training ([REMOVED])."
+    },
+    {
+     "name": "Stack-Edu (rebalanced)",
+     "hf_id": "HuggingFaceTB/stack-edu",
+     "share_pct": 6.89,
+     "tokens": 409000000000,
+     "note": "525.8M docs; pool 137B tokens/167M docs; upsampled"
+    },
+    {
+     "name": "FineMath 3+",
+     "hf_id": "HuggingFaceTB/finemath",
+     "share_pct": 2.56,
+     "tokens": 151000000000,
+     "note": "95.5M docs; pool 34.1B/21.4M docs"
+    },
+    {
+     "name": "arXiv (RedPajama via Proof-Pile-2)",
+     "hf_id": null,
+     "share_pct": 0.86,
+     "tokens": 50900000000,
+     "note": "9.10M docs; pool 21.4B"
+    },
+    {
+     "name": "Wikipedia & Wikibooks (Dolma 1.7)",
+     "hf_id": null,
+     "share_pct": 0.04,
+     "tokens": 2510000000,
+     "note": "4.24M docs; pool 3.69B"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "Common Crawl, 104 dumps, cutoff 2024-12-31",
+     "params": null,
+     "docs_in": 252600000000,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Start from 252.6B documents; reuse DCLM-pool Resiliparse extraction where available."
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "Resiliparse",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "HTML-to-text from WARC following DCLM."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "DCLM-style heuristics + URL blocklist + fastText lid.176 + Madlad400 sentence heuristics",
+     "params": {
+      "english_only": true
+     },
+     "docs_in": null,
+     "docs_out": 38800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "URL spam/adult filter, length, symbol/alpha ratios, repetition, spam phrases, sentence-level filters. Pool reduced 84.6% to 38.8B docs."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_exact",
+     "tool": "text hash (Duplodocus)",
+     "params": null,
+     "docs_in": 38700000000,
+     "docs_out": 12800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "67% duplicates removed: 38.7B -> 12.8B docs."
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash (Duplodocus) + exhaustive pairwise Jaccard within clusters",
+     "params": {
+      "shards": 32,
+      "keep": "most recent by crawl date"
+     },
+     "docs_in": null,
+     "docs_out": 9800000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "23% removed -> 9.8B docs."
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_fuzzy",
+     "tool": "fuzzy suffix-array substring dedup",
+     "params": {
+      "min_substring_bytes": 500,
+      "shards": 57
+     },
+     "docs_in": null,
+     "docs_out": 9700000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Marks repeated >=500-byte substrings (keeps one occurrence); removes 14% of bytes -> 9.7B docs, 36.5T bytes."
+    },
+    {
+     "order": 7,
+     "step_type": "classifier_filter",
+     "tool": "WebOrganizer topic fastText (24 topics) + fastText quality classifier",
+     "params": {
+      "positives": "OpenHermes-2.5, ELI5, UltraChat-200k, WildChat-1M",
+      "negatives": "30GB DCLM-RefinedWeb",
+      "buckets": "24 topics x 20 quality vigintiles = 480"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Quality score percentiles per topic; ~8T-token annotated web pool."
+    },
+    {
+     "order": 8,
+     "step_type": "mix",
+     "tool": "token-constrained mixing + quality-aware upsampling",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Final 6T mix: CC 4.51T tokens (76.1%)."
+    },
+    {
+     "order": 9,
+     "step_type": "crawl",
+     "tool": "AI2Bot (robots.txt obeyed)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "238M unique academic PDFs, cutoff Dec 2024."
+    },
+    {
+     "order": 10,
+     "step_type": "extract",
+     "tool": "olmOCR v0.1.49-0.1.53 (Poppler pdftotext fallback), Lingua language id",
+     "params": {
+      "spam_kw_max_pct": 0.4
+     },
+     "docs_in": null,
+     "docs_out": 160000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "160M docs after extraction/prefilter."
+    },
+    {
+     "order": 11,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash (FineWeb params, ~75% similarity)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 156000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "156M docs (2.3% removed)."
+    },
+    {
+     "order": 12,
+     "step_type": "pii_scrub",
+     "tool": "Gemma 3 12B / Gemma 3 4B document-type-aware classifiers",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 148000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Removed 4.9% -> 148M docs."
+    },
+    {
+     "order": 13,
+     "step_type": "heuristic_filter",
+     "tool": "table/number/non-English heuristics",
+     "params": {
+      "max_table_frac": 0.3,
+      "max_number_frac": 0.2
+     },
+     "docs_in": null,
+     "docs_out": 108000000,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "-> 108M docs; then WebOrganizer topic partition."
+    },
+    {
+     "order": 14,
+     "step_type": "classifier_filter",
+     "tool": "FineMath classifier",
+     "params": {
+      "min_score": 3
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "FineMath 3+ (cutoff Sept 2024)."
+    },
+    {
+     "order": 15,
+     "step_type": "extract",
+     "tool": "WikiExtractor",
+     "params": {
+      "min_words": 26
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Wikipedia/Wikibooks English+Simple, cutoff March 2023; docs <=25 words removed."
+    },
+    {
+     "order": 16,
+     "step_type": "mix",
+     "tool": "conditional mixing, 3 rounds",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "6T tokens; 9T pool sampled with topic reweighting and quality upsampling. Source stats in Table 4."
+    }
+   ]
+  },
+  {
+   "hf_id": "amd/Instella-GSM8K-synthetic",
+   "name": "Instella-GSM8K-synthetic",
+   "url": "https://huggingface.co/datasets/amd/Instella-GSM8K-synthetic",
+   "kind": "midtrain",
+   "license": "ResearchRAIL (other)",
+   "tokens": null,
+   "docs": 1367882,
+   "languages": "English",
+   "description": "Synthetic GSM8K-style math QA built from GSM8K train questions with Qwen2.5-72B-Instruct (Python-program abstraction + number substitution); train split 1,367,882 examples, train_119K (119,014) used for Instella-3B stage-2 pretraining.",
+   "components": [
+    {
+     "name": "train",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "1,367,882 examples; 1.22GB"
+    },
+    {
+     "name": "train_119K",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "119,014 examples (subset used in Instella-3B stage 2)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen2.5-72B-Instruct",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/amd/Instella-GSM8K-synthetic",
+     "notes": "Abstract numbers into function parameters and generate Python solution program; replace numbers in questions with alternatives answerable by same program."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "program execution",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/amd/Instella-GSM8K-synthetic",
+     "notes": "Assign new parameter values and compute answers with solution program to expand QA pairs reliably."
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "concatenate question-answer pairs",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/amd/Instella-GSM8K-synthetic",
+     "notes": "Reformatted for pretraining."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma3_dolmino_pool",
+   "name": "Dolma 3 Dolmino pool",
+   "url": "https://huggingface.co/datasets/allenai/dolma3_dolmino_pool",
+   "kind": "midtrain",
+   "license": "ODC-BY",
+   "tokens": 2190000000000,
+   "docs": 2520000000,
+   "languages": "English (+code)",
+   "description": "The 2.19T-token / 2.52B-document high-quality candidate pool from which the Olmo 3 Dolmino 100B mix was sampled. Same 24 sources as the mix, with full pre-sampling sizes.",
+   "components": [
+    {
+     "name": "TinyMATH Mind",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 899000000,
+     "note": "Math (synth); pool docs 1,420,000; used in 100B mix at 0.9%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "TinyMATH PoT",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 241000000,
+     "note": "Math (synth); pool docs 729,000; used in 100B mix at 0.24%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "CraneMath",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 5620000000,
+     "note": "Math (synth); pool docs 6,550,000; used in 100B mix at 5.63%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "MegaMatt",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 3880000000,
+     "note": "Math (synth); pool docs 6,790,000; used in 100B mix at 1.73%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Dolmino Math",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 10700000000,
+     "note": "Math (synth); pool docs 21,000,000; used in 100B mix at 10.7%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "StackEdu (FIM)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 21400000000,
+     "note": "Code; pool docs 32,000,000; used in 100B mix at 10.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "CraneCode",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 18800000000,
+     "note": "Python (synth); pool docs 19,700,000; used in 100B mix at 10.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Reddit To Flashcards",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 21600000000,
+     "note": "QA (synth); pool docs 370,000,000; used in 100B mix at 5.9%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Wiki To RCQA",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 4219999999,
+     "note": "QA (synth); pool docs 22,300,000; used in 100B mix at 3.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Nemotron Synth QA",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 487000000000,
+     "note": "QA (synth); pool docs 972,000,000; used in 100B mix at 5.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Math Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1050000000,
+     "note": "Thinking (synth); pool docs 984,000; used in 100B mix at 0.38%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Code Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1270000000,
+     "note": "Thinking (synth); pool docs 910,000; used in 100B mix at 0.46%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Program-Verifiable",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 438000000,
+     "note": "Thinking (synth); pool docs 384,000; used in 100B mix at 0.16%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "OMR Rewrite FullThoughts",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 850000000,
+     "note": "Thinking (synth); pool docs 291,000; used in 100B mix at 0.85%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "QWQ Reasoning Traces",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 4770000000,
+     "note": "Thinking (synth); pool docs 438,000; used in 100B mix at 1.87%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "General Reasoning Mix",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 2480000000,
+     "note": "Thinking (synth); pool docs 668,000; used in 100B mix at 1.87%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Gemini Reasoning Traces",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 246000000,
+     "note": "Thinking (synth); pool docs 55,200; used in 100B mix at 0.25%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Llama Nemotron Reasoning Traces",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 20900000000,
+     "note": "Thinking (synth); pool docs 3,910,000; used in 100B mix at 1.25%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "OpenThoughts2 Reasoning Traces",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 5600000000,
+     "note": "Thinking (synth); pool docs 1,110,000; used in 100B mix at 1.25%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Tulu 3 SFT",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1610000000,
+     "note": "Instruction (synth); pool docs 1,950,000; used in 100B mix at 1.1%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Dolmino 1 Flan",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 16800000000,
+     "note": "Instruction (synth); pool docs 56,900,000; used in 100B mix at 5.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "olmOCR Science PDFs (High Q.)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 240000000000,
+     "note": "PDFs; pool docs 28,700,000; used in 100B mix at 5.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "STEM-Heavy Crawl",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 5210000000,
+     "note": "Web pages; pool docs 5,160,000; used in 100B mix at 5.0%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    },
+    {
+     "name": "Common Crawl (High Q.)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 1320000000000,
+     "note": "Web pages; pool docs 965,000,000; used in 100B mix at 22.5%. https://huggingface.co/datasets/allenai/dolma3_dolmino_pool"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "classifier_filter",
+     "tool": "fastText quality classifier on stage-1 web",
+     "params": {
+      "keep": "top two quality buckets (top 10%)",
+      "stem_crawl_threshold": 0.6
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Common Crawl (HQ) and STEM-heavy crawl selection."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-4.1, o4-mini, GPT-4o-mini, Qwen3, Qwen2.5-32B-Instruct",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "New synthetic sets: TinyMATH, CraneMath, MegaMatt, CraneCode, Reddit-to-Flashcards, Wiki-to-RCQA, Meta-reasoning, Program-verifiable, OMR rewrite."
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "SwallowMath/SwallowCode prompts with Qwen3",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "CraneMath from FineMath4+, CraneCode from the-stack-v2-smol Python (syntax + linter filtered, 2-stage rewrite)."
+    },
+    {
+     "order": 4,
+     "step_type": "decontaminate",
+     "tool": "decon (n-gram detect + cluster expansion)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Removes matches against any split of the eval-suite benchmarks; https://github.com/allenai/decon"
+    }
+   ]
+  },
+  {
+   "hf_id": "LLM360/TxT360",
+   "name": "TxT360",
+   "url": "https://huggingface.co/datasets/LLM360/TxT360",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 5083105000000,
+   "docs": null,
+   "languages": "English web + 310+ language Wikipedia",
+   "description": "~5T-token (sum of source table 5083B) corpus that globally deduplicates 99 Common Crawl snapshots together with 14 curated non-web sources; no code. A recommended re-weighting recipe yields a 15T+ token mix; v1.1 adds BestOfWeb (ProX-filtered), QA (Mistral-7B-Instruct-v0.3), europarl-aligned and wikipedia_extended.",
+   "components": [
+    {
+     "name": "CommonCrawl (99 snapshots)",
+     "hf_id": null,
+     "share_pct": 95.02,
+     "tokens": 4830000000000,
+     "note": "9.2TB raw; cutoff CC-MAIN-2024-30. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "Papers (ArXiv, PubMed, S2ORC, PhilPapers, ...)",
+     "hf_id": null,
+     "share_pct": 3.05,
+     "tokens": 154960000000,
+     "note": "712GB; Q4 2023. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "Wikipedia (310+ languages)",
+     "hf_id": null,
+     "share_pct": 0.71,
+     "tokens": 35975000000,
+     "note": "199GB. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "StackExchange",
+     "hf_id": null,
+     "share_pct": 0.55,
+     "tokens": 27760000000,
+     "note": "81GB; Q4 2023. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "FreeLaw",
+     "hf_id": null,
+     "share_pct": 0.33,
+     "tokens": 16700000000,
+     "note": "71GB; Q1 2024. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "DM Math",
+     "hf_id": null,
+     "share_pct": 0.1,
+     "tokens": 5230000000,
+     "note": "22GB. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "USPTO",
+     "hf_id": null,
+     "share_pct": 0.1,
+     "tokens": 4950000000,
+     "note": "45GB; Q3 2024. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "PG-19",
+     "hf_id": null,
+     "share_pct": 0.05,
+     "tokens": 2630000000,
+     "note": "11GB. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "Europarl",
+     "hf_id": null,
+     "share_pct": 0.04,
+     "tokens": 1960000000,
+     "note": "6.1GB. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "Ubuntu IRC",
+     "hf_id": null,
+     "share_pct": 0.04,
+     "tokens": 1890000000,
+     "note": "6GB; Q3 2024. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    },
+    {
+     "name": "HackerNews",
+     "hf_id": null,
+     "share_pct": 0.02,
+     "tokens": 1050000000,
+     "note": "4.2GB; Q4 2023. Share of source-table total 5083B tokens (dedup'd, before recipe re-weighting). https://huggingface.co/datasets/LLM360/TxT360"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "warcio + Trafilatura on WARC",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "99 snapshots; avoids WET files. After extraction 96.98% of data remains."
+    },
+    {
+     "order": 2,
+     "step_type": "language_id",
+     "tool": "fastText",
+     "params": {
+      "threshold": 0.65
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "Removes >60%; 43.84% of docs remain."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "URL blocklist, repetition removal (Gopher/RefinedWeb style), document filtering, line corrections; no ML filters",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "Remaining share of original after each step: URL 43.59%, repetition 32.43%, document filtering 24.77%, line corrections 20.34%."
+    },
+    {
+     "order": 4,
+     "step_type": "dedup_exact",
+     "tool": "local exact dedup; then Bloom filter (capacity 1B, FPR 0.001) global exact",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "Local exact dedup leaves 16.75%; global stage started at 61.8TB / 48.83B docs and removed ~17% (-> 40.21B docs)."
+    },
+    {
+     "order": 5,
+     "step_type": "dedup_fuzzy",
+     "tool": "MinHash (datasketch), global across all CC + curated",
+     "params": {
+      "permutations": 128,
+      "ngram": 13,
+      "jaccard": 0.8,
+      "bands": 9,
+      "rows_per_band": 13
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "Clusters via connected components; keep one per cluster, prefer curated and recent dumps; duplicate counts kept for upsampling (path 1-1, 2-5 ...). ~85.89% removed in global dedup; 2.35% of original remains."
+    },
+    {
+     "order": 6,
+     "step_type": "heuristic_filter",
+     "tool": "per-source curated filtering",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/spaces/LLM360/TxT360",
+     "notes": "14 curated sources (papers, Wikipedia, FreeLaw, DM Math, USPTO, PG-19, HackerNews, Ubuntu IRC, Europarl, StackExchange) filtered individually then globally deduplicated."
+    },
+    {
+     "order": 7,
+     "step_type": "classifier_filter",
+     "tool": "ProX web-doc-refining-lm (v1.1 BestOfWeb)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/LLM360/TxT360",
+     "notes": "Education + format score filter, FineWeb-Edu-like."
+    },
+    {
+     "order": 8,
+     "step_type": "synthetic_gen",
+     "tool": "Mistral-7B-Instruct-v0.3 (v1.1 TxT360_QA)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/LLM360/TxT360",
+     "notes": "QA pairs appended to each document."
+    }
+   ]
+  },
+  {
+   "hf_id": "hltcoe/megawika",
+   "name": "MegaWika (Dolma MegaWika source)",
+   "url": "https://huggingface.co/datasets/hltcoe/megawika",
+   "kind": "pretrain",
+   "license": "CC-BY-SA-4.0",
+   "tokens": null,
+   "docs": null,
+   "languages": "50 languages (Wikipedia languages)",
+   "description": "30M Wikipedia passages across 50 Wikipedias with their scraped, cleaned web citations, machine translations into English for non-English passages, ~130M generated English QA pairs and FrameNet (LOME) parses. Used in Dolma v1.7 (3.2M docs, 4.6B tokens English subset).",
+   "components": [
+    {
+     "name": "Wikipedia passages + cited web sources (50 languages)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "30M passages; ~130M English QA pairs; per-language counts in Figure 2 of https://arxiv.org/abs/2307.07049 (not tabulated on card)"
+    },
+    {
+     "name": "Dolma v1.7 MegaWika slice (English)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": 4600000000,
+     "note": "3.2M docs; English web pages cited from Wikipedia, processed with full Dolma pipeline. https://huggingface.co/datasets/allenai/dolma"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "crawl",
+     "tool": "Wikipedia dumps (Mar-Oct 2022) passages with trailing web citation + scrape of cited HTML",
+     "params": {
+      "passage_len": "1-3 sentences"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2307.07049",
+     "notes": "Scraping took ~2 months on 11 high-memory AWS instances."
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "Trafilatura",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2307.07049",
+     "notes": "Source document extraction."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "M2M-100 (418M, beam 5) / Google Translate for 10 lowest-frequency languages",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2307.07049",
+     "notes": "Sentence-level translation of non-English passages to English."
+    },
+    {
+     "order": 4,
+     "step_type": "synthetic_gen",
+     "tool": "PAQ (RoBERTa selector, BERT answer extractor, BART question generator); LOME FrameNet parser",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2307.07049",
+     "notes": "Question generation without ambiguity filter; answers located as spans in source document."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/dolma",
+   "name": "Dolma (v1.7; includes peS2o)",
+   "url": "https://huggingface.co/datasets/allenai/dolma",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": 2308500000000,
+   "docs": 2532000000,
+   "languages": "English (+code)",
+   "description": "Dolma v1.7: 2.3T OLMo-token pool (2.53B docs) from web, code, Reddit, papers (peS2o 38.8M docs / 57.2B tokens), books, encyclopedic and math sources; 1.715T tokens sampled for OLMo-7B-v1.7. Shares are of effective sampled tokens (tokens x sample proportion).",
+   "components": [
+    {
+     "name": "Dolma CC (Common Crawl v1.6)",
+     "hf_id": null,
+     "share_pct": 36.33,
+     "tokens": 1195500000000,
+     "note": "Full-pool tokens 1195.5B; docs 875.2M; sample proportion 50%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Refined Web",
+     "hf_id": null,
+     "share_pct": 27.74,
+     "tokens": 456400000000,
+     "note": "Full-pool tokens 456.4B; docs 664.0M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "StarCoder",
+     "hf_id": null,
+     "share_pct": 16.04,
+     "tokens": 263800000000,
+     "note": "Full-pool tokens 263.8B; docs 206.6M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "C4",
+     "hf_id": null,
+     "share_pct": 4.21,
+     "tokens": 138400000000,
+     "note": "Full-pool tokens 138.4B; docs 249.9M; sample proportion 50%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Reddit (PushShift)",
+     "hf_id": null,
+     "share_pct": 4.86,
+     "tokens": 79900000000,
+     "note": "Full-pool tokens 79.9B; docs 377.4M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Semantic Scholar peS2o (S2ORC+S2AG)",
+     "hf_id": null,
+     "share_pct": 3.48,
+     "tokens": 57200000000,
+     "note": "Full-pool tokens 57.2B; docs 38.8M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "arXiv (RedPajama v1)",
+     "hf_id": null,
+     "share_pct": 1.7,
+     "tokens": 28000000000,
+     "note": "Full-pool tokens 28.0B; docs 1.5M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "StackExchange (RedPajama v1)",
+     "hf_id": null,
+     "share_pct": 1.19,
+     "tokens": 19600000000,
+     "note": "Full-pool tokens 19.6B; docs 29.3M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Flan",
+     "hf_id": null,
+     "share_pct": 1.0,
+     "tokens": 16500000000,
+     "note": "Full-pool tokens 16.5B; docs 52.1M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "CC News",
+     "hf_id": null,
+     "share_pct": 0.87,
+     "tokens": 14300000000,
+     "note": "Full-pool tokens 14.3B; docs 22.0M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "OpenWebMath",
+     "hf_id": null,
+     "share_pct": 0.77,
+     "tokens": 12600000000,
+     "note": "Full-pool tokens 12.6B; docs 2.9M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Algebraic Stack",
+     "hf_id": null,
+     "share_pct": 0.77,
+     "tokens": 12600000000,
+     "note": "Full-pool tokens 12.6B; docs 2.8M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Project Gutenberg",
+     "hf_id": null,
+     "share_pct": 0.32,
+     "tokens": 5300000000,
+     "note": "Full-pool tokens 5.3B; docs 0.0556M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "MegaWika",
+     "hf_id": null,
+     "share_pct": 0.28,
+     "tokens": 4600000000,
+     "note": "Full-pool tokens 4.6B; docs 3.2M; sample proportion 100%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    },
+    {
+     "name": "Wikipedia & Wikibooks",
+     "hf_id": null,
+     "share_pct": 0.45,
+     "tokens": 3700000000,
+     "note": "Full-pool tokens 3.7B; docs 6.2M; sample proportion 200%; share of 1645B effective sampled tokens (card states 1,715.1B). https://huggingface.co/datasets/allenai/dolma"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "language_id",
+     "tool": "CCNet fastText lid",
+     "params": {
+      "min_en_score": 0.5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Removed 61.7% of bytes."
+    },
+    {
+     "order": 2,
+     "step_type": "dedup_exact",
+     "tool": "CCNet paragraph dedup within shard groups",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Removed ~70% of paragraphs; CCNet overall 175.1TB -> 27.7TB (84.2% removed)."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "Gopher All + C4 NoPunc",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Gopher rules tagged 15.23% of chars; C4 NoPunc 22.73%."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "FastText hate and NSFW classifiers trained on Jigsaw Toxic Comments",
+     "params": {
+      "threshold": "High (permissive)",
+      "low_threshold_tau": 0.0004
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Sentence-level removal."
+    },
+    {
+     "order": 5,
+     "step_type": "pii_scrub",
+     "tool": "regex (emails, IPs, phone numbers)",
+     "params": {
+      "max_spans_before_doc_removal": 5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "<=5 spans replaced with tokens (0.02% docs), otherwise doc removed (0.001%)."
+    },
+    {
+     "order": 6,
+     "step_type": "dedup_exact",
+     "tool": "Bloom filter: URL, document, paragraph level",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Three-stage dedup (v1.7 adds fuzzy dedup)."
+    },
+    {
+     "order": 7,
+     "step_type": "heuristic_filter",
+     "tool": "StarCoder + RedPajama rules for code",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2402.00159",
+     "notes": "Repos with few stars, comment ratios, HTML code-to-text ratio."
+    },
+    {
+     "order": 8,
+     "step_type": "mix",
+     "tool": "sample proportions",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/allenai/dolma",
+     "notes": "Total effective 1,715.1B tokens for OLMo-7B-v1.7."
+    }
+   ]
+  },
+  {
+   "hf_id": "marin-community/wikipedia-markdown",
+   "name": "Marin Wikipedia Markdown",
+   "url": "https://huggingface.co/datasets/marin-community/wikipedia-markdown",
+   "kind": "pretrain",
+   "license": "CC-BY-SA-4.0",
+   "tokens": 8587224558,
+   "docs": null,
+   "languages": "English",
+   "description": "English Wikipedia Enterprise HTML dump (2024-12-01) converted to section-aware Markdown: 8.59B tokens.",
+   "components": [
+    {
+     "name": "English Wikipedia (enwiki-NS0-20241201 Enterprise HTML)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 8587224558,
+     "note": "Single source. https://huggingface.co/datasets/marin-community/wikipedia-markdown"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "Enterprise HTML dump (Extended Dolma format)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/wikipedia-markdown",
+     "notes": null
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "MathML->LaTeX; infoboxes moved to end; references removed",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/wikipedia-markdown",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "extract",
+     "tool": "custom Resiliparse fork (DOM simplification) + custom Markdownify",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/marin-community/marin/blob/main/marin/markdown/markdown.py",
+     "notes": "ATX headings, GFM tables."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "drop short/numeric/special-char articles",
+     "params": {
+      "max_digits_frac": 0.5,
+      "min_words": 70,
+      "max_special_frac": 0.5
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/wikipedia-markdown",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "marin-community/stackexchange-markdown",
+   "name": "Marin StackExchange Markdown",
+   "url": "https://huggingface.co/datasets/marin-community/stackexchange-markdown",
+   "kind": "pretrain",
+   "license": "CC (mirrors upstream SE licenses)",
+   "tokens": 20413785853,
+   "docs": null,
+   "languages": "English (multi-site)",
+   "description": "Stack Exchange dump (archive.org) converted to Markdown Q&A threads (question, answers with vote counts, tags): 20.4B tokens.",
+   "components": [
+    {
+     "name": "Stack Exchange sites (archive.org dump)",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": 20413785853,
+     "note": "Single source; per-site split not published on card. https://huggingface.co/datasets/marin-community/stackexchange-markdown"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "Stack Exchange XML posts -> thread format (# Question / # Answer, vote counts, tags)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/marin-community/stackexchange-markdown",
+     "notes": "Answer templates randomly varied, seeded by question ID."
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "custom Resiliparse fork + custom Markdownify",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://github.com/marin-community/marin/blob/main/marin/markdown/markdown.py",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "marin-community/ar5iv-noproblem-markdown",
+   "name": "Marin Arxiv Markdown (ar5iv no-problem/warning)",
+   "url": "https://marin.readthedocs.io/en/latest/reports/markdownified-datasets/",
+   "kind": "pretrain",
+   "license": "C-UDA-1.0 (mirrors upstream ar5iv; per search result, not verified on HF)",
+   "tokens": 22294771198,
+   "docs": null,
+   "languages": "English",
+   "description": "ar5iv 2024 dump (arXiv LaTeX converted to HTML) converted to Markdown: no-problem subset 2.74B tokens and warning subset 19.55B tokens. HF repo name given in registry is the no-problem subset; the card was not retrievable (401).",
+   "components": [
+    {
+     "name": "ar5iv no-problem",
+     "hf_id": null,
+     "share_pct": 12.3,
+     "tokens": 2742463924,
+     "note": "papers that converted without LaTeXML warnings. https://marin.readthedocs.io/en/latest/reports/markdownified-datasets/"
+    },
+    {
+     "name": "ar5iv warning",
+     "hf_id": null,
+     "share_pct": 87.7,
+     "tokens": 19552307274,
+     "note": "papers with LaTeXML warnings; may contain formatting artifacts"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "ar5iv source -> text extraction",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://marin.readthedocs.io/en/latest/reports/markdownified-datasets/",
+     "notes": null
+    },
+    {
+     "order": 2,
+     "step_type": "extract",
+     "tool": "custom Resiliparse fork DOM simplification",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://marin.readthedocs.io/en/latest/reports/markdownified-datasets/",
+     "notes": "Abstract to heading, remove authors/titles/metadata, bibliographies, footnotes, citation links, figure captions; flatten equation tables keeping LaTeX; normalize whitespace."
+    },
+    {
+     "order": 3,
+     "step_type": "extract",
+     "tool": "custom Markdownify",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://marin.readthedocs.io/en/latest/reports/markdownified-datasets/",
+     "notes": "No quality filtering applied."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceFW/fineweb-2-hq",
+   "name": "FineWeb2-HQ",
+   "url": "https://huggingface.co/datasets/epfml/FineWeb2-HQ",
+   "kind": "pretrain",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 380138261,
+   "languages": "20 languages",
+   "description": "Top-10% quality subset of FineWeb2 in 20 languages (380,138,261 docs, 6.04TB) selected with an XLM-RoBERTa-embedding classifier trained to find structured, knowledge-rich text. Registry hf_id HuggingFaceFW/fineweb-2-hq does not resolve; the real repo is epfml/FineWeb2-HQ. Card gives doc counts only (share_pct = % of docs).",
+   "components": [
+    {
+     "name": "Russian (rus_Cyrl)",
+     "hf_id": null,
+     "share_pct": 14.53,
+     "tokens": null,
+     "note": "55,220,956 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Chinese (cmn_Hani)",
+     "hf_id": null,
+     "share_pct": 14.26,
+     "tokens": null,
+     "note": "54,211,986 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "German (deu_Latn)",
+     "hf_id": null,
+     "share_pct": 11.34,
+     "tokens": null,
+     "note": "43,095,728 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Spanish (spa_Latn)",
+     "hf_id": null,
+     "share_pct": 10.54,
+     "tokens": null,
+     "note": "40,057,637 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Japanese (jpn_Jpan)",
+     "hf_id": null,
+     "share_pct": 8.99,
+     "tokens": null,
+     "note": "34,185,427 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "French (fra_Latn)",
+     "hf_id": null,
+     "share_pct": 8.48,
+     "tokens": null,
+     "note": "32,248,772 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Italian (ita_Latn)",
+     "hf_id": null,
+     "share_pct": 5.57,
+     "tokens": null,
+     "note": "21,180,304 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Portuguese (por_Latn)",
+     "hf_id": null,
+     "share_pct": 4.77,
+     "tokens": null,
+     "note": "18,135,468 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Polish (pol_Latn)",
+     "hf_id": null,
+     "share_pct": 3.52,
+     "tokens": null,
+     "note": "13,384,885 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Dutch (nld_Latn)",
+     "hf_id": null,
+     "share_pct": 3.4,
+     "tokens": null,
+     "note": "12,920,963 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Indonesian (ind_Latn)",
+     "hf_id": null,
+     "share_pct": 2.34,
+     "tokens": null,
+     "note": "8,911,149 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Turkish (tur_Latn)",
+     "hf_id": null,
+     "share_pct": 2.26,
+     "tokens": null,
+     "note": "8,578,808 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Czech (ces_Latn)",
+     "hf_id": null,
+     "share_pct": 1.58,
+     "tokens": null,
+     "note": "5,995,459 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Arabic (arb_Arab)",
+     "hf_id": null,
+     "share_pct": 1.46,
+     "tokens": null,
+     "note": "5,560,599 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Persian (fas_Arab)",
+     "hf_id": null,
+     "share_pct": 1.34,
+     "tokens": null,
+     "note": "5,107,187 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Hungarian (hun_Latn)",
+     "hf_id": null,
+     "share_pct": 1.19,
+     "tokens": null,
+     "note": "4,527,332 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Swedish (swe_Latn)",
+     "hf_id": null,
+     "share_pct": 1.15,
+     "tokens": null,
+     "note": "4,382,454 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Greek (ell_Grek)",
+     "hf_id": null,
+     "share_pct": 1.14,
+     "tokens": null,
+     "note": "4,346,440 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Danish (dan_Latn)",
+     "hf_id": null,
+     "share_pct": 1.07,
+     "tokens": null,
+     "note": "4,082,751 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    },
+    {
+     "name": "Vietnamese (vie_Latn)",
+     "hf_id": null,
+     "share_pct": 1.05,
+     "tokens": null,
+     "note": "4,003,956 docs; share of documents. https://huggingface.co/datasets/epfml/FineWeb2-HQ"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "FineWeb2 per-language data",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://huggingface.co/datasets/epfml/FineWeb2-HQ",
+     "notes": "Source: HuggingFaceFW/fineweb-2."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "XLM-RoBERTa base embeddings (768-d, per 512-token chunk) + MLP classifier",
+     "params": {
+      "positives": "MKC: Include-Base-44, OpenAssistant-2, MMLU, Aya Dataset (up to 80K per language)",
+      "negatives": "random FineWeb-2 samples (equal number)",
+      "keep_top_pct": 10
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "tokens_in": null,
+     "tokens_out": null,
+     "url": "https://arxiv.org/abs/2502.10361",
+     "notes": "Retains top 10% by quality_score per language; MKC vs MKC+ (adds Aya Collection) variant used for release not stated on card."
+    }
+   ]
+  }
+ ]
+}

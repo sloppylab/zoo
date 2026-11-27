@@ -1,0 +1,2322 @@
+{
+ "families": [
+  {
+   "family": "Gemma 4",
+   "org": "Google DeepMind",
+   "homepage": "https://deepmind.google/models/gemma/",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-11-03",
+    "last_code_commit": null,
+    "last_data_release": null,
+    "evidence": "HF repos modified 2026-10-30 / 2026-11-03."
+   },
+   "models": [
+    {
+     "slug": "gemma-4-12b",
+     "hf_id": "google/gemma-4-12B",
+     "variant": "instruct (multimodal)",
+     "context_length": 262144,
+     "knowledge_cutoff": "2025-01 (pretraining data cutoff per card)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "Weights downloadable on HF (Apache-2.0 tag)."
+      },
+      "license": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+       "evidence": "HF tag and card header show Apache 2.0 (license_link points to Google Gemma 4 terms page); the Gemma 4 license page was not independently read for extra terms."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "Card only describes categories: web documents, code, images, audio; no named sources."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Report/card describe data categories (web, code, images, audio) without mix weights."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Report covers architecture/training overview; full hyperparameters not verified."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-12B",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Technical report arXiv 2607.02770 linked from model card."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights plus tokenizer plus tech report, but pretraining/post-training data, pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "gemma-4-e4b",
+     "hf_id": "google/gemma-4-E4B",
+     "variant": "instruct (multimodal)",
+     "context_length": 131072,
+     "knowledge_cutoff": "2025-01 (pretraining data cutoff per card)",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "Weights downloadable on HF (Apache-2.0 tag)."
+      },
+      "license": {
+       "status": "partial",
+       "license": "Apache-2.0",
+       "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+       "evidence": "HF tag and card header show Apache 2.0 (license_link points to Google Gemma 4 terms page); the Gemma 4 license page was not independently read for extra terms."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "Card only describes categories: web documents, code, images, audio; no named sources."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Report/card describe data categories (web, code, images, audio) without mix weights."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Report covers architecture/training overview; full hyperparameters not verified."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/google/gemma-4-E4B",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2607.02770",
+       "evidence": "Technical report arXiv 2607.02770 linked from model card."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Apache-2.0 weights plus tokenizer plus tech report, but pretraining/post-training data, pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [],
+   "papers": [
+    {
+     "title": "Gemma 4 Technical Report",
+     "arxiv_id": "2607.02770",
+     "url": "https://arxiv.org/abs/2607.02770"
+    }
+   ],
+   "gaps": [
+    "Data, pipeline, training code closed; hyperparameters not verified in detail."
+   ]
+  },
+  {
+   "family": "Qwen3.6 / Qwen3.8",
+   "org": "Alibaba Qwen",
+   "homepage": "https://qwen.ai",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-08-05",
+    "last_code_commit": null,
+    "last_data_release": null,
+    "evidence": "Qwen3.8-27B created 2026-08-05; Qwen3.6-27B updated 2026-11-20."
+   },
+   "models": [
+    {
+     "slug": "qwen3.6-27b",
+     "hf_id": "Qwen/Qwen3.6-27B",
+     "variant": "instruct/reasoning (multimodal)",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "Weights downloadable on HF (Apache-2.0 tag)."
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/LICENSE",
+       "evidence": "LICENSE file in HF repo; card tag apache-2.0."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-27b",
+       "evidence": "Blog has no mix weights or token budgets."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-27b",
+       "evidence": "Not published for this release."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+       "evidence": "Model card documents benchmark settings; no harness released."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-27b",
+       "evidence": "Blog post plus config files (counts as tech report per BAR v2); no arXiv report found for this release."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only: pretraining/post-training data, data pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "qwen3.6-35b-a3b",
+     "hf_id": "Qwen/Qwen3.6-35B-A3B",
+     "variant": "instruct/reasoning (multimodal)",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "Weights downloadable on HF (Apache-2.0 tag)."
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE",
+       "evidence": "LICENSE file in HF repo; card tag apache-2.0."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-35b-a3b",
+       "evidence": "Blog has no mix weights or token budgets."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-35b-a3b",
+       "evidence": "Not published for this release."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+       "evidence": "Model card documents benchmark settings; no harness released."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.6-35b-a3b",
+       "evidence": "Blog post plus config files (counts as tech report per BAR v2); no arXiv report found for this release."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only: pretraining/post-training data, data pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "qwen3.8-27b",
+     "hf_id": "Qwen/Qwen3.8-27B",
+     "variant": "instruct/reasoning (multimodal)",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "Weights downloadable on HF (Apache-2.0 tag)."
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE",
+       "evidence": "LICENSE file in HF repo; card tag apache-2.0."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.8",
+       "evidence": "Blog has no mix weights or token budgets."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.8",
+       "evidence": "Not published for this release."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+       "evidence": "Model card documents benchmark settings; no harness released."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://qwen.ai/blog?id=qwen3.8",
+       "evidence": "Blog post plus config files (counts as tech report per BAR v2); no arXiv report found for this release."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only: pretraining/post-training data, data pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [],
+   "papers": [],
+   "gaps": [
+    "Open weights (Apache-2.0) only; no pretraining/post-training data, pipeline or training code; no arXiv report found for these releases (blog only)."
+   ]
+  },
+  {
+   "family": "GLM-5",
+   "org": "Z.ai (Zhipu)",
+   "homepage": "https://z.ai",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-08-25",
+    "last_code_commit": null,
+    "last_data_release": null,
+    "evidence": "GLM-5.3 created 2026-08-25, modified 2026-10-14."
+   },
+   "models": [
+    {
+     "slug": "glm-5.1",
+     "hf_id": "zai-org/GLM-5.1",
+     "variant": "reasoning/agentic",
+     "context_length": 202752,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "Weights downloadable on HF (MIT tag)."
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/zai-org/GLM-5.1/blob/main/LICENSE",
+       "evidence": "LICENSE MIT; card tag mit."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "GLM-5 report describes stages/data categories; no full mix released."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "Some training details in GLM-5 report; full set not verified."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.1",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "GLM-5 technical report arXiv 2602.15763 plus blog z.ai/blog/glm-5.1."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only: pretraining/post-training data, data pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "glm-5.2",
+     "hf_id": "zai-org/GLM-5.2",
+     "variant": "reasoning/agentic",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "Weights downloadable on HF (MIT tag)."
+      },
+      "license": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE",
+       "evidence": "LICENSE MIT; card says 'An MIT open-source license'."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "Reports describe stages/data categories; no full mix released."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "Partial in reports."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.2",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "GLM-5 report arXiv 2602.15763, IndexShare paper arXiv 2603.12201 and blog z.ai/blog/glm-5.2."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only: pretraining/post-training data, data pipeline and training code are not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "glm-5.3",
+     "hf_id": "zai-org/GLM-5.3",
+     "variant": "reasoning/agentic",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "glm-5.3 (custom)",
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "Weights downloadable on HF (glm-5.3 (custom) tag)."
+      },
+      "license": {
+       "status": "partial",
+       "license": "glm-5.3 (custom)",
+       "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
+       "evidence": "Custom GLM-5.3 license: MIT-style grant with additional conditions (text begins MIT-like, followed by 'subject to the following conditions'); not an OSI license."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "None published for 5.3."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "None published for 5.3."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/zai-org/GLM-5.3",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2602.15763",
+       "evidence": "Card cites GLM-5 report arXiv 2602.15763 (predecessor) only; no 5.3-specific report verified."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights only under a custom (non-OSI) license; data, pipeline and training code not released.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/zai-org/GLM-5",
+     "name": "GLM-5",
+     "kind": "inference",
+     "license": "unknown",
+     "language": null,
+     "framework": null,
+     "last_commit": null,
+     "notes": "Inference/deployment examples; not training code."
+    }
+   ],
+   "papers": [
+    {
+     "title": "GLM-5 technical report",
+     "arxiv_id": "2602.15763",
+     "url": "https://arxiv.org/abs/2602.15763"
+    },
+    {
+     "title": "IndexShare",
+     "arxiv_id": "2603.12201",
+     "url": "https://arxiv.org/abs/2603.12201"
+    }
+   ],
+   "gaps": [
+    "No pretraining/post-training data or training code released; GLM-5.1/5.2 MIT weights only."
+   ]
+  },
+  {
+   "family": "MiniMax-M",
+   "org": "MiniMax",
+   "homepage": "https://www.minimax.io",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-06-02",
+    "last_code_commit": null,
+    "last_data_release": null,
+    "evidence": "M3 created 2026-06-02, modified 2026-11-19."
+   },
+   "models": [
+    {
+     "slug": "minimax-m2.7",
+     "hf_id": "MiniMaxAI/MiniMax-M2.7",
+     "variant": "reasoning/agentic",
+     "context_length": 204800,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "partial",
+       "license": "other (non-commercial)",
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "Weights downloadable, but under non-commercial license."
+      },
+      "license": {
+       "status": "closed",
+       "license": "other (non-commercial)",
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/LICENSE",
+       "evidence": "LICENSE titled 'NON-COMMERCIAL LICENSE: commercial use requires prior written authorization'; not OSI."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://www.minimax.io/news/minimax-m27-en",
+       "evidence": "No mix weights or token budgets published."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://www.minimax.io/news/minimax-m27-en",
+       "evidence": "No hyperparameters published."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://www.minimax.io/news/minimax-m27-en",
+       "evidence": "Blog post https://www.minimax.io/news/minimax-m27-en plus configs (counts per BAR v2); no arXiv report found."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights under a non-commercial (non-OSI) license; no data, pipeline or training code.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "minimax-m3",
+     "hf_id": "MiniMaxAI/MiniMax-M3",
+     "variant": "reasoning/agentic (multimodal)",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "partial",
+       "license": "other (MiniMax Community License)",
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "Weights downloadable under community license with restrictions."
+      },
+      "license": {
+       "status": "closed",
+       "license": "other (MiniMax Community License)",
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE",
+       "evidence": "MiniMax Community License: MIT-style text restricted to non-commercial use / extra conditions; not OSI."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.13392",
+       "evidence": "Report describes training approach; no full mix released."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.13392",
+       "evidence": "Partial in report."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2606.13392",
+       "evidence": "Technical report arXiv 2606.13392 linked from card."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights under a restrictive non-OSI community license; no data, pipeline or training code.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [],
+   "papers": [
+    {
+     "title": "MiniMax-M3 technical report",
+     "arxiv_id": "2606.13392",
+     "url": "https://arxiv.org/abs/2606.13392"
+    }
+   ],
+   "gaps": [
+    "License text for M3 only partially read (first lines); restrictions summarized from the HF LICENSE file."
+   ]
+  },
+  {
+   "family": "Kimi K",
+   "org": "Moonshot AI",
+   "homepage": "https://www.kimi.com",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-06-13",
+    "last_code_commit": null,
+    "last_data_release": null,
+    "evidence": "Kimi-K3 created 2026-06-13, modified 2026-11-24."
+   },
+   "models": [
+    {
+     "slug": "kimi-k2.6",
+     "hf_id": "moonshotai/Kimi-K2.6",
+     "variant": "agentic multimodal",
+     "context_length": 262144,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "modified-MIT",
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "Weights downloadable on HF (modified-MIT tag)."
+      },
+      "license": {
+       "status": "partial",
+       "license": "modified-MIT",
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6/blob/main/LICENSE",
+       "evidence": "Modified MIT License (MIT with attribution-style extra condition, per LICENSE); not OSI-approved as-is."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "closed",
+       "license": null,
+       "url": "https://www.kimi.com/blog/kimi-k2-6.html",
+       "evidence": "No mix weights or token budgets published."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "closed",
+       "license": null,
+       "url": "https://www.kimi.com/blog/kimi-k2-6.html",
+       "evidence": "No hyperparameters published."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K2.6",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://www.kimi.com/blog/kimi-k2-6.html",
+       "evidence": "Tech blog kimi.com/blog/kimi-k2-6.html plus configs (counts per BAR v2); arXiv 2602.02276 is the K2.5 report tagged on the repo."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights under a modified-MIT (non-OSI) license; no data, pipeline or training code.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    },
+    {
+     "slug": "kimi-k3",
+     "hf_id": "moonshotai/Kimi-K3",
+     "variant": "agentic multimodal",
+     "context_length": 1048576,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "kimi-k3 (custom)",
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "Weights downloadable on HF (kimi-k3 (custom) tag)."
+      },
+      "license": {
+       "status": "partial",
+       "license": "kimi-k3 (custom)",
+       "url": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE",
+       "evidence": "Kimi K3 License: MIT-like grant 'subject to the following conditions'; not OSI."
+      },
+      "pretrain_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "No pretraining corpus or named-source list released."
+      },
+      "post_train_data": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "No SFT/preference/RL data released."
+      },
+      "data_pipeline_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "No data pipeline code released."
+      },
+      "data_recipe": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+       "evidence": "Report content not verified in detail."
+      },
+      "train_code": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "No training code released (inference/deploy code only)."
+      },
+      "hyperparams": {
+       "status": "partial",
+       "license": null,
+       "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+       "evidence": "Report content not verified in detail."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3/tree/main",
+       "evidence": "Tokenizer files public in the HF repo."
+      },
+      "eval_code": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/moonshotai/Kimi-K3",
+       "evidence": "Model card lists benchmark sampling settings only; no eval harness release."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf",
+       "evidence": "Full tech report PDF in GitHub repo MoonshotAI/Kimi-K3."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Open weights under a custom (non-OSI) license plus tech report; no data, pipeline or training code.",
+     "stages": [],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Only final release weights.",
+      "count": null,
+      "url": null
+     },
+     "relations": []
+    }
+   ],
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/MoonshotAI/Kimi-K3",
+     "name": "Kimi-K3",
+     "kind": "inference",
+     "license": "unknown",
+     "language": null,
+     "framework": null,
+     "last_commit": null,
+     "notes": "Hosts tech report PDF; no training code verified."
+    }
+   ],
+   "papers": [
+    {
+     "title": "Kimi K3 technical report",
+     "arxiv_id": null,
+     "url": "https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf"
+    },
+    {
+     "title": "Kimi K2.5 report (tagged on K2.6 repo)",
+     "arxiv_id": "2602.02276",
+     "url": "https://arxiv.org/abs/2602.02276"
+    }
+   ],
+   "gaps": [
+    "Report contents of K3 not read in detail."
+   ]
+  },
+  {
+   "family": "Nemotron 3 (Super / Ultra)",
+   "org": "NVIDIA",
+   "homepage": "https://developer.nvidia.com/nemotron",
+   "alive": {
+    "verdict": "active",
+    "last_model_release": "2026-06-04",
+    "last_code_commit": "2026-11-26",
+    "last_data_release": "2026-11-26",
+    "evidence": "Ultra released 2026-06-04; NeMo repos committed daily; SFT-Agentic-v4 dataset updated 2026-11-26."
+   },
+   "models": [
+    {
+     "slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+     "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+     "variant": "reasoning (post-trained)",
+     "context_length": 1048576,
+     "knowledge_cutoff": "pretrain 2025-06; post-train 2026-02",
+     "openness": {
+      "weights": {
+       "status": "partial",
+       "license": "nvidia-nemotron-open-model-license",
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+       "evidence": "Weights downloadable; governed by custom NVIDIA license."
+      },
+      "license": {
+       "status": "closed",
+       "license": "nvidia-nemotron-open-model-license",
+       "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/",
+       "evidence": "Custom NVIDIA Nemotron Open Model License (not OSI-approved)."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "mixed (CC-BY-4.0 / ODC-By / NVIDIA terms; per-source, informational)",
+       "url": "https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets",
+       "evidence": "Final pretraining data released as Nemotron-Pretraining datasets collection (CC-v2/v2.1, CC-Code, CC-Math, Pretraining-Code v1-v3, Specialized, Legal, SFT-v1); some gated with manual approval, plus public sources named (Common Crawl, Wikimedia, etc.). Card: 'we release our final pre-training and post-training data'. Not every one of 226 datasets is released ('Major portions')."
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "mixed (CC-BY-4.0 / ODC-By / MIT, per dataset)",
+       "url": "https://huggingface.co/collections/nvidia/nemotron-post-training-v3",
+       "evidence": "Nemotron-Post-Training-v3 collection: SFT (Agentic, IF-Chat, Multilingual, Science, Math, CompProg, SWE, Safety, OpenCode), RLHF-GenRM, RL blends and environments; mostly CC-BY-4.0/ODC-By/Apache/MIT. Card: 'Major portions' released."
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+       "evidence": "NeMo Data Designer (github.com/NVIDIA-NeMo/DataDesigner) and Nemotron recipes repo cover synthetic-data pipelines; card: 'Data Designer is one of the libraries used to prepare the pre and post training datasets'. Nemotron-CC Lynx+LLM pipeline described in report; completeness of per-dataset build scripts not verified."
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "evidence": "Report gives phase 1/2 mixtures (Fig. 4), phase token budgets, LC blend ratios, SFT per-source token budgets."
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0 / BSD-3-Clause (Megatron-LM)",
+       "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+       "evidence": "End-to-end training recipe in NVIDIA-NeMo/Nemotron; Megatron-LM (pretrain), NeMo RL and NeMo Gym (RL/MOPD) per card."
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "evidence": "Report 2.4: AdamW (wd 0.1, b1 0.9, b2 0.95), WSD over 25T tokens, 200B warmup to peak 4.5e-4, final 5T minus-sqrt decay to 4.5e-6, seq 8192, batch 3072 sequences (~25.17M tokens)."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/tree/main",
+       "evidence": "Tokenizer files public in HF repo."
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/NVIDIA-NeMo/Evaluator",
+       "evidence": "Card: results via NeMo Evaluator SDK, NeMo Skills, NeMo Gym, Harbor; some benchmarks (BrowseComp, Tau3, ProfBench, PinchBench, Vals, LongBench v2) use official implementations or internal scaffolding 'we plan to open source'."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "evidence": "Official technical report PDF (NVIDIA)."
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+       "evidence": "Only final Base/post-trained/quantized checkpoints released; ablation checkpoints not."
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "evidence": "Loss curves in report figures only; raw logs not released."
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "evidence": "Decontamination described for some datasets (e.g. code vs HumanEval/MBPP); no full report."
+      }
+     },
+     "true_oss": false,
+     "true_oss_reason": "Data, recipes, code and report are open, but weights are under the custom NVIDIA Nemotron Open Model License, which is not OSI-approved; fails the license gate.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "Phase 1 (diversity) NVFP4 pretraining, WSD schedule, MTP",
+       "tokens": 20000000000000,
+       "seq_len": 8192,
+       "global_batch_tokens": 25165824,
+       "steps": null,
+       "optimizer": "AdamW (beta1=0.9, beta2=0.95, wd 0.1; per Super recipe, Ultra says 'same hyperparameters as Super')",
+       "lr_peak": 0.00045,
+       "lr_min": 4.5e-06,
+       "lr_schedule": "Warmup-Stable-Decay (minus-sqrt decay over final 5T)",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "NVFP4 (select layers BF16/MXFP8)",
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC-v2",
+         "name": "Nemotron-CC-v2 & v2.1",
+         "role": "pretrain",
+         "tokens": 9100000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-CC-Code-v1",
+         "name": "Nemotron-CC-Code-v1",
+         "role": "pretrain",
+         "tokens": 427900000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Code-v1",
+         "name": "Nemotron-Pretraining-Code v1/v2/v3",
+         "role": "pretrain",
+         "tokens": 1700000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-CC-Math-v1",
+         "name": "Nemotron-CC-Math-v1",
+         "role": "pretrain",
+         "tokens": 133300000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Specialized-v1",
+         "name": "Specialized v1/v1.1/v1.2 + Pretraining-SFT-v1",
+         "role": "pretrain",
+         "tokens": 660000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Legal-v1",
+         "name": "Nemotron-Pretraining-Legal-v1",
+         "role": "pretrain",
+         "tokens": 4300000000,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "Phase 2 (quality) pretraining; LR decay",
+       "tokens": 5000000000000,
+       "seq_len": 8192,
+       "global_batch_tokens": 25165824,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.00045,
+       "lr_min": 4.5e-06,
+       "lr_schedule": "minus-sqrt decay",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "NVFP4",
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": []
+      },
+      {
+       "order": 3,
+       "name": "long_context",
+       "objective": "Long-context CPT (34B tokens at 1M, then 17B alternating 1M/4K), global batch 16 sequences",
+       "tokens": 51000000000,
+       "seq_len": 1048576,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 4.5e-06,
+       "lr_min": 4.5e-06,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM",
+       "hardware": "GB200",
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": []
+      },
+      {
+       "order": 4,
+       "name": "sft",
+       "objective": "SFT stage 1 (256k packing, global batch 64, 30k warmup samples)",
+       "tokens": null,
+       "seq_len": 256000,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": 1e-05,
+       "lr_min": 1e-05,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Agentic-v2",
+         "name": "Nemotron-SFT-Agentic-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+         "name": "Nemotron-SFT-Instruction-Following-Chat-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Multilingual-v1",
+         "name": "Nemotron-SFT-Multilingual-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Science-v2",
+         "name": "Nemotron-SFT-Science-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Math-v3",
+         "name": "Nemotron-SFT-Math-v3",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Competitive-Programming-v2",
+         "name": "Nemotron-SFT-Competitive-Programming-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-SWE-v2",
+         "name": "Nemotron-SFT-SWE-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Safety-v1",
+         "name": "Nemotron-SFT-Safety-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-OpenCode-v1",
+         "name": "Nemotron-SFT-OpenCode-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "sft",
+       "objective": "SFT stage 2 (512k packing, global batch 32)",
+       "tokens": null,
+       "seq_len": 512000,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": 1e-05,
+       "lr_min": 1e-05,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Agentic-v2",
+         "name": "Nemotron-SFT-Agentic-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+         "name": "Nemotron-SFT-Instruction-Following-Chat-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Multilingual-v1",
+         "name": "Nemotron-SFT-Multilingual-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Science-v2",
+         "name": "Nemotron-SFT-Science-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Math-v3",
+         "name": "Nemotron-SFT-Math-v3",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Competitive-Programming-v2",
+         "name": "Nemotron-SFT-Competitive-Programming-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-SWE-v2",
+         "name": "Nemotron-SFT-SWE-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Safety-v1",
+         "name": "Nemotron-SFT-Safety-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-OpenCode-v1",
+         "name": "Nemotron-SFT-OpenCode-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "name": "rlvr",
+       "objective": "Multi-environment async GRPO (256 prompts x 16 responses, batch 4096; max gen 49K->64K), agentic PivotRL, RLHF",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "NeMo RL / NeMo Gym",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-super-120b-a12b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-RL-Super-Training-Blends",
+         "name": "Nemotron-RL-Super-Training-Blends and Nemotron-RL-* environments",
+         "role": "rl",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+         "name": "Nemotron-RLHF-GenRM-v1",
+         "role": "preference",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Final Base, post-trained BF16, NVFP4 and GenRM checkpoints; no intermediate pretraining checkpoints.",
+      "count": null,
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16",
+       "relation": "finetune"
+      }
+     ]
+    },
+    {
+     "slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+     "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+     "variant": "reasoning (post-trained)",
+     "context_length": 1048576,
+     "knowledge_cutoff": "pretrain 2025-09; post-train 2026-05",
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "openmdw-1.1",
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+       "evidence": "BF16 post-trained weights on HF; Base BF16 also released: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-Base-BF16"
+      },
+      "license": {
+       "status": "partial",
+       "license": "openmdw-1.1",
+       "url": "https://openmdw.ai/license/1-1/",
+       "evidence": "OpenMDW-1.1: permissive license covering model, data and code, released with no field restrictions; however OSI approval status of OpenMDW was not verifiable here, hence partial pending the user's OSI call."
+      },
+      "pretrain_data": {
+       "status": "open",
+       "license": "mixed (CC-BY-4.0 / ODC-By / NVIDIA terms; per-source, informational)",
+       "url": "https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets",
+       "evidence": "Final pretraining data released as Nemotron-Pretraining datasets collection (CC-v2/v2.1, CC-Code, CC-Math, Pretraining-Code v1-v3, Specialized, Legal, SFT-v1); some gated with manual approval, plus public sources named (Common Crawl, Wikimedia, etc.). Card: 'we release our final pre-training and post-training data'. Not every one of 226 datasets is released ('Major portions')."
+      },
+      "post_train_data": {
+       "status": "open",
+       "license": "mixed (CC-BY-4.0 / ODC-By / MIT, per dataset)",
+       "url": "https://huggingface.co/collections/nvidia/nemotron-post-training-v3",
+       "evidence": "Nemotron-Post-Training-v3 collection: SFT (Agentic, IF-Chat, Multilingual, Science, Math, CompProg, SWE, Safety, OpenCode), RLHF-GenRM, RL blends and environments; mostly CC-BY-4.0/ODC-By/Apache/MIT. Card: 'Major portions' released."
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+       "evidence": "NeMo Data Designer (github.com/NVIDIA-NeMo/DataDesigner) and Nemotron recipes repo cover synthetic-data pipelines; card: 'Data Designer is one of the libraries used to prepare the pre and post training datasets'. Nemotron-CC Lynx+LLM pipeline described in report; completeness of per-dataset build scripts not verified."
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "evidence": "Report gives phase 1/2 mixtures (Fig. 4), phase token budgets, LC blend ratios, SFT per-source token budgets."
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0 / BSD-3-Clause (Megatron-LM)",
+       "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+       "evidence": "End-to-end training recipe in NVIDIA-NeMo/Nemotron; Megatron-LM (pretrain), NeMo RL and NeMo Gym (RL/MOPD) per card."
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "evidence": "Report 2.4: WSD over 20T tokens, 200B warmup, peak LR 2.5e-4, final 5T minus-sqrt decay to 2.5e-6, MTP loss 0.1, other settings same as Super (AdamW wd 0.1, b1 0.9, b2 0.95, seq 8192, 3072 seq batch). SFT, LC and RL settings in report."
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/tree/main",
+       "evidence": "Tokenizer files public in HF repo."
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/NVIDIA-NeMo/Evaluator",
+       "evidence": "Card: results via NeMo Evaluator SDK, NeMo Skills, NeMo Gym, Harbor; some benchmarks (BrowseComp, Tau3, ProfBench, PinchBench, Vals, LongBench v2) use official implementations or internal scaffolding 'we plan to open source'."
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "evidence": "Official technical report PDF (NVIDIA)."
+      },
+      "intermediate_ckpts": {
+       "status": "closed",
+       "license": null,
+       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+       "evidence": "Only final Base/post-trained/quantized checkpoints released; ablation checkpoints not."
+      },
+      "train_logs": {
+       "status": "closed",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "evidence": "Loss curves in report figures only; raw logs not released."
+      },
+      "contamination_report": {
+       "status": "partial",
+       "license": null,
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "evidence": "Decontamination described for some datasets (e.g. code vs HumanEval/MBPP); no full report."
+      }
+     },
+     "true_oss": null,
+     "true_oss_reason": "Everything (weights, 226-dataset-disclosed data with released portions, recipes, NeMo/Megatron code, report) is open and the weights are under permissive OpenMDW-1.1. Only open question is whether OpenMDW-1.1 counts as an OSI license (not OSI-listed as far as verified), and that a portion of datasets is gated (manual approval) or 'major portions' only.",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "Phase 1 (diversity) NVFP4 pretraining, WSD schedule, MTP",
+       "tokens": 15000000000000,
+       "seq_len": 8192,
+       "global_batch_tokens": 25165824,
+       "steps": null,
+       "optimizer": "AdamW (beta1=0.9, beta2=0.95, wd 0.1; per Super recipe, Ultra says 'same hyperparameters as Super')",
+       "lr_peak": 0.00025,
+       "lr_min": 2.5e-06,
+       "lr_schedule": "Warmup-Stable-Decay (minus-sqrt decay over final 5T)",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "NVFP4 (select layers BF16/MXFP8)",
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-CC-v2",
+         "name": "Nemotron-CC-v2 & v2.1",
+         "role": "pretrain",
+         "tokens": 9100000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-CC-Code-v1",
+         "name": "Nemotron-CC-Code-v1",
+         "role": "pretrain",
+         "tokens": 427900000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Code-v1",
+         "name": "Nemotron-Pretraining-Code v1/v2/v3",
+         "role": "pretrain",
+         "tokens": 1700000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-CC-Math-v1",
+         "name": "Nemotron-CC-Math-v1",
+         "role": "pretrain",
+         "tokens": 133300000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Specialized-v1",
+         "name": "Specialized v1/v1.1/v1.2 + Pretraining-SFT-v1",
+         "role": "pretrain",
+         "tokens": 660000000000,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-Pretraining-Legal-v1",
+         "name": "Nemotron-Pretraining-Legal-v1",
+         "role": "pretrain",
+         "tokens": 4300000000,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 2,
+       "name": "pretrain",
+       "objective": "Phase 2 (quality) pretraining; LR decay",
+       "tokens": 5000000000000,
+       "seq_len": 8192,
+       "global_batch_tokens": 25165824,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 0.00025,
+       "lr_min": 2.5e-06,
+       "lr_schedule": "minus-sqrt decay",
+       "warmup_steps": null,
+       "weight_decay": 0.1,
+       "precision": "NVFP4",
+       "framework": "Megatron-LM",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": []
+      },
+      {
+       "order": 3,
+       "name": "long_context",
+       "objective": "Continued pretraining to 1M context (checkpoint merge selected beforehand)",
+       "tokens": 33000000000,
+       "seq_len": 1048576,
+       "global_batch_tokens": 25165824,
+       "steps": null,
+       "optimizer": "AdamW",
+       "lr_peak": 2.5e-06,
+       "lr_min": 2.5e-06,
+       "lr_schedule": "constant",
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "Megatron-LM",
+       "hardware": "GB200",
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": []
+      },
+      {
+       "order": 4,
+       "name": "sft",
+       "objective": "SFT stage 1 (global batch 64 packed sequences, 204,800 samples)",
+       "tokens": null,
+       "seq_len": 294912,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": 1.5e-05,
+       "lr_min": 1e-06,
+       "lr_schedule": "cosine",
+       "warmup_steps": 9600,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Agentic-v2",
+         "name": "Nemotron-SFT-Agentic-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+         "name": "Nemotron-SFT-Instruction-Following-Chat-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Multilingual-v1",
+         "name": "Nemotron-SFT-Multilingual-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Science-v2",
+         "name": "Nemotron-SFT-Science-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Math-v3",
+         "name": "Nemotron-SFT-Math-v3",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Competitive-Programming-v2",
+         "name": "Nemotron-SFT-Competitive-Programming-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-SWE-v2",
+         "name": "Nemotron-SFT-SWE-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Safety-v1",
+         "name": "Nemotron-SFT-Safety-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-OpenCode-v1",
+         "name": "Nemotron-SFT-OpenCode-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 5,
+       "name": "sft",
+       "objective": "SFT stage 2, long-context up to 512K (global batch 64, 19,200 samples)",
+       "tokens": null,
+       "seq_len": 515000,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": 1e-05,
+       "lr_min": 2e-06,
+       "lr_schedule": "cosine",
+       "warmup_steps": 6400,
+       "weight_decay": null,
+       "precision": null,
+       "framework": null,
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Agentic-v2",
+         "name": "Nemotron-SFT-Agentic-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+         "name": "Nemotron-SFT-Instruction-Following-Chat-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Multilingual-v1",
+         "name": "Nemotron-SFT-Multilingual-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Science-v2",
+         "name": "Nemotron-SFT-Science-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Math-v3",
+         "name": "Nemotron-SFT-Math-v3",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Competitive-Programming-v2",
+         "name": "Nemotron-SFT-Competitive-Programming-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-SWE-v2",
+         "name": "Nemotron-SFT-SWE-v2",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-Safety-v1",
+         "name": "Nemotron-SFT-Safety-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-SFT-OpenCode-v1",
+         "name": "Nemotron-SFT-OpenCode-v1",
+         "role": "sft",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 6,
+       "name": "rlvr",
+       "objective": "Multi-environment async GRPO RLVR (batch 8192 samples x 16 rollouts; max gen 48K->64K); plus RLHF with GenRM and >10 specialist teachers",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "NeMo RL / NeMo Gym",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": [
+        {
+         "hf_id": "nvidia/Nemotron-RL-Super-Training-Blends",
+         "name": "Nemotron-RL-Super-Training-Blends and Nemotron-RL-* environments",
+         "role": "rl",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        },
+        {
+         "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+         "name": "Nemotron-RLHF-GenRM-v1",
+         "role": "preference",
+         "tokens": null,
+         "weight": null,
+         "epochs": null
+        }
+       ]
+      },
+      {
+       "order": 7,
+       "name": "distill",
+       "objective": "Multi-teacher on-policy distillation (MOPD) consolidating specialist teachers into student rollouts, with light SFT warmup",
+       "tokens": null,
+       "seq_len": null,
+       "global_batch_tokens": null,
+       "steps": null,
+       "optimizer": null,
+       "lr_peak": null,
+       "lr_min": null,
+       "lr_schedule": null,
+       "warmup_steps": null,
+       "weight_decay": null,
+       "precision": null,
+       "framework": "NeMo RL",
+       "hardware": null,
+       "gpu_hours": null,
+       "init_from_slug": "nvidia-nemotron-3-ultra-550b-a55b-bf16",
+       "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+       "datasets": []
+      }
+     ],
+     "checkpoints": {
+      "intermediate": false,
+      "how": "Final Base, post-trained BF16, NVFP4 and GenRM checkpoints; no intermediate pretraining checkpoints.",
+      "count": null,
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+     },
+     "relations": [
+      {
+       "parent_slug_or_hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-Base-BF16",
+       "relation": "finetune"
+      }
+     ]
+    }
+   ],
+   "datasets": [
+    {
+     "hf_id": "nvidia/Nemotron-CC-v2",
+     "name": "Nemotron-CC-v2/v2.1",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
+     "kind": "pretrain",
+     "license": "other (NVIDIA data agreement; Common Crawl terms)",
+     "tokens": 9100000000000,
+     "docs": null,
+     "languages": "English + translated",
+     "description": "Common Crawl-derived English web data with organic, translated and rephrased content; gated (manual approval).",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-CC-Code-v1",
+     "name": "Nemotron-CC-Code-v1",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1",
+     "kind": "pretrain",
+     "license": "cc-by-4.0, cc-by-sa-4.0, gfdl, other",
+     "tokens": 427900000000,
+     "docs": null,
+     "languages": "code",
+     "description": "Code from Common Crawl via Lynx + LLM pipeline.",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-CC-Math-v1",
+     "name": "Nemotron-CC-Math-v1",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1",
+     "kind": "pretrain",
+     "license": "other",
+     "tokens": 133300000000,
+     "docs": null,
+     "languages": "English",
+     "description": "Math pretraining data preserving LaTeX.",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-Pretraining-Code-v1",
+     "name": "Nemotron-Pretraining-Code v1/v2/v3",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v1",
+     "kind": "pretrain",
+     "license": "other / cc-by-4.0 (v3)",
+     "tokens": 1700000000000,
+     "docs": null,
+     "languages": "43 programming languages",
+     "description": "Curated GitHub code references and synthetic code; v3 has 173B fresh tokens through 2025-09-30.",
+     "synthetic": null,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-Pretraining-Specialized-v1",
+     "name": "Pretraining-Specialized v1/v1.1/v1.2 + Pretraining-SFT-v1",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1",
+     "kind": "pretrain",
+     "license": "cc-by-4.0, cc-by-sa-4.0, gfdl, other",
+     "tokens": 660000000000,
+     "docs": null,
+     "languages": "multilingual",
+     "description": "Synthetic STEM, factual recall, moral scenarios etc.",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/Nemotron-Pretraining-Legal-v1",
+     "name": "Nemotron-Pretraining-Legal-v1",
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Legal-v1",
+     "kind": "pretrain",
+     "license": "cc-by-4.0",
+     "tokens": 4300000000,
+     "docs": null,
+     "languages": "English",
+     "description": "Synthetic legal-domain data.",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    },
+    {
+     "hf_id": "nvidia/nemotron-post-training-v3",
+     "name": "Nemotron-Post-Training-v3 collection",
+     "url": "https://huggingface.co/collections/nvidia/nemotron-post-training-v3",
+     "kind": "sft",
+     "license": "cc-by-4.0 / odc-by / apache-2.0 / mit (per dataset)",
+     "tokens": null,
+     "docs": null,
+     "languages": "10 languages",
+     "description": "SFT (Agentic-v2/v4, IF-Chat-v2, Multilingual-v1, Science-v2, Math-v3, CompProg-v2, SWE-v2, Safety-v1, OpenCode-v1), RLHF-GenRM-v1, RL blends/environments (Nemotron-RL-*). Teachers include GPT-OSS-120B, DeepSeek-R1.",
+     "synthetic": true,
+     "built_by_code_repo": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "components": [],
+     "pipeline": []
+    }
+   ],
+   "code_repos": [
+    {
+     "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "name": "NVIDIA-NeMo/Nemotron",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "Megatron/NeMo",
+     "last_commit": "2026-11-23",
+     "notes": "End-to-end recipes"
+    },
+    {
+     "url": "https://github.com/NVIDIA/Megatron-LM",
+     "name": "Megatron-LM",
+     "kind": "training",
+     "license": "BSD-3-Clause/Apache-2.0 (not verified which)",
+     "language": "Python",
+     "framework": "PyTorch",
+     "last_commit": "2026-11-26",
+     "notes": "Pretraining/SFT"
+    },
+    {
+     "url": "https://github.com/NVIDIA-NeMo/RL",
+     "name": "NeMo RL",
+     "kind": "rl",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-26",
+     "notes": "GRPO/MOPD"
+    },
+    {
+     "url": "https://github.com/NVIDIA-NeMo/Gym",
+     "name": "NeMo Gym",
+     "kind": "rl",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-26",
+     "notes": "RL environments"
+    },
+    {
+     "url": "https://github.com/NVIDIA-NeMo/DataDesigner",
+     "name": "NeMo Data Designer",
+     "kind": "synthetic_data",
+     "license": "Apache-2.0 (header says NVIDIA copyright; not fully verified)",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-25",
+     "notes": "Synthetic data generation"
+    },
+    {
+     "url": "https://github.com/NVIDIA-NeMo/Evaluator",
+     "name": "NeMo Evaluator",
+     "kind": "eval",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-11-25",
+     "notes": null
+    },
+    {
+     "url": "https://github.com/NVIDIA-NeMo/Skills",
+     "name": "NeMo Skills",
+     "kind": "eval",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": null,
+     "last_commit": "2026-09-11",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "NVIDIA Nemotron 3 Super Technical Report",
+     "arxiv_id": null,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf"
+    },
+    {
+     "title": "NVIDIA Nemotron 3 Ultra Technical Report",
+     "arxiv_id": null,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
+    }
+   ],
+   "gaps": [
+    "Ultra license OpenMDW-1.1: OSI approval not verified; Super license is custom non-OSI.",
+    "Release covers 'major portions' of 226 disclosed datasets; some gated by manual approval.",
+    "Pretraining hardware/GPU-hours not found in reports (LC phase on GB200 only).",
+    "No intermediate pretraining checkpoints or raw logs.",
+    "Stage-level RL/MOPD LRs not captured; Ultra pretrain batch/seq inherited from Super text.",
+    "Some eval benchmarks use internal scaffolding not yet open.",
+    "Per-dataset pipeline details (docs in/out) not extracted."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+swiss-ai/Apertus-v1.5-70B
+swiss-ai/Apertus-v1.5-8B
+allenai/Olmo-3.1-32B-Think
+allenai/Olmo-3.1-32B-Instruct
+allenai/Olmo-3-7B-Instruct
+allenai/Olmo-Hybrid-7B
+HuggingFaceTB/SmolLM3-3B
+HuggingFaceTB/SmolLM3-3B-Base
+marin-community/marin-8b-base
+amd/Instella-MoE-16B-A3B-Think
+amd/Instella-MoE-16B-A3B-Base
+EleutherAI/pythia-12b
+PleIAs/baguettotron-600m

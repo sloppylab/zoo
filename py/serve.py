@@ -1,0 +1,69 @@
+#!/usr/bin/env python3 -I
+"""Live catalogue of registry.db. Free/OSS only (stdlib). Local only: binds 127.0.0.1.
+   python3 -I py/serve.py [port=8765]      ->  http://127.0.0.1:8765
+ - every request reads the DB live (cached until registry.db changes)
+ - new data arrives by: (a) any importer/loader writing registry.db, (b) dropping research JSON into data/oss_research/ (auto-loaded within seconds),
+   (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
+import os, sys, json, time, threading, subprocess, sqlite3
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
+sys.path.insert(0, HERE); import export_catalog
+_cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []
+def dbkey():
+    return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
+def data():
+    k = dbkey()
+    with _lock:
+        if _cache["key"] != k:
+            cat, ds, ext = export_catalog.build(DB); _cache.update(key=k, data=(cat, ds, ext))
+        return _cache["data"]
+def log(m): _log.append(time.strftime("%H:%M:%S ") + m); del _log[:-50]; print(m, flush=True)
+def ingest(files):
+    r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "load_oss.py"), DB] + files, capture_output=True, text=True, cwd=ROOT)
+    r2 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "regrade_oss.py"), DB], capture_output=True, text=True, cwd=ROOT)
+    log("ingest %s -> %s %s" % ([os.path.basename(f) for f in files], (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:]])[-1], r2.stdout.strip()))
+    return r.returncode == 0
+def watcher():
+    seen = {}
+    for f in os.listdir(RES):
+        if f.endswith(".json"): seen[f] = os.stat(os.path.join(RES, f)).st_mtime_ns
+    while True:
+        time.sleep(5)
+        new = []
+        for f in sorted(os.listdir(RES)):
+            if f.endswith(".json"):
+                m = os.stat(os.path.join(RES, f)).st_mtime_ns
+                if seen.get(f) != m: seen[f] = m; new.append(os.path.join(RES, f))
+        if new:
+            try: ingest(new)
+            except Exception as e: log("ingest error %s" % e)
+class H(BaseHTTPRequestHandler):
+    def _send(self, code, body, ct="application/json"):
+        b = body if isinstance(body, bytes) else body.encode()
+        self.send_response(code); self.send_header("Content-Type", ct); self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b)
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        try:
+            if p in ("/", "/index.html"): return self._send(200, open(os.path.join(WEB, "index.html"), "rb").read(), "text/html; charset=utf-8")
+            if p == "/api/version": return self._send(200, json.dumps({"v": list(dbkey()), "log": _log[-5:]}))
+            if p == "/api/catalog": return self._send(200, json.dumps(data()[0], separators=(",", ":")))
+            if p == "/api/datasets": return self._send(200, json.dumps(data()[1], separators=(",", ":")))
+            if p == "/api/external": return self._send(200, json.dumps(data()[2], separators=(",", ":")))
+            if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
+        except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
+        self._send(404, '{"error":"not found"}')
+    def do_POST(self):
+        if self.path != "/api/ingest": return self._send(404, '{"error":"not found"}')
+        n = int(self.headers.get("Content-Length", 0))
+        if n <= 0 or n > 20_000_000: return self._send(400, '{"error":"bad size"}')
+        try:
+            j = json.loads(self.rfile.read(n))
+            if not ("families" in j or "models" in j): raise ValueError("expected a research JSON with 'family'+'models' or 'families'")
+            fn = os.path.join(RES, "ingest_%d.json" % time.time()); json.dump(j, open(fn, "w"))
+            ok = ingest([fn]); self._send(200 if ok else 500, json.dumps({"ok": ok, "file": os.path.basename(fn), "log": _log[-1]}))
+        except Exception as e: self._send(400, json.dumps({"error": str(e)}))
+    def log_message(self, *a): pass
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    threading.Thread(target=watcher, daemon=True).start()
+    log("catalogue on http://127.0.0.1:%d  (db %s)" % (port, DB)); ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

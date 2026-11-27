@@ -1,0 +1,1209 @@
+{
+ "paper": {
+  "title": "DataComp-LM: In search of the next generation of training sets for language models",
+  "url": "https://arxiv.org/abs/2406.11794",
+  "arxiv": "2406.11794",
+  "org": "DataComp / multi-institution (UW, Apple, TRI, etc.)",
+  "date": "2024-06-17"
+ },
+ "setups": [
+  {
+   "ref": "Table 33 (DCLM 400M-1x)",
+   "model_params": 412000000.0,
+   "train_tokens": 8200000000.0,
+   "arch": "OpenLM decoder (GPT-NeoX tokenizer)",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "DCLM competition scale 400M-1x: same model/hparams for every dataset. Table 33 labels params as rounded (412M/1B/3B/7B); exact params and tokens from Table 1. Third-party models in Table 33 (OLMo, Llama, Falcon, etc.) omitted: different architectures/token budgets/closed data. ",
+   "source_quote": "In Table 33, we reproduce the results from Figure 1 in table format to ease future comparisons.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 13.1,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 24.9,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 8.0,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 13.6,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.2,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 9.0,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 15.1,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.5,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 8.9,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 15.4,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 24.8,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 7.6,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 18.0,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.5,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 9.8,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 18.3,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.5,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 10.1,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 33 (DCLM 1B-1x)",
+   "model_params": 1400000000.0,
+   "train_tokens": 28800000000.0,
+   "arch": "OpenLM decoder (GPT-NeoX tokenizer)",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "DCLM competition scale 1B-1x: same model/hparams for every dataset. Table 33 labels params as rounded (412M/1B/3B/7B); exact params and tokens from Table 1. Third-party models in Table 33 (OLMo, Llama, Falcon, etc.) omitted: different architectures/token budgets/closed data. ",
+   "source_quote": "In Table 33, we reproduce the results from Figure 1 in table format to ease future comparisons.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 23.7,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.4,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 12.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 25.1,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 24.0,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 12.9,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 25.7,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 24.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 13.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 25.8,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 24.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 13.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 26.6,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 13.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 30.2,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 23.8,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 15.4,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 33 (DCLM 3B-1x)",
+   "model_params": 2800000000.0,
+   "train_tokens": 55900000000.0,
+   "arch": "OpenLM decoder (GPT-NeoX tokenizer)",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "DCLM competition scale 3B-1x: same model/hparams for every dataset. Table 33 labels params as rounded (412M/1B/3B/7B); exact params and tokens from Table 1. Third-party models in Table 33 (OLMo, Llama, Falcon, etc.) omitted: different architectures/token budgets/closed data. ",
+   "source_quote": "In Table 33, we reproduce the results from Figure 1 in table format to ease future comparisons.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 30.5,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 16.0,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 31.5,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.6,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 16.7,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 31.6,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 16.6,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 33.2,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.2,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 17.3,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 37.1,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.2,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 20.0,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 33 (DCLM 7B-1x)",
+   "model_params": 6900000000.0,
+   "train_tokens": 138000000000.0,
+   "arch": "OpenLM decoder (GPT-NeoX tokenizer)",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "DCLM competition scale 7B-1x: same model/hparams for every dataset. Table 33 labels params as rounded (412M/1B/3B/7B); exact params and tokens from Table 1. Third-party models in Table 33 (OLMo, Llama, Falcon, etc.) omitted: different architectures/token budgets/closed data. Table 33 prints EXTENDED=0.0 for DCLM-Baseline at 7B/138B (evidently a typo); omitted. Table 8 of same paper prints 44.1/38.3/25.0 for DCLM-Baseline 7B at 0.14T (differs from Table 33).",
+   "source_quote": "In Table 33, we reproduce the results from Figure 1 in table format to ease future comparisons.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 37.1,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.5,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 19.8,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 37.8,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.1,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 20.6,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 38.2,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.9,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 19.6,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 38.7,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 22.1,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 39.7,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.5,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 21.7,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 44.8,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 42.2,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 33 (DCLM 7B-2x)",
+   "model_params": 6900000000.0,
+   "train_tokens": 276000000000.0,
+   "arch": "OpenLM decoder (GPT-NeoX tokenizer)",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "DCLM competition scale 7B-2x: same model/hparams for every dataset. Table 33 labels params as rounded (412M/1B/3B/7B); exact params and tokens from Table 1. Third-party models in Table 33 (OLMo, Llama, Falcon, etc.) omitted: different architectures/token budgets/closed data. ",
+   "source_quote": "In Table 33, we reproduce the results from Figure 1 in table format to ease future comparisons.",
+   "rows": [
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 41.9,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 37.3,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 24.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 48.7,
+     "metric": "centered acc, avg of 22 tasks (LLM-Foundry)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 51.9,
+     "n_shot": 5,
+     "metric": "acc (LLM-Foundry, 5-shot)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 32.5,
+     "metric": "centered acc, avg of 53 tasks (LLM-Foundry)"
+    }
+   ]
+  },
+  {
+   "ref": "Table 2",
+   "model_params": 6900000000.0,
+   "train_tokens": 138000000000.0,
+   "arch": "OpenLM decoder",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "7B-1x scale, but trained with the older lower LR (3e-4, wd 0.33), so numbers differ from Table 33 (App. H).",
+   "source_quote": "We begin by evaluating several well-known open-source datasets (C4, RefinedWeb, RedPajama, and Dolma-V1) in Table 2 ... RefinedWeb performs the best on our CORE and EXTENDED metrics at the 7B-1x scale.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 34.2,
+     "metric": "centered acc, avg of 22 tasks"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 18.0,
+     "metric": "centered acc, avg of 53 tasks"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 35.0,
+     "metric": "centered acc, avg of 22 tasks"
+    },
+    {
+     "dataset": "Dolma v1",
+     "hf_id": "allenai/dolma",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 18.4,
+     "metric": "centered acc, avg of 53 tasks"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 35.3,
+     "metric": "centered acc, avg of 22 tasks"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 18.2,
+     "metric": "centered acc, avg of 53 tasks"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 36.9,
+     "metric": "centered acc, avg of 22 tasks"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 19.8,
+     "metric": "centered acc, avg of 53 tasks"
+    }
+   ]
+  },
+  {
+   "ref": "Table 6",
+   "model_params": 1400000000.0,
+   "train_tokens": 28800000000.0,
+   "arch": "OpenLM decoder",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "1B-1x scale; effect of mixing in RedPajama non-CC sources.",
+   "source_quote": "We evaluate the impact of mixing high-quality sources ('RPJ extras') with various datasets derived from CommonCrawl, using the mixing ratios from Llama/RPJ.",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "CORE",
+     "value": 23.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "EXTENDED",
+     "value": 12.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "CORE",
+     "value": 25.9,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "EXTENDED",
+     "value": 13.3,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "CORE",
+     "value": 24.0,
+     "metric": "centered acc",
+     "notes": "RedPajama = RPJ CC-only portion"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "EXTENDED",
+     "value": 12.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "CORE",
+     "value": 25.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "EXTENDED",
+     "value": 13.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "CORE",
+     "value": 25.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "EXTENDED",
+     "value": 12.9,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "CORE",
+     "value": 26.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb",
+     "hf_id": null,
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "EXTENDED",
+     "value": 13.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "CORE",
+     "value": 31.1,
+     "metric": "centered acc",
+     "notes": "DCLM-Baseline = subset"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "base only (100% CC-derived)",
+     "benchmark": "EXTENDED",
+     "value": 16.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "CORE",
+     "value": 29.9,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "67% base + 33% RPJ extras (Wiki, Books, StackExchange, arXiv, GitHub)",
+     "benchmark": "EXTENDED",
+     "value": 15.0,
+     "metric": "centered acc"
+    }
+   ]
+  },
+  {
+   "ref": "Table 3",
+   "model_params": 1400000000.0,
+   "train_tokens": 28800000000.0,
+   "arch": "OpenLM decoder",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "Text-extractor ablation on DCLM-Pool (not released datasets).",
+   "source_quote": "Comparison of text extractors (1B-1x scale). We apply three approaches for text extraction from HTML, process their output using the RefinedWeb heuristic filters, and evaluate the models trained on the resulting datasets.",
+   "rows": [
+    {
+     "dataset": "RefinedWeb-heuristics on CC (resiliparse)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 24.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb-heuristics on CC (resiliparse)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 13.4,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb-heuristics on CC (trafilatura)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 24.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb-heuristics on CC (trafilatura)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 12.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb-heuristics on CC (WET files)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "CORE",
+     "value": 20.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RefinedWeb-heuristics on CC (WET files)",
+     "hf_id": null,
+     "variant": null,
+     "benchmark": "EXTENDED",
+     "value": 12.2,
+     "metric": "centered acc"
+    }
+   ]
+  },
+  {
+   "ref": "Table 12",
+   "model_params": 1400000000.0,
+   "train_tokens": 28800000000.0,
+   "arch": "OpenLM decoder",
+   "harness": "LLM-Foundry (DCLM eval)",
+   "notes": "1B-1x scale; 3 datasets x 5 hyperparameter settings (variant column holds the hparam setting). Default row equals Table 33 numbers for C4/DCLM; RedPajama here 25.7.",
+   "source_quote": "We train models on 3 datasets with 5 hyperparameter settings, varying learning rate and weight decay settings. Across the hyperparameter settings, the dataset ranking remains largely stable",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 22.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 11.6,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 23.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 11.8,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 26.3,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 0.1x Learning Rate (LR 0.0003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 14.4,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 21.8,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 11.6,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 23.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 11.8,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 28.3,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 0.1x Weight Decay (LR 0.003, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 15.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "CORE",
+     "value": 23.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "EXTENDED",
+     "value": 12.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "CORE",
+     "value": 25.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "EXTENDED",
+     "value": 13.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "CORE",
+     "value": 30.2,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: Default (LR 0.003, WD 0.033)",
+     "benchmark": "EXTENDED",
+     "value": 15.4,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 21.8,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 12.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 22.5,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 11.9,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "CORE",
+     "value": 27.1,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 10x Weight Decay (LR 0.003, WD 0.33)",
+     "benchmark": "EXTENDED",
+     "value": 14.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 22.7,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 12.3,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 26.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "RedPajama",
+     "hf_id": "togethercomputer/RedPajama-Data-1T",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 13.2,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "CORE",
+     "value": 29.0,
+     "metric": "centered acc"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": "hparams: 10x Learning Rate (LR 0.03, WD 0.0033)",
+     "benchmark": "EXTENDED",
+     "value": 15.0,
+     "metric": "centered acc"
+    }
+   ]
+  }
+ ]
+}

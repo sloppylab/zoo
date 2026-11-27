@@ -1,0 +1,14 @@
+{"source":"osai-index.eu (European Open Source AI Index)","fetched":"2026-11-26","last_updated_by_source":"2026-08-27","models":[
+{"family":"YuLan","maker":"Gaoling School of AI (Renmin Univ.)","model":"YuLan-Mini"},
+{"family":"Apertus","maker":"Swiss AI Initiative","model":"Apertus-70B-2509"},
+{"family":"BLOOMZ","maker":"BigScience Workshop","model":"BLOOM"},
+{"family":"OLMo","maker":"Ai2","model":"Olmo-3-1125-32B"},
+{"family":"SmolLM","maker":"HuggingFace","model":"SmolLM3-3B-Base"},
+{"family":"mT0","maker":"BigScience Workshop","model":"mT5-XXL"},
+{"family":"Amber","maker":"LLM360","model":"Amber"},
+{"family":"Pythia","maker":"EleutherAI and Together Computer","model":"Pythia-6.9B"},
+{"family":"Open Assistant","maker":"Open Assistant","model":"Pythia-12B"},
+{"family":"Lucie","maker":"OpenLLM-France","model":"Lucie-7B"},
+{"family":"Instella","maker":"AMD","model":"Instella-3B"},
+{"family":"Arabic StableLM","maker":"StabilityAI","model":"StableLM-2-1.6B"},
+{"family":"K2","maker":"LLM360","model":"K2-V2-Instruct"}]}

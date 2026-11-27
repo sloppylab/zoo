@@ -1,0 +1,4513 @@
+{
+ "family": "dataset-contents-posttrain",
+ "org": "various",
+ "datasets": [
+  {
+   "hf_id": "allenai/tulu-3-sft-olmo-2-mixture",
+   "name": "Tulu 3 SFT OLMo-2 mixture",
+   "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-olmo-2-mixture",
+   "kind": "sft",
+   "license": "odc-by (per-subset licenses differ; some portions non-commercial)",
+   "tokens": null,
+   "docs": 939344,
+   "languages": "multilingual (~70 languages listed on card; mostly English)",
+   "description": "SFT mixture used to train OLMo-2-1124 7B/13B SFT models: 939,344 conversations assembled from 18 public and Ai2-made sources (human-written, FLAN, persona-driven synthetic math/code/IF prompts with LLM-generated responses, WildChat GPT-4 responses, safety sets). Mix is a mostly synthetic/LLM-distilled blend; teacher models per synthetic subset are documented in the Tulu 3 paper, not on this card.",
+   "components": [
+    {
+     "name": "CoCoNot",
+     "hf_id": "allenai/coconot",
+     "share_pct": 1.169,
+     "tokens": null,
+     "note": "10,983 examples, 1.169% of examples; ODC-BY-1.0"
+    },
+    {
+     "name": "FLAN v2 (converted)",
+     "hf_id": "ai2-adapt-dev/flan_v2_converted",
+     "share_pct": 9.579,
+     "tokens": null,
+     "note": "89,982 examples, 9.579% of examples; FLAN v2 (Longpre et al. 2023) via ai2-adapt-dev/flan_v2_converted"
+    },
+    {
+     "name": "No Robots",
+     "hf_id": "HuggingFaceH4/no_robots",
+     "share_pct": 1.011,
+     "tokens": null,
+     "note": "9,500 examples, 1.011% of examples; CC-BY-NC-4.0, human-written"
+    },
+    {
+     "name": "OpenAssistant Guanaco (oasst1)",
+     "hf_id": "OpenAssistant/oasst1",
+     "share_pct": 0.759,
+     "tokens": null,
+     "note": "7,132 examples, 0.759% of examples; Apache-2.0, human-written"
+    },
+    {
+     "name": "Tulu 3 Persona MATH",
+     "hf_id": "allenai/tulu-3-personas-math",
+     "share_pct": 15.964,
+     "tokens": null,
+     "note": "149,960 examples, 15.964% of examples; ODC-BY-1.0, synthetic"
+    },
+    {
+     "name": "Tulu 3 Persona GSM",
+     "hf_id": "allenai/tulu-3-sft-personas-math-grade",
+     "share_pct": 5.321,
+     "tokens": null,
+     "note": "49,980 examples, 5.321% of examples; ODC-BY-1.0, synthetic"
+    },
+    {
+     "name": "Tulu 3 Persona Python",
+     "hf_id": "allenai/tulu-3-sft-personas-code",
+     "share_pct": 3.726,
+     "tokens": null,
+     "note": "34,999 examples, 3.726% of examples; ODC-BY-1.0, synthetic"
+    },
+    {
+     "name": "Tulu 3 Persona Algebra",
+     "hf_id": "allenai/tulu-3-personas-algebra",
+     "share_pct": 2.129,
+     "tokens": null,
+     "note": "20,000 examples, 2.129% of examples; ODC-BY-1.0, synthetic"
+    },
+    {
+     "name": "Tulu 3 Persona IF",
+     "hf_id": "allenai/tulu-3-sft-personas-instruction-following",
+     "share_pct": 3.192,
+     "tokens": null,
+     "note": "29,980 examples, 3.192% of examples; ODC-BY-1.0, synthetic"
+    },
+    {
+     "name": "NuminaMath-TIR",
+     "hf_id": "AI-MO/NuminaMath-TIR",
+     "share_pct": 6.846,
+     "tokens": null,
+     "note": "64,312 examples, 6.846% of examples; Apache-2.0"
+    },
+    {
+     "name": "Tulu 3 WildGuardMix",
+     "hf_id": "allenai/wildguardmix",
+     "share_pct": 5.323,
+     "tokens": null,
+     "note": "50,000 examples, 5.323% of examples; Apache-2.0"
+    },
+    {
+     "name": "Tulu 3 WildJailbreak",
+     "hf_id": "allenai/wildjailbreak",
+     "share_pct": 5.323,
+     "tokens": null,
+     "note": "50,000 examples, 5.323% of examples; ODC-BY-1.0"
+    },
+    {
+     "name": "OLMo 2 Hardcoded",
+     "hf_id": "allenai/olmo-2-hard-coded",
+     "share_pct": 0.026,
+     "tokens": null,
+     "note": "240 examples, 0.026% of examples; CC-BY-4.0"
+    },
+    {
+     "name": "Aya",
+     "hf_id": "CohereForAI/aya_dataset",
+     "share_pct": 10.646,
+     "tokens": null,
+     "note": "100,000 examples, 10.646% of examples; Apache-2.0, human-written multilingual"
+    },
+    {
+     "name": "WildChat GPT-4",
+     "hf_id": "allenai/WildChat-1M",
+     "share_pct": 10.646,
+     "tokens": null,
+     "note": "100,000 examples, 10.646% of examples; ODC-BY-1.0, GPT-4 responses to real user prompts"
+    },
+    {
+     "name": "TableGPT (Table-GPT)",
+     "hf_id": "LipengCS/Table-GPT",
+     "share_pct": 0.532,
+     "tokens": null,
+     "note": "5,000 examples, 0.532% of examples; MIT"
+    },
+    {
+     "name": "SciRIFF",
+     "hf_id": "allenai/SciRIFF",
+     "share_pct": 1.065,
+     "tokens": null,
+     "note": "10,000 examples, 1.065% of examples; ODC-BY-1.0"
+    },
+    {
+     "name": "Evol CodeAlpaca",
+     "hf_id": "theblackcat102/evol-codealpaca-v1",
+     "share_pct": 11.42,
+     "tokens": null,
+     "note": "107,276 examples, 11.42% of examples; Apache-2.0"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "tulu-3 SFT mixing",
+     "params": {
+      "n_sources": 18
+     },
+     "docs_in": null,
+     "docs_out": 939344,
+     "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-olmo-2-mixture",
+     "notes": "Mixture of 18 subsets, counts from dataset card; datasets-server num_rows=939,344 (single train split)."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Competitive-Programming-v2",
+   "name": "Nemotron-SFT-Competitive-Programming-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Competitive-Programming-v2",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (Codeforces data ODC-By; additional MIT)",
+   "tokens": null,
+   "docs": 844935,
+   "languages": "English (Python, C++, SQL)",
+   "description": "Synthetic coding SFT set: 336,568 Python and 332,559 C++ reasoning samples over 34,799 unique competitive programming questions (TACO, APPS, CodeContests, Codeforces), 79,244 Exercism-derived samples (from 115 Python Exercism problems, Aider benchmark problems decontaminated), and 96,564 Text-to-SQL records generated with NVIDIA Data Designer. Competitive-coding responses are reasoning traces from the NeMo-Skills pipeline (card cites DeepSeek-R1-0528 and OpenCodeReasoning-2 as references; exact generator per subset not stated), including code-critique samples.",
+   "components": [
+    {
+     "name": "competitive_coding_cpp",
+     "hf_id": null,
+     "share_pct": 39.359,
+     "tokens": null,
+     "note": "332,559 examples, 39.359% of examples; C++ reasoning solutions/critiques"
+    },
+    {
+     "name": "competitive_coding_python",
+     "hf_id": null,
+     "share_pct": 39.834,
+     "tokens": null,
+     "note": "336,568 examples, 39.834% of examples; Python reasoning solutions/critiques"
+    },
+    {
+     "name": "exercism",
+     "hf_id": null,
+     "share_pct": 9.379,
+     "tokens": null,
+     "note": "79,244 examples, 9.379% of examples; derived from 115 Python Exercism problems, ~40K generated problems+solutions per card text; Aider-benchmark problems decontaminated"
+    },
+    {
+     "name": "text_to_sql",
+     "hf_id": null,
+     "share_pct": 11.429,
+     "tokens": null,
+     "note": "96,564 examples, 11.429% of examples; MySQL/PostgreSQL/SQLite, with reasoning traces; generated via NVIDIA Data Designer"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "NeMo-Skills",
+     "params": {
+      "teacher_reference": "DeepSeek-R1-0528 (listed in card references)",
+      "questions": 34799
+     },
+     "docs_in": null,
+     "docs_out": 669127,
+     "url": "https://github.com/NVIDIA/NeMo-Skills",
+     "notes": "Competitive coding subset: 336k Python + 332k C++ samples across 34,799 unique questions from TACO/APPS/CodeContests/Codeforces (OpenCodeReasoning-2 pipeline)."
+    },
+    {
+     "order": 2,
+     "step_type": "decontaminate",
+     "tool": null,
+     "params": {
+      "benchmark": "Aider"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Competitive-Programming-v2",
+     "notes": "Exercism problems from the Aider benchmark were decontaminated."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "NVIDIA Data Designer",
+     "params": {
+      "dialects": [
+       "MySQL",
+       "PostgreSQL",
+       "SQLite"
+      ],
+      "records": 96564
+     },
+     "docs_in": null,
+     "docs_out": 96564,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Competitive-Programming-v2",
+     "notes": "Text-to-SQL with noisy data, distractor tables and reasoning traces."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceTB/smoltalk",
+   "name": "smoltalk",
+   "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk",
+   "kind": "sft",
+   "license": "Apache-2.0 for the new Smol- datasets; other subsets keep original licenses",
+   "tokens": null,
+   "docs": 1098865,
+   "languages": "English",
+   "description": "1.1M-sample SFT mix used for SmolLM2-Instruct: four new synthetic sets (Smol-Magpie-Ultra 431k via Magpie with Llama-3.1-405B-Instruct; Smol-Constraints, Smol-Rewrite, Smol-Summarize generated with Qwen2.5-72B-Instruct) plus subsets of public math, code, system-prompt, long-context, function-calling and rewriting datasets chosen by ablation at 1.7B scale. Built with distilabel.",
+   "components": [
+    {
+     "name": "APIGen function calling",
+     "hf_id": "argilla/apigen-function-calling",
+     "share_pct": 7.965,
+     "tokens": null,
+     "note": "87,521 examples, 7.965% of examples; mix of Synth-APIGen-v0.1 and xlam-function-calling-60k"
+    },
+    {
+     "name": "Everyday-Conversations",
+     "hf_id": "HuggingFaceTB/everyday-conversations-llama3.1-2k",
+     "share_pct": 0.216,
+     "tokens": null,
+     "note": "2,379 examples, 0.216% of examples; multi-turn greetings; Llama-3.1 generated"
+    },
+    {
+     "name": "Explore-Instruct-Rewriting",
+     "hf_id": "Wanfq/Explore_Instruct_Rewriting_32k",
+     "share_pct": 2.912,
+     "tokens": null,
+     "note": "32,000 examples, 2.912% of examples; rewriting"
+    },
+    {
+     "name": "LongAlign-10k English <16k tokens",
+     "hf_id": "THUDM/LongAlign-10k",
+     "share_pct": 0.34,
+     "tokens": null,
+     "note": "3,734 examples, 0.34% of examples; long-context"
+    },
+    {
+     "name": "MetaMathQA subset",
+     "hf_id": "meta-math/MetaMathQA",
+     "share_pct": 4.55,
+     "tokens": null,
+     "note": "50,000 examples, 4.55% of examples; 50k random samples; GPT-3.5-generated augmentations"
+    },
+    {
+     "name": "NuminaMath-CoT subset",
+     "hf_id": "AI-MO/NuminaMath-CoT",
+     "share_pct": 10.168,
+     "tokens": null,
+     "note": "111,734 examples, 10.168% of examples; public dataset subset"
+    },
+    {
+     "name": "OpenHermes-2.5 subset",
+     "hf_id": "teknium/OpenHermes-2.5",
+     "share_pct": 9.1,
+     "tokens": null,
+     "note": "100,000 examples, 9.1% of examples; 100k samples; GPT-4 generated mostly"
+    },
+    {
+     "name": "Self-OSS-Instruct-SC2 exec-filter",
+     "hf_id": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+     "share_pct": 4.61,
+     "tokens": null,
+     "note": "50,661 examples, 4.61% of examples; StarCoder2-self-instruct code"
+    },
+    {
+     "name": "Smol-Constraints",
+     "hf_id": null,
+     "share_pct": 3.298,
+     "tokens": null,
+     "note": "36,236 examples, 3.298% of examples; Qwen2.5-72B-Instruct generated 550k instructions+responses -> filtered to 56.3k -> IFEval-decontaminated (10-gram) to 36k; synthetic"
+    },
+    {
+     "name": "Smol-Magpie-Ultra",
+     "hf_id": "HuggingFaceTB/smol-magpie-ultra",
+     "share_pct": 39.231,
+     "tokens": null,
+     "note": "431,092 examples, 39.231% of examples; Magpie with Llama-3.1-405B-Instruct-FP8, filtered (Llama-3.1-8B-Instruct, Llama-Guard-3-8B, ArmoRM quality score, gte-large-en-v1.5 semantic dedup); synthetic"
+    },
+    {
+     "name": "Smol-Rewrite",
+     "hf_id": null,
+     "share_pct": 5.11,
+     "tokens": null,
+     "note": "56,150 examples, 5.11% of examples; Qwen2.5-72B-Instruct rewrites of persona-generated texts (emails/tweets/LinkedIn/notes); synthetic"
+    },
+    {
+     "name": "Smol-Summarize",
+     "hf_id": null,
+     "share_pct": 9.23,
+     "tokens": null,
+     "note": "101,428 examples, 9.23% of examples; Qwen2.5-72B-Instruct summaries of persona-generated texts; synthetic"
+    },
+    {
+     "name": "SystemChat-2.0 subset",
+     "hf_id": "cognitivecomputations/SystemChat-2.0",
+     "share_pct": 3.27,
+     "tokens": null,
+     "note": "35,930 examples, 3.27% of examples; system-prompt following (card says 30k, config has 35,930)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "distilabel Magpie (Llama-3.1-405B-Instruct-FP8)",
+     "params": {
+      "samples": "~1M raw three-turn conversations",
+      "teacher": "Llama-3.1-405B-Instruct-FP8"
+     },
+     "docs_in": 1000000,
+     "docs_out": null,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Smol-Magpie-Ultra generation with system prompts to steer diversity."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "Llama-3.1-8B-Instruct, Llama-Guard-3-8B, ArmoRM",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Quality and safety filtering of Magpie-Ultra."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_fuzzy",
+     "tool": "gte-large-en-v1.5 embeddings",
+     "params": {
+      "type": "semantic dedup"
+     },
+     "docs_in": null,
+     "docs_out": 431092,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Semantic deduplication; final Smol-Magpie-Ultra 431,092 rows."
+    },
+    {
+     "order": 4,
+     "step_type": "synthetic_gen",
+     "tool": "distilabel (Qwen2.5-72B-Instruct)",
+     "params": {
+      "teacher": "Qwen2.5-72B-Instruct",
+      "constraints_generated": 550000
+     },
+     "docs_in": 550000,
+     "docs_out": 56300,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Smol-Constraints: 550k instructions+responses, removed conflicting constraints/incorrect responses -> 56.3k."
+    },
+    {
+     "order": 5,
+     "step_type": "decontaminate",
+     "tool": "10-gram overlap vs IFEval",
+     "params": {
+      "n": 10
+     },
+     "docs_in": 56300,
+     "docs_out": 36236,
+     "url": "https://arxiv.org/abs/2502.02737",
+     "notes": "Smol-Constraints ends at 36,236 rows."
+    },
+    {
+     "order": 6,
+     "step_type": "synthetic_gen",
+     "tool": "distilabel + PersonaHub/FinePersonas (Qwen2.5-72B-Instruct)",
+     "params": {
+      "teacher": "Qwen2.5-72B-Instruct"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://github.com/huggingface/smollm/tree/main/text/data/smoltalk",
+     "notes": "Generate source texts (emails, tweets, LinkedIn posts, notes) from personas, then ~1M summaries and ~600k rewrites; subsampled to Smol-Summarize 101,428 and Smol-Rewrite 56,150."
+    },
+    {
+     "order": 7,
+     "step_type": "mix",
+     "tool": "ablation-tuned ratios",
+     "params": {
+      "public_subsets": [
+       "OpenHermes2.5 100k",
+       "MetaMathQA 50k",
+       "NuminaMath-CoT",
+       "Self-OSS-SC2",
+       "SystemChat-2.0",
+       "LongAlign",
+       "Everyday-Conversations",
+       "APIGen-FC",
+       "Explore-Instruct-Rewriting"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 1098865,
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk",
+     "notes": "Final 'all' config 1,098,865 rows."
+    }
+   ]
+  },
+  {
+   "hf_id": "bigscience/xP3",
+   "name": "xP3",
+   "url": "https://huggingface.co/datasets/bigscience/xP3",
+   "kind": "sft",
+   "license": "Apache-2.0 (underlying datasets keep their own licenses)",
+   "tokens": null,
+   "docs": 78883588,
+   "languages": "46 languages + code (en 39.9% of samples, es 6.5%, fr 6.4%, pt 4.5%, zh 4.5%, code 3.4%, id 3.3%, ar 2.7%, hi 2.0%, vi 2.1%)",
+   "description": "Crosslingual Public Pool of Prompts: 13 training task families over public NLP datasets in 46 languages, formatted as (inputs, targets) with English promptsource-style human-written prompt templates; used to finetune BLOOMZ and mT0. Not LLM-generated: targets are the original gold labels/outputs of the source datasets rendered through templates (78.9M samples, ~94.9 GB total per the card language table).",
+   "components": [
+    {
+     "name": "Code Miscellaneous (CodeComplex, Docstring Corpus, GreatCode, State Changes)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Closed-book QA (HotpotQA, TriviaQA, WebQuestions, WikiQA)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Extractive QA (AdversarialQA, CMRC2018, DRCD, DuoRC, MLQA, Quoref, ReCoRD, ROPES, SQuAD v2, xQuAD, TyDI QA)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Multiple-choice QA (ARC, C3, CoS-E, Cosmos, DREAM, MultiRC, OpenBookQA, PiQA, QUAIL, QuaRel, QuaRTz, QASC, RACE, SciQ, Social IQA, WikiHop, WiQA)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Paraphrase identification (MRPC, PAWS, PAWS-X, QQP)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Program synthesis (APPS, CodeContests, JupyterCodePairs, MBPP, NeuralCodeSearch, XLCoST)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Structure-to-text (CommonGen, WikiBio)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Sentiment (Amazon, App Reviews, IMDB, Rotten Tomatoes, Yelp)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Simplification (BiSECT)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Summarization (CNN/DailyMail, Gigaword, MultiNews, SamSum, WikiLingua, XLSum, XSum)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Topic classification (AG News, DBPedia, TNEWS, TREC, CSL)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Translation (Flores-200, Tatoeba)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "Word sense disambiguation (WiC, XL-WiC)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "task family in xP3 training mix; per-dataset sample counts not published on card"
+    },
+    {
+     "name": "language en",
+     "hf_id": null,
+     "share_pct": 39.93,
+     "tokens": null,
+     "note": "31,495,184 samples, 39.93% of samples (merged_en.jsonl)"
+    },
+    {
+     "name": "language es",
+     "hf_id": null,
+     "share_pct": 6.53,
+     "tokens": null,
+     "note": "5,151,349 samples, 6.53% of samples (merged_es.jsonl)"
+    },
+    {
+     "name": "language fr",
+     "hf_id": null,
+     "share_pct": 6.41,
+     "tokens": null,
+     "note": "5,055,942 samples, 6.41% of samples (merged_fr.jsonl)"
+    },
+    {
+     "name": "language pt",
+     "hf_id": null,
+     "share_pct": 4.52,
+     "tokens": null,
+     "note": "3,562,772 samples, 4.52% of samples (merged_pt.jsonl)"
+    },
+    {
+     "name": "language zh",
+     "hf_id": null,
+     "share_pct": 4.51,
+     "tokens": null,
+     "note": "3,560,556 samples, 4.51% of samples (merged_zh.jsonl)"
+    },
+    {
+     "name": "language code",
+     "hf_id": null,
+     "share_pct": 3.43,
+     "tokens": null,
+     "note": "2,707,724 samples, 3.43% of samples (merged_code.jsonl)"
+    },
+    {
+     "name": "language id",
+     "hf_id": null,
+     "share_pct": 3.33,
+     "tokens": null,
+     "note": "2,627,392 samples, 3.33% of samples (merged_id.jsonl)"
+    },
+    {
+     "name": "language ar",
+     "hf_id": null,
+     "share_pct": 2.72,
+     "tokens": null,
+     "note": "2,148,955 samples, 2.72% of samples (merged_ar.jsonl)"
+    },
+    {
+     "name": "language vi",
+     "hf_id": null,
+     "share_pct": 2.11,
+     "tokens": null,
+     "note": "1,667,306 samples, 2.11% of samples (merged_vi.jsonl)"
+    },
+    {
+     "name": "language hi",
+     "hf_id": null,
+     "share_pct": 1.96,
+     "tokens": null,
+     "note": "1,543,441 samples, 1.96% of samples (merged_hi.jsonl)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "promptsource templates",
+     "params": {
+      "prompts": "English prompts (xP3); machine-translated prompts only in xP3mt"
+     },
+     "docs_in": null,
+     "docs_out": 78883588,
+     "url": "https://github.com/bigscience-workshop/xmtf#create-xp3",
+     "notes": "Datasets converted to prompt/target pairs, merged per language (merged_{lang}.jsonl); evaluation datasets held out (added only in xP3all)."
+    }
+   ]
+  },
+  {
+   "hf_id": "llm-jp/llm-jp-4.1-thinking-sft-data",
+   "name": "llm-jp-4.1 thinking SFT data",
+   "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-thinking-sft-data",
+   "kind": "sft",
+   "license": "mixed per subset (CC BY 4.0, CC BY-SA, ODC-BY, Apache-2.0, MIT, etc.); card has no single license",
+   "tokens": null,
+   "docs": 4867783,
+   "languages": "Japanese, English (+ Korean subset)",
+   "description": "SFT data for llm-jp-4.1 thinking models: prompts/conversations from ~25 sources (Japanese instruction sets, jaster, Magpie-JA, NVIDIA Nemotron post-training sets, FLAN, Daring-Anteater, Table-GPT, etc.). For most subsets the reasoning trace (analysis channel) and final answer were generated or augmented by gpt-oss-120b at three reasoning efforts (low/medium/high splits, same prompts re-answered per effort); Nemotron agentic data keeps original multi-model trajectories. Some sources (AnswerCarefully, ichikara) are excluded for licensing; row count is the sum over the three effort splits.",
+   "components": [
+    {
+     "name": "daring_anteater",
+     "hf_id": null,
+     "share_pct": 4.671,
+     "tokens": null,
+     "note": "227,398 examples, 4.671% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "flan",
+     "hf_id": null,
+     "share_pct": 5.44,
+     "tokens": null,
+     "note": "264,786 examples, 5.44% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "jaster_v1.4.1",
+     "hf_id": null,
+     "share_pct": 17.57,
+     "tokens": null,
+     "note": "855,261 examples, 17.57% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.1",
+     "hf_id": null,
+     "share_pct": 0.928,
+     "tokens": null,
+     "note": "45,156 examples, 0.928% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.2",
+     "hf_id": null,
+     "share_pct": 2.474,
+     "tokens": null,
+     "note": "120,415 examples, 2.474% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.3",
+     "hf_id": null,
+     "share_pct": 4.958,
+     "tokens": null,
+     "note": "241,334 examples, 4.958% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "llmjp_magpie_sft_v1.0",
+     "hf_id": null,
+     "share_pct": 5.94,
+     "tokens": null,
+     "note": "289,140 examples, 5.94% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "logical_math_coding_wizard8x22b",
+     "hf_id": null,
+     "share_pct": 5.132,
+     "tokens": null,
+     "note": "249,793 examples, 5.132% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 2.61,
+     "tokens": null,
+     "note": "127,030 examples, 2.61% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron3_sft_chat_v3",
+     "hf_id": null,
+     "share_pct": 18.739,
+     "tokens": null,
+     "note": "912,155 examples, 18.739% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ja_stackoverflow",
+     "hf_id": null,
+     "share_pct": 0.386,
+     "tokens": null,
+     "note": "18,776 examples, 0.386% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ko_stackoverflow",
+     "hf_id": null,
+     "share_pct": 0.837,
+     "tokens": null,
+     "note": "40,765 examples, 0.837% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron3_sft_science_vendor",
+     "hf_id": null,
+     "share_pct": 3.468,
+     "tokens": null,
+     "note": "168,826 examples, 3.468% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron_agentic_mix_v0.1.1_ja",
+     "hf_id": null,
+     "share_pct": 0.23,
+     "tokens": null,
+     "note": "11,174 examples, 0.23% of examples; Japanese translation (gpt-oss-120b) of Nemotron-Agentic-v1 + Nemotron-SFT-Agentic-v2 mix"
+    },
+    {
+     "name": "nemotron_post_v2_stem",
+     "hf_id": null,
+     "share_pct": 5.775,
+     "tokens": null,
+     "note": "281,093 examples, 5.775% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron_post_v3_chat",
+     "hf_id": null,
+     "share_pct": 1.384,
+     "tokens": null,
+     "note": "67,365 examples, 1.384% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron_post_v3_if",
+     "hf_id": null,
+     "share_pct": 1.469,
+     "tokens": null,
+     "note": "71,494 examples, 1.469% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "nemotron_post_v3_math",
+     "hf_id": null,
+     "share_pct": 8.902,
+     "tokens": null,
+     "note": "433,349 examples, 8.902% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "random_to_fixed_multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 0.487,
+     "tokens": null,
+     "note": "23,682 examples, 0.487% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "self_system_question",
+     "hf_id": null,
+     "share_pct": 0.005,
+     "tokens": null,
+     "note": "246 examples, 0.005% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "synthetic_jp_en_coding",
+     "hf_id": null,
+     "share_pct": 5.453,
+     "tokens": null,
+     "note": "265,453 examples, 5.453% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "system_prompt_question",
+     "hf_id": null,
+     "share_pct": 0.005,
+     "tokens": null,
+     "note": "240 examples, 0.005% of examples; sum of reasoning_low+medium+high rows"
+    },
+    {
+     "name": "table_gpt_train_large",
+     "hf_id": null,
+     "share_pct": 3.14,
+     "tokens": null,
+     "note": "152,852 examples, 3.14% of examples; sum of reasoning_low+medium+high rows"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "gpt-oss-120b",
+     "params": {
+      "teacher": "gpt-oss-120b",
+      "reasoning_effort": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 4867783,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-thinking-sft-data",
+     "notes": "Reasoning + final response generated/augmented per prompt; one split per effort level."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "gpt-oss-120b",
+     "params": {
+      "task": "translate nemotron_agentic_mix_v0.1.1 to Japanese"
+     },
+     "docs_in": null,
+     "docs_out": 11174,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-thinking-sft-data",
+     "notes": "nemotron_agentic_mix_v0.1.1_ja."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/RLVR-GSM",
+   "name": "RLVR prompts (GSM8K)",
+   "url": "https://huggingface.co/datasets/allenai/RLVR-GSM",
+   "kind": "rl",
+   "license": "MIT",
+   "tokens": null,
+   "docs": 8792,
+   "languages": "English",
+   "description": "GSM8K formatted for open-instruct RLVR in the Tulu 3 release: messages (prompt), ground_truth (final numeric answer), and a dataset tag selecting the verifier. 7,473 train + 1,319 test problems; human-written grade-school math, no synthetic generation, reward is exact-match verification.",
+   "components": [
+    {
+     "name": "GSM8K train",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 84.998,
+     "tokens": null,
+     "note": "7,473 examples, 84.998% of examples; train split"
+    },
+    {
+     "name": "GSM8K test",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 15.002,
+     "tokens": null,
+     "note": "1,319 examples, 15.002% of examples; test split"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "open-instruct RLVR formatting",
+     "params": {
+      "fields": [
+       "messages",
+       "ground_truth",
+       "dataset"
+      ]
+     },
+     "docs_in": 8792,
+     "docs_out": 8792,
+     "url": "https://huggingface.co/datasets/allenai/RLVR-GSM",
+     "notes": "GSM8K reformatted with chat template and verifiable ground-truth; no filtering reported."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/ultrafeedback_binarized_cleaned",
+   "name": "UltraFeedback cleaned",
+   "url": "https://huggingface.co/datasets/allenai/ultrafeedback_binarized_cleaned",
+   "kind": "preference",
+   "license": "MIT",
+   "tokens": null,
+   "docs": 62793,
+   "languages": "English",
+   "description": "Version of HuggingFaceH4/ultrafeedback_binarized with TruthfulQA prompts removed, examples Argilla flagged as faulty removed, and a source column added. Underlying UltraFeedback: ~64k prompts each answered by 4 of 17 models (GPT-4, GPT-3.5, Bard, LLaMA-2, WizardLM, Vicuna, Falcon, MPT, StarChat, Pythia, etc.) and rated by GPT-4; chosen = highest overall_score, rejected = random one of remaining 3. Datasets-server rows: train_prefs 60,829, test_prefs 1,964 (plus duplicated sft/gen views, 186,421 rows total).",
+   "components": [
+    {
+     "name": "source: sharegpt",
+     "hf_id": null,
+     "share_pct": 31.531,
+     "tokens": null,
+     "note": "19,180 train_prefs pairs, 31.531% of train_prefs pairs"
+    },
+    {
+     "name": "source: evol_instruct",
+     "hf_id": null,
+     "share_pct": 15.861,
+     "tokens": null,
+     "note": "9,648 train_prefs pairs, 15.861% of train_prefs pairs"
+    },
+    {
+     "name": "source: ultrachat",
+     "hf_id": null,
+     "share_pct": 15.726,
+     "tokens": null,
+     "note": "9,566 train_prefs pairs, 15.726% of train_prefs pairs"
+    },
+    {
+     "name": "source: flan_v2_niv2",
+     "hf_id": null,
+     "share_pct": 24.598,
+     "tokens": null,
+     "note": "14,963 train_prefs pairs, 24.598% of train_prefs pairs"
+    },
+    {
+     "name": "source: flan_v2_cot",
+     "hf_id": null,
+     "share_pct": 4.763,
+     "tokens": null,
+     "note": "2,897 train_prefs pairs, 4.763% of train_prefs pairs"
+    },
+    {
+     "name": "source: false_qa",
+     "hf_id": null,
+     "share_pct": 3.707,
+     "tokens": null,
+     "note": "2,255 train_prefs pairs, 3.707% of train_prefs pairs"
+    },
+    {
+     "name": "source: flan_v2_p3",
+     "hf_id": null,
+     "share_pct": 3.012,
+     "tokens": null,
+     "note": "1,832 train_prefs pairs, 3.012% of train_prefs pairs"
+    },
+    {
+     "name": "source: flan_v2_flan2021",
+     "hf_id": null,
+     "share_pct": 0.802,
+     "tokens": null,
+     "note": "488 train_prefs pairs, 0.802% of train_prefs pairs"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "UltraFeedback (4 of 17 models per prompt, GPT-4 annotation)",
+     "params": {
+      "prompts": 63967
+     },
+     "docs_in": 63967,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/openbmb/UltraFeedback",
+     "notes": "Original completions and GPT-4 scores."
+    },
+    {
+     "order": 2,
+     "step_type": "mix",
+     "tool": "binarization (H4)",
+     "params": {
+      "chosen": "max overall_score",
+      "rejected": "random of other 3"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized",
+     "notes": "H4 binarization."
+    },
+    {
+     "order": 3,
+     "step_type": "decontaminate",
+     "tool": "TruthfulQA prompt removal + Argilla faulty-example removal",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 62793,
+     "url": "https://huggingface.co/datasets/allenai/ultrafeedback_binarized_cleaned",
+     "notes": "Final 60,829 train_prefs + 1,964 test_prefs."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceH4/ultrafeedback_binarized",
+   "name": "UltraFeedback binarized",
+   "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized",
+   "kind": "preference",
+   "license": "MIT",
+   "tokens": null,
+   "docs": 63135,
+   "languages": "English",
+   "description": "Pre-processed UltraFeedback used to train Zephyr-7B-beta: for each of ~64k prompts, highest overall_score completion (GPT-4 rated) is chosen and a random one of the other three rejected. Completions come from a pool of 17 open and proprietary models; ratings by GPT-4. Splits: train/test_prefs 61,135/2,000, train/test_sft 61,135/1,000, train/test_gen 61,135/1,000. Later version removed TruthfulQA-sourced prompts and mislabelled completions.",
+   "components": [
+    {
+     "name": "train_prefs",
+     "hf_id": null,
+     "share_pct": 96.832,
+     "tokens": null,
+     "note": "61,135 examples, 96.832% of examples; DPO/RM pairs"
+    },
+    {
+     "name": "test_prefs",
+     "hf_id": null,
+     "share_pct": 3.168,
+     "tokens": null,
+     "note": "2,000 examples, 3.168% of examples"
+    },
+    {
+     "name": "UltraFeedback source mix (original)",
+     "hf_id": "openbmb/UltraFeedback",
+     "share_pct": null,
+     "tokens": null,
+     "note": "63,967 prompts: evol_instruct 10,000; false_qa 2,339; flan 20,939; sharegpt 19,949; truthful_qa 811 (removed in cleaned version); ultrachat 9,929"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "UltraFeedback pipeline: 4 random models per prompt from 17-model pool, GPT-4 scoring",
+     "params": {
+      "principles": 5
+     },
+     "docs_in": 63967,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/openbmb/UltraFeedback",
+     "notes": "Generation + GPT-4 fine-grained annotation (instruction-following, truthfulness, honesty, helpfulness)."
+    },
+    {
+     "order": 2,
+     "step_type": "mix",
+     "tool": "binarization script create_dataset.py",
+     "params": {
+      "chosen": "highest overall_score",
+      "rejected": "random of remaining 3"
+     },
+     "docs_in": null,
+     "docs_out": 63135,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/main/create_dataset.py",
+     "notes": "Creates sft/prefs/gen splits."
+    },
+    {
+     "order": 3,
+     "step_type": "decontaminate",
+     "tool": "remove TruthfulQA-sourced prompts and wrong-label completions",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized",
+     "notes": "Per card note."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceH4/ultrachat_200k",
+   "name": "UltraChat 200k",
+   "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k",
+   "kind": "sft",
+   "license": "MIT",
+   "tokens": null,
+   "docs": 515311,
+   "languages": "English",
+   "description": "Heavily filtered subset of UltraChat (1.4M multi-turn dialogues generated by ChatGPT, i.e. synthetic, two ChatGPT APIs simulating user and assistant) used for Zephyr-7B-beta. Truecased, and dialogues with 'I do not have emotions/opinions' style replies removed. Splits train_sft 207,865, test_sft 23,110, train_gen 256,032, test_gen 28,304 (sft and gen are different prompt slices).",
+   "components": [
+    {
+     "name": "train_sft",
+     "hf_id": null,
+     "share_pct": 40.338,
+     "tokens": null,
+     "note": "207,865 examples, 40.338% of examples; SFT"
+    },
+    {
+     "name": "test_sft",
+     "hf_id": null,
+     "share_pct": 4.485,
+     "tokens": null,
+     "note": "23,110 examples, 4.485% of examples"
+    },
+    {
+     "name": "train_gen",
+     "hf_id": null,
+     "share_pct": 49.685,
+     "tokens": null,
+     "note": "256,032 examples, 49.685% of examples; prompts for generation ranking"
+    },
+    {
+     "name": "test_gen",
+     "hf_id": null,
+     "share_pct": 5.493,
+     "tokens": null,
+     "note": "28,304 examples, 5.493% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "ChatGPT (UltraChat)",
+     "params": {
+      "dialogues": 1400000
+     },
+     "docs_in": null,
+     "docs_out": 1400000,
+     "url": "https://arxiv.org/abs/2305.14233",
+     "notes": "Original UltraChat 1.4M dialogues."
+    },
+    {
+     "order": 2,
+     "step_type": "mix",
+     "tool": "subset selection",
+     "params": null,
+     "docs_in": 1400000,
+     "docs_out": 515311,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k",
+     "notes": "Selection of a subset for faster SFT."
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "truecasing",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k",
+     "notes": "~5% had casing errors."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "phrase filter ('I do not have emotions/opinions')",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 515311,
+     "url": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k",
+     "notes": "Removes dialogues with refusal-like persona phrases."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceM4/Docmatix",
+   "name": "Docmatix",
+   "url": "https://huggingface.co/datasets/HuggingFaceM4/Docmatix",
+   "kind": "sft",
+   "license": "MIT",
+   "tokens": 390000000,
+   "docs": 9500000,
+   "languages": "English",
+   "description": "Document VQA dataset for Idefics3: 2,444,750 page images from 1.3M PDFs and 9.5M Q/A pairs (390M tokens). Built from PDFA OCR text transcriptions (2.1M PDFs); Q/A pairs generated by Phi-3-small, then ~15% filtered as hallucinations (regex for code, answers with 'unanswerable'); PDFs rendered at 150 dpi. Fully synthetic Q/A. HF rows: images config 1,273,215 (one per PDF, up to 4 images, multiple Q/A each).",
+   "components": [
+    {
+     "name": "images config",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "1,273,215 rows (PDF documents as images)"
+    },
+    {
+     "name": "pdf config",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "1,273,245 rows (same data, PDF binaries)"
+    },
+    {
+     "name": "zero-shot-exp",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "1,700 train + 200 test"
+    },
+    {
+     "name": "source: PDFA (pdfa-eng-wds)",
+     "hf_id": "pixparse/pdfa-eng-wds",
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "all documents derive from PDFA, 2.1M PDFs"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "extract",
+     "tool": "PDFA OCR transcriptions",
+     "params": {
+      "source_pdfs": 2100000
+     },
+     "docs_in": 2100000,
+     "docs_out": null,
+     "url": "https://huggingface.co/blog/docmatix",
+     "notes": "Text transcriptions from PDFA."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "Phi-3-small",
+     "params": {
+      "teacher": "Phi-3-small"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/blog/docmatix",
+     "notes": "Q/A generation from OCR text."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "regex + keyword",
+     "params": {
+      "remove": "code-like outputs, 'unanswerable'",
+      "removed_pct": 15
+     },
+     "docs_in": null,
+     "docs_out": 9500000,
+     "url": "https://huggingface.co/blog/docmatix",
+     "notes": "~15% of pairs removed as hallucinations."
+    },
+    {
+     "order": 4,
+     "step_type": "rewrite",
+     "tool": "PDF to image render",
+     "params": {
+      "dpi": 150
+     },
+     "docs_in": null,
+     "docs_out": 2444750,
+     "url": "https://huggingface.co/blog/docmatix",
+     "notes": "2,444,750 images."
+    }
+   ]
+  },
+  {
+   "hf_id": "HuggingFaceM4/the_cauldron",
+   "name": "The Cauldron",
+   "url": "https://huggingface.co/datasets/HuggingFaceM4/the_cauldron",
+   "kind": "sft",
+   "license": "mixed per subset (card gives none)",
+   "tokens": null,
+   "docs": 1880992,
+   "languages": "English",
+   "description": "Collection of 50 vision-language training sets (training splits only) reformatted into a unified user/assistant multi-turn format with prompts, used to fine-tune Idefics2. Mostly human-annotated or programmatically generated source datasets (VQAv2, DocVQA, ChartQA, WebSight, DaTikZ, etc.), not LLM-distilled. Row counts are datasets-server rows per config (images/examples, each with multiple Q/A turns).",
+   "components": [
+    {
+     "name": "ai2d",
+     "hf_id": null,
+     "share_pct": 0.129,
+     "tokens": null,
+     "note": "2,434 rows, 0.129% of rows"
+    },
+    {
+     "name": "aokvqa",
+     "hf_id": null,
+     "share_pct": 0.879,
+     "tokens": null,
+     "note": "16,539 rows, 0.879% of rows"
+    },
+    {
+     "name": "chart2text",
+     "hf_id": null,
+     "share_pct": 1.433,
+     "tokens": null,
+     "note": "26,961 rows, 1.433% of rows"
+    },
+    {
+     "name": "chartqa",
+     "hf_id": null,
+     "share_pct": 0.971,
+     "tokens": null,
+     "note": "18,265 rows, 0.971% of rows"
+    },
+    {
+     "name": "clevr",
+     "hf_id": null,
+     "share_pct": 3.721,
+     "tokens": null,
+     "note": "70,000 rows, 3.721% of rows"
+    },
+    {
+     "name": "clevr_math",
+     "hf_id": null,
+     "share_pct": 3.721,
+     "tokens": null,
+     "note": "70,000 rows, 3.721% of rows"
+    },
+    {
+     "name": "cocoqa",
+     "hf_id": null,
+     "share_pct": 2.461,
+     "tokens": null,
+     "note": "46,287 rows, 2.461% of rows"
+    },
+    {
+     "name": "datikz",
+     "hf_id": null,
+     "share_pct": 2.55,
+     "tokens": null,
+     "note": "47,974 rows, 2.55% of rows"
+    },
+    {
+     "name": "diagram_image_to_text",
+     "hf_id": null,
+     "share_pct": 0.016,
+     "tokens": null,
+     "note": "300 rows, 0.016% of rows"
+    },
+    {
+     "name": "docvqa",
+     "hf_id": null,
+     "share_pct": 0.542,
+     "tokens": null,
+     "note": "10,189 rows, 0.542% of rows"
+    },
+    {
+     "name": "dvqa",
+     "hf_id": null,
+     "share_pct": 10.633,
+     "tokens": null,
+     "note": "200,000 rows, 10.633% of rows"
+    },
+    {
+     "name": "figureqa",
+     "hf_id": null,
+     "share_pct": 5.316,
+     "tokens": null,
+     "note": "100,000 rows, 5.316% of rows"
+    },
+    {
+     "name": "finqa",
+     "hf_id": null,
+     "share_pct": 0.28,
+     "tokens": null,
+     "note": "5,276 rows, 0.28% of rows"
+    },
+    {
+     "name": "geomverse",
+     "hf_id": null,
+     "share_pct": 0.495,
+     "tokens": null,
+     "note": "9,303 rows, 0.495% of rows"
+    },
+    {
+     "name": "hateful_memes",
+     "hf_id": null,
+     "share_pct": 0.452,
+     "tokens": null,
+     "note": "8,500 rows, 0.452% of rows"
+    },
+    {
+     "name": "hitab",
+     "hf_id": null,
+     "share_pct": 0.133,
+     "tokens": null,
+     "note": "2,500 rows, 0.133% of rows"
+    },
+    {
+     "name": "iam",
+     "hf_id": null,
+     "share_pct": 0.301,
+     "tokens": null,
+     "note": "5,663 rows, 0.301% of rows"
+    },
+    {
+     "name": "iconqa",
+     "hf_id": null,
+     "share_pct": 1.452,
+     "tokens": null,
+     "note": "27,307 rows, 1.452% of rows"
+    },
+    {
+     "name": "infographic_vqa",
+     "hf_id": null,
+     "share_pct": 0.113,
+     "tokens": null,
+     "note": "2,118 rows, 0.113% of rows"
+    },
+    {
+     "name": "intergps",
+     "hf_id": null,
+     "share_pct": 0.068,
+     "tokens": null,
+     "note": "1,280 rows, 0.068% of rows"
+    },
+    {
+     "name": "localized_narratives",
+     "hf_id": null,
+     "share_pct": 10.633,
+     "tokens": null,
+     "note": "199,998 rows, 10.633% of rows"
+    },
+    {
+     "name": "mapqa",
+     "hf_id": null,
+     "share_pct": 1.989,
+     "tokens": null,
+     "note": "37,417 rows, 1.989% of rows"
+    },
+    {
+     "name": "mimic_cgd",
+     "hf_id": null,
+     "share_pct": 3.771,
+     "tokens": null,
+     "note": "70,939 rows, 3.771% of rows"
+    },
+    {
+     "name": "multihiertt",
+     "hf_id": null,
+     "share_pct": 0.405,
+     "tokens": null,
+     "note": "7,619 rows, 0.405% of rows"
+    },
+    {
+     "name": "nlvr2",
+     "hf_id": null,
+     "share_pct": 2.681,
+     "tokens": null,
+     "note": "50,426 rows, 2.681% of rows"
+    },
+    {
+     "name": "ocrvqa",
+     "hf_id": null,
+     "share_pct": 8.812,
+     "tokens": null,
+     "note": "165,746 rows, 8.812% of rows"
+    },
+    {
+     "name": "okvqa",
+     "hf_id": null,
+     "share_pct": 0.479,
+     "tokens": null,
+     "note": "9,009 rows, 0.479% of rows"
+    },
+    {
+     "name": "plotqa",
+     "hf_id": null,
+     "share_pct": 8.35,
+     "tokens": null,
+     "note": "157,070 rows, 8.35% of rows"
+    },
+    {
+     "name": "raven",
+     "hf_id": null,
+     "share_pct": 2.233,
+     "tokens": null,
+     "note": "42,000 rows, 2.233% of rows"
+    },
+    {
+     "name": "rendered_text",
+     "hf_id": null,
+     "share_pct": 0.532,
+     "tokens": null,
+     "note": "10,000 rows, 0.532% of rows"
+    },
+    {
+     "name": "robut_sqa",
+     "hf_id": null,
+     "share_pct": 0.453,
+     "tokens": null,
+     "note": "8,514 rows, 0.453% of rows"
+    },
+    {
+     "name": "robut_wikisql",
+     "hf_id": null,
+     "share_pct": 3.987,
+     "tokens": null,
+     "note": "74,989 rows, 3.987% of rows"
+    },
+    {
+     "name": "robut_wtq",
+     "hf_id": null,
+     "share_pct": 2.033,
+     "tokens": null,
+     "note": "38,246 rows, 2.033% of rows"
+    },
+    {
+     "name": "scienceqa",
+     "hf_id": null,
+     "share_pct": 0.265,
+     "tokens": null,
+     "note": "4,976 rows, 0.265% of rows"
+    },
+    {
+     "name": "screen2words",
+     "hf_id": null,
+     "share_pct": 0.836,
+     "tokens": null,
+     "note": "15,730 rows, 0.836% of rows"
+    },
+    {
+     "name": "spot_the_diff",
+     "hf_id": null,
+     "share_pct": 0.455,
+     "tokens": null,
+     "note": "8,566 rows, 0.455% of rows"
+    },
+    {
+     "name": "st_vqa",
+     "hf_id": null,
+     "share_pct": 0.917,
+     "tokens": null,
+     "note": "17,247 rows, 0.917% of rows"
+    },
+    {
+     "name": "tabmwp",
+     "hf_id": null,
+     "share_pct": 1.208,
+     "tokens": null,
+     "note": "22,722 rows, 1.208% of rows"
+    },
+    {
+     "name": "tallyqa",
+     "hf_id": null,
+     "share_pct": 5.246,
+     "tokens": null,
+     "note": "98,680 rows, 5.246% of rows"
+    },
+    {
+     "name": "tat_qa",
+     "hf_id": null,
+     "share_pct": 0.117,
+     "tokens": null,
+     "note": "2,199 rows, 0.117% of rows"
+    },
+    {
+     "name": "textcaps",
+     "hf_id": null,
+     "share_pct": 1.167,
+     "tokens": null,
+     "note": "21,953 rows, 1.167% of rows"
+    },
+    {
+     "name": "textvqa",
+     "hf_id": null,
+     "share_pct": 1.167,
+     "tokens": null,
+     "note": "21,953 rows, 1.167% of rows"
+    },
+    {
+     "name": "tqa",
+     "hf_id": null,
+     "share_pct": 0.079,
+     "tokens": null,
+     "note": "1,493 rows, 0.079% of rows"
+    },
+    {
+     "name": "vistext",
+     "hf_id": null,
+     "share_pct": 0.53,
+     "tokens": null,
+     "note": "9,969 rows, 0.53% of rows"
+    },
+    {
+     "name": "visual7w",
+     "hf_id": null,
+     "share_pct": 0.764,
+     "tokens": null,
+     "note": "14,366 rows, 0.764% of rows"
+    },
+    {
+     "name": "visualmrc",
+     "hf_id": null,
+     "share_pct": 0.161,
+     "tokens": null,
+     "note": "3,027 rows, 0.161% of rows"
+    },
+    {
+     "name": "vqarad",
+     "hf_id": null,
+     "share_pct": 0.017,
+     "tokens": null,
+     "note": "313 rows, 0.017% of rows"
+    },
+    {
+     "name": "vqav2",
+     "hf_id": null,
+     "share_pct": 4.4,
+     "tokens": null,
+     "note": "82,772 rows, 4.4% of rows"
+    },
+    {
+     "name": "vsr",
+     "hf_id": null,
+     "share_pct": 0.115,
+     "tokens": null,
+     "note": "2,157 rows, 0.115% of rows"
+    },
+    {
+     "name": "websight",
+     "hf_id": null,
+     "share_pct": 0.532,
+     "tokens": null,
+     "note": "10,000 rows, 0.532% of rows"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "unified prompt formatting",
+     "params": {
+      "n_datasets": 50
+     },
+     "docs_in": null,
+     "docs_out": 1880992,
+     "url": "https://arxiv.org/abs/2405.02246",
+     "notes": "Each source converted to images+texts(user,assistant,source) with task prompts (Idefics2 paper)."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+   "name": "Nemotron-RLHF-GenRM-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-RLHF-GenRM-v1",
+   "kind": "preference",
+   "license": "ODC-By 1.0 (contains WildChat-1M, ODC-By)",
+   "tokens": null,
+   "docs": 299517,
+   "languages": "English",
+   "description": "Training data for generative reward models: each sample is a judge meta-prompt (criteria, conversation context, two candidate responses, evaluation plan, JSON output format) with ground-truth helpfulness scores (1-5) and ranking (1-6). Composed of human preference data across diverse domains plus a synthetic safety blend; labeling is human. Card says 299,517 train samples (datasets-server reports 273,038 rows). Per-source breakdown and generator models not given on card.",
+   "components": [
+    {
+     "name": "Preference data across diverse domains (incl. allenai/WildChat-1M prompts)",
+     "hf_id": "allenai/WildChat-1M",
+     "share_pct": null,
+     "tokens": null,
+     "note": "counts per source not published; record has a `dataset` field"
+    },
+    {
+     "name": "Synthetic safety blend",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "count not published"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "GenRM meta-prompt formatting",
+     "params": {
+      "scores": "helpfulness 1-5, ranking 1-6"
+     },
+     "docs_in": null,
+     "docs_out": 299517,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-RLHF-GenRM-v1",
+     "notes": "Preference pairs wrapped in judge prompts with rubric/plan."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-RL-Super-Training-Blends",
+   "name": "Nemotron-RL-Super-Training-Blends and Nemotron-RL-* environments",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-3-Super-RL-Training-Blends",
+   "kind": "rl",
+   "license": "CC-BY-4.0 (plus Apache-2.0, MIT, BSD-3 subsets)",
+   "tokens": null,
+   "docs": 479303,
+   "languages": "English",
+   "description": "Dataset blends used for 6-stage RL (RLVR 1/2/3, SWE 1/2, RLHF) of Nemotron-3-Super-120B-A12B, released for NeMo Gym: 479,303 samples (138,712/156,278/107,037/50,661/1,444/25,171 per stage file). Stages mix math, competitive coding, instruction-following, tool-use, safety, ReasoningGym, SWE (R2E-Gym, SWE-Gym) and GenRM preference data with the listed ratios; DAPO-Math-17k and Skywork-OR1 entries are placeholders filled from the original datasets; samples are ordered easy to hard by pass-rate. Verifiable-reward environments (human + synthetic).",
+   "components": [
+    {
+     "name": "RLVR 1: BytedTsinghua-SIA/DAPO-Math-17k",
+     "hf_id": "BytedTsinghua-SIA/DAPO-Math-17k",
+     "share_pct": 1.36,
+     "tokens": null,
+     "note": "1.36% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: Skywork/Skywork-OR1-RL-Data",
+     "hf_id": "Skywork/Skywork-OR1-RL-Data",
+     "share_pct": 5.44,
+     "tokens": null,
+     "note": "5.44% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-Math-Proofs-v1",
+     "hf_id": "nvidia/Nemotron-Math-Proofs-v1",
+     "share_pct": 0.68,
+     "tokens": null,
+     "note": "0.68% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "share_pct": 27.21,
+     "tokens": null,
+     "note": "27.21% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "share_pct": 4.08,
+     "tokens": null,
+     "note": "4.08% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Identity-Following-v1",
+     "hf_id": "nvidia/Nemotron-RL-Identity-Following-v1",
+     "share_pct": 1.36,
+     "tokens": null,
+     "note": "1.36% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Instruction-Following-Calendar-v2",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-Calendar-v2",
+     "share_pct": 2.72,
+     "tokens": null,
+     "note": "2.72% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "share_pct": 1.36,
+     "tokens": null,
+     "note": "1.36% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-ReasoningGym-v1",
+     "hf_id": "nvidia/Nemotron-RL-ReasoningGym-v1",
+     "share_pct": 2.72,
+     "tokens": null,
+     "note": "2.72% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-Safety-v1",
+     "hf_id": "nvidia/Nemotron-RL-Safety-v1",
+     "share_pct": 2.72,
+     "tokens": null,
+     "note": "2.72% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-agent-workplace_assistant",
+     "hf_id": "nvidia/Nemotron-RL-agent-workplace_assistant",
+     "share_pct": 1.36,
+     "tokens": null,
+     "note": "1.36% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-coding-competitive_coding",
+     "hf_id": "nvidia/Nemotron-RL-coding-competitive_coding",
+     "share_pct": 12.24,
+     "tokens": null,
+     "note": "12.24% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "share_pct": 2.72,
+     "tokens": null,
+     "note": "2.72% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-instruction_following",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following",
+     "share_pct": 12.24,
+     "tokens": null,
+     "note": "12.24% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RL-knowledge-mcqa",
+     "hf_id": "nvidia/Nemotron-RL-knowledge-mcqa",
+     "share_pct": 4.08,
+     "tokens": null,
+     "note": "4.08% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 1: nvidia/Nemotron-RLHF-GenRM-v1",
+     "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+     "share_pct": 17.69,
+     "tokens": null,
+     "note": "17.69% of the RLVR 1 blend mixing ratio (138,712 samples in rlvr1.jsonl)"
+    },
+    {
+     "name": "RLVR 2: BytedTsinghua-SIA/DAPO-Math-17k",
+     "hf_id": "BytedTsinghua-SIA/DAPO-Math-17k",
+     "share_pct": 1.5,
+     "tokens": null,
+     "note": "1.50% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: Skywork/Skywork-OR1-RL-Data",
+     "hf_id": "Skywork/Skywork-OR1-RL-Data",
+     "share_pct": 3.01,
+     "tokens": null,
+     "note": "3.01% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-Math-Proofs-v1",
+     "hf_id": "nvidia/Nemotron-Math-Proofs-v1",
+     "share_pct": 0.75,
+     "tokens": null,
+     "note": "0.75% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "share_pct": 22.56,
+     "tokens": null,
+     "note": "22.56% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "share_pct": 4.51,
+     "tokens": null,
+     "note": "4.51% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Identity-Following-v1",
+     "hf_id": "nvidia/Nemotron-RL-Identity-Following-v1",
+     "share_pct": 1.5,
+     "tokens": null,
+     "note": "1.50% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Instruction-Following-Adversarial-v1",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-Adversarial-v1",
+     "share_pct": 0.75,
+     "tokens": null,
+     "note": "0.75% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Instruction-Following-Calendar-v2",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-Calendar-v2",
+     "share_pct": 3.01,
+     "tokens": null,
+     "note": "3.01% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "share_pct": 1.5,
+     "tokens": null,
+     "note": "1.50% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-ReasoningGym-v1",
+     "hf_id": "nvidia/Nemotron-RL-ReasoningGym-v1",
+     "share_pct": 3.01,
+     "tokens": null,
+     "note": "3.01% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-Safety-v1",
+     "hf_id": "nvidia/Nemotron-RL-Safety-v1",
+     "share_pct": 3.76,
+     "tokens": null,
+     "note": "3.76% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-agent-workplace_assistant",
+     "hf_id": "nvidia/Nemotron-RL-agent-workplace_assistant",
+     "share_pct": 1.5,
+     "tokens": null,
+     "note": "1.50% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-coding-competitive_coding",
+     "hf_id": "nvidia/Nemotron-RL-coding-competitive_coding",
+     "share_pct": 13.53,
+     "tokens": null,
+     "note": "13.53% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "share_pct": 3.01,
+     "tokens": null,
+     "note": "3.01% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-instruction_following",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following",
+     "share_pct": 12.03,
+     "tokens": null,
+     "note": "12.03% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RL-knowledge-mcqa",
+     "hf_id": "nvidia/Nemotron-RL-knowledge-mcqa",
+     "share_pct": 4.51,
+     "tokens": null,
+     "note": "4.51% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 2: nvidia/Nemotron-RLHF-GenRM-v1",
+     "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+     "share_pct": 19.55,
+     "tokens": null,
+     "note": "19.55% of the RLVR 2 blend mixing ratio (156,278 samples in rlvr2.jsonl)"
+    },
+    {
+     "name": "RLVR 3: Skywork/Skywork-OR1-RL-Data",
+     "hf_id": "Skywork/Skywork-OR1-RL-Data",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-Math-Proofs-v1",
+     "hf_id": "nvidia/Nemotron-Math-Proofs-v1",
+     "share_pct": 0.88,
+     "tokens": null,
+     "note": "0.88% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "share_pct": 29.82,
+     "tokens": null,
+     "note": "29.82% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1",
+     "share_pct": 8.77,
+     "tokens": null,
+     "note": "8.77% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-SWE-Pivot-v1",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Identity-Following-v1",
+     "hf_id": "nvidia/Nemotron-RL-Identity-Following-v1",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "hf_id": "nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-ReasoningGym-v1",
+     "hf_id": "nvidia/Nemotron-RL-ReasoningGym-v1",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-Safety-v1",
+     "hf_id": "nvidia/Nemotron-RL-Safety-v1",
+     "share_pct": 4.39,
+     "tokens": null,
+     "note": "4.39% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-coding-competitive_coding",
+     "hf_id": "nvidia/Nemotron-RL-coding-competitive_coding",
+     "share_pct": 8.77,
+     "tokens": null,
+     "note": "8.77% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following-structured_outputs",
+     "share_pct": 1.75,
+     "tokens": null,
+     "note": "1.75% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-instruction_following",
+     "hf_id": "nvidia/Nemotron-RL-instruction_following",
+     "share_pct": 3.51,
+     "tokens": null,
+     "note": "3.51% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RL-knowledge-mcqa",
+     "hf_id": "nvidia/Nemotron-RL-knowledge-mcqa",
+     "share_pct": 3.51,
+     "tokens": null,
+     "note": "3.51% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "RLVR 3: nvidia/Nemotron-RLHF-GenRM-v1",
+     "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+     "share_pct": 29.82,
+     "tokens": null,
+     "note": "29.82% of the RLVR 3 blend mixing ratio (107,037 samples in rlvr3.jsonl)"
+    },
+    {
+     "name": "SWE 1: R2E-Gym/R2E-Gym-Subset",
+     "hf_id": "R2E-Gym/R2E-Gym-Subset",
+     "share_pct": 79.7,
+     "tokens": null,
+     "note": "79.70% of the SWE 1 blend mixing ratio (50,661 samples in swe1.jsonl)"
+    },
+    {
+     "name": "SWE 1: SWE-Gym/SWE-Gym",
+     "hf_id": "SWE-Gym/SWE-Gym",
+     "share_pct": 20.3,
+     "tokens": null,
+     "note": "20.30% of the SWE 1 blend mixing ratio (50,661 samples in swe1.jsonl)"
+    },
+    {
+     "name": "SWE 2: R2E-Gym/R2E-Gym-Subset",
+     "hf_id": "R2E-Gym/R2E-Gym-Subset",
+     "share_pct": 81.18,
+     "tokens": null,
+     "note": "81.18% of the SWE 2 blend mixing ratio (1,444 samples in swe2.jsonl)"
+    },
+    {
+     "name": "SWE 2: SWE-Gym/SWE-Gym",
+     "hf_id": "SWE-Gym/SWE-Gym",
+     "share_pct": 18.82,
+     "tokens": null,
+     "note": "18.82% of the SWE 2 blend mixing ratio (1,444 samples in swe2.jsonl)"
+    },
+    {
+     "name": "RLHF: nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "hf_id": "nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1",
+     "share_pct": 20.0,
+     "tokens": null,
+     "note": "20.00% of the RLHF blend mixing ratio (25,171 samples in rlhf.jsonl)"
+    },
+    {
+     "name": "RLHF: nvidia/Nemotron-RL-Identity-Following-v1",
+     "hf_id": "nvidia/Nemotron-RL-Identity-Following-v1",
+     "share_pct": 3.0,
+     "tokens": null,
+     "note": "3.00% of the RLHF blend mixing ratio (25,171 samples in rlhf.jsonl)"
+    },
+    {
+     "name": "RLHF: nvidia/Nemotron-RLHF-GenRM-v1",
+     "hf_id": "nvidia/Nemotron-RLHF-GenRM-v1",
+     "share_pct": 77.0,
+     "tokens": null,
+     "note": "77.00% of the RLHF blend mixing ratio (25,171 samples in rlhf.jsonl)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "NeMo Gym blend definition",
+     "params": {
+      "stages": [
+       "RLVR 1",
+       "RLVR 2",
+       "RLVR 3",
+       "SWE 1",
+       "SWE 2",
+       "RLHF"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 479303,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-3-Super-RL-Training-Blends",
+     "notes": "Per-stage mixing ratios as listed in components; tacos and apps subsets of competitive_coding excluded."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "pass-rate curriculum ordering",
+     "params": {
+      "order": "high pass-rate to low"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-3-Super-RL-Training-Blends",
+     "notes": "Per Nemotron-3-Super tech report curriculum."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-OpenCode-v1",
+   "name": "Nemotron-SFT-OpenCode-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-OpenCode-v1",
+   "kind": "sft",
+   "license": "CC-BY-4.0",
+   "tokens": null,
+   "docs": 459000,
+   "languages": "English",
+   "description": "Agentic SFT data for operating in the OpenCode CLI (tool calling, AGENTS.md, agent skills, bash-only and question tools). Questions and agent skills are synthetically generated with GPT-OSS-120B; agentic solution traces generated with Qwen3-Coder-480B-A35B-Instruct (user feedback in question_tool subsets synthesized with the same model). Counts are rounded (K) on the card; total 459K, ~30 GB.",
+   "components": [
+    {
+     "name": "general",
+     "hf_id": null,
+     "share_pct": 19.608,
+     "tokens": null,
+     "note": "90,000 examples, 19.608% of examples; card gives rounded count"
+    },
+    {
+     "name": "bash_only_tool",
+     "hf_id": null,
+     "share_pct": 21.133,
+     "tokens": null,
+     "note": "97,000 examples, 21.133% of examples; card gives rounded count"
+    },
+    {
+     "name": "bash_only_tool_skills",
+     "hf_id": null,
+     "share_pct": 20.915,
+     "tokens": null,
+     "note": "96,000 examples, 20.915% of examples; card gives rounded count"
+    },
+    {
+     "name": "question_tool",
+     "hf_id": null,
+     "share_pct": 16.558,
+     "tokens": null,
+     "note": "76,000 examples, 16.558% of examples; card gives rounded count"
+    },
+    {
+     "name": "agent_skills",
+     "hf_id": null,
+     "share_pct": 14.597,
+     "tokens": null,
+     "note": "67,000 examples, 14.597% of examples; card gives rounded count"
+    },
+    {
+     "name": "agent_skills_question_tool",
+     "hf_id": null,
+     "share_pct": 7.19,
+     "tokens": null,
+     "note": "33,000 examples, 7.19% of examples; card gives rounded count"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-OSS-120B",
+     "params": {
+      "outputs": "questions and agent skills"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-OpenCode-v1",
+     "notes": "Synthetic questions + skills using a shared taxonomy."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen3-Coder-480B-A35B-Instruct in OpenCode CLI",
+     "params": {
+      "subsets": [
+       "general",
+       "bash_only_tool",
+       "bash_only_tool_skills",
+       "question_tool",
+       "agent_skills",
+       "agent_skills_question_tool"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 459000,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-OpenCode-v1",
+     "notes": "Agentic rollouts as traces."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Safety-v1",
+   "name": "Nemotron-SFT-Safety-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Safety-v1",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (plus Apache-2.0, MIT)",
+   "tokens": null,
+   "docs": 45145,
+   "languages": "English",
+   "description": "45,145 safety SFT prompts: public prompts (Nemotron Content Safety v2/Aegis 2.0, Gretel Safety Alignment, HarmfulTasks, RedTeam 2k; only prompts kept) plus synthetic prompt sets (oversafety contrastive, jailbreaks, latent injection, sensitive categories, bias mitigation, leak-replay). All original responses discarded and regenerated synthetically with reasoning traces following safety behavior guides (generator model not named on card).",
+   "components": [
+    {
+     "name": "Content safety (Nemotron Content Safety v2, Gretel Safety Alignment v1, sdg_sensitive_categories)",
+     "hf_id": null,
+     "share_pct": 56.564,
+     "tokens": null,
+     "note": "25,536 examples, 56.564% of examples"
+    },
+    {
+     "name": "Jailbreak robustness (HarmfulTasks, RedTeam 2k, sdg_jailbreaks, sdg_latent_injection)",
+     "hf_id": null,
+     "share_pct": 21.382,
+     "tokens": null,
+     "note": "9,653 examples, 21.382% of examples"
+    },
+    {
+     "name": "Over-refusal robustness (sdg_oversafety)",
+     "hf_id": null,
+     "share_pct": 15.557,
+     "tokens": null,
+     "note": "7,023 examples, 15.557% of examples"
+    },
+    {
+     "name": "Demographic bias (sdg_bias_mitigation)",
+     "hf_id": null,
+     "share_pct": 4.43,
+     "tokens": null,
+     "note": "2,000 examples, 4.43% of examples"
+    },
+    {
+     "name": "Leak/copyright (sdg_leakreplay)",
+     "hf_id": null,
+     "share_pct": 2.067,
+     "tokens": null,
+     "note": "933 examples, 2.067% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "prompt collection",
+     "params": {
+      "public": [
+       "Aegis 2.0",
+       "Gretel safety",
+       "HarmfulTasks",
+       "RedTeam 2k"
+      ],
+      "synthetic": [
+       "sdg_oversafety",
+       "sdg_jailbreaks",
+       "sdg_latent_injection",
+       "sdg_sensitive_categories",
+       "sdg_bias_mitigation",
+       "sdg_leakreplay"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 45145,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Safety-v1",
+     "notes": "Only prompts taken from public sets."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": null,
+     "params": {
+      "note": "responses regenerated with reasoning traces per safety behavior guides"
+     },
+     "docs_in": 45145,
+     "docs_out": 45145,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Safety-v1",
+     "notes": "Teacher model not specified on card."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-SWE-v2",
+   "name": "Nemotron-SFT-SWE-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v2",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (plus Apache-2.0, MIT, BSD-2/3)",
+   "tokens": null,
+   "docs": 256254,
+   "languages": "English (code)",
+   "description": "SWE-Bench style SFT: 46,278 OpenHands agent trajectories generated with Qwen3-Coder-480B-A35B-Instruct (issues from SWE-Gym and R2E-Gym-Subset, problem statements regenerated by Qwen3-Coder) plus 209,976 agentless samples (localization, repair, test generation) whose responses come from DeepSeek-R1-0528 (8 candidates/prompt for SWE-Bench-Train, SWE-reBench, SWE-Smith; 4 for SWE-Fixer-Train).",
+   "components": [
+    {
+     "name": "openhands_swe",
+     "hf_id": null,
+     "share_pct": 18.059,
+     "tokens": null,
+     "note": "46,278 examples, 18.059% of examples; agentic trajectories, Qwen3-Coder-480B-A35B-Instruct; prompts from SWE-Gym and R2E-Gym-Subset"
+    },
+    {
+     "name": "agentless_swe",
+     "hf_id": null,
+     "share_pct": 81.941,
+     "tokens": null,
+     "note": "209,976 examples, 81.941% of examples; DeepSeek-R1-0528; sources SWE-Bench-Train, SWE-reBench, SWE-Smith, SWE-Fixer-Train"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "OpenHands + Qwen3-Coder-480B-A35B-Instruct",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 46278,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v2",
+     "notes": "Agentic trajectories."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "DeepSeek-R1-0528",
+     "params": {
+      "samples_per_prompt": {
+       "SWE-Bench-Train/SWE-reBench/SWE-Smith": 8,
+       "SWE-Fixer-Train": 4
+      }
+     },
+     "docs_in": null,
+     "docs_out": 209976,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-SWE-v2",
+     "notes": "Agentless localization/repair/test-generation candidates."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Math-v3",
+   "name": "Nemotron-SFT-Math-v3",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Math-v3",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (AoPS) / CC-BY-SA-4.0 (StackExchange-Math)",
+   "tokens": null,
+   "docs": 3638783,
+   "languages": "English",
+   "description": "3,638,783 math reasoning trajectories over problems from Nemotron-Math-v2 (AoPS and Math StackExchange/MathOverflow, proof-style removed, decontaminated). CoT solutions generated by DeepSeek-V3.2-Speciale; Python tool-integrated reasoning (TIR) solutions by DeepSeek-V3.2; only solutions whose final answer matches the verified reference are kept (some reference answers replaced by majority vote). Built with NeMo-Skills.",
+   "components": [
+    {
+     "name": "AoPS",
+     "hf_id": "nvidia/Nemotron-Math-v2",
+     "share_pct": null,
+     "tokens": null,
+     "note": "CC-BY-4.0; Math-v2 has ~85K AoPS problems; per-subset trajectory count not on card"
+    },
+    {
+     "name": "StackExchange-Math",
+     "hf_id": "nvidia/Nemotron-Math-v2",
+     "share_pct": null,
+     "tokens": null,
+     "note": "CC-BY-SA-4.0; Math-v2 has ~262K problems; per-subset count not on card"
+    },
+    {
+     "name": "without Python TIR (CoT)",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "DeepSeek-V3.2-Speciale"
+    },
+    {
+     "name": "with Python TIR",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "DeepSeek-V3.2"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "NeMo-Skills + DeepSeek-V3.2-Speciale / DeepSeek-V3.2",
+     "params": {
+      "regimes": [
+       "CoT",
+       "Python TIR"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://github.com/NVIDIA/NeMo-Skills",
+     "notes": "Multiple solves per problem."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "answer verification vs Nemotron-Math-v2 reference",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 3638783,
+     "url": "https://arxiv.org/abs/2512.15489",
+     "notes": "Only matching final answers retained."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Science-v2",
+   "name": "Nemotron-SFT-Science-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Science-v2",
+   "kind": "sft",
+   "license": "CC-BY-SA-4.0",
+   "tokens": null,
+   "docs": 2837712,
+   "languages": "English",
+   "description": "Physics/biology/chemistry reasoning set of 2,837,712 rows: synthetic MCQ and RQA problems, non-synthetic graduate-level vendor problems, and Stack Exchange derived MCQs, with solutions generated by GPT-OSS, Kimi-K2-Instruct, DeepSeek-V3.2 and DeepSeek-V4-Pro in CoT, Python-tool and Tavily-search-tool setups.",
+   "components": [
+    {
+     "name": "Synthetic MCQ",
+     "hf_id": null,
+     "share_pct": 3.405,
+     "tokens": null,
+     "note": "96,610 examples, 3.405% of examples; 4-10 options"
+    },
+    {
+     "name": "Vendor",
+     "hf_id": null,
+     "share_pct": 7.809,
+     "tokens": null,
+     "note": "221,598 examples, 7.809% of examples; non-synthetic open-ended STEM problems"
+    },
+    {
+     "name": "RQA",
+     "hf_id": null,
+     "share_pct": 14.572,
+     "tokens": null,
+     "note": "413,519 examples, 14.572% of examples; synthetic chemistry MCQ+OpenQ"
+    },
+    {
+     "name": "SO (Stack Exchange MCQ)",
+     "hf_id": null,
+     "share_pct": 74.214,
+     "tokens": null,
+     "note": "2,105,985 examples, 74.214% of examples; derived from Stack Exchange"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-OSS, Kimi-K2-Instruct, DeepSeek-V3.2, DeepSeek-V4-Pro",
+     "params": {
+      "setups": [
+       "CoT",
+       "Python tool",
+       "Tavily search"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 2837712,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Science-v2",
+     "notes": "Solution generation."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Multilingual-v1",
+   "name": "Nemotron-SFT-Multilingual-v1",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Multilingual-v1",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (StackOverflow and MathGenSelect parts CC-BY-SA-4.0)",
+   "tokens": null,
+   "docs": 3065255,
+   "languages": "de, es, fr, it, ja, zh",
+   "description": "Translation of a subsample of Nemotron-Math-v2, Nemotron-Competitive-Programming-v1 and Nemotron-Science-v1 SFT data into German, Spanish, French, Italian, Japanese, Chinese. Prompts and final answers are machine-translated with Qwen2.5-14B-Instruct and heuristically filtered; STEM subsets post-edited with Qwen3-4B-Thinking-2507; reasoning traces stay in English. Total 3,065,255 samples.",
+   "components": [
+    {
+     "name": "code_de",
+     "hf_id": null,
+     "share_pct": 4.349,
+     "tokens": null,
+     "note": "133,322 examples, 4.349% of examples"
+    },
+    {
+     "name": "code_es",
+     "hf_id": null,
+     "share_pct": 4.293,
+     "tokens": null,
+     "note": "131,578 examples, 4.293% of examples"
+    },
+    {
+     "name": "code_fr",
+     "hf_id": null,
+     "share_pct": 4.438,
+     "tokens": null,
+     "note": "136,045 examples, 4.438% of examples"
+    },
+    {
+     "name": "code_it",
+     "hf_id": null,
+     "share_pct": 4.669,
+     "tokens": null,
+     "note": "143,122 examples, 4.669% of examples"
+    },
+    {
+     "name": "code_ja",
+     "hf_id": null,
+     "share_pct": 4.123,
+     "tokens": null,
+     "note": "126,393 examples, 4.123% of examples"
+    },
+    {
+     "name": "code_zh",
+     "hf_id": null,
+     "share_pct": 5.045,
+     "tokens": null,
+     "note": "154,653 examples, 5.045% of examples"
+    },
+    {
+     "name": "math_de",
+     "hf_id": null,
+     "share_pct": 4.203,
+     "tokens": null,
+     "note": "128,846 examples, 4.203% of examples"
+    },
+    {
+     "name": "math_es",
+     "hf_id": null,
+     "share_pct": 3.356,
+     "tokens": null,
+     "note": "102,866 examples, 3.356% of examples"
+    },
+    {
+     "name": "math_fr",
+     "hf_id": null,
+     "share_pct": 3.782,
+     "tokens": null,
+     "note": "115,916 examples, 3.782% of examples"
+    },
+    {
+     "name": "math_it",
+     "hf_id": null,
+     "share_pct": 4.254,
+     "tokens": null,
+     "note": "130,388 examples, 4.254% of examples"
+    },
+    {
+     "name": "math_ja",
+     "hf_id": null,
+     "share_pct": 3.322,
+     "tokens": null,
+     "note": "101,820 examples, 3.322% of examples"
+    },
+    {
+     "name": "math_zh",
+     "hf_id": null,
+     "share_pct": 2.89,
+     "tokens": null,
+     "note": "88,594 examples, 2.89% of examples"
+    },
+    {
+     "name": "stem_de",
+     "hf_id": null,
+     "share_pct": 8.521,
+     "tokens": null,
+     "note": "261,205 examples, 8.521% of examples"
+    },
+    {
+     "name": "stem_es",
+     "hf_id": null,
+     "share_pct": 8.559,
+     "tokens": null,
+     "note": "262,353 examples, 8.559% of examples"
+    },
+    {
+     "name": "stem_fr",
+     "hf_id": null,
+     "share_pct": 8.62,
+     "tokens": null,
+     "note": "264,221 examples, 8.62% of examples"
+    },
+    {
+     "name": "stem_it",
+     "hf_id": null,
+     "share_pct": 8.784,
+     "tokens": null,
+     "note": "269,240 examples, 8.784% of examples"
+    },
+    {
+     "name": "stem_ja",
+     "hf_id": null,
+     "share_pct": 8.372,
+     "tokens": null,
+     "note": "256,624 examples, 8.372% of examples"
+    },
+    {
+     "name": "stem_zh",
+     "hf_id": null,
+     "share_pct": 8.419,
+     "tokens": null,
+     "note": "258,069 examples, 8.419% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "Qwen2.5-14B-Instruct translation (NeMo-Skills translation recipe)",
+     "params": {
+      "languages": [
+       "de",
+       "es",
+       "fr",
+       "it",
+       "ja",
+       "zh"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://github.com/NVIDIA-NeMo/Skills/tree/main/recipes/translation",
+     "notes": "Translate prompts and final answers."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": null,
+     "params": {
+      "removes": "translation failures and hallucinations"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Multilingual-v1",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "rewrite",
+     "tool": "Qwen3-4B-Thinking-2507 post-edit",
+     "params": {
+      "scope": "STEM subsets, fix format mismatch"
+     },
+     "docs_in": null,
+     "docs_out": 3065255,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Multilingual-v1",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+   "name": "Nemotron-SFT-Instruction-Following-Chat-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+   "kind": "sft",
+   "license": "ODC-By 1.0",
+   "tokens": null,
+   "docs": 1998568,
+   "languages": "English",
+   "description": "1,998,568 synthetic chat / instruction-following dialogues, a refresh of Nemotron-Instruction-Following-Chat-v1, generated with Kimi-K2-Thinking, GLM-4.6, Qwen3-235B-A22B-Thinking-2507, GPT-OSS-120b, Kimi-K2-Instruct-0905 and Qwen3-235B-A22B-Instruct-2507. Single `chat` subset; per-teacher shares not published.",
+   "components": [
+    {
+     "name": "chat",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "1,998,568 examples, 100% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Kimi-K2-Thinking, GLM-4.6, Qwen3-235B-A22B-Thinking-2507, GPT-OSS-120b, Kimi-K2-Instruct-0905, Qwen3-235B-A22B-Instruct-2507",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 1998568,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Instruction-Following-Chat-v2",
+     "notes": "Prompt sources not detailed on card."
+    }
+   ]
+  },
+  {
+   "hf_id": "nvidia/Nemotron-SFT-Agentic-v2",
+   "name": "Nemotron-SFT-Agentic-v2",
+   "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-v2",
+   "kind": "sft",
+   "license": "CC-BY-4.0 (plus Apache-2.0, MIT)",
+   "tokens": null,
+   "docs": 991900,
+   "languages": "English",
+   "description": "Synthetic tool-use trajectories: tool_calling 707,052 (seeded from UltraTool, ToolEyes, AutoTools, API-Bank, glaive-function-calling-v2, plus a Toucan-1.5M subsample; user/agent/tool roles simulated and LLM-judge filtered with DeepSeek-V3.2 and GLM-4.6), customer_service_838_domains 278,880 and search_graph_walk 5,968 (Wikidata-seeded trivia questions answered with a web-search tool). Card text cites ~1.2M tool-calling and 6,977 search trajectories before filtering/in prose; table counts used here.",
+   "components": [
+    {
+     "name": "tool_calling",
+     "hf_id": null,
+     "share_pct": 71.283,
+     "tokens": null,
+     "note": "707,052 examples, 71.283% of examples; prose says ~1.2M"
+    },
+    {
+     "name": "customer_service_838_domains",
+     "hf_id": null,
+     "share_pct": 28.116,
+     "tokens": null,
+     "note": "278,880 examples, 28.116% of examples; 838 domains"
+    },
+    {
+     "name": "search_graph_walk",
+     "hf_id": null,
+     "share_pct": 0.602,
+     "tokens": null,
+     "note": "5,968 examples, 0.602% of examples; prose says 6,977"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "DeepSeek-V3.2 and GLM-4.6 user/agent/tool simulation",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-v2",
+     "notes": "Tool calling trajectories."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "LLM judge (DeepSeek-V3.2, GLM-4.6)",
+     "params": {
+      "removes": "inconsistent/incoherent/incorrect tool use"
+     },
+     "docs_in": null,
+     "docs_out": 707052,
+     "url": "https://huggingface.co/datasets/nvidia/Nemotron-SFT-Agentic-v2",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Instruct-RL",
+   "name": "Dolci-Instruct-RL (alias Dolci-Instruct-RL-7B)",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-RL",
+   "kind": "rl",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 169964,
+   "languages": "English",
+   "description": "RL prompt set (169,964 prompts) used to train Olmo-3-7B-Instruct with RLVR: math (OMEGA, ORZ, Polaris, KlearReasoner MathSub, DAPO-Math), code (AceCoder, execution-based filtering, some synthesized test cases), precise instruction following (IFBench/IFEval-style multi-constraint) and general chat (Tulu 3 rewritten, WildChat English, Multi-Subject RLVR) with LM-judge rewards for chat. Prompts only; no teacher responses. Olmo 3 paper reports 171,950 prompts before final filtering.",
+   "components": [
+    {
+     "name": "IF Multi-Constraint Mixture (IF-RLVR; IFBench/IFEval derived)",
+     "hf_id": null,
+     "share_pct": 22.104,
+     "tokens": null,
+     "note": "37,568 examples, 22.104% of examples"
+    },
+    {
+     "name": "General RLVR Mix (Tulu 3 Rewritten 18,757 + Multi-Subject RLVR 18,971 + WildChat English 10,670 = 48,398)",
+     "hf_id": null,
+     "share_pct": 28.475,
+     "tokens": null,
+     "note": "48,398 examples, 28.475% of examples"
+    },
+    {
+     "name": "AceCoder RLVR",
+     "hf_id": "TIGER-Lab/AceCode-87K",
+     "share_pct": 11.767,
+     "tokens": null,
+     "note": "20,000 examples, 11.767% of examples"
+    },
+    {
+     "name": "OMEGA (Math)",
+     "hf_id": null,
+     "share_pct": 11.767,
+     "tokens": null,
+     "note": "20,000 examples, 11.767% of examples"
+    },
+    {
+     "name": "Open-Reasoner-Zero Math",
+     "hf_id": null,
+     "share_pct": 8.237,
+     "tokens": null,
+     "note": "14,000 examples, 8.237% of examples"
+    },
+    {
+     "name": "Polaris Math",
+     "hf_id": null,
+     "share_pct": 8.237,
+     "tokens": null,
+     "note": "14,000 examples, 8.237% of examples"
+    },
+    {
+     "name": "MathSub-30K (KlearReasoner Math)",
+     "hf_id": null,
+     "share_pct": 5.294,
+     "tokens": null,
+     "note": "8,998 examples, 5.294% of examples"
+    },
+    {
+     "name": "DAPO-Math",
+     "hf_id": null,
+     "share_pct": 4.119,
+     "tokens": null,
+     "note": "7,000 examples, 4.119% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "Dolci Instruct RL prompt mix",
+     "params": null,
+     "docs_in": 171950,
+     "docs_out": 169964,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Per Olmo 3 Table 20: IF-RLVR 38,000; ORZ 14,000; DAPO 7,000; Polaris 14,000; KlearReasoner-MathSub 9,000; OMEGA 20,000; AceCoder 20,000; Tulu3 18,955; WildChat 18,761; Multi-Subject RLVR 12,234 (total 171,950)."
+    },
+    {
+     "order": 2,
+     "step_type": "heuristic_filter",
+     "tool": "keyword/topic filter, character caps (max 10 per character for WildChat), constraint normalization, F1 screening of Tulu 3 rewritten",
+     "params": null,
+     "docs_in": 171950,
+     "docs_out": 169964,
+     "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-RL",
+     "notes": "Removal of math/code from general chat; execution-based filtering for code."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Instruct-DPO",
+   "name": "Dolci-Instruct-DPO",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO",
+   "kind": "preference",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 259922,
+   "languages": "English",
+   "description": "Preference mixture for Olmo 3 7B Instruct (card: 260,000 pairs; datasets-server 259,922): 125k delta-learning heuristic pairs (chosen Qwen3-32B vs rejected Qwen3-0.6B, no thinking), 125k delta-aware LLM-judged pairs (completions from a 24-model pool incl. gpt-oss, GPT-4.1, Gemma3, Qwen3, OLMo 2, QwQ; GPT-4.1 judge; worst response chosen as rejected), and 10k multi-turn pairs (5k synthetic-context, 5k self-talk; chosen/rejected from GPT-4o vs GPT-3.5 or Qwen3-32B vs Qwen3-0.6B). Synthetic; chat/multi-turn pairs length-delta limited to 100 tokens.",
+   "components": [
+    {
+     "name": "Delta-learning heuristic pairs (Qwen3-32B vs Qwen3-0.6B)",
+     "hf_id": null,
+     "share_pct": 48.077,
+     "tokens": null,
+     "note": "125,000 examples, 48.077% of examples; card nominal"
+    },
+    {
+     "name": "Delta-aware GPT-judged pairs (24-model pool, GPT-4.1 judge)",
+     "hf_id": null,
+     "share_pct": 48.077,
+     "tokens": null,
+     "note": "125,000 examples, 48.077% of examples; card nominal"
+    },
+    {
+     "name": "Multi-turn pairs (5,000 synthetic-context + 5,000 self-talk)",
+     "hf_id": null,
+     "share_pct": 3.846,
+     "tokens": null,
+     "note": "10,000 examples, 3.846% of examples; card nominal; shares computed over 260,000"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Qwen3-32B (chosen) vs Qwen3-0.6B (rejected), thinking off",
+     "params": {
+      "method": "Delta Learning heuristic"
+     },
+     "docs_in": null,
+     "docs_out": 125000,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Geng et al. 2025."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "24-model pool + GPT-4.1 judge",
+     "params": {
+      "models": "gpt-oss-20B/120B, GPT-4.1, Mistral-Small-24B, OLMo 2 1B/7B/13B/32B Instruct, Phi4-Mini, Gemma3 4B/12B/27B, Qwen3 family no-reasoning, Qwen3-Coder-30B-3A, QwQ-32B, Yi-9B/34B",
+      "rejected": "worst-scoring response"
+     },
+     "docs_in": null,
+     "docs_out": 125000,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Appendix A.7.4 model pool."
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "self-talk and synthetic-context multi-turn extension of Tulu 3 DPO prompts",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 10000,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Final turns from GPT-4o/GPT-3.5 or Qwen3-32B/Qwen3-0.6B."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "length-difference cap",
+     "params": {
+      "max_chosen_rejected_token_diff": 100
+     },
+     "docs_in": null,
+     "docs_out": 259922,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Applied to chat and multi-turn subsets."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Dolci-Think-SFT-7B",
+   "name": "Dolci-Think-SFT-7B",
+   "url": "https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B",
+   "kind": "sft",
+   "license": "ODC-BY (subsets Apache-2.0, MIT, CC-BY-4.0)",
+   "tokens": null,
+   "docs": 2268178,
+   "languages": "English (+ Aya multilingual)",
+   "description": "Reasoning SFT mix for Olmo 3 7B Think: 2,268,178 prompt+thinking-trace samples. Math/science/code traces mostly from QwQ-32B (OpenThoughts3 reused, extended to 32K, incomplete traces regenerated; Python algorithms generated by QwQ-32B with up to 16 samples/prompt filtered by GPT-4.1 test cases); chat, safety, Aya, TableGPT prompts from Tulu 3/OLMo 2 re-answered with DeepSeek R1 / R1-0528; precise-IF prompts answered by QwQ-32B and verified. Also SYNTHETIC-2 and Nemotron code reused. Filtered for licenses, incomplete traces, model-identity and topic.",
+   "components": [
+    {
+     "name": "Dolci OpenThoughts 3+ Math",
+     "hf_id": "open-thoughts/OpenThoughts3-1.2M",
+     "share_pct": 33.198,
+     "tokens": null,
+     "note": "752,997 examples, 33.198% of examples; QwQ-32B traces from OpenThoughts3; up to 16x repeated prompts; incomplete traces regenerated with QwQ-32B (32K)"
+    },
+    {
+     "name": "Dolci OpenThoughts 3+ STEM (science)",
+     "hf_id": "open-thoughts/OpenThoughts3-1.2M",
+     "share_pct": 4.377,
+     "tokens": null,
+     "note": "99,269 examples, 4.377% of examples; QwQ-32B"
+    },
+    {
+     "name": "Dolci OpenThoughts 3+ Code",
+     "hf_id": "open-thoughts/OpenThoughts3-1.2M",
+     "share_pct": 3.919,
+     "tokens": null,
+     "note": "88,900 examples, 3.919% of examples; QwQ-32B; code prompts downsampled to 16x"
+    },
+    {
+     "name": "SYNTHETIC-2 SFT-Verified",
+     "hf_id": "PrimeIntellect/SYNTHETIC-2-SFT-verified",
+     "share_pct": 4.61,
+     "tokens": null,
+     "note": "104,569 examples, 4.61% of examples; completions taken directly from verified split"
+    },
+    {
+     "name": "Nemotron Post-training Dataset v1 (code split)",
+     "hf_id": "nvidia/Nemotron-Post-Training-Dataset-v1",
+     "share_pct": 5.016,
+     "tokens": null,
+     "note": "113,777 examples, 5.016% of examples; CC BY 4.0"
+    },
+    {
+     "name": "Dolci Think Persona Precise IF",
+     "hf_id": null,
+     "share_pct": 9.837,
+     "tokens": null,
+     "note": "223,123 examples, 9.837% of examples; new prompts from Nemotron-Personas, QwQ-32B responses verified by constraint checkers"
+    },
+    {
+     "name": "Dolci Think Precise IF",
+     "hf_id": null,
+     "share_pct": 5.987,
+     "tokens": null,
+     "note": "135,792 examples, 5.987% of examples; multi-constraint (Pyatkin et al. 2025), QwQ-32B verified"
+    },
+    {
+     "name": "Dolci Think Python Algorithms",
+     "hf_id": "allenai/Dolci-Think-SFT-Python",
+     "share_pct": 20.575,
+     "tokens": null,
+     "note": "466,677 examples, 20.575% of examples; prompts from AceCoder, The Algorithms (Python), Llama-Nemotron post-training, OpenCodeReasoning; up to 16 QwQ-32B responses filtered with GPT-4.1-generated test cases"
+    },
+    {
+     "name": "WildChat",
+     "hf_id": "allenai/WildChat-1M",
+     "share_pct": 3.662,
+     "tokens": null,
+     "note": "83,054 examples, 3.662% of examples; DeepSeek R1 / R1-0528 traces"
+    },
+    {
+     "name": "OpenAssistant Guanaco",
+     "hf_id": "OpenAssistant/oasst1",
+     "share_pct": 0.3,
+     "tokens": null,
+     "note": "6,800 examples, 0.3% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "CoCoNot",
+     "hf_id": "allenai/coconot",
+     "share_pct": 0.451,
+     "tokens": null,
+     "note": "10,227 examples, 0.451% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "WildGuardMix",
+     "hf_id": "allenai/wildguardmix",
+     "share_pct": 1.689,
+     "tokens": null,
+     "note": "38,315 examples, 1.689% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "WildJailbreak",
+     "hf_id": "allenai/wildjailbreak",
+     "share_pct": 1.812,
+     "tokens": null,
+     "note": "41,100 examples, 1.812% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "Aya",
+     "hf_id": "CohereForAI/aya_dataset",
+     "share_pct": 4.347,
+     "tokens": null,
+     "note": "98,597 examples, 4.347% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "TableGPT",
+     "hf_id": "LipengCS/Table-GPT",
+     "share_pct": 0.22,
+     "tokens": null,
+     "note": "4,981 examples, 0.22% of examples; DeepSeek R1 traces"
+    },
+    {
+     "name": "Olmo Identity Prompts",
+     "hf_id": null,
+     "share_pct": null,
+     "tokens": null,
+     "note": "card: 58 uploaded (290 used with 5 repetitions); not counted in datasets-server rows"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "prompt collection",
+     "params": {
+      "sources": 16
+     },
+     "docs_in": null,
+     "docs_out": 2268468,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Table 17 total 2,268,468 (7B), includes 290 identity prompts."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "QwQ-32B / DeepSeek R1 / R1-0528",
+     "params": {
+      "math_code_IF": "QwQ-32B",
+      "chat_safety_other": "DeepSeek R1 and R1-0528",
+      "max_tokens": 32768
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Reasoning traces; precise-IF verified with constraint verifiers; code with GPT-4.1 test cases."
+    },
+    {
+     "order": 3,
+     "step_type": "heuristic_filter",
+     "tool": "license, incomplete responses, non-Olmo model identity, topic filter",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 2268178,
+     "url": "https://arxiv.org/abs/2512.13961",
+     "notes": "Section 4.2.1 Step 2; counts smaller than Tulu 3 sources due to filtering and Azure API blocked requests."
+    }
+   ]
+  },
+  {
+   "hf_id": "swiss-ai/Apertus-v1.5-Preference-Data",
+   "name": "Apertus v1.5 Preference Data",
+   "url": "https://huggingface.co/datasets/swiss-ai/Apertus-v1.5-Preference-Data",
+   "kind": "preference",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 245898,
+   "languages": "English (prompts from Dolci-Instruct-DPO)",
+   "description": "Offline-DPO preference data for Apertus v1.5 70B: 245,898 pairs. Prompts only from allenai/Dolci-Instruct-DPO; each answered by 24 models and every response scored by Qwen3-235B-A22B-Instruct-2507 with rubric rewards (instruction following, honesty, truthfulness, helpfulness); highest-scoring response chosen, lowest rejected; decontaminated and filtered to <=3600 tokens. Synthetic.",
+   "components": [
+    {
+     "name": "Prompts from Dolci-Instruct-DPO",
+     "hf_id": "allenai/Dolci-Instruct-DPO",
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "245,898 pairs after filtering (100% of examples)"
+    },
+    {
+     "name": "Responses from 24 models (Apertus-1.5-Preference-Pool)",
+     "hf_id": "swiss-ai/Apertus-1.5-Preference-Pool",
+     "share_pct": null,
+     "tokens": null,
+     "note": "model list on pool card"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "24 models",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/swiss-ai/Apertus-1.5-Preference-Pool",
+     "notes": "Responses to Dolci-Instruct-DPO prompts."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "Qwen3-235B-A22B-Instruct-2507 judge",
+     "params": {
+      "aspects": [
+       "instruction following",
+       "honesty",
+       "truthfulness",
+       "helpfulness"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/swiss-ai/Apertus-v1.5-Preference-Data",
+     "notes": "Rubric-based scoring; max=chosen, min=rejected."
+    },
+    {
+     "order": 3,
+     "step_type": "decontaminate",
+     "tool": "swiss-ai/posttraining-data decontamination",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://github.com/swiss-ai/posttraining-data",
+     "notes": "Against evals-post-train suite."
+    },
+    {
+     "order": 4,
+     "step_type": "heuristic_filter",
+     "tool": "length filter",
+     "params": {
+      "max_tokens": 3600
+     },
+     "docs_in": null,
+     "docs_out": 245898,
+     "url": "https://huggingface.co/datasets/swiss-ai/Apertus-v1.5-Preference-Data",
+     "notes": "Prompt+completions >3600 tokens removed."
+    }
+   ]
+  },
+  {
+   "hf_id": "ai2-adapt-dev/flan_v2_converted",
+   "name": "FLAN v2 converted",
+   "url": "https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted",
+   "kind": "sft",
+   "license": "not stated on card (FLAN v2 / Open-Orca FLAN reproduction; see original repos)",
+   "tokens": null,
+   "docs": 89982,
+   "languages": "English",
+   "description": "FLAN v2 converted to Tulu SFT chat format with open-instruct scripts/data/sft/flan.py (keyword and empty-message filters on). Source is the OpenOrca reproduction of FLAN (Open-Orca/FLAN), top-level jsonl files only, using cot, niv2, flan and t0 few-shot/zero-shot-opt subsets. Not LLM-generated: templated NLP tasks with original labels (89,982 examples, the amount used in Tulu 3 / OLMo 2 SFT mixes).",
+   "components": [
+    {
+     "name": "cot_fsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "cot_zsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "niv2_fsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "niv2_zsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "flan_fsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "flan_zsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    },
+    {
+     "name": "t0_fsopt_data",
+     "hf_id": "Open-Orca/FLAN",
+     "share_pct": null,
+     "tokens": null,
+     "note": "subset used by default; per-subset counts not published"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "open-instruct flan.py conversion",
+     "params": {
+      "apply_keyword_filters": true,
+      "apply_empty_message_filters": true
+     },
+     "docs_in": null,
+     "docs_out": 89982,
+     "url": "https://github.com/allenai/open-instruct/blob/main/scripts/data/sft/flan.py",
+     "notes": "Converts Open-Orca/FLAN top-level jsonl files into messages format; subsampling method not stated on card."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/tulu-3-sft-personas-math",
+   "name": "TULU3 personas math",
+   "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-personas-math",
+   "kind": "sft",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 149960,
+   "languages": "English",
+   "description": "149,960 synthetic hard math word problems grounded in personas, extending PersonaHub (Ge et al. 2024), part of Tulu 3 SFT. Outputs (problems and solutions) generated with GPT-4o and Claude 3.5 Sonnet per card; a filtered version exists as tulu-3-sft-personas-math-filtered.",
+   "components": [
+    {
+     "name": "persona-driven math word problems",
+     "hf_id": "proj-persona/PersonaHub",
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "149,960 examples, 100% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-4o and Claude 3.5 Sonnet with PersonaHub personas",
+     "params": {
+      "teachers": [
+       "GPT-4o",
+       "Claude 3.5 Sonnet"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 149960,
+     "url": "https://allenai.org/papers/tulu-3-report.pdf",
+     "notes": "Prompts and exact templates in the Tulu 3 report."
+    }
+   ]
+  },
+  {
+   "hf_id": "OpenLLM-France/Croissant-Aligned-Instruct",
+   "name": "Croissant-Aligned-Instruct",
+   "url": "https://huggingface.co/datasets/OpenLLM-France/Translation-Instruct",
+   "kind": "sft",
+   "license": "CC-BY-SA-4.0",
+   "tokens": null,
+   "docs": 120000,
+   "languages": "fr, en (Europarl part also es, it, de)",
+   "description": "Dataset renamed to OpenLLM-France/Translation-Instruct. Parallel corpora formatted as translation instructions for SFT (Lucie-7B): CroissantAligned (80,000 rows in v1.2; FR-EN pairs from OPUS'13 99.6%, thesis abstracts, song lyrics) and EuroparlAligned (40,000 rows; fr-en, es-en, it-en from Europarl v7, de-fr from Europarl v10). Not LLM-generated: gold human translations wrapped in templated user instructions.",
+   "components": [
+    {
+     "name": "CroissantAligned (v1.2)",
+     "hf_id": "croissantllm/croissant_dataset_no_web_data",
+     "share_pct": 66.667,
+     "tokens": null,
+     "note": "80,000 examples, 66.667% of examples; aligned_36b subset; OPUS'13 99.6%, thesis abstracts, lacoccinelle song lyrics"
+    },
+    {
+     "name": "EuroparlAligned (v1.2)",
+     "hf_id": null,
+     "share_pct": 33.333,
+     "tokens": null,
+     "note": "40,000 examples, 33.333% of examples; fr-en, es-en, it-en (Europarl v7), de-fr (Europarl v10)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "language_id",
+     "tool": "langid",
+     "params": {
+      "task": "split Croissant text into monolingual passages and tag language"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/OpenLLM-France/Translation-Instruct",
+     "notes": "From Lucie Training Dataset preprocessing."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "instruction templates with random separators/language prefixes",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 120000,
+     "url": "https://arxiv.org/abs/2503.12294",
+     "notes": "First member of pair becomes user text, second becomes assistant response. v1.1 (80,000 rows) superseded."
+    }
+   ]
+  },
+  {
+   "hf_id": "cmh/alpaca_data_cleaned_fr_52k",
+   "name": "Alpaca-cleaned-fr",
+   "url": "https://huggingface.co/datasets/cmh/alpaca_data_cleaned_fr_52k",
+   "kind": "sft",
+   "license": null,
+   "tokens": null,
+   "docs": null,
+   "languages": "French",
+   "description": "Dataset page and API return 401/not accessible (private, gated or removed), so card, license and build method could not be verified. By name it is a French translation of the cleaned 52K Alpaca instruction data (original Alpaca: self-instruct responses from OpenAI text-davinci-003; yahma/alpaca-cleaned fixes errors). A related public dataset pinzhenchen/alpaca-cleaned-fr (CC-BY-NC-4.0, 51,760 rows, machine-translated from yahma/alpaca-cleaned, translator not named) exists but is not confirmed to be the same data.",
+   "components": [
+    {
+     "name": "yahma/alpaca-cleaned (presumed source, French translation)",
+     "hf_id": "yahma/alpaca-cleaned",
+     "share_pct": null,
+     "tokens": null,
+     "note": "unverified inference from dataset name"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "machine translation (tool unknown)",
+     "params": {
+      "target": "French"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/pinzhenchen/alpaca-cleaned-fr",
+     "notes": "Unverified for cmh; documented from related pinzhenchen/alpaca-cleaned-fr."
+    }
+   ]
+  },
+  {
+   "hf_id": "teknium/OpenHermes-2.5",
+   "name": "OpenHermes 2.5",
+   "url": "https://huggingface.co/datasets/teknium/OpenHermes-2.5",
+   "kind": "sft",
+   "license": null,
+   "tokens": null,
+   "docs": 1001551,
+   "languages": "English (mostly)",
+   "description": "~1M primarily synthetic instruction/chat samples compiled by Teknium from many open datasets whose responses come mainly from GPT-4 (Airoboros 2.2, CamelAI domain experts, LMSYS Arena GPT-4 only, Collective Cognition, CoT Alpaca GPT4, WizardLM Evol-Instruct 70K/140K, Glaive Code Assistant, GPT4-LLM, GPTeacher, CogStack medical tasks, MetaMath 40k, SlimOrca 550K, Platypus, ShareGPT GPT-4 only, Unnatural Instructions GPT4) plus custom synthetic sets. Only ~504,808 of 1,001,551 rows carry a source label.",
+   "components": [
+    {
+     "name": "source=glaive-code-assist",
+     "hf_id": null,
+     "share_pct": 18.196,
+     "tokens": null,
+     "note": "182,240 examples, 18.196% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=CamelAI",
+     "hf_id": null,
+     "share_pct": 7.827,
+     "tokens": null,
+     "note": "78,390 examples, 7.827% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=metamath",
+     "hf_id": null,
+     "share_pct": 5.636,
+     "tokens": null,
+     "note": "56,448 examples, 5.636% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=EvolInstruct_70k",
+     "hf_id": null,
+     "share_pct": 5.187,
+     "tokens": null,
+     "note": "51,948 examples, 5.187% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=cot_alpaca_gpt4",
+     "hf_id": null,
+     "share_pct": 4.196,
+     "tokens": null,
+     "note": "42,026 examples, 4.196% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=airoboros2.2",
+     "hf_id": null,
+     "share_pct": 3.533,
+     "tokens": null,
+     "note": "35,380 examples, 3.533% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=platypus",
+     "hf_id": null,
+     "share_pct": 2.225,
+     "tokens": null,
+     "note": "22,280 examples, 2.225% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=GPT-4 Comparison Data",
+     "hf_id": null,
+     "share_pct": 1.49,
+     "tokens": null,
+     "note": "14,928 examples, 1.49% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=UnnaturalInstructions",
+     "hf_id": null,
+     "share_pct": 0.86,
+     "tokens": null,
+     "note": "8,610 examples, 0.86% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=CogStackMed",
+     "hf_id": null,
+     "share_pct": 0.444,
+     "tokens": null,
+     "note": "4,443 examples, 0.444% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=LMSys Chatbot Arena",
+     "hf_id": null,
+     "share_pct": 0.313,
+     "tokens": null,
+     "note": "3,136 examples, 0.313% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=caseus_custom",
+     "hf_id": null,
+     "share_pct": 0.268,
+     "tokens": null,
+     "note": "2,688 examples, 0.268% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=lmsys1m",
+     "hf_id": null,
+     "share_pct": 0.163,
+     "tokens": null,
+     "note": "1,631 examples, 0.163% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "source=Econ_domain_expert",
+     "hf_id": null,
+     "share_pct": 0.066,
+     "tokens": null,
+     "note": "660 examples, 0.066% of examples; rows with a populated `source` field"
+    },
+    {
+     "name": "rows without source label (incl. SlimOrca-origin and others)",
+     "hf_id": null,
+     "share_pct": 49.597,
+     "tokens": null,
+     "note": "496,743 examples, 49.597% of examples; composition not broken down in card (card lists SlimOrca 550K, GPTeacher, Collective Cognition, Platypus, etc.)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "curation of open and custom synthetic datasets",
+     "params": {
+      "n_sources": 16
+     },
+     "docs_in": null,
+     "docs_out": 1001551,
+     "url": "https://huggingface.co/datasets/teknium/OpenHermes-2.5",
+     "notes": "Filtering/dedup methods not documented on card (Lilac used for exploration)."
+    }
+   ]
+  },
+  {
+   "hf_id": "llm-jp/llm-jp-4.1-33b-thinking-dpo-data",
+   "name": "LLM-jp-4.1 DPO pairs (4 samples/prompt, gpt-oss-120b judge)",
+   "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-33b-thinking-dpo-data",
+   "kind": "preference",
+   "license": "mixed per source prompt subset (card gives no single license)",
+   "tokens": null,
+   "docs": 82285,
+   "languages": "Japanese, English (+Korean subset)",
+   "description": "DPO preference pairs used to train llm-jp-4.1-33b-thinking (82,285 rows summed over low/medium/high reasoning-effort splits). Prompts come from the same ~21 sources as the thinking SFT data. Candidate responses (reasoning + final) were sampled from an SFT-trained llm-jp model, then judged by gpt-oss-120b to pick chosen and rejected. Card does not state the number of samples per prompt (registry label says 4) and per-source judge prompt; labels are automatic and noisy.",
+   "components": [
+    {
+     "name": "daring_anteater",
+     "hf_id": null,
+     "share_pct": 8.738,
+     "tokens": null,
+     "note": "7,190 examples, 8.738% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "flan",
+     "hf_id": null,
+     "share_pct": 5.359,
+     "tokens": null,
+     "note": "4,410 examples, 5.359% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "jaster_v1.4.1",
+     "hf_id": null,
+     "share_pct": 5.266,
+     "tokens": null,
+     "note": "4,333 examples, 5.266% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.1",
+     "hf_id": null,
+     "share_pct": 4.774,
+     "tokens": null,
+     "note": "3,928 examples, 4.774% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.2",
+     "hf_id": null,
+     "share_pct": 6.366,
+     "tokens": null,
+     "note": "5,238 examples, 6.366% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.3",
+     "hf_id": null,
+     "share_pct": 2.869,
+     "tokens": null,
+     "note": "2,361 examples, 2.869% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_magpie_sft_v1.0",
+     "hf_id": null,
+     "share_pct": 18.504,
+     "tokens": null,
+     "note": "15,226 examples, 18.504% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "logical_math_coding_wizard8x22b",
+     "hf_id": null,
+     "share_pct": 19.572,
+     "tokens": null,
+     "note": "16,105 examples, 19.572% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 3.601,
+     "tokens": null,
+     "note": "2,963 examples, 3.601% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_chat_v3",
+     "hf_id": null,
+     "share_pct": 0.768,
+     "tokens": null,
+     "note": "632 examples, 0.768% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_if_v3",
+     "hf_id": null,
+     "share_pct": 2.146,
+     "tokens": null,
+     "note": "1,766 examples, 2.146% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ja_stackoverflow",
+     "hf_id": null,
+     "share_pct": 0.559,
+     "tokens": null,
+     "note": "460 examples, 0.559% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ko_stackoverflow",
+     "hf_id": null,
+     "share_pct": 1.562,
+     "tokens": null,
+     "note": "1,285 examples, 1.562% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_science_vendor",
+     "hf_id": null,
+     "share_pct": 2.802,
+     "tokens": null,
+     "note": "2,306 examples, 2.802% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v2_stem",
+     "hf_id": null,
+     "share_pct": 1.526,
+     "tokens": null,
+     "note": "1,256 examples, 1.526% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_chat",
+     "hf_id": null,
+     "share_pct": 0.96,
+     "tokens": null,
+     "note": "790 examples, 0.96% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_if",
+     "hf_id": null,
+     "share_pct": 0.639,
+     "tokens": null,
+     "note": "526 examples, 0.639% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_math",
+     "hf_id": null,
+     "share_pct": 7.299,
+     "tokens": null,
+     "note": "6,006 examples, 7.299% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "random_to_fixed_multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 0.887,
+     "tokens": null,
+     "note": "730 examples, 0.887% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "synthetic_jp_en_coding",
+     "hf_id": null,
+     "share_pct": 5.415,
+     "tokens": null,
+     "note": "4,456 examples, 5.415% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "table_gpt_train_large",
+     "hf_id": null,
+     "share_pct": 0.386,
+     "tokens": null,
+     "note": "318 examples, 0.386% of examples; sum of reasoning_low/medium/high"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "llm-jp-4.1-33b SFT model",
+     "params": {
+      "efforts": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-33b-thinking-dpo-data",
+     "notes": "Candidate responses sampled from the SFT model."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "gpt-oss-120b judge",
+     "params": {
+      "output": "chosen/rejected selection"
+     },
+     "docs_in": null,
+     "docs_out": 82285,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-33b-thinking-dpo-data",
+     "notes": "Preference labels assigned automatically."
+    }
+   ]
+  },
+  {
+   "hf_id": "llm-jp/llm-jp-4.1-8b-thinking-dpo-data",
+   "name": "LLM-jp-4.1 DPO data (8b, 32b-a3b, 33b variants)",
+   "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-8b-thinking-dpo-data",
+   "kind": "preference",
+   "license": "mixed per source prompt subset (card gives no single license)",
+   "tokens": null,
+   "docs": 289585,
+   "languages": "Japanese, English (+Korean subset)",
+   "description": "DPO preference pairs used to train llm-jp-4.1-8b-thinking (289,585 rows summed over low/medium/high reasoning-effort splits). Prompts come from the same ~21 sources as the thinking SFT data. Candidate responses (reasoning + final) were sampled from an SFT-trained llm-jp model, then judged by gpt-oss-120b to pick chosen and rejected. Card does not state the number of samples per prompt (registry label says 4) and per-source judge prompt; labels are automatic and noisy.",
+   "components": [
+    {
+     "name": "daring_anteater",
+     "hf_id": null,
+     "share_pct": 4.134,
+     "tokens": null,
+     "note": "11,971 examples, 4.134% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "flan",
+     "hf_id": null,
+     "share_pct": 2.443,
+     "tokens": null,
+     "note": "7,074 examples, 2.443% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "jaster_v1.4.1",
+     "hf_id": null,
+     "share_pct": 1.962,
+     "tokens": null,
+     "note": "5,683 examples, 1.962% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.1",
+     "hf_id": null,
+     "share_pct": 1.892,
+     "tokens": null,
+     "note": "5,480 examples, 1.892% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.2",
+     "hf_id": null,
+     "share_pct": 2.47,
+     "tokens": null,
+     "note": "7,153 examples, 2.47% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_extraction_wiki_ja_v0.3",
+     "hf_id": null,
+     "share_pct": 1.099,
+     "tokens": null,
+     "note": "3,183 examples, 1.099% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "llmjp_magpie_sft_v1.0",
+     "hf_id": null,
+     "share_pct": 7.861,
+     "tokens": null,
+     "note": "22,765 examples, 7.861% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "logical_math_coding_wizard8x22b",
+     "hf_id": null,
+     "share_pct": 9.707,
+     "tokens": null,
+     "note": "28,110 examples, 9.707% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 3.258,
+     "tokens": null,
+     "note": "9,434 examples, 3.258% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_chat_v3",
+     "hf_id": null,
+     "share_pct": 2.865,
+     "tokens": null,
+     "note": "8,297 examples, 2.865% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_if_v3",
+     "hf_id": null,
+     "share_pct": 3.29,
+     "tokens": null,
+     "note": "9,528 examples, 3.29% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ja_stackoverflow",
+     "hf_id": null,
+     "share_pct": 1.747,
+     "tokens": null,
+     "note": "5,060 examples, 1.747% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_multilingual_v2_math_ko_stackoverflow",
+     "hf_id": null,
+     "share_pct": 4.359,
+     "tokens": null,
+     "note": "12,624 examples, 4.359% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron3_sft_science_vendor",
+     "hf_id": null,
+     "share_pct": 5.025,
+     "tokens": null,
+     "note": "14,552 examples, 5.025% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v2_stem",
+     "hf_id": null,
+     "share_pct": 5.001,
+     "tokens": null,
+     "note": "14,482 examples, 5.001% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_chat",
+     "hf_id": null,
+     "share_pct": 2.378,
+     "tokens": null,
+     "note": "6,886 examples, 2.378% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_if",
+     "hf_id": null,
+     "share_pct": 3.287,
+     "tokens": null,
+     "note": "9,520 examples, 3.287% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "nemotron_post_v3_math",
+     "hf_id": null,
+     "share_pct": 21.345,
+     "tokens": null,
+     "note": "61,811 examples, 21.345% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "random_to_fixed_multiturn_calm3",
+     "hf_id": null,
+     "share_pct": 1.347,
+     "tokens": null,
+     "note": "3,902 examples, 1.347% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "synthetic_jp_en_coding",
+     "hf_id": null,
+     "share_pct": 12.084,
+     "tokens": null,
+     "note": "34,994 examples, 12.084% of examples; sum of reasoning_low/medium/high"
+    },
+    {
+     "name": "table_gpt_train_large",
+     "hf_id": null,
+     "share_pct": 2.443,
+     "tokens": null,
+     "note": "7,076 examples, 2.443% of examples; sum of reasoning_low/medium/high"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "llm-jp-4.1-8b SFT model",
+     "params": {
+      "efforts": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-8b-thinking-dpo-data",
+     "notes": "Candidate responses sampled from the SFT model."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "gpt-oss-120b judge",
+     "params": {
+      "output": "chosen/rejected selection"
+     },
+     "docs_in": null,
+     "docs_out": 289585,
+     "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.1-8b-thinking-dpo-data",
+     "notes": "Preference labels assigned automatically."
+    }
+   ]
+  },
+  {
+   "hf_id": "IFM/TxT360-3efforts",
+   "name": "TxT360-3efforts",
+   "url": "https://huggingface.co/datasets/IFM/TxT360-3efforts",
+   "kind": "sft",
+   "license": "CC-BY-4.0",
+   "tokens": 10000000000,
+   "docs": 9460276,
+   "languages": "English (+10-language self-identity subset, multilingual safety transformations)",
+   "description": "SFT set for K2-V2 with three controllable reasoning efforts (low/medium/high splits): ~10M documents and ~10B loss tokens per card (9,460,276 rows summed over configs and effort splits by datasets-server). Questions are from permissively licensed public datasets or synthetic generation, quality-filtered, deduplicated (substring) and decontaminated; answers mostly regenerated with GPT-OSS-120B at low/medium/high effort. Tokens figure is the card's approximate loss-token count.",
+   "components": [
+    {
+     "name": "agent",
+     "hf_id": null,
+     "share_pct": 24.726,
+     "tokens": null,
+     "note": "2,339,188 examples, 24.726% of examples; Nemotron-PT-v1, xLAM, CommitPackFT-based simulated trajectories, Toucan, Hermes function calling, Glaive, ToolACE; MCP-format"
+    },
+    {
+     "name": "chat",
+     "hf_id": null,
+     "share_pct": 7.531,
+     "tokens": null,
+     "note": "712,490 examples, 7.531% of examples; OASST, ShareLM, UltraChat-200k first-turn queries"
+    },
+    {
+     "name": "code",
+     "hf_id": null,
+     "share_pct": 19.722,
+     "tokens": null,
+     "note": "1,865,716 examples, 19.722% of examples; rStar-Coder seed_sft, Bird-SQL, Nemotron-PT-v1, sql-create-context, verifiable-coding-problems, dolphin-coder, react-code-instructions, self-oss-instruct-sc2, tiny-codes, glaive-code-assistant-v3, Magpie-Qwen2.5-Coder-Pro, conala, self-instruct-starcoder, Code-Evol-Instruct-OSS, xlcost"
+    },
+    {
+     "name": "instructions-with-constraints",
+     "hf_id": null,
+     "share_pct": 9.25,
+     "tokens": null,
+     "note": "875,098 examples, 9.25% of examples; synthetic IFBench-style verifiable constraints via GPT-OSS-120B + Hermes-Json-Mode"
+    },
+    {
+     "name": "math",
+     "hf_id": null,
+     "share_pct": 3.773,
+     "tokens": null,
+     "note": "356,955 examples, 3.773% of examples; sources: Nemotron-Post-Training-v1, MathQA, OpenMathReasoning, s1K, NuminaMath-CoT, Big-Math-RL-Verified, OpenMathInstruct-2 (GPT-generated splits removed)"
+    },
+    {
+     "name": "math-dialogue",
+     "hf_id": null,
+     "share_pct": 1.553,
+     "tokens": null,
+     "note": "146,887 examples, 1.553% of examples; synthetic teacher-student dialogues, GPT-OSS-120B plays both roles; high+medium only"
+    },
+    {
+     "name": "safety",
+     "hf_id": null,
+     "share_pct": 4.034,
+     "tokens": null,
+     "note": "381,600 examples, 4.034% of examples; seeds AdvBench, Aya Red-Teaming, Do-Not-Answer, ForbiddenQuestions + PyRIT jailbreak transformations"
+    },
+    {
+     "name": "self-identity",
+     "hf_id": null,
+     "share_pct": 0.734,
+     "tokens": null,
+     "note": "69,432 examples, 0.734% of examples; LMSYS/ShareGPT identity queries -> ~3,000 queries via Qwen2.5-32B -> GPT-OSS-120B answers; 10 languages x 300 QA"
+    },
+    {
+     "name": "stem",
+     "hf_id": null,
+     "share_pct": 23.829,
+     "tokens": null,
+     "note": "2,254,274 examples, 23.829% of examples; Nemotron-CrossThink STEM, Nemotron-PT-v1 STEM, NCERT, Loong, LogiCLM, Logic701"
+    },
+    {
+     "name": "teacher-as-assistant",
+     "hf_id": null,
+     "share_pct": 4.848,
+     "tokens": null,
+     "note": "458,636 examples, 4.848% of examples; assistant as teacher evaluating user solutions (math dialogue family)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "public + synthetic question sources",
+     "params": {
+      "categories": 10
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/IFM/TxT360-3efforts",
+     "notes": "Permissively licensed public sets; GPT-generated splits (e.g. synthetic_math, orca_math) removed."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-OSS-120B at low/medium/high reasoning effort",
+     "params": {
+      "teacher": "GPT-OSS-120B"
+     },
+     "docs_in": null,
+     "docs_out": 9460276,
+     "url": "https://www.llm360.ai/reports/K2_V2_report.pdf",
+     "notes": "Answers mostly regenerated; multi-turn split into per-turn samples."
+    },
+    {
+     "order": 3,
+     "step_type": "dedup_exact",
+     "tool": "substring-based dedup",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/IFM/TxT360-3efforts",
+     "notes": "Math: substring dedup and benchmark decontamination."
+    },
+    {
+     "order": 4,
+     "step_type": "decontaminate",
+     "tool": null,
+     "params": {
+      "against": "evaluation benchmarks"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/IFM/TxT360-3efforts",
+     "notes": null
+    },
+    {
+     "order": 5,
+     "step_type": "heuristic_filter",
+     "tool": "substring match for GPT-OSS artifacts",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/IFM/TxT360-3efforts",
+     "notes": "e.g. 'Now to answer as ChatGPT' removed; ~98% under 8K tokens."
+    }
+   ]
+  },
+  {
+   "hf_id": "LumiOpen/poro2-instruction-collection",
+   "name": "Poro 2 instruction collection",
+   "url": "https://huggingface.co/datasets/LumiOpen/poro2-instruction-collection",
+   "kind": "sft",
+   "license": "Apache-2.0 (original datasets may differ; Llama 3.1/3.3 Community License for outputs)",
+   "tokens": null,
+   "docs": 1422104,
+   "languages": "Finnish, English (+ en-fi translation)",
+   "description": "Mostly synthetic English and Finnish SFT data for Poro 2. Finnish: Tulu 3 SFT prompts (deduplicated, commercial-license, English-only) translated by Poro-34B few-shot, answered with multiple Llama-3.3-70B-Instruct responses and best selected by the same model; plus OASST2 and Avoin Avustaja Finnish conversations. English: same prompts untranslated, best-of-n selected with ArmoRM, plus OASST2 and Magpie multi-turn conversations from Llama-3.3-70B-Instruct. Cross-lingual: 1,000 Europarl en-fi pairs filtered by LaBSE>0.95. Train rows 1,422,104 (+2,567 test).",
+   "components": [
+    {
+     "name": "tulu3-prompts",
+     "hf_id": null,
+     "share_pct": 98.592,
+     "tokens": null,
+     "note": "1,402,080 examples, 98.592% of examples; Tulu3 prompts; responses by Llama-3.3-70B-Instruct"
+    },
+    {
+     "name": "oasst2",
+     "hf_id": null,
+     "share_pct": 0.331,
+     "tokens": null,
+     "note": "4,704 examples, 0.331% of examples; top conversations"
+    },
+    {
+     "name": "magpie",
+     "hf_id": null,
+     "share_pct": 1.0,
+     "tokens": null,
+     "note": "14,222 examples, 1.0% of examples; Magpie multi-turn, Llama-3.3-70B-Instruct"
+    },
+    {
+     "name": "europarl",
+     "hf_id": null,
+     "share_pct": 0.07,
+     "tokens": null,
+     "note": "1,000 examples, 0.07% of examples; en<->fi translation pairs, LaBSE>0.95"
+    },
+    {
+     "name": "avoin-avustaja",
+     "hf_id": null,
+     "share_pct": 0.007,
+     "tokens": null,
+     "note": "98 examples, 0.007% of examples; Finnish"
+    },
+    {
+     "name": "lang=fin",
+     "hf_id": null,
+     "share_pct": 46.375,
+     "tokens": null,
+     "note": "659,501 examples (train)"
+    },
+    {
+     "name": "lang=eng",
+     "hf_id": null,
+     "share_pct": 53.555,
+     "tokens": null,
+     "note": "761,603 examples (train)"
+    },
+    {
+     "name": "lang=xling",
+     "hf_id": null,
+     "share_pct": 0.07,
+     "tokens": null,
+     "note": "1,000 examples (train)"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "dedup_exact",
+     "tool": "prompt dedup + license/language filter of Tulu 3 SFT mixture",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/LumiOpen/poro2-instruction-collection",
+     "notes": "Excluded non-commercial and non-English prompts."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "Poro-34B few-shot translation (5 sentence pairs)",
+     "params": {
+      "direction": "en->fi"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://huggingface.co/datasets/LumiOpen/poro2-instruction-collection",
+     "notes": null
+    },
+    {
+     "order": 3,
+     "step_type": "synthetic_gen",
+     "tool": "Llama-3.3-70B-Instruct (multiple responses per prompt)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://rocm.blogs.amd.com/artificial-intelligence/multilingual-continued-pretraining/README.html",
+     "notes": "Magpie technique also used for multi-turn."
+    },
+    {
+     "order": 4,
+     "step_type": "classifier_filter",
+     "tool": "Llama-3.3-70B-Instruct (fi) / ArmoRM (en) best-of-n selection",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 1422104,
+     "url": "https://huggingface.co/datasets/LumiOpen/poro2-instruction-collection",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/tulu-v3.1-mix-preview-4096-OLMoE",
+   "name": "Tulu v3.1 mix preview 4096",
+   "url": "https://huggingface.co/datasets/allenai/tulu-v3.1-mix-preview-4096-OLMoE",
+   "kind": "sft",
+   "license": "mixed per subset",
+   "tokens": null,
+   "docs": 608042,
+   "languages": "English (mostly)",
+   "description": "OLMoE SFT mix (608,042 examples, max seq len 4096): Tulu v2 SFT mixture (olmo-4096 version) plus new code (CodeFeedback-Filtered-Instruction), math (MetaMathQA 25%), instruction-following (No Robots) and a specialized Daring-Anteater subset; 'OLMo' replaced by 'OLMoE' in messages. No new data created; responses come from the constituent datasets (largely GPT-3.5/GPT-4 and human).",
+   "components": [
+    {
+     "name": "allenai/tulu-v2-sft-mixture-olmo-4096",
+     "hf_id": "allenai/tulu-v2-sft-mixture-olmo-4096",
+     "share_pct": null,
+     "tokens": null,
+     "note": "mixer weight 1.0; per-subset counts not given on card"
+    },
+    {
+     "name": "No Robots",
+     "hf_id": "HuggingFaceH4/no_robots",
+     "share_pct": null,
+     "tokens": null,
+     "note": "mixer weight 1.0"
+    },
+    {
+     "name": "MetaMathQA",
+     "hf_id": "meta-math/MetaMathQA",
+     "share_pct": null,
+     "tokens": null,
+     "note": "mixer weight 0.25"
+    },
+    {
+     "name": "CodeFeedback-Filtered-Instruction",
+     "hf_id": "m-a-p/CodeFeedback-Filtered-Instruction",
+     "share_pct": null,
+     "tokens": null,
+     "note": "mixer weight 1.0"
+    },
+    {
+     "name": "daring-anteater-specialized",
+     "hf_id": "ai2-adapt-dev/daring-anteater-specialized",
+     "share_pct": null,
+     "tokens": null,
+     "note": "mixer weight 1.0"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "mix",
+     "tool": "open-instruct mix_data.py",
+     "params": {
+      "dataset_mixer": {
+       "tulu-v2-sft-mixture-olmo-4096": 1.0,
+       "no_robots": 1.0,
+       "MetaMathQA": 0.25,
+       "CodeFeedback-Filtered-Instruction": 1.0,
+       "daring-anteater-specialized": 1.0
+      },
+      "max_seq_length": 4096
+     },
+     "docs_in": null,
+     "docs_out": 608042,
+     "url": "https://github.com/allenai/open-instruct/blob/main/open_instruct/mix_data.py",
+     "notes": "Config from dataset card."
+    },
+    {
+     "order": 2,
+     "step_type": "rewrite",
+     "tool": "rename OLMo to OLMoE in messages",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 608042,
+     "url": "https://huggingface.co/datasets/allenai/tulu-v3.1-mix-preview-4096-OLMoE",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/tmax-15k-open-instruct",
+   "name": "TMax-15K",
+   "url": "https://huggingface.co/datasets/allenai/tmax-15k-open-instruct",
+   "kind": "rl",
+   "license": "ODC-BY (outputs generated with Gemini subject to Google ToS)",
+   "tokens": null,
+   "docs": 14601,
+   "languages": "English (tasks in Python, Bash, C, C++, Go, Rust)",
+   "description": "14,601 synthetic terminal-agent RL environment instances (Dockerfile, task description, unit-test verifier, fixtures) used to train Tmax 9B, in open-instruct format. Generated from a taxonomy (domain, skill type, primitive skills, persona, language, task/command complexity, fixture, verifier). The Tmax paper (arXiv 2606.23321) describes a 13,565-environment curated release (Tmax-13k) after an LLM audit and verifier-repair pass; the HF card says Gemini 3.1 Pro outputs, while the paper text read via fetch names Gemini-3-Pro as generator (unresolved).",
+   "components": [
+    {
+     "name": "domain=data_querying",
+     "hf_id": null,
+     "share_pct": 11.883,
+     "tokens": null,
+     "note": "1,735 examples, 11.883% of examples"
+    },
+    {
+     "name": "domain=data_science",
+     "hf_id": null,
+     "share_pct": 11.712,
+     "tokens": null,
+     "note": "1,710 examples, 11.712% of examples"
+    },
+    {
+     "name": "domain=scientific_computing",
+     "hf_id": null,
+     "share_pct": 11.609,
+     "tokens": null,
+     "note": "1,695 examples, 11.609% of examples"
+    },
+    {
+     "name": "domain=software_engineering",
+     "hf_id": null,
+     "share_pct": 11.403,
+     "tokens": null,
+     "note": "1,665 examples, 11.403% of examples"
+    },
+    {
+     "name": "domain=debugging",
+     "hf_id": null,
+     "share_pct": 11.314,
+     "tokens": null,
+     "note": "1,652 examples, 11.314% of examples"
+    },
+    {
+     "name": "domain=file_operations",
+     "hf_id": null,
+     "share_pct": 11.143,
+     "tokens": null,
+     "note": "1,627 examples, 11.143% of examples"
+    },
+    {
+     "name": "domain=data_processing",
+     "hf_id": null,
+     "share_pct": 10.78,
+     "tokens": null,
+     "note": "1,574 examples, 10.78% of examples"
+    },
+    {
+     "name": "domain=security",
+     "hf_id": null,
+     "share_pct": 10.424,
+     "tokens": null,
+     "note": "1,522 examples, 10.424% of examples"
+    },
+    {
+     "name": "domain=system_administration",
+     "hf_id": null,
+     "share_pct": 9.732,
+     "tokens": null,
+     "note": "1,421 examples, 9.732% of examples"
+    },
+    {
+     "name": "source=tmax_skill_taxonomy",
+     "hf_id": null,
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "14,601 examples, all rows; dataset=passthrough"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Gemini (3.1 Pro per card / 3 Pro per paper) over taxonomy",
+     "params": {
+      "axes": [
+       "domain",
+       "skill_type",
+       "primitive_skills",
+       "persona",
+       "language",
+       "task_complexity",
+       "command_complexity",
+       "fixture",
+       "verifier"
+      ]
+     },
+     "docs_in": null,
+     "docs_out": 14601,
+     "url": "https://arxiv.org/abs/2606.23321",
+     "notes": "Generates Dockerfile, verifier tests, source files, instructions."
+    },
+    {
+     "order": 2,
+     "step_type": "classifier_filter",
+     "tool": "LLM audit judge + verifier repair",
+     "params": {
+      "original_judged": 14601,
+      "repaired": 12440,
+      "clean_unpatched": 1125,
+      "kept": 13565,
+      "excluded": 1036
+     },
+     "docs_in": 14601,
+     "docs_out": 13565,
+     "url": "https://arxiv.org/html/2606.23321",
+     "notes": "Paper-reported counts for Tmax-13k; HF release has 14,601 rows."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/Sera-4.6-Lite-T2",
+   "name": "SERA trajectories",
+   "url": "https://huggingface.co/datasets/allenai/Sera-4.6-Lite-T2",
+   "kind": "sft",
+   "license": "ODC-BY",
+   "tokens": null,
+   "docs": 21330,
+   "languages": "English (code)",
+   "description": "Synthetic SWE-agent trajectories from SERA (Soft-Verified Efficient Repository Agents): second-rollout (T2) trajectories of Soft Verified Generation over 121 SWE-smith codebases with GLM-4.6 as teacher; fields include messages, rollout_patch, target_patch (from T1), problem_statement, docker_image. Card says 36,083 trajectories (25,000 subset used for SERA-32B) but datasets-server shows 21,330 rows; unverified discrepancy. Soft verification not applied in main experiments.",
+   "components": [
+    {
+     "name": "T2 trajectories over SWE-smith codebases",
+     "hf_id": "SWE-bench/SWE-smith",
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "21,330 rows on HF (card text: 36,083); 121 codebases"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GLM-4.6 SVG rollout 1 (T1)",
+     "params": {
+      "teacher": "GLM-4.6"
+     },
+     "docs_in": null,
+     "docs_out": null,
+     "url": "https://arxiv.org/abs/2601.20789",
+     "notes": "Teacher modifies a function sampled from repo, producing patch P1."
+    },
+    {
+     "order": 2,
+     "step_type": "synthetic_gen",
+     "tool": "GLM-4.6 synthetic PR + rollout 2 (T2)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 21330,
+     "url": "https://arxiv.org/abs/2601.20789",
+     "notes": "T2 tries to reproduce P1 from a synthetic PR; soft verification = line-level recall r=|P2 ∩ P1|/|P1| (metadata kept, not used for main filtering)."
+    }
+   ]
+  },
+  {
+   "hf_id": "allenai/RLVR-GSM-MATH-IF-Mixed-Constraints",
+   "name": "RLVR GSM/MATH/IF mix",
+   "url": "https://huggingface.co/datasets/allenai/RLVR-GSM-MATH-IF-Mixed-Constraints",
+   "kind": "rl",
+   "license": "ODC-BY-1.0 (GSM8k and MATH subsets MIT)",
+   "tokens": null,
+   "docs": 29946,
+   "languages": "English",
+   "description": "RLVR prompt set used for final Tulu 3 RL: GSM8k train (7,473), MATH train (7,500), and IF prompts (14,973) made by sampling prompts from the Tulu 2 SFT mixture and randomly appending IFEval constraints, with verifier arguments as ground truth. No teacher responses; rewards from verifiers.",
+   "components": [
+    {
+     "name": "GSM8k train",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 24.955,
+     "tokens": null,
+     "note": "7,473 examples, 24.955% of examples; MIT"
+    },
+    {
+     "name": "MATH train",
+     "hf_id": "hendrycks/competition_math",
+     "share_pct": 25.045,
+     "tokens": null,
+     "note": "7,500 examples, 25.045% of examples; MIT"
+    },
+    {
+     "name": "IF prompts (Tulu 2 SFT mixture + IFEval constraints)",
+     "hf_id": "allenai/tulu-v2-sft-mixture",
+     "share_pct": 50.0,
+     "tokens": null,
+     "note": "14,973 examples, 50.0% of examples; ODC-BY"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "rewrite",
+     "tool": "constraint injection",
+     "params": {
+      "constraints": "random IFEval constraints"
+     },
+     "docs_in": null,
+     "docs_out": 14973,
+     "url": "https://arxiv.org/abs/2411.15124",
+     "notes": "IF prompts from Tulu 2 SFT mixture with verifiable constraints."
+    },
+    {
+     "order": 2,
+     "step_type": "mix",
+     "tool": "open-instruct RLVR format",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 29946,
+     "url": "https://huggingface.co/datasets/allenai/RLVR-GSM-MATH-IF-Mixed-Constraints",
+     "notes": null
+    }
+   ]
+  },
+  {
+   "hf_id": "Intel/orca_dpo_pairs",
+   "name": "Orca DPO pairs",
+   "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs",
+   "kind": "preference",
+   "license": "Apache-2.0",
+   "tokens": null,
+   "docs": 12859,
+   "languages": "English",
+   "description": "12,859 preference pairs (card says '12k examples') derived from Open-Orca/OpenOrca, used to DPO-align Intel neural-chat-7b-v3-1 (SFT on SlimOrca). Fields system/question/chosen/rejected. Per a third-party write-up the chosen answer is the OpenOrca (OpenAI model) response and rejected a Llama-2-13B response; the dataset card itself does not document this, so it is not primary-source verified.",
+   "components": [
+    {
+     "name": "Open-Orca/OpenOrca subsample",
+     "hf_id": "Open-Orca/OpenOrca",
+     "share_pct": 100.0,
+     "tokens": null,
+     "note": "12,859 examples, 100% of examples"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "Llama-2-13B (rejected, unverified) vs OpenOrca GPT response (chosen)",
+     "params": null,
+     "docs_in": null,
+     "docs_out": 12859,
+     "url": "https://huggingface.co/datasets/Intel/orca_dpo_pairs",
+     "notes": "Method undocumented on card; see Intel Gaudi2 DPO Medium article (403 on fetch)."
+    }
+   ]
+  },
+  {
+   "hf_id": "meta-math/MetaMathQA",
+   "name": "MetaMathQA",
+   "url": "https://huggingface.co/datasets/meta-math/MetaMathQA",
+   "kind": "sft",
+   "license": "MIT",
+   "tokens": null,
+   "docs": 395000,
+   "languages": "English",
+   "description": "395K math QA pairs bootstrapped from the GSM8K and MATH training sets (no test data): answer augmentation (rejection-sampled new CoT answers), question rephrasing, and backward reasoning (Self-Verification and FOBAR). Generated with GPT-3.5-Turbo (per MetaMath paper arXiv 2309.12284).",
+   "components": [
+    {
+     "name": "GSM_AnsAug",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 20.253,
+     "tokens": null,
+     "note": "80,000 examples, 20.253% of examples; type field"
+    },
+    {
+     "name": "GSM_Rephrased",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 20.253,
+     "tokens": null,
+     "note": "80,000 examples, 20.253% of examples; type field"
+    },
+    {
+     "name": "GSM_SV",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 10.127,
+     "tokens": null,
+     "note": "40,000 examples, 10.127% of examples; type field"
+    },
+    {
+     "name": "GSM_FOBAR",
+     "hf_id": "openai/gsm8k",
+     "share_pct": 10.127,
+     "tokens": null,
+     "note": "40,000 examples, 10.127% of examples; type field"
+    },
+    {
+     "name": "MATH_AnsAug",
+     "hf_id": "hendrycks/competition_math",
+     "share_pct": 18.987,
+     "tokens": null,
+     "note": "75,000 examples, 18.987% of examples; type field"
+    },
+    {
+     "name": "MATH_Rephrased",
+     "hf_id": "hendrycks/competition_math",
+     "share_pct": 12.658,
+     "tokens": null,
+     "note": "50,000 examples, 12.658% of examples; type field"
+    },
+    {
+     "name": "MATH_SV",
+     "hf_id": "hendrycks/competition_math",
+     "share_pct": 3.797,
+     "tokens": null,
+     "note": "15,000 examples, 3.797% of examples; type field"
+    },
+    {
+     "name": "MATH_FOBAR",
+     "hf_id": "hendrycks/competition_math",
+     "share_pct": 3.797,
+     "tokens": null,
+     "note": "15,000 examples, 3.797% of examples; type field"
+    }
+   ],
+   "pipeline": [
+    {
+     "order": 1,
+     "step_type": "synthetic_gen",
+     "tool": "GPT-3.5-Turbo augmentation",
+     "params": {
+      "methods": [
+       "AnsAug",
+       "Rephrasing",
+       "Self-Verification (SV)",
+       "FOBAR"
+      ],
+      "seed": "GSM8K train + MATH train"
+     },
+     "docs_in": 14973,
+     "docs_out": 395000,
+     "url": "https://arxiv.org/abs/2309.12284",
+     "notes": "Counts by type from datasets-server statistics; seed set 7,473 GSM8K + 7,500 MATH train questions."
+    }
+   ]
+  }
+ ]
+}

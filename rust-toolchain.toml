@@ -1,0 +1,4 @@
+# One compiler for every Sloppy Lab crate; bump together with mop.
+[toolchain]
+channel = "1.99"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,825 @@
+{
+ "paper": {
+  "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset",
+  "url": "https://arxiv.org/abs/2412.02595",
+  "arxiv": "2412.02595",
+  "org": "NVIDIA",
+  "date": "2024-12-03"
+ },
+ "setups": [
+  {
+   "ref": "Table 5",
+   "model_params": 8000000000.0,
+   "train_tokens": 1000000000000.0,
+   "arch": "Megatron-LM standard 8B transformer",
+   "harness": "lm-evaluation-harness",
+   "notes": "73% English CC from the tested dataset + 27% fixed non-CC mix (Table 12); only the CC part varies. Avg = mean of the 10 tasks. Nemotron-CC full is 6.3T tokens (4x more unique real tokens) so it is expected to win only in data-constrained long runs. Params stated only as '8B'. Dataset 'FineWebEdu-2' = edu score>=2.",
+   "source_quote": "Results for 8B parameter models trained on 1T tokens (73% English Common Crawl from the tested dataset, 27% the same, fixed non-Crawl datasets).",
+   "rows": [
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "ARC-Easy",
+     "value": 71.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "ARC-Challenge",
+     "value": 44.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "HellaSwag",
+     "value": 75.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "Winogrande",
+     "value": 67.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "RACE",
+     "value": 36.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "PIQA",
+     "value": 79.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "SIQA",
+     "value": 45.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "CommonsenseQA",
+     "value": 25.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "OpenBookQA",
+     "value": 43.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "MMLU",
+     "value": 42.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=2 (FineWebEdu-2)",
+     "benchmark": "Aggregate",
+     "value": 53.2,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "ARC-Easy",
+     "value": 73.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "ARC-Challenge",
+     "value": 48.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "HellaSwag",
+     "value": 70.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "Winogrande",
+     "value": 64.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "RACE",
+     "value": 38.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "PIQA",
+     "value": 76.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "SIQA",
+     "value": 43.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "CommonsenseQA",
+     "value": 30.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "OpenBookQA",
+     "value": 44.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "MMLU",
+     "value": 42.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": "score>=3",
+     "benchmark": "Aggregate",
+     "value": 53.2,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 74.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 47.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 76.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 69.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "RACE",
+     "value": 36.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 79.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "SIQA",
+     "value": 45.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 44.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 44.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 53.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Aggregate",
+     "value": 57.0,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "ARC-Easy",
+     "value": 75.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "ARC-Challenge",
+     "value": 50.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "HellaSwag",
+     "value": 75.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "Winogrande",
+     "value": 67.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "RACE",
+     "value": 37.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "PIQA",
+     "value": 80.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "SIQA",
+     "value": 45.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "CommonsenseQA",
+     "value": 47.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "OpenBookQA",
+     "value": 44.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "MMLU",
+     "value": 53.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "full (real + synthetic)",
+     "benchmark": "Aggregate",
+     "value": 57.8,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "ARC-Easy",
+     "value": 78.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "ARC-Challenge",
+     "value": 52.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "HellaSwag",
+     "value": 76.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "Winogrande",
+     "value": 69.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "RACE",
+     "value": 36.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "PIQA",
+     "value": 80.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "SIQA",
+     "value": 46.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "CommonsenseQA",
+     "value": 55.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "OpenBookQA",
+     "value": 45.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "MMLU",
+     "value": 59.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC",
+     "hf_id": null,
+     "variant": "HQ (Nemotron-CC-HQ)",
+     "benchmark": "Aggregate",
+     "value": 60.1,
+     "metric": "avg of 10 tasks"
+    }
+   ]
+  },
+  {
+   "ref": "Table 10",
+   "model_params": 8000000000.0,
+   "train_tokens": 1000000000000.0,
+   "arch": "Megatron-LM standard 8B transformer",
+   "harness": "lm-evaluation-harness",
+   "notes": "Ablation of synthetic data: LQ/HQ = low/high quality real docs, Synthetic = 4 of 8 epochs swapped for synthetic rephrasings; dataset names are ablation blends, not released datasets. Avg printed as-is; it does not equal the mean of the 10 columns (HQ-Base mean is 56.9 vs printed 55.8), so the averaging subset is unclear.",
+   "source_quote": "Table 10: Impact of incorporating synthetic data.",
+   "rows": [
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "ARC-Easy",
+     "value": 67.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "ARC-Challenge",
+     "value": 41.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "HellaSwag",
+     "value": 75.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "Winogrande",
+     "value": 67.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "RACE",
+     "value": 37.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "PIQA",
+     "value": 78.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "SIQA",
+     "value": 45.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "CommonsenseQA",
+     "value": 36.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "OpenBookQA",
+     "value": 41.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "MMLU",
+     "value": 48.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Base",
+     "benchmark": "Aggregate",
+     "value": 52.5,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "ARC-Easy",
+     "value": 71.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "ARC-Challenge",
+     "value": 45.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "HellaSwag",
+     "value": 75.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "Winogrande",
+     "value": 66.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "RACE",
+     "value": 37.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "PIQA",
+     "value": 79.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "SIQA",
+     "value": 46.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "CommonsenseQA",
+     "value": 41.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "OpenBookQA",
+     "value": 42.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "MMLU",
+     "value": 47.1,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "LQ-Synthetic",
+     "benchmark": "Aggregate",
+     "value": 54.0,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "ARC-Easy",
+     "value": 74.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "ARC-Challenge",
+     "value": 47.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "HellaSwag",
+     "value": 74.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "Winogrande",
+     "value": 66.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "RACE",
+     "value": 37.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "PIQA",
+     "value": 78.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "SIQA",
+     "value": 46.0,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "CommonsenseQA",
+     "value": 47.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "OpenBookQA",
+     "value": 43.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "MMLU",
+     "value": 53.4,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Base",
+     "benchmark": "Aggregate",
+     "value": 55.8,
+     "metric": "avg of 10 tasks"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "ARC-Easy",
+     "value": 76.7,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "ARC-Challenge",
+     "value": 49.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "HellaSwag",
+     "value": 74.5,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "Winogrande",
+     "value": 67.3,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "RACE",
+     "value": 38.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "PIQA",
+     "value": 78.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "SIQA",
+     "value": 45.2,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "CommonsenseQA",
+     "value": 47.9,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "OpenBookQA",
+     "value": 45.8,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "MMLU",
+     "value": 53.6,
+     "metric": "acc / acc_norm (lm-eval-harness)"
+    },
+    {
+     "dataset": "Nemotron-CC pipeline (13 CC snapshots)",
+     "hf_id": null,
+     "variant": "HQ-Synthetic",
+     "benchmark": "Aggregate",
+     "value": 56.7,
+     "metric": "avg of 10 tasks"
+    }
+   ]
+  }
+ ]
+}

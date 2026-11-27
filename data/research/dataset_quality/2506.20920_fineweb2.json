@@ -1,0 +1,238 @@
+{
+ "paper": {
+  "title": "FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language",
+  "url": "https://arxiv.org/abs/2506.20920",
+  "arxiv": "2506.20920",
+  "org": "Hugging Face",
+  "date": "2025-06-25"
+ },
+ "setups": [
+  {
+   "ref": "Appendix A.8 Tables 29-34",
+   "model_params": 1460000000.0,
+   "train_tokens": 29400000000.0,
+   "arch": "Llama-style, Gemma tokenizer (256k vocab), seq 2048",
+   "harness": "lighteval, FineTasks (per-language early-signal tasks)",
+   "notes": "Only pipeline-stage ablations are printed as tables (per-task raw + rescaled scores are also in those tables; only the per-language Aggregate Score is captured here). The cross-dataset comparison of FineWeb2 vs CC-100, mC4, CulturaX, HPLT, raw CC (Sec 3.2, Fig 7, A.9, A.10) is plotted only and was skipped. 29BT scale: 14000 steps x 2,097,152 tokens/step = 29.4B (text says '30 billion'). Rescaled = random-baseline-normalised.",
+   "source_quote": "For each language, we trained one model on language-specific data from each reference dataset: CC-100, mC4, CulturaX, and HPLT ... (plots only); A.8 Improvement from each pipeline step.",
+   "rows": [
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (Arabic)",
+     "hf_id": null,
+     "variant": "Arabic / LID",
+     "benchmark": "Aggregate (Arabic FineTasks)",
+     "value": 21.7,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (Arabic)",
+     "hf_id": null,
+     "variant": "Arabic / LID + D",
+     "benchmark": "Aggregate (Arabic FineTasks)",
+     "value": 22.1,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (Arabic)",
+     "hf_id": null,
+     "variant": "Arabic / LID + D + F",
+     "benchmark": "Aggregate (Arabic FineTasks)",
+     "value": 24.2,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (Arabic)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "Arabic / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (Arabic FineTasks)",
+     "value": 25.2,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (French)",
+     "hf_id": null,
+     "variant": "French / LID",
+     "benchmark": "Aggregate (French FineTasks)",
+     "value": 18.3,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (French)",
+     "hf_id": null,
+     "variant": "French / LID + D",
+     "benchmark": "Aggregate (French FineTasks)",
+     "value": 18.0,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (French)",
+     "hf_id": null,
+     "variant": "French / LID + D + F",
+     "benchmark": "Aggregate (French FineTasks)",
+     "value": 21.9,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (French)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "French / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (French FineTasks)",
+     "value": 23.6,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (Russian)",
+     "hf_id": null,
+     "variant": "Russian / LID",
+     "benchmark": "Aggregate (Russian FineTasks)",
+     "value": 18.6,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (Russian)",
+     "hf_id": null,
+     "variant": "Russian / LID + D",
+     "benchmark": "Aggregate (Russian FineTasks)",
+     "value": 20.1,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (Russian)",
+     "hf_id": null,
+     "variant": "Russian / LID + D + F",
+     "benchmark": "Aggregate (Russian FineTasks)",
+     "value": 22.3,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (Russian)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "Russian / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (Russian FineTasks)",
+     "value": 23.4,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (Thai)",
+     "hf_id": null,
+     "variant": "Thai / LID",
+     "benchmark": "Aggregate (Thai FineTasks)",
+     "value": 11.1,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (Thai)",
+     "hf_id": null,
+     "variant": "Thai / LID + D",
+     "benchmark": "Aggregate (Thai FineTasks)",
+     "value": 11.0,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (Thai)",
+     "hf_id": null,
+     "variant": "Thai / LID + D + F",
+     "benchmark": "Aggregate (Thai FineTasks)",
+     "value": 11.9,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (Thai)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "Thai / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (Thai FineTasks)",
+     "value": 13.1,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (Turkish)",
+     "hf_id": null,
+     "variant": "Turkish / LID",
+     "benchmark": "Aggregate (Turkish FineTasks)",
+     "value": 18.2,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (Turkish)",
+     "hf_id": null,
+     "variant": "Turkish / LID + D",
+     "benchmark": "Aggregate (Turkish FineTasks)",
+     "value": 19.3,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (Turkish)",
+     "hf_id": null,
+     "variant": "Turkish / LID + D + F",
+     "benchmark": "Aggregate (Turkish FineTasks)",
+     "value": 20.7,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (Turkish)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "Turkish / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (Turkish FineTasks)",
+     "value": 22.1,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID (Chinese)",
+     "hf_id": null,
+     "variant": "Chinese / LID",
+     "benchmark": "Aggregate (Chinese FineTasks)",
+     "value": 20.3,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D (Chinese)",
+     "hf_id": null,
+     "variant": "Chinese / LID + D",
+     "benchmark": "Aggregate (Chinese FineTasks)",
+     "value": 20.9,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: LID + D + F (Chinese)",
+     "hf_id": null,
+     "variant": "Chinese / LID + D + F",
+     "benchmark": "Aggregate (Chinese FineTasks)",
+     "value": 22.5,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "stage ablation of the same pipeline, not a separate public dataset"
+    },
+    {
+     "dataset": "FineWeb2 pipeline stage: FW2 (R) (final FineWeb2, with rehydration) (Chinese)",
+     "hf_id": "HuggingFaceFW/fineweb-2",
+     "variant": "Chinese / FW2 (R) (final FineWeb2, with rehydration)",
+     "benchmark": "Aggregate (Chinese FineTasks)",
+     "value": 24.3,
+     "metric": "rescaled aggregate score (avg of GK, RC, RES, NLU category averages)",
+     "notes": "final FineWeb2 for this language"
+    }
+   ]
+  }
+ ]
+}

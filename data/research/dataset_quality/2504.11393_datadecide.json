@@ -1,0 +1,4633 @@
+{
+ "paper": {
+  "title": "DataDecide: How to Predict Best Pretraining Data with Small Experiments",
+  "url": "https://arxiv.org/abs/2504.11393",
+  "arxiv": "2504.11393",
+  "org": "Ai2",
+  "date": "2025-04-15"
+ },
+ "setups": [
+  {
+   "ref": "DataDecide released eval results (allenai/DataDecide-eval-results, macro_avg split), 1B models",
+   "model_params": 1176800000.0,
+   "train_tokens": 100015669248,
+   "arch": "OLMo model ladder, seq len 2024 (Table 2)",
+   "harness": "OLMES (10 MC tasks)",
+   "notes": "NOT printed in the paper (paper only has plots of decision accuracy); numbers computed from the authors' released eval parquet: final checkpoint (step 69369), 5xC = 100 tokens/param. Params = non-embedding params from Table 2. 25 recipes: datasets that are mixtures/ablations of Dolma1.7, DCLM and Falcon+CC are given in 'variant'. Values are fraction*100. Per-task = primary_metric of each task.",
+   "source_quote": "We pretrain a suite of 1,050 models using 25 data recipes x 14 model scales x 3 random seeds ... All models finish training at a token to parameter ratio of 100",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.82,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.83,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 30.29,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 59.59,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 37.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 64.81,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 76.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 59.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 51.69,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 43.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 65.05,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 59.98,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.33,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.89,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 32.85,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 63.15,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 41.13,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 70.66,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 75.19,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 64.37,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 52.15,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 46.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 64.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 62.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.9,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.61,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "MMLU",
+     "value": 35.48,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "HellaSwag",
+     "value": 61.31,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 46.5,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 74.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "PIQA",
+     "value": 73.5,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 64.21,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "Social IQa",
+     "value": 53.58,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 53.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "BoolQ",
+     "value": 67.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "Winogrande",
+     "value": 58.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.99,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 59.1,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "MMLU",
+     "value": 35.68,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "HellaSwag",
+     "value": 62.65,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "ARC-Challenge",
+     "value": 47.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "ARC-Easy",
+     "value": 75.38,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "PIQA",
+     "value": 75.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "CommonsenseQA",
+     "value": 65.44,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "Social IQa",
+     "value": 50.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "OpenBookQA",
+     "value": 52.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "BoolQ",
+     "value": 64.04,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "Winogrande",
+     "value": 61.56,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.98,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.96,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "MMLU",
+     "value": 36.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "HellaSwag",
+     "value": 60.99,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "ARC-Challenge",
+     "value": 47.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "ARC-Easy",
+     "value": 77.06,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "PIQA",
+     "value": 73.94,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "CommonsenseQA",
+     "value": 64.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "Social IQa",
+     "value": 52.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "OpenBookQA",
+     "value": 51.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "BoolQ",
+     "value": 67.71,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "Winogrande",
+     "value": 58.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.08,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.13,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "MMLU",
+     "value": 37.09,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "HellaSwag",
+     "value": 53.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "ARC-Challenge",
+     "value": 50.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "ARC-Easy",
+     "value": 79.08,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "PIQA",
+     "value": 71.44,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "CommonsenseQA",
+     "value": 60.69,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "Social IQa",
+     "value": 49.64,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "OpenBookQA",
+     "value": 48.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "BoolQ",
+     "value": 63.76,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "Winogrande",
+     "value": 56.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.46,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.47,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "MMLU",
+     "value": 37.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "HellaSwag",
+     "value": 57.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 48.04,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 78.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "PIQA",
+     "value": 72.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 65.44,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "Social IQa",
+     "value": 49.95,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 51.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "BoolQ",
+     "value": 63.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "Winogrande",
+     "value": 59.59,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.49,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.41,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "MMLU",
+     "value": 35.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "HellaSwag",
+     "value": 49.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "ARC-Challenge",
+     "value": 48.29,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "ARC-Easy",
+     "value": 77.27,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "PIQA",
+     "value": 68.99,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "CommonsenseQA",
+     "value": 55.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "Social IQa",
+     "value": 46.26,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "OpenBookQA",
+     "value": 48.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "BoolQ",
+     "value": 60.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "Winogrande",
+     "value": 55.72,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 55.83,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 56.09,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "MMLU",
+     "value": 31.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "HellaSwag",
+     "value": 62.14,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "ARC-Challenge",
+     "value": 37.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "ARC-Easy",
+     "value": 68.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "PIQA",
+     "value": 74.1,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "CommonsenseQA",
+     "value": 63.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "Social IQa",
+     "value": 49.9,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "OpenBookQA",
+     "value": 45.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "BoolQ",
+     "value": 65.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "Winogrande",
+     "value": 58.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 56.56,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 56.29,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "MMLU",
+     "value": 32.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "HellaSwag",
+     "value": 62.67,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "ARC-Challenge",
+     "value": 40.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "ARC-Easy",
+     "value": 69.65,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "PIQA",
+     "value": 75.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "CommonsenseQA",
+     "value": 64.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "Social IQa",
+     "value": 53.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "OpenBookQA",
+     "value": 50.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "BoolQ",
+     "value": 57.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "Winogrande",
+     "value": 59.19,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.9,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 56.55,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "MMLU",
+     "value": 33.15,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "HellaSwag",
+     "value": 63.09,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "ARC-Challenge",
+     "value": 42.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "ARC-Easy",
+     "value": 69.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "PIQA",
+     "value": 75.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "CommonsenseQA",
+     "value": 59.13,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "Social IQa",
+     "value": 50.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "OpenBookQA",
+     "value": 48.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "BoolQ",
+     "value": 47.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "Winogrande",
+     "value": 60.69,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 51.73,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 51.53,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "MMLU",
+     "value": 29.93,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "HellaSwag",
+     "value": 58.57,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "ARC-Challenge",
+     "value": 36.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "ARC-Easy",
+     "value": 60.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "PIQA",
+     "value": 74.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "CommonsenseQA",
+     "value": 58.89,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "Social IQa",
+     "value": 49.9,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "OpenBookQA",
+     "value": 43.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "BoolQ",
+     "value": 46.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "Winogrande",
+     "value": 58.33,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 53.7,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 53.21,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "MMLU",
+     "value": 30.57,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "HellaSwag",
+     "value": 59.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "ARC-Challenge",
+     "value": 37.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "ARC-Easy",
+     "value": 56.06,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "PIQA",
+     "value": 74.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "CommonsenseQA",
+     "value": 61.1,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "Social IQa",
+     "value": 47.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "OpenBookQA",
+     "value": 49.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "BoolQ",
+     "value": 62.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "Winogrande",
+     "value": 58.48,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.47,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.67,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "MMLU",
+     "value": 30.66,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "HellaSwag",
+     "value": 59.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "ARC-Challenge",
+     "value": 36.26,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "ARC-Easy",
+     "value": 66.37,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "PIQA",
+     "value": 73.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "CommonsenseQA",
+     "value": 60.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "Social IQa",
+     "value": 48.93,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "OpenBookQA",
+     "value": 46.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "BoolQ",
+     "value": 62.81,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "Winogrande",
+     "value": 59.59,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.69,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 53.8,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "MMLU",
+     "value": 30.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "HellaSwag",
+     "value": 60.25,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "ARC-Challenge",
+     "value": 37.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "ARC-Easy",
+     "value": 62.33,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "PIQA",
+     "value": 75.3,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "CommonsenseQA",
+     "value": 59.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "Social IQa",
+     "value": 51.18,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "OpenBookQA",
+     "value": 45.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "BoolQ",
+     "value": 65.57,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "Winogrande",
+     "value": 59.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.05,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.31,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "MMLU",
+     "value": 30.44,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "HellaSwag",
+     "value": 61.76,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "ARC-Challenge",
+     "value": 35.07,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "ARC-Easy",
+     "value": 60.44,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "PIQA",
+     "value": 75.3,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "CommonsenseQA",
+     "value": 57.33,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "Social IQa",
+     "value": 50.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "OpenBookQA",
+     "value": 44.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "BoolQ",
+     "value": 65.14,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "Winogrande",
+     "value": 60.22,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 53.65,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 54.55,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "MMLU",
+     "value": 30.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "HellaSwag",
+     "value": 62.08,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "ARC-Challenge",
+     "value": 35.92,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "ARC-Easy",
+     "value": 59.09,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "PIQA",
+     "value": 75.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "CommonsenseQA",
+     "value": 62.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "Social IQa",
+     "value": 48.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "OpenBookQA",
+     "value": 46.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "BoolQ",
+     "value": 54.92,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "Winogrande",
+     "value": 61.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 55.23,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 55.6,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 30.67,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 61.04,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 37.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 66.08,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 75.95,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 62.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 51.59,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 46.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 61.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 59.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 55.55,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 55.5,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "MMLU",
+     "value": 31.09,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "HellaSwag",
+     "value": 61.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "ARC-Challenge",
+     "value": 38.05,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "ARC-Easy",
+     "value": 66.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "PIQA",
+     "value": 75.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "CommonsenseQA",
+     "value": 61.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "Social IQa",
+     "value": 48.98,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "OpenBookQA",
+     "value": 48.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "BoolQ",
+     "value": 64.04,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "Winogrande",
+     "value": 59.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.66,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 58.58,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "MMLU",
+     "value": 33.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "HellaSwag",
+     "value": 63.71,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 43.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 73.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "PIQA",
+     "value": 74.92,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 66.99,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "Social IQa",
+     "value": 52.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 49.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "BoolQ",
+     "value": 65.11,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "Winogrande",
+     "value": 63.3,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.65,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.95,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "MMLU",
+     "value": 32.65,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "HellaSwag",
+     "value": 64.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "ARC-Challenge",
+     "value": 41.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "ARC-Easy",
+     "value": 69.99,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "PIQA",
+     "value": 75.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "CommonsenseQA",
+     "value": 63.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "Social IQa",
+     "value": 53.63,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "OpenBookQA",
+     "value": 50.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "BoolQ",
+     "value": 62.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "Winogrande",
+     "value": 61.64,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 59.51,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 59.05,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "MMLU",
+     "value": 33.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "HellaSwag",
+     "value": 63.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 44.62,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 73.57,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "PIQA",
+     "value": 75.68,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 66.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "Social IQa",
+     "value": 53.63,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 51.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "BoolQ",
+     "value": 68.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "Winogrande",
+     "value": 63.69,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.48,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.12,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "MMLU",
+     "value": 34.02,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "HellaSwag",
+     "value": 60.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 41.72,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 71.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "PIQA",
+     "value": 74.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 65.11,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "Social IQa",
+     "value": 50.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 48.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "BoolQ",
+     "value": 66.48,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "Winogrande",
+     "value": 61.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.42,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.14,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 35.45,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 59.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 47.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 74.33,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 73.83,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 61.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 50.72,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 48.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 65.02,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 58.56,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.12,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 57.5,
+     "metric": "primary metric acc %, macro avg of 10 tasks, mean of 3 seeds"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "MMLU",
+     "value": 33.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "HellaSwag",
+     "value": 63.27,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "ARC-Challenge",
+     "value": 43.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "ARC-Easy",
+     "value": 72.05,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "PIQA",
+     "value": 74.76,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "CommonsenseQA",
+     "value": 61.83,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "Social IQa",
+     "value": 51.18,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "OpenBookQA",
+     "value": 50.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "BoolQ",
+     "value": 60.92,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "Winogrande",
+     "value": 59.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    }
+   ]
+  },
+  {
+   "ref": "DataDecide released eval results (allenai/DataDecide-eval-results, macro_avg split), 150M models",
+   "model_params": 151900000.0,
+   "train_tokens": 14745600000,
+   "arch": "OLMo model ladder, seq len 2024 (Table 2)",
+   "harness": "OLMES (10 MC tasks)",
+   "notes": "NOT printed in the paper (paper only has plots of decision accuracy); numbers computed from the authors' released eval parquet: final checkpoint (step 37500), 5xC = 100 tokens/param. Params = non-embedding params from Table 2. 25 recipes: datasets that are mixtures/ablations of Dolma1.7, DCLM and Falcon+CC are given in 'variant'. Values are fraction*100. Per-task = primary_metric of each task.",
+   "source_quote": "We pretrain a suite of 1,050 models using 25 data recipes x 14 model scales x 3 random seeds ... All models finish training at a token to parameter ratio of 100",
+   "rows": [
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 41.13,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 36.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 25.94,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 45.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 66.81,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 36.53,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 42.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 31.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 52.63,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "C4",
+     "hf_id": "allenai/c4",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 48.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 43.86,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 26.25,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 35.79,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 28.58,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 50.93,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 65.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 47.26,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 43.04,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 36.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 53.73,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline",
+     "hf_id": "mlfoundations/dclm-baseline-1.0",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 51.7,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 43.68,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "MMLU",
+     "value": 27.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "HellaSwag",
+     "value": 36.68,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 33.11,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 59.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "PIQA",
+     "value": 64.74,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 46.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "Social IQa",
+     "value": 43.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 34.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "BoolQ",
+     "value": 39.79,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 10%)",
+     "benchmark": "Winogrande",
+     "value": 49.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 45.86,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "MMLU",
+     "value": 27.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "HellaSwag",
+     "value": 36.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "ARC-Challenge",
+     "value": 32.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "ARC-Easy",
+     "value": 56.82,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "PIQA",
+     "value": 64.25,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "CommonsenseQA",
+     "value": 47.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "Social IQa",
+     "value": 44.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "OpenBookQA",
+     "value": 37.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "BoolQ",
+     "value": 58.56,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 20%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 20%)",
+     "benchmark": "Winogrande",
+     "value": 53.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 45.64,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "MMLU",
+     "value": 27.85,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "HellaSwag",
+     "value": 35.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "ARC-Challenge",
+     "value": 34.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "ARC-Easy",
+     "value": 59.85,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "PIQA",
+     "value": 64.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "CommonsenseQA",
+     "value": 44.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "Social IQa",
+     "value": 41.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "OpenBookQA",
+     "value": 37.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "BoolQ",
+     "value": 57.52,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW2)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW2)",
+     "benchmark": "Winogrande",
+     "value": 52.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 46.38,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "MMLU",
+     "value": 28.69,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "HellaSwag",
+     "value": 35.15,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "ARC-Challenge",
+     "value": 36.77,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "ARC-Easy",
+     "value": 64.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "PIQA",
+     "value": 62.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "CommonsenseQA",
+     "value": 45.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "Social IQa",
+     "value": 42.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "OpenBookQA",
+     "value": 40.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "BoolQ",
+     "value": 54.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC 7%, FW3)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC 7%, FW3)",
+     "benchmark": "Winogrande",
+     "value": 52.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 46.05,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "MMLU",
+     "value": 28.77,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "HellaSwag",
+     "value": 35.74,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 35.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 62.71,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "PIQA",
+     "value": 63.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 42.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "Social IQa",
+     "value": 42.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 37.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "BoolQ",
+     "value": 59.97,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 10%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 10%)",
+     "benchmark": "Winogrande",
+     "value": 51.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 46.41,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "MMLU",
+     "value": 28.62,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "HellaSwag",
+     "value": 34.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "ARC-Challenge",
+     "value": 36.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "ARC-Easy",
+     "value": 64.77,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "PIQA",
+     "value": 63.82,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "CommonsenseQA",
+     "value": 45.13,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "Social IQa",
+     "value": 42.32,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "OpenBookQA",
+     "value": 41.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "BoolQ",
+     "value": 54.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline (QC FW 3%)",
+     "hf_id": null,
+     "variant": "DCLM-Baseline (QC FW 3%)",
+     "benchmark": "Winogrande",
+     "value": 51.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 41.57,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "MMLU",
+     "value": 26.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "HellaSwag",
+     "value": 35.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "ARC-Challenge",
+     "value": 27.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "ARC-Easy",
+     "value": 50.13,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "PIQA",
+     "value": 65.56,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "CommonsenseQA",
+     "value": 44.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "Social IQa",
+     "value": 44.11,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "OpenBookQA",
+     "value": 32.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "BoolQ",
+     "value": 38.26,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 25% / Dolma 75%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 25% / Dolma 75%",
+     "benchmark": "Winogrande",
+     "value": 50.99,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 42.56,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "MMLU",
+     "value": 26.26,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "HellaSwag",
+     "value": 35.88,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "ARC-Challenge",
+     "value": 29.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "ARC-Easy",
+     "value": 51.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "PIQA",
+     "value": 65.89,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "CommonsenseQA",
+     "value": 48.08,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "Social IQa",
+     "value": 44.58,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "OpenBookQA",
+     "value": 34.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "BoolQ",
+     "value": 40.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 50% / Dolma 50%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 50% / Dolma 50%",
+     "benchmark": "Winogrande",
+     "value": 49.72,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 43.03,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "MMLU",
+     "value": 26.18,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "HellaSwag",
+     "value": 35.77,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "ARC-Challenge",
+     "value": 25.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "ARC-Easy",
+     "value": 51.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "PIQA",
+     "value": 65.34,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "CommonsenseQA",
+     "value": 43.82,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "Social IQa",
+     "value": 43.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "OpenBookQA",
+     "value": 31.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "BoolQ",
+     "value": 56.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "DCLM-Baseline 75% / Dolma 25%",
+     "hf_id": null,
+     "variant": "DCLM-Baseline 75% / Dolma 25%",
+     "benchmark": "Winogrande",
+     "value": 50.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 41.06,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "MMLU",
+     "value": 24.9,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "HellaSwag",
+     "value": 34.74,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "ARC-Challenge",
+     "value": 28.16,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "ARC-Easy",
+     "value": 45.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "PIQA",
+     "value": 65.89,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "CommonsenseQA",
+     "value": 40.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "Social IQa",
+     "value": 43.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "OpenBookQA",
+     "value": 31.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "BoolQ",
+     "value": 45.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.6++",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.6++",
+     "benchmark": "Winogrande",
+     "value": 50.83,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 39.78,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "MMLU",
+     "value": 25.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "HellaSwag",
+     "value": 34.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "ARC-Challenge",
+     "value": 26.19,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "ARC-Easy",
+     "value": 44.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "PIQA",
+     "value": 65.45,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "CommonsenseQA",
+     "value": 40.79,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "Social IQa",
+     "value": 42.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "OpenBookQA",
+     "value": 28.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "BoolQ",
+     "value": 38.1,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7",
+     "hf_id": "allenai/dolma",
+     "variant": "v1.7",
+     "benchmark": "Winogrande",
+     "value": 50.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 42.47,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "MMLU",
+     "value": 25.55,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "HellaSwag",
+     "value": 34.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "ARC-Challenge",
+     "value": 28.92,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "ARC-Easy",
+     "value": 46.09,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "PIQA",
+     "value": 65.94,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "CommonsenseQA",
+     "value": 40.21,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "Social IQa",
+     "value": 42.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "OpenBookQA",
+     "value": 33.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "BoolQ",
+     "value": 55.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Flan)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Flan)",
+     "benchmark": "Winogrande",
+     "value": 51.7,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 40.32,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "MMLU",
+     "value": 25.83,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "HellaSwag",
+     "value": 34.29,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "ARC-Challenge",
+     "value": 26.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "ARC-Easy",
+     "value": 44.82,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "PIQA",
+     "value": 64.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "CommonsenseQA",
+     "value": 45.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "Social IQa",
+     "value": 42.12,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "OpenBookQA",
+     "value": 30.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "BoolQ",
+     "value": 39.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no Reddit)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no Reddit)",
+     "benchmark": "Winogrande",
+     "value": 49.72,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 39.79,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "MMLU",
+     "value": 25.53,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "HellaSwag",
+     "value": 35.43,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "ARC-Challenge",
+     "value": 28.16,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "ARC-Easy",
+     "value": 42.85,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "PIQA",
+     "value": 65.67,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "CommonsenseQA",
+     "value": 39.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "Social IQa",
+     "value": 42.27,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "OpenBookQA",
+     "value": 30.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "BoolQ",
+     "value": 37.83,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no code)",
+     "benchmark": "Winogrande",
+     "value": 50.59,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 40.44,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "MMLU",
+     "value": 25.62,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "HellaSwag",
+     "value": 35.66,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "ARC-Challenge",
+     "value": 26.37,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "ARC-Easy",
+     "value": 43.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "PIQA",
+     "value": 66.27,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "CommonsenseQA",
+     "value": 41.03,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "Social IQa",
+     "value": 43.19,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "OpenBookQA",
+     "value": 33.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "BoolQ",
+     "value": 39.82,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Dolma1.7 (no math, code)",
+     "hf_id": null,
+     "variant": "Dolma1.7 (no math, code)",
+     "benchmark": "Winogrande",
+     "value": 49.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 42.13,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 25.79,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 35.66,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 27.13,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 47.39,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 66.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 45.86,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 43.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 33.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 46.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon",
+     "hf_id": "tiiuae/falcon-refinedweb",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 50.36,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 43.17,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "MMLU",
+     "value": 25.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "HellaSwag",
+     "value": 35.54,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "ARC-Challenge",
+     "value": 25.68,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "ARC-Easy",
+     "value": 46.25,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "PIQA",
+     "value": 65.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "CommonsenseQA",
+     "value": 43.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "Social IQa",
+     "value": 43.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "OpenBookQA",
+     "value": 34.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "BoolQ",
+     "value": 60.73,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC",
+     "hf_id": null,
+     "variant": "Falcon+CC",
+     "benchmark": "Winogrande",
+     "value": 51.07,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 44.11,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "MMLU",
+     "value": 26.53,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "HellaSwag",
+     "value": 36.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 29.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 53.16,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "PIQA",
+     "value": 65.51,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 44.64,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "Social IQa",
+     "value": 42.53,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 33.6,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "BoolQ",
+     "value": 55.87,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 10%)",
+     "benchmark": "Winogrande",
+     "value": 52.64,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 43.13,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "MMLU",
+     "value": 26.1,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "HellaSwag",
+     "value": 36.89,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "ARC-Challenge",
+     "value": 28.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "ARC-Easy",
+     "value": 51.56,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "PIQA",
+     "value": 66.16,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "CommonsenseQA",
+     "value": 44.47,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "Social IQa",
+     "value": 41.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "OpenBookQA",
+     "value": 36.2,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "BoolQ",
+     "value": 49.94,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC 20%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC 20%)",
+     "benchmark": "Winogrande",
+     "value": 49.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 44.96,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "MMLU",
+     "value": 26.42,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "HellaSwag",
+     "value": 36.58,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 31.14,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 55.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "PIQA",
+     "value": 65.23,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 47.01,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "Social IQa",
+     "value": 44.42,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 37.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "BoolQ",
+     "value": 54.5,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Orig 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Orig 10%)",
+     "benchmark": "Winogrande",
+     "value": 51.46,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 44.41,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "MMLU",
+     "value": 26.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "HellaSwag",
+     "value": 35.02,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "ARC-Challenge",
+     "value": 31.66,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "ARC-Easy",
+     "value": 54.17,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "PIQA",
+     "value": 64.58,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "CommonsenseQA",
+     "value": 42.75,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "Social IQa",
+     "value": 43.4,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "OpenBookQA",
+     "value": 33.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "BoolQ",
+     "value": 60.31,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "Falcon+CC (QC Tulu 10%)",
+     "hf_id": null,
+     "variant": "Falcon+CC (QC Tulu 10%)",
+     "benchmark": "Winogrande",
+     "value": 52.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OLMES-10 macro avg",
+     "value": 44.34,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "MMLU",
+     "value": 27.84,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "HellaSwag",
+     "value": 36.48,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "ARC-Challenge",
+     "value": 35.24,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "ARC-Easy",
+     "value": 57.7,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "PIQA",
+     "value": 63.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "CommonsenseQA",
+     "value": 45.45,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "Social IQa",
+     "value": 42.78,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "OpenBookQA",
+     "value": 37.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "BoolQ",
+     "value": 47.22,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Edu",
+     "hf_id": "HuggingFaceFW/fineweb-edu",
+     "variant": null,
+     "benchmark": "Winogrande",
+     "value": 49.41,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "OLMES-10 macro avg",
+     "value": 44.84,
+     "metric": "primary metric acc %, macro avg of 10 tasks, seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "MMLU",
+     "value": 26.8,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "HellaSwag",
+     "value": 38.35,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "ARC-Challenge",
+     "value": 29.61,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "ARC-Easy",
+     "value": 53.62,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "PIQA",
+     "value": 66.49,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "CommonsenseQA",
+     "value": 44.96,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "Social IQa",
+     "value": 43.91,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "OpenBookQA",
+     "value": 37.0,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "BoolQ",
+     "value": 56.33,
+     "metric": "primary metric acc % (OLMES), seed default"
+    },
+    {
+     "dataset": "FineWeb-Pro",
+     "hf_id": null,
+     "variant": "FineWeb-Pro",
+     "benchmark": "Winogrande",
+     "value": 51.38,
+     "metric": "primary metric acc % (OLMES), seed default"
+    }
+   ]
+  }
+ ]
+}
