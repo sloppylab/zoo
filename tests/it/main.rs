@@ -3,6 +3,7 @@
 mod add_api;
 mod init;
 mod report_bench;
+mod report_data;
 mod report_fit;
 
 use std::path::Path;

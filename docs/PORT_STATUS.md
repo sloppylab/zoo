@@ -45,6 +45,13 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 | 37 | `py/add_anthropic.py` | `zoo add --api` | `sources/openrouter_models.rs` | green: replaced; now every closed model of seeds/api_vendors.csv from OpenRouter, not 4 Claude |
 | 38 | `py/merge_benchmarks.py` | (delete) | | todo: superseded by apply_bench_identity |
 
+## New commands (not ports)
+| Command | What it does |
+|---|---|
+| `zoo report fit` | Memory and decode-speed calculator for one model (`--all`: data-coverage summary) |
+| `zoo report bench` | Quality card per benchmark: is it still worth reading? |
+| `zoo report data` | Which pretraining dataset wins on which benchmark, from published ablations |
+
 ## Measurements
 | | Python | Rust |
 |---|---|---|
