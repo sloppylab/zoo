@@ -38,12 +38,12 @@ CREATE TEMP TABLE synth AS SELECT 100000000 + ROW_NUMBER() OVER () AS id, model_
         FROM ranked WHERE rn=1 AND model_id NOT IN (SELECT id FROM sel) GROUP BY 1,2,3);
 .mode list
 .header off
-SELECT 'CREATE TABLE benchmarks(id INTEGER PRIMARY KEY,name,category,higher_is_better,merged_into);';
+SELECT 'CREATE TABLE benchmarks(id INTEGER PRIMARY KEY,name,category,higher_is_better,merged_into,version);';
 SELECT 'CREATE TABLE models(id INTEGER PRIMARY KEY,slug,name);';
 SELECT 'CREATE TABLE eval_results(id INTEGER PRIMARY KEY,model_id,benchmark_id,subset,value_pct,stderr,checkpoint,variant,reasoning_effort,harness,tools,n_shot,cot,source_kind,trust_tier,source_id,raw_model_label);';
 SELECT 'CREATE TABLE slice_synth(m,b,v,c);';
 .mode insert benchmarks
-SELECT id,name,category,higher_is_better,merged_into FROM benchmarks WHERE id IN (SELECT benchmark_id FROM ev UNION SELECT benchmark_id FROM synth) OR id IN (SELECT bid FROM ids) OR id IN (SELECT merged_into FROM benchmarks WHERE id IN (SELECT benchmark_id FROM ev)) ORDER BY merged_into IS NOT NULL, id;
+SELECT id,name,category,higher_is_better,merged_into,version FROM benchmarks WHERE id IN (SELECT benchmark_id FROM ev UNION SELECT benchmark_id FROM synth) OR id IN (SELECT bid FROM ids) OR id IN (SELECT merged_into FROM benchmarks WHERE id IN (SELECT benchmark_id FROM ev)) ORDER BY merged_into IS NOT NULL, id;
 .mode insert models
 SELECT id,slug,name FROM models WHERE id IN (SELECT model_id FROM ev UNION SELECT model_id FROM synth);
 .mode insert eval_results

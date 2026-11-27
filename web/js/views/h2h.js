@@ -75,7 +75,7 @@ function famHtml(j,A,B,view){
   if(view==='family'){
     F.sort(function(p,q){return (q.z==null?-1:Math.abs(q.z))-(p.z==null?-1:Math.abs(p.z))||Math.abs(q.diff)-Math.abs(p.diff)});
     F.forEach(function(f){
-      var r=row(f,A,B,{name:benchLink(f.name)+catLbl(f),badge:1});
+      var r=row(f,A,B,{name:benchLink(f.name)+(f.version?' <small>v'+esc(f.version)+'</small>':'')+catLbl(f),badge:1});
       if(f.subsets&&f.subsets.length>1)
         out.push('<details class="h2-f"><summary class="h2-r">'+r+'</summary><div class="h2-subs">'+f.subsets.map(function(s){
           return '<div class="h2-r h2-rs">'+row({a:s.a,b:s.b,diff:s.a-s.b,z:null},A,B,{name:esc(s.subset),sub:1})+'</div>'}).join('')+'<div class="h2-note">'+f.subsets.length+' subsets, one family: the family value is their mean</div></div></details>');
@@ -84,8 +84,8 @@ function famHtml(j,A,B,view){
   }else{
     var L=[];
     F.forEach(function(f){
-      if(f.subsets&&f.subsets.length>1)f.subsets.forEach(function(s){L.push({f:f,row:{a:s.a,b:s.b,diff:s.a-s.b,z:null},name:benchLink(f.name)+'<small class="h2-cat2">'+esc(s.subset)+'</small>'})});
-      else L.push({f:f,row:f,name:benchLink(f.name)+catLbl(f)});
+      if(f.subsets&&f.subsets.length>1)f.subsets.forEach(function(s){L.push({f:f,row:{a:s.a,b:s.b,diff:s.a-s.b,z:null},name:benchLink(f.name)+(f.version?' <small>v'+esc(f.version)+'</small>':'')+'<small class="h2-cat2">'+esc(s.subset)+'</small>'})});
+      else L.push({f:f,row:f,name:benchLink(f.name)+(f.version?' <small>v'+esc(f.version)+'</small>':'')+catLbl(f)});
     });
     L.sort(function(p,q){return Math.abs(q.row.diff)-Math.abs(p.row.diff)});
     L.forEach(function(x){var r=Object.assign({},x.row,{matched:x.f.matched,effort_a:x.f.effort_a,effort_b:x.f.effort_b});out.push('<div class="h2-r">'+row(r,A,B,{name:x.name,badge:1})+'</div>')});

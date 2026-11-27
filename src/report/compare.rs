@@ -66,6 +66,7 @@ pub struct Row {
 #[derive(Clone, Debug)]
 pub struct BenchInfo {
     pub name: String,
+    pub version: Option<String>,
     pub category: Option<String>,
     pub higher_is_better: bool,
 }
@@ -113,6 +114,8 @@ pub struct SubsetOut {
 pub struct FamilyOut {
     pub bench_id: i64,
     pub name: String,
+    /// benchmarks.version: Terminal-Bench 2.1 and 4.0 are different identities with the same name
+    pub version: Option<String>,
     pub category: String,
     pub a: f64,
     pub b: f64,
@@ -419,6 +422,7 @@ pub fn compute(
             FamilyOut {
                 bench_id: *bench_id,
                 name: info.name.clone(),
+                version: info.version.clone(),
                 category,
                 a: va,
                 b: vb,
@@ -536,7 +540,7 @@ pub fn load(conn: &Connection) -> Result<(Vec<Row>, HashMap<i64, BenchInfo>)> {
             })
         })?
         .collect::<Result<Vec<_>, _>>()?;
-    let mut st = conn.prepare("SELECT id, name, category, COALESCE(higher_is_better, 1) FROM benchmarks")?;
+    let mut st = conn.prepare("SELECT id, name, category, COALESCE(higher_is_better, 1), version FROM benchmarks")?;
     let benches = st
         .query_map([], |r| {
             Ok((
@@ -545,6 +549,7 @@ pub fn load(conn: &Connection) -> Result<(Vec<Row>, HashMap<i64, BenchInfo>)> {
                     name: r.get(1)?,
                     category: r.get(2)?,
                     higher_is_better: r.get::<_, i64>(3)? != 0,
+                    version: r.get(4)?,
                 },
             ))
         })?
@@ -651,7 +656,13 @@ pub fn text(r: &Report, top: usize) -> String {
         let _ = writeln!(
             s,
             "{:<36} {:<12} {:>7.2} {:>7.2} {:>7} {:>6}  {} vs {}{flag}",
-            f.name.chars().take(36).collect::<String>(),
+            match &f.version {
+                Some(v) => format!("{} {v}", f.name),
+                None => f.name.clone(),
+            }
+            .chars()
+            .take(36)
+            .collect::<String>(),
             f.category.chars().take(12).collect::<String>(),
             f.a,
             f.b,
@@ -697,6 +708,7 @@ mod tests {
     fn info(name: &str, cat: &str, hib: bool) -> BenchInfo {
         BenchInfo {
             name: name.into(),
+            version: None,
             category: Some(cat.into()),
             higher_is_better: hib,
         }
