@@ -544,14 +544,17 @@ function costHtml(ms){
   var spv=mkScale(ms.map(function(m){return m.api.length||null}));
   rows.push('<tr><td class="k">Providers listed'+logTag(spv)+'</td>'+ms.map(function(m,i){return '<td>'+(m.api.length||'<span style="color:var(--na)">0</span>')+barHtml(spv,m.api.length,m.cn)+'</td>'}).join('')+'</tr>');
   /* decode */
-  var sc={},dec=ms.map(function(m){var o={};m.der.forEach(function(d){if(d.metric!=='decode_tok_s_per_gpu')return;var s;try{s=JSON.parse(d.scenario)}catch(e){return}var k=(s.hw||'?')+' · ctx '+ctxFmt(s.ctx)+' · batch '+s.B;o[k]=d.value;sc[k]=(sc[k]||0)+1});return o});
+  /* match on (GPU type, ctx, batch); per model keep the smallest device count that has a row (scenario hw is "<n>x <GPU>") */
+  var sc={},gmin=ms.map(function(){return {}}),dec=ms.map(function(m,mi){var o={};m.der.forEach(function(d){if(d.metric!=='decode_tok_s_per_gpu')return;var s;try{s=JSON.parse(d.scenario)}catch(e){return}var hm=/^(\d+)x (.+)$/.exec(s.hw||''),n=hm?+hm[1]:1,g=hm?hm[2]:(s.hw||'?');var k=g+' · ctx '+ctxFmt(s.ctx)+' · batch '+s.B;if(!o[k]||n<o[k].n){if(!o[k])sc[k]=(sc[k]||0)+1;o[k]={n:n,g:g,v:d.value}}if(!(g in gmin[mi])||n<gmin[mi][g])gmin[mi][g]=n});return o});
   var keys=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||a.localeCompare(b)}).filter(function(k){return sc[k]>=Math.min(2,ms.length)}).slice(0,10);
   var h='<div class="tw"><table class="mt"><thead><tr>'+th+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
   h+='<h3 class="h3">Decode speed per GPU <small>derived roofline upper bound (memory-bound), not a measurement</small></h3>';
   if(!keys.length)return h+'<div class="empty">No derived decode speed shared by 2+ of these models.</div>';
-  h+='<div class="tw"><table class="mt"><thead><tr><th>Scenario</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+esc(nm(m))+'</th>'}).join('')+'</tr></thead><tbody>'+keys.map(function(k){
-    var vs=dec.map(function(o){return o[k]}),mx=Math.max.apply(null,vs.filter(function(x){return x!=null})),sd=mkScale(vs);
-    return '<tr><td class="k">'+esc(k)+logTag(sd)+'</td>'+vs.map(function(v,i){return v==null?'<td class="gr">'+NA+'</td>':'<td'+(v===mx&&sd?' class="best" title="fastest of the compared models"':'')+'>'+Math.round(v).toLocaleString('en-US')+' tok/s'+barHtml(sd,v,ms[i].cn)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+  var gpus=[];keys.forEach(function(k){var g=k.split(' · ')[0];if(gpus.indexOf(g)<0)gpus.push(g)});
+  var minRows=gpus.map(function(g){return '<tr><td class="k">Min GPUs to fit · '+esc(g)+'</td>'+gmin.map(function(o){return g in o?'<td>'+o[g]+'× '+esc(g)+'</td>':'<td class="gr">'+NA+'<small>does not fit</small></td>'}).join('')+'</tr>'}).join('');
+  h+='<div class="tw"><table class="mt"><thead><tr><th>Scenario</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+esc(nm(m))+'</th>'}).join('')+'</tr></thead><tbody>'+minRows+keys.map(function(k){
+    var vs=dec.map(function(o){return o[k]?o[k].v:null}),mx=Math.max.apply(null,vs.filter(function(x){return x!=null})),sd=mkScale(vs);
+    return '<tr><td class="k">'+esc(k)+logTag(sd)+'</td>'+dec.map(function(o,i){var c=o[k],v=vs[i];return v==null?'<td class="gr">'+NA+'</td>':'<td'+(v===mx&&sd?' class="best" title="fastest per GPU of the compared models"':'')+'>'+c.n+'× '+esc(c.g)+' · '+Math.round(v).toLocaleString('en-US')+' tok/s/GPU<small>'+Math.round(v*c.n).toLocaleString('en-US')+' tok/s total on '+c.n+' GPU'+(c.n>1?'s':'')+'</small>'+barHtml(sd,v,ms[i].cn)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
   return h;
 }
 
