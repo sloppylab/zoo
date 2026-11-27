@@ -3,6 +3,7 @@
 
 mod db;
 mod http;
+mod report;
 mod seeds;
 mod sources;
 
@@ -34,6 +35,17 @@ enum Cmd {
         #[arg(long, requires = "api")]
         list: Option<PathBuf>,
     },
+    /// Text reports over the database (stdout).
+    Report {
+        #[command(subcommand)]
+        cmd: ReportCmd,
+    },
+}
+
+#[derive(Subcommand)]
+enum ReportCmd {
+    /// Memory and decode-speed calculator for one model (`--all`: data-coverage summary).
+    Fit(report::fit::Args),
 }
 
 fn main() -> Result<()> {
@@ -46,5 +58,8 @@ fn main() -> Result<()> {
             }
             sources::openrouter_models::run(&cli.db, list.as_deref())
         }
+        Cmd::Report { cmd } => match cmd {
+            ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
+        },
     }
 }

@@ -2,6 +2,7 @@
 
 mod add_api;
 mod init;
+mod report_fit;
 
 use std::path::Path;
 use std::process::Command;
