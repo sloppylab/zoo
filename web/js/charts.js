@@ -255,10 +255,10 @@ window.Z = window.Z || {};
         ]);
         g.appendChild(mark(m, d, p.href, (p.title || p.label || '') + ': ' + (o.xLabel || 'x') + ' ' + fmt(p.x) + ', ' + (o.yLabel || 'y') + ' ' + fmt(p.y)));
       });
-      /* direct labels on frontier points where there is room */
+      /* direct labels on frontier points (or on every point with labelAll) where there is room */
       var boxes = [];
       order.forEach(function (p) { boxes.push([X(p.x) - 6, Y(p.y) - 6, X(p.x) + 6, Y(p.y) + 6]); });
-      front.forEach(function (p) {
+      (o.labelAll ? order : front).forEach(function (p) {
         if (!p.label) return;
         var s = clip(p.label, 24), w = tw(s, 11), cx = X(p.x), cy = Y(p.y), selfBox = [cx - 6, cy - 6, cx + 6, cy + 6];
         var cands = [[8, -8, 'start'], [-8, -8, 'end'], [8, 14, 'start'], [-8, 14, 'end']];
