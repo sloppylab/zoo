@@ -26,6 +26,7 @@ python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 d
 python3 -I py/backfill_raw.py registry.db
 sqlite3 registry.db < sql/seed_cost_case.sql
 sqlite3 registry.db < sql/seed_hardware.sql
+$ZOO --db registry.db add --api                # closed/API models from OpenRouter (seeds/api_vendors.csv)
 python3 -I py/import_benchmarks.py registry.db
 python3 -I py/import_aa.py registry.db
 python3 -I py/import_llmstats.py registry.db
