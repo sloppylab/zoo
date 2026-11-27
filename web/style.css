@@ -93,3 +93,11 @@ tr:last-child td{border-bottom:0} td.num{font-family:var(--font-mono);font-size:
 body.has-tray{padding-bottom:56px}
 .soonbox{padding:40px 16px;text-align:center;color:var(--mute)}
 .prov{border-bottom:1px dotted var(--mute);cursor:help}
+
+/* facet links: values that open the Models list filtered by them */
+a.fl{color:inherit;text-decoration:underline dotted var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}
+a.fl:hover,a.fl:focus-visible{color:var(--accent);text-decoration-style:solid}
+a.fl.vchip{display:inline-block;text-decoration:none;font-size:12px;line-height:1.5;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 8px;margin:1px 4px 1px 0;white-space:nowrap}
+a.fl.vchip:hover,a.fl.vchip:focus-visible{border-color:var(--accent);color:var(--accent)}
+.filters .cnt{font-size:12px;color:var(--ink)}.filters .cnt b{font-family:var(--font-mono)}
+.filters #act:empty{display:none}
