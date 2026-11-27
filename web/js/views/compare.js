@@ -171,13 +171,7 @@ function diffs(ms,rows){
     }else out.push(ks.map(function(k){return by[k].map(dot).join(', ')+': '+esc(k)}).join('; '));
   }else if(n>1)out.push('All '+n+' models are classed '+esc(ks[0])+'.');
   /* benchmarks */
-  var cr=rows.filter(function(r){return r.ncmp>=2});
-  if(cr.length){
-    var w=ms.map(function(){return 0});cr.forEach(function(r){r.win.forEach(function(i){w[i]++})});
-    var ord=ms.map(function(m,i){return i}).sort(function(a,b){return w[b]-w[a]});
-    if(n===2)out.push('On '+cr.length+' benchmark'+(cr.length>1?'s':'')+' with comparable protocols, '+dot(ms[ord[0]])+' wins '+w[ord[0]]+' and '+dot(ms[ord[1]])+' wins '+w[ord[1]]+(cr.length-w[0]-w[1]>0?' ('+(cr.length-w[0]-w[1])+' tied)':''));
-    else out.push('Over '+cr.length+' benchmarks with comparable protocols (2+ models measured the same way), wins: '+ord.map(function(i){return dot(ms[i])+' '+w[i]}).join(', '));
-  }else out.push('No benchmark has a result for 2+ of these models under the same protocol (effort, harness, shots, metric), so no winner is claimed.');
+  out.push('<span id="h2-sent">Benchmark head-to-head: loading…</span>'); /* filled by ZH2H from /api/compare */
   /* cost */
   var pr=ms.map(function(m){var c=cheapest(m);return c&&c.o!=null?{m:m,o:c.o}:null}).filter(Boolean);
   if(pr.length>=2){pr.sort(function(a,b){return a.o-b.o});var lo=pr[0],hi=pr[pr.length-1];
@@ -443,9 +437,6 @@ function benchSection(ms,rows,all){
   var cmpRows=rows.filter(function(r){return r.ncmp>=2&&(all||r.have===ms.length)});
   var w=ms.map(function(){return 0}),nc=cmpRows.length;
   cmpRows.forEach(function(r){r.win.forEach(function(i){w[i]++})});
-  /* wins summary */
-  h+='<h3 class="h3">Wins <small>over '+nc+' benchmark'+(nc===1?'':'s')+' where 2+ models were measured under the same protocol; ties and non-comparable excluded</small></h3>';
-  h+=nc?'<div class="wins">'+ms.map(function(m,i){return '<div><i class="lg2" style="--mcol:var(--'+m.cn+')"></i> '+esc(nm(m))+'</div><div class="tr" style="--mcol:var(--'+m.cn+')" title="'+esc(nm(m)+': '+w[i]+' of '+nc)+'"><i style="width:'+(w[i]/nc*100)+'%"></i></div><b class="mono">'+w[i]+'</b>'}).join('')+'</div>':'<div class="empty">No benchmark with 2+ comparable results.</div>';
   /* dot strips */
   var sr=cmpRows.map(function(r){
     var vs=[];r.cells.forEach(function(c){if(c&&c.cmp)vs.push(c.ev.v)});
@@ -642,12 +633,14 @@ function render(el,arg,params){
         '<h2 class="sec">What actually differs</h2><p class="sec-sub">Generated from the registry data for these '+ms.length+' models. Nothing is stated that the data does not support.</p><ol class="diffs">'+sentences.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>'+
       sec('cmp-spec','Specs','',specHtml(ms,onlyDiff))+
       sec('cmp-arch','Architecture side by side','Layer groups by block type, scaled by layer count.',archHtml(ms))+
+      sec('cmp-h2h','Head-to-head','Who is ahead on benchmarks, from the one comparison policy (docs/rules/compare.md): each family weighs 1, each category weighs 1, scores are z-normalised against all models.','<div id="h2-body"></div>')+
       sec('cmp-bench','Benchmarks','Comparable results are paired; wins count only rows where 2+ models share a protocol. Higher is assumed better.',benchSection(ms,rows,all))+
       sec('cmp-pq','Price vs quality','Does paying more buy a better score? Only benchmarks every plotted model has under the same protocol are averaged.',priceQuality(ms,rows))+
       sec('cmp-data','Training data','Datasets each model links to (evaluation sets excluded). A model that lists none has published nothing about its training data.',dataHtml(ms,DS))+
       sec('cmp-cost','Cost &amp; serving','Cheapest listed API price per model (OpenRouter-style listings) and the roofline decode speed derived from the architecture.',costHtml(ms))+
       sec('cmp-open','Openness','Component by component, from the openness audit.',openHtml(ms,C))+'</div>';
     wire(el,C,ms);
+    ZH2H.mount(el.querySelector('#h2-body'),ms,el.querySelector('#h2-sent'));
     var cd=el.querySelector('#cmp-diff');
     if(cd)cd.onchange=function(){Z.setParams({diff:cd.checked?null:'0'});el.querySelector('#cmp-spec .body').innerHTML=specHtml(ms,cd.checked);rebind()};
     function rebind(){var c2=el.querySelector('#cmp-diff');if(c2)c2.onchange=function(){Z.setParams({diff:c2.checked?null:'0'});el.querySelector('#cmp-spec .body').innerHTML=specHtml(ms,c2.checked);rebind()}}
