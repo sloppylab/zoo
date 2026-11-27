@@ -43,7 +43,7 @@ fn eval_pick_is_unique_per_condition() -> Result<()> {
             ("high".into(), 2),
             ("low".into(), 3),
             ("default".into(), 4),
-            ("none".into(), 6)
+            ("minimal".into(), 6)
         ]
     );
     Ok(())

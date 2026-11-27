@@ -11,5 +11,5 @@ Checked on a `.backup` copy of registry.db (2026-11-27); the real DB was not wri
   Epoch (inspect) and ARC Prize rows land in different identities, so they do not collide.
 
 Open points: `source_kind='third_party_paper'` (3,307 rows) is not in the spec; ranked after human_preference, before self_reported.
-`minimal` maps to `none` (glm-5.2 has both, one row survives). `thinking 1k/8k/16k/32k` to low/medium/high/xhigh is a guess.
+`minimal` is its own level between none and low (glm-5.2 has both; both survive). `thinking 1k/8k/16k/32k` to low/medium/high/xhigh is a guess.
 ARC-AGI-3 ARC Prize rows have value_pct about 0.85 (a fraction not scaled to percent): an importer issue, not fixed here.

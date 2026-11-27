@@ -8,17 +8,16 @@ WITH base AS (
     -- identity: merged_into is never chained in the data (checked: 0 chains); COALESCE resolves one hop.
     COALESCE(b.merged_into, b.id) AS bench_id,
     e.subset,
-    -- Effort normalisation to none|low|medium|high|xhigh|max|default. Mappings from the data:
+    -- Effort normalisation to none|minimal|low|medium|high|xhigh|max|default. Mappings from the data:
     --   NULL, '', 'unknown', U+2014 dash, '0.99' (junk value), 'extended thinking enabled', 'thinking'  -> default
     --       (effort not stated; a bare 'thinking' is a mode, not a level, and the mode lives in variant)
     --   'no extended thinking (...)' -> none      (Anthropic no-think mode)
-    --   'minimal'                    -> none      (below 'low'; the enum has no 'minimal'. glm-5.2 has both, pick rule decides)
+    --   'minimal'                    -> minimal   (own level between none and low: glm-5.2 publishes both)
     --   'thinking 1k|8k|16k|32k'     -> low|medium|high|xhigh  (Anthropic thinking budgets in tokens; rank guess, ordered by budget)
-    --   none|low|medium|high|xhigh|max -> as is (case-insensitive)
+    --   none|minimal|low|medium|high|xhigh|max -> as is (case-insensitive)
     --   no effort stated but '(xHigh)' in raw_model_label -> xhigh (the only 2 rows where the label carries it)
     CASE
-      WHEN lower(trim(e.reasoning_effort)) IN ('none','low','medium','high','xhigh','max') THEN lower(trim(e.reasoning_effort))
-      WHEN lower(e.reasoning_effort) = 'minimal' THEN 'none'
+      WHEN lower(trim(e.reasoning_effort)) IN ('none','minimal','low','medium','high','xhigh','max') THEN lower(trim(e.reasoning_effort))
       WHEN lower(e.reasoning_effort) LIKE 'no extended thinking%' THEN 'none'
       WHEN lower(e.reasoning_effort) = 'thinking 1k' THEN 'low'
       WHEN lower(e.reasoning_effort) = 'thinking 8k' THEN 'medium'
