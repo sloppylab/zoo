@@ -1,0 +1,61 @@
+alias,canonical
+nvidia,NVIDIA
+Qwen,Alibaba Qwen
+zai-org,Z.ai (Zhipu)
+XingChen-AGI,China Telecom AI
+"China Telecom AI (XingChen AGI Lab, formerly TeleChat)",China Telecom AI
+thinkingmachines,Thinking Machines Lab
+tencent,Tencent
+Tencent Hy Team (Hunyuan),Tencent
+deepseek-ai,DeepSeek
+huggingface,Hugging Face
+Hugging Face (HuggingFaceTB),Hugging Face
+Hugging Face (HuggingFaceTB / M4),Hugging Face
+allenai,Ai2
+Allen Institute for AI (Ai2),Ai2
+MiniMaxAI,MiniMax
+moonshotai,Moonshot AI
+openbmb,OpenBMB
+OpenBMB / ModelBest / Tsinghua,OpenBMB
+google,Google DeepMind
+deepmind,Google DeepMind
+meta-models,Meta
+Meta Superintelligence Labs (HF org meta-models),Meta
+facebook,Meta
+microsoft,Microsoft
+Microsoft (Windows Applied Sciences Group),Microsoft
+EssentialAI,Essential AI
+"Arcee AI (with DatologyAI, Prime Intellect)",Arcee AI
+AMD (AI Group),AMD
+AMD Silo AI + TurkuNLP (LumiOpen),LumiOpen
+"EleutherAI / Common Pile consortium (Univ. Toronto, Vector, HF, etc.)",EleutherAI
+BigCode (HF + ServiceNow),BigCode
+"BigScience workshop (Hugging Face-led, Jean Zay)",BigScience
+ornith-ai,DeepReinforce
+DeepReinforce (HF org ornith-ai),DeepReinforce
+CMU WAVLab / ESPnet,CMU WAVLab
+"IFM (MBZUAI Institute of Foundation Models; formerly LLM360). HF org is IFM; LLM360 HF links redirect; GitHub orgs ifm-ai and LLM360 both active",MBZUAI IFM
+LLM360,MBZUAI IFM
+"INF / M-A-P (infly, OpenCoder-LLM)",M-A-P
+Multimodal Art Projection (M-A-P) / 01.AI / Wuhan AI Research,M-A-P
+Marin community (Stanford CRFM / marin-community),Marin
+Marin community (Stanford CRFM / Open Athena),Marin
+LAION / ML Foundations / UW,LAION
+LAION / Open-Sci collective / Ontocord / JSC,LAION
+LMMs-Lab / EvolvingLMMs-Lab,LMMs-Lab
+Moxin / Futurewei + collaborators,Moxin
+"Open Thoughts (Stanford, UC Berkeley, UW, LAION, et al.)",Open Thoughts
+"OpenEuroLLM consortium (EuroHPC; AI Sweden, UiO, Prompsit et al.)",OpenEuroLLM
+"OpenLLM-France / LINAGORA (GENCI-IDRIS Jean Zay)",OpenLLM-France
+"OpenLM Research (Xinyang Geng, Hao Liu; UC Berkeley)",OpenLM Research
+"NII Research and Development Center for LLMs (LLM-jp consortium)",LLM-jp
+"Pleias (France; with AI Alliance, SPRIN-D, EuroHPC)",Pleias
+"Princeton (zlab, Zhuang Liu)",Princeton zlab
+"RUC GSAI / AI Box (Renmin University of China)",RUC GSAI
+"Swiss AI Initiative (ETH Zurich, EPFL, CSCS)",Swiss AI
+"Together Computer (+ Ontocord, ETH DS3Lab, MILA, LAION, Stanford CRFM)",Together Computer
+"TinyLlama project (SUTD / Peiyuan Zhang et al.)",TinyLlama
+"UCSC-VLAA (UC Santa Cruz)",UCSC-VLAA
+"UTTER project: Instituto Superior Tecnico / IT, Unbabel, Edinburgh, Paris-Saclay, Naver Labs, Sorbonne, Amsterdam, Aveni, Artefact",UTTER
+"BabyLM organizers (BabyLM-community)",BabyLM
+inclusionAI (Ant Group),inclusionAI

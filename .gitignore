@@ -22,3 +22,4 @@ runs/datasets/
 /logs/
 data/catalogs/zips/
 /.cache/
+.claude/worktrees/

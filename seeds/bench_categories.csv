@@ -1,0 +1,280 @@
+name,category
+AA-LCR,long_context
+AA-Omniscience Accuracy,knowledge
+AA-Omniscience Non-Hallucination,knowledge
+AGI Eval English,knowledge
+AGI Eval LSAT-AR,reasoning
+AIME 2025,math
+AIME 2026,math
+ANLI,reasoning
+APEX-Agents,agentic
+ARC,science
+ARC AI2,science
+ARC MC,science
+ARC-AGI,reasoning
+ARC-AGI-2,reasoning
+ARC-CF (Average),science
+ARC-Challenge,science
+ARC-Easy,science
+ARTPARK-IISc/Vaani-Benchmark-V1.0,multilingual
+Access to Justice Benchmark,legal
+Agents' Last Exam,agentic
+Aider polyglot,coding
+AlignBench,human_preference
+AlpacaEval,human_preference
+AlpacaEval 1.0,human_preference
+AlpacaEval 2,human_preference
+AlpacaEval 2 LC,human_preference
+Anthropic Red Team,safety
+Arena-Hard,human_preference
+AutomationBench Public,agentic
+BBH,reasoning
+BBQ Accuracy,safety
+BBQ Bias - Ambig.,safety
+BBQ Bias - Disambig.,safety
+BCFLv4,agentic
+BFCL,agentic
+BFCL v3,agentic
+BabyVision (w/ tools),multimodal
+Balrog,agentic
+Basic Skills,reasoning
+Belebele,multilingual
+BigCodeBench,coding
+BoolQ,language
+CMMLU,multilingual
+CNN/DailyMail,language
+COPA,reasoning
+CSQA MC,reasoning
+Chartography (w/ tools),multimodal
+Chess Puzzles,reasoning
+Chinese-SimpleQA,knowledge
+CivilComments,safety
+Claw-Eval,agentic
+CoQA,language
+CoQA Gen2MC MC,language
+Code Migration,coding
+CommonsenseQA,reasoning
+CritPt,science
+CyberBench,safety
+DROP Gen2MC MC,language
+DS 1000,coding
+DeepSWE,coding
+DeepSeek LeetCode,coding
+Deepmind Math,math
+DeepresearchBII,agentic
+Delores-Lin/MDPBench,multimodal
+DoAnythingNow,safety
+ExploitBench,safety
+Fiction.LiveBench,long_context
+Finance Agent,finance
+Flores-200,multilingual
+FrontierCode,coding
+FrontierCode 2.0,coding
+FrontierMath-2025-02-28-Private,math
+FrontierMath-Tier-4-2025-07-01-Private,math
+FrontierMath-Tier-4-v2-Private,math
+FrontierMath-Tiers-1-3-v2-Private,math
+FrontierSWE,coding
+GDPval,productivity
+GDPval-AA v2,productivity
+GPQA,science
+GPQA Diamond,science
+GPQA diamond,science
+GSM Symbolic,math
+GSM-Plus,math
+GSM8K,math
+Global MMLU,multilingual
+Global MMLU (CF),multilingual
+HELMET Average-All,long_context
+HELMET Average-Real,long_context
+HELMET ICL,long_context
+HELMET LongQA,long_context
+HELMET RAG,long_context
+HELMET Re-rank,long_context
+HELMET Recall,long_context
+HLE Diamond,knowledge
+HMMT Feb 2026,math
+HMMT Nov. 2025,math
+HarmBench,safety
+Harvey's Legal Agent Benchmark,legal
+HellaSwag,reasoning
+HellaSwag RC,reasoning
+HumanEval,coding
+HumanEval+,coding
+Humanity's Last Exam,knowledge
+Humanity's Last Exam (w/ tools),knowledge
+IFBench,instruction_following
+IFEval OOD,instruction_following
+IMDB,language
+IOI,coding
+Immigration,legal
+IntelligenceLab/Long-Horizon-Terminal-Bench,agentic
+InternScience/ResearchClawBench,agentic
+Jeopardy,knowledge
+Jeopardy Gen2MC MC,knowledge
+LAMBADA,language
+LAMBADA (OpenAI),language
+LCB,coding
+LEXam-Benchmark/LEXam,legal
+Lab Bench,science
+Lambada,language
+Legal Research Bench,legal
+LegalBench,legal
+LiquidAI/ifstruct-v1.0,instruction_following
+LitQA2,science
+LiveCodeBench,coding
+LiveCodeBench v3,coding
+LiveCodeBench v4,coding
+LogiQA,reasoning
+MATH,math
+MATH Hard,math
+MATH level 5,math
+MATH500,math
+MBPP,coding
+MBPP+,coding
+MBZUAI/longshot-bench,long_context
+MCPAtlas Public,agentic
+METR Time Horizons,agentic
+MLMM Hellaswag,multilingual
+MME-Benchmarks/Video-MME-v2,multimodal
+MMLU,knowledge
+MMLU Humanities,knowledge
+MMLU Other,knowledge
+MMLU Pro CF,knowledge
+MMLU Pro MC,knowledge
+MMLU Pro MCF,knowledge
+MMLU STEM,knowledge
+MMLU Social Sci.,knowledge
+MMLU-CF (Average),knowledge
+MMLU-Pro,knowledge
+MMMU-Pro,multimodal
+MS MARCO (TREC),language
+MS MARCO (regular),language
+MT-Bench,human_preference
+MedCode,healthcare
+MedMCQA MC,knowledge
+MedQA MC,knowledge
+MedScribe,healthcare
+MirrorCode,coding
+MuSR,reasoning
+MultiPL HumanEval,coding
+MultiPL MBPPP,coding
+Mystery Game Puzzles,reasoning
+Natural Questions,knowledge
+NaturalQs Gen2MC MC,knowledge
+OMEGA,math
+OSWorld 2.0,agentic
+OTIS Mock AIME 2024-2025,math
+OlmoBaseEval Code,coding
+OlmoBaseEval GenQA,knowledge
+OlmoBaseEval HeldOut LBPP,coding
+OlmoBaseEval MC Non-STEM,knowledge
+OlmoBaseEval MC STEM,science
+OlmoBaseEval Math,math
+OpenBookQA,science
+OpenBookQA-Fact,science
+OpenRewrite-Eval,coding
+PIQA,reasoning
+PaddlePaddle/Real5-OmniDocBench,multimodal
+PiQA MC,reasoning
+PopQA,knowledge
+PostTrainBench,agentic
+ProofBench,math
+Public Benefits Bench,legal
+QuAC,language
+RACE High,language
+RACE Middle,language
+RAFT,language
+Remote Labor Index,agentic
+Robo-bench,multimodal
+Ruler 128k,long_context
+Ruler 32k,long_context
+Ruler 64k,long_context
+SQuAD,language
+SQuAD Gen2MC MC,language
+SQuAD2.0,language
+SWE-bench Multilingual,coding
+SWE-bench Multimodal,coding
+SWE-bench Pro,coding
+SWE-bench Verified,coding
+Safety,safety
+SciCode,coding
+SciQ,science
+SciQ MC,science
+ScreenSpot-Pro,multimodal
+SimpleBench,reasoning
+SimpleQA Verified,knowledge
+SimpleSafetyTests,safety
+SocialIQA,reasoning
+SocialIQA MC,reasoning
+StoryCloze,language
+StrongReject,safety
+Tax Agent Bench,finance
+Terminal Bench,agentic
+Terminal-Bench,agentic
+Terminal-Bench (unversioned),agentic
+Terminal-Bench Hard,agentic
+The Agent Company,agentic
+Toolathlon,agentic
+Toolathlon-Verified,agentic
+Toxigen,safety
+TriviaQA,knowledge
+TrustLLM-JailbreakTrigger,safety
+TruthfulQA,safety
+Vals Finance Index,finance
+Vals Index,aggregate
+Vals Inference Provider Index,aggregate
+Vals Legal Index,legal
+Vals Router Index,aggregate
+Vals Science Index,science
+Vibe Code Bench,coding
+Vibe Code Bench 1-100,coding
+WMDP,safety
+WSC,reasoning
+WeirdML,coding
+WeirdML v3,coding
+WildBench,human_preference
+WildGuard-Test,safety
+WildJailbreak-Test Benign,safety
+WildJailbreak-Test Harmful,safety
+Winogrande,reasoning
+Winogrande RC,reasoning
+XCOPA-zh,multilingual
+XNLI-zh,multilingual
+XSTest,safety
+XStoryCloze-zh,multilingual
+XWinograd-zh,multilingual
+ZeroBench-main (w/ tools),multimodal
+aa analyst agent,finance
+aa briefcase,productivity
+ale bench,coding
+automationbench aa,agentic
+benchflow/skillsbench,agentic
+code2video aa,coding
+collinear-ai/cwe-bench,safety
+collinear-ai/yc-bench,agentic
+critpt v2 hard,science
+crosbylegal/RedlineBench,legal
+enterprise ops gym aa,agentic
+facebook/multiloko,multilingual
+forecastbench,reasoning
+frontiermath erdos,math
+frontierphysics,science
+gdp pdf,productivity
+gdpval aa normalized,productivity
+google/physical-engineerings-last-exam,science
+harvey lab aa,legal
+healthbench,healthcare
+healthbench professional,healthcare
+itbench aa,agentic
+joelniklaus/LEXam-hard,legal
+lech mazur writing,human_preference
+llamaindex/ExtractBench,multimodal
+llamaindex/ParseBench,multimodal
+llamaindex/ParseBench-2,multimodal
+mteb/arguana,language
+tau2-bench,agentic
+tau3 banking,agentic
+vending bench 2,agentic
+video mme,multimodal
+webdev arena,human_preference

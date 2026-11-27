@@ -1,0 +1,101 @@
+# SmolLM
+HuggingFaceTB/SmolLM-135M
+HuggingFaceTB/SmolLM-135M-Instruct
+HuggingFaceTB/SmolLM-360M
+HuggingFaceTB/SmolLM-360M-Instruct
+HuggingFaceTB/SmolLM-1.7B
+HuggingFaceTB/SmolLM-1.7B-Instruct
+HuggingFaceTB/SmolLM2-135M
+HuggingFaceTB/SmolLM2-135M-Instruct
+HuggingFaceTB/SmolLM2-360M
+HuggingFaceTB/SmolLM2-360M-Instruct
+# Qwen
+Qwen/Qwen2.5-0.5B
+Qwen/Qwen2.5-0.5B-Instruct
+Qwen/Qwen2.5-3B-Instruct
+Qwen/Qwen3-0.6B-Base
+Qwen/Qwen3-0.6B
+Qwen/Qwen3-1.7B
+Qwen/Qwen3-4B
+Qwen/Qwen3-4B-Instruct-2507
+Qwen/Qwen3.5-0.8B
+Qwen/Qwen3.5-2B
+Qwen/Qwen3.5-4B
+# Gemma
+google/gemma-2-2b-it
+google/gemma-3-270m
+google/gemma-3-270m-it
+google/gemma-3-1b-pt
+google/gemma-3-1b-it
+google/gemma-3-4b-pt
+google/gemma-3-4b-it
+google/gemma-3n-E2B
+google/gemma-3n-E2B-it
+google/gemma-3n-E4B
+google/gemma-3n-E4B-it
+google/gemma-4-E2B
+google/gemma-4-E2B-it
+google/gemma-4-E4B-it
+# Llama
+meta-llama/Llama-3.2-3B-Instruct
+# Phi
+microsoft/Phi-3-mini-4k-instruct
+microsoft/Phi-3.5-mini-instruct
+microsoft/Phi-4-mini-instruct
+microsoft/Phi-4-mini-reasoning
+# OLMo
+allenai/OLMo-1B-hf
+allenai/OLMo-2-0425-1B
+# Pythia
+EleutherAI/pythia-70m
+EleutherAI/pythia-160m-deduped
+EleutherAI/pythia-410m
+EleutherAI/pythia-1.4b-deduped
+# TinyLlama
+TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+# MobileLLM
+facebook/MobileLLM-125M
+facebook/MobileLLM-350M
+facebook/MobileLLM-600M
+facebook/MobileLLM-1B
+facebook/MobileLLM-Pro
+facebook/MobileLLM-R1-140M
+facebook/MobileLLM-R1-950M
+# Granite
+ibm-granite/granite-3.3-2b-base
+ibm-granite/granite-3.3-2b-instruct
+ibm-granite/granite-4.0-350m
+ibm-granite/granite-4.0-1b
+ibm-granite/granite-4.0-h-1b
+ibm-granite/granite-4.0-micro
+# LFM
+LiquidAI/LFM2-350M
+LiquidAI/LFM2-700M
+LiquidAI/LFM2-1.2B
+LiquidAI/LFM2.5-1.2B-Base
+LiquidAI/LFM2.5-1.2B-Instruct
+# MiniCPM
+openbmb/MiniCPM-2B-sft-bf16
+openbmb/MiniCPM3-4B
+openbmb/MiniCPM4-0.5B
+# H2O Danube
+h2oai/h2o-danube3-500m-base
+h2oai/h2o-danube3-500m-chat
+h2oai/h2o-danube3-4b-base
+h2oai/h2o-danube3-4b-chat
+# Falcon
+tiiuae/Falcon3-1B-Base
+tiiuae/Falcon3-1B-Instruct
+tiiuae/Falcon3-3B-Base
+tiiuae/Falcon3-3B-Instruct
+tiiuae/Falcon-H1-0.5B-Base
+tiiuae/Falcon-H1-0.5B-Instruct
+tiiuae/Falcon-H1-1.5B-Base
+tiiuae/Falcon-H1-1.5B-Instruct
+# Apple OpenELM
+apple/OpenELM-270M
+apple/OpenELM-270M-Instruct
+apple/OpenELM-3B
+# Mistral small
+mistralai/Ministral-3-3B-Base-2512
+mistralai/Ministral-3-3B-Instruct-2512

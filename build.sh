@@ -22,6 +22,7 @@ python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-DSpark
 python3 -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 --slug deepseek-v4-flash-0731
 python3 -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 deepseek-v4-flash-0731
 ./py/add_many.sh seeds/models/modern.txt 16
+./py/add_many.sh seeds/models/small.txt 8          # small models (<=4B): base + instruct of the main families
 python3 -I py/backfill_raw.py registry.db
 sqlite3 registry.db < sql/seed_cost_case.sql
 sqlite3 registry.db < sql/seed_hardware.sql
@@ -41,6 +42,9 @@ grep -v '^$' seeds/models/compare.txt | xargs python3 -I py/add_stub.py registry
 sqlite3 registry.db "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 python3 -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
 python3 -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json
+sqlite3 registry.db < sql/closed_openness.sql   # closed models: all openness components closed
+sqlite3 registry.db < sql/orgs_apply.sql        # seeds/org_aliases.csv + seeds/model_orgs.csv
+sqlite3 registry.db < sql/bench_categories_apply.sql   # seeds/bench_categories.csv
 python3 -I py/regrade_oss.py registry.db
 python3 -I py/classify_models.py registry.db   # openness_class: proprietary / open_weights_* / open_science / fully_open
 python3 -I py/import_catalogs.py registry.db

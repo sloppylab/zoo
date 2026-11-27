@@ -32,7 +32,7 @@ def classify(name):
     elif "engram.embed" in n: comp = "lookup_table"
     elif "engram" in n: comp = "lookup_proj"
     elif "shared_expert" in n: comp = "shared_expert"
-    elif expert is not None: comp = "routed_expert"
+    elif expert is not None or re.search(r"(^|\.)experts\.", n): comp = "routed_expert"   # per-expert tensors, or fused [E,...] tensors (experts.gate_up_proj)
     elif re.search(r"\.(gate|router)\.(weight|bias)|gate\.bias_vl|e_score_correction", n): comp = "router"
     elif re.search(r"linear_attn", n): comp = "linear_attn"
     elif re.search(r"(self_attn|\.attn\.)", n): comp = "attention"
@@ -67,6 +67,10 @@ def main():
             comp, layer, expert = classify(name)
             # logical params: FP4 packed two-per-byte in I8/U8 counts x2; quantization scale tensors are metadata
             if name.endswith((".scale", "_scale_inv")):
+                logical = 0
+            elif name.endswith(".weight_packed") and t["dtype"] == "I32":     # compressed-tensors int4: 8 weights per int32
+                logical = numel * 8
+            elif name.endswith(".weight_shape"):
                 logical = 0
             elif t["dtype"] in ("I8", "U8"):
                 logical = numel * 2

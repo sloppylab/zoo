@@ -1,0 +1,66 @@
+slug,org
+amberchat,MBZUAI IFM
+apertus-70b-2509,Swiss AI
+apertus-70b-instruct-2509,Swiss AI
+apertus-8b-2509,Swiss AI
+apertus-8b-instruct-2509,Swiss AI
+claude-fable-5.2,Anthropic
+claude-haiku-5.5,Anthropic
+claude-opus-5.5,Anthropic
+claude-sonnet-5.5,Anthropic
+dclm-7b,Apple
+deepseek-r1-distill-qwen-32b,DeepSeek
+deepseek-r1-distill-qwen-7b,DeepSeek
+deepseek-v3,DeepSeek
+gemma-2-27b,Google DeepMind
+gemma-2-27b-it,Google DeepMind
+gemma-2-2b,Google DeepMind
+gemma-2-9b,Google DeepMind
+gemma-3-27b-it,Google DeepMind
+gemma-3-27b-pt,Google DeepMind
+granite-3.3-8b-base,IBM
+granite-3.3-8b-instruct,IBM
+llama-2-7b-chat-hf,Meta
+llama-2-7b-hf,Meta
+llama-3.1-70b,Meta
+llama-3.1-8b,Meta
+llama-3.1-8b-instruct,Meta
+llama-3.2-1b,Meta
+llama-3.2-1b-instruct,Meta
+llama-3.2-3b,Meta
+meta-llama-3-8b,Meta
+meta-llama-3-8b-instruct,Meta
+llama-3.1-tulu-3-8b,Ai2
+mimo-7b-base,Xiaomi
+mistral-7b-instruct-v0.2,Mistral AI
+mistral-7b-instruct-v0.3,Mistral AI
+mistral-7b-v0.1,Mistral AI
+neo_7b_sft_v0.1,M-A-P
+nvidia-nemotron-nano-9b-v2,NVIDIA
+nvidia-nemotron-nano-9b-v2-base,NVIDIA
+olmo-1.7-7b-hf,Ai2
+olmo-1b-0724-hf,Ai2
+olmo-2-0425-1b-instruct,Ai2
+olmo-3-32b-think,Ai2
+olmo-3-7b-think,Ai2
+olmo-7b,Ai2
+olmo-7b-instruct,Ai2
+olmoe-1b-7b-0924,Ai2
+olmoe-1b-7b-0924-instruct,Ai2
+opt-1.3b,Meta
+pythia-1.4b,EleutherAI
+pythia-6.9b,EleutherAI
+qwen2.5-1.5b,Alibaba Qwen
+qwen2.5-1.5b-instruct,Alibaba Qwen
+qwen2.5-32b,Alibaba Qwen
+qwen2.5-32b-instruct,Alibaba Qwen
+qwen2.5-3b,Alibaba Qwen
+qwen2.5-7b,Alibaba Qwen
+qwen2.5-7b-instruct,Alibaba Qwen
+qwen3-1.7b-base,Alibaba Qwen
+qwen3-32b,Alibaba Qwen
+qwen3-4b-base,Alibaba Qwen
+qwen3-8b,Alibaba Qwen
+qwen3-8b-base,Alibaba Qwen
+qwen3-vl-32b-instruct,Alibaba Qwen
+qwen3-vl-32b-thinking,Alibaba Qwen

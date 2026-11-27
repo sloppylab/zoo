@@ -1,0 +1,62 @@
+#!/bin/sh
+# Refresh the live registry.db in place from every online source (models from OpenRouter, benchmark leaderboards,
+# prices, live provider stats), then re-derive openness and benchmark identity. Unlike build.sh it never deletes the DB:
+# the catalogue keeps serving while it runs. One failing source is logged and skipped; the rest still update.
+# Scheduled daily by scripts/launchd/org.sloppylab.zoo-update.plist (scripts/install-update.sh). Manual: scripts/update.sh
+set -u
+cd "$(dirname "$0")/.."
+mkdir -p logs backups
+LOG="logs/update-$(date +%Y%m%d-%H%M).log"
+exec >>"$LOG" 2>&1
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+LOCK=logs/.update.lock
+mkdir "$LOCK" 2>/dev/null || { echo "another update is running ($LOCK); exit"; exit 0; }
+trap 'rmdir "$LOCK"' EXIT
+
+FAILED=""
+step() {   # step <name> <command...>: run, time it, keep going on failure
+  name=$1; shift
+  t0=$(date +%s); echo "== $(date '+%F %T') $name"
+  if "$@"; then echo "-- ok $name ($(( $(date +%s) - t0 ))s)"
+  else echo "!! FAILED $name (exit $?)"; FAILED="$FAILED $name"; fi
+}
+
+echo "zoo update $(date '+%F %T')"
+# One rolling safety copy: a bad importer run can be undone with `cp backups/registry-last-update.db registry.db`.
+step backup sqlite3 registry.db ".backup backups/registry-last-update.db"
+
+cargo build -q --release || { echo "!! cargo build failed; abort"; exit 1; }
+ZOO="$(cargo metadata --format-version 1 --no-deps | python3 -Ic 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release/zoo"
+
+# 1. Models: closed/API-only models first, so the benchmark importers below can match their labels.
+step add-api              "$ZOO" --db registry.db add --api
+step openrouter-live      python3 -I py/import_openrouter_live.py registry.db
+# 2. Benchmark results (each source deletes + re-inserts only its own rows).
+step benchmarks           python3 -I py/import_benchmarks.py registry.db --full
+step aa                   python3 -I py/import_aa.py registry.db
+step llmstats             python3 -I py/import_llmstats.py registry.db
+step tbench               python3 -I py/import_tbench.py registry.db
+step swe                  python3 -I py/import_swe.py registry.db
+step more                 python3 -I py/import_more.py registry.db
+step boards               python3 -I py/import_boards.py registry.db
+step openllm              python3 -I py/import_openllm.py registry.db
+step helm                 python3 -I py/import_helm.py registry.db
+# 3. Derived data.
+step dates                python3 -I py/fill_dates.py registry.db
+step closed-openness      sh -c 'sqlite3 registry.db < sql/closed_openness.sql'
+step orgs                 sh -c 'sqlite3 registry.db < sql/orgs_apply.sql'              # seeds/org_aliases.csv, seeds/model_orgs.csv
+step bench-categories     sh -c 'sqlite3 registry.db < sql/bench_categories_apply.sql'  # seeds/bench_categories.csv
+step regrade-oss          python3 -I py/regrade_oss.py registry.db
+step classify             python3 -I py/classify_models.py registry.db
+step bench-identity       python3 -I py/apply_bench_identity.py registry.db
+step check-evals          python3 -I py/check_evals.py registry.db
+step physics              sh -c 'python3 -I py/physics.py registry.db > reports/physics_report.txt'   # params_active etc.
+step divergence         sh -c 'python3 -I py/divergence.py registry.db > reports/divergence_report.txt'
+
+sqlite3 registry.db "select 'models: '||count(*)||' (api_only '||sum(access_type='api_only')||')' from models;
+                     select 'eval_results: '||count(*)||', models with results: '||count(distinct model_id) from eval_results;"
+if [ -n "$FAILED" ]; then echo "done with failures:$FAILED"; exit 1; fi
+echo "done $(date '+%F %T')"
+# Keep 30 days of logs.
+find logs -name 'update-*.log' -mtime +30 -delete
