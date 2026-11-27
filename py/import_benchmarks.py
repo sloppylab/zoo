@@ -192,7 +192,7 @@ def import_epoch(R):
         for label in [r["Model"], r["Display name"]] + [x.strip() for x in (r.get("model_versions") or "").split(",") if x.strip()]:
             hit = R.resolve(src, label)
             if hit:
-                R.add(model_id=hit[0], benchmark_id=bid, metric="eci", value=v, ci95=(fnum(r["eci_ci_high"]) - fnum(r["eci_ci_low"])) / 2,
+                R.add(model_id=hit[0], benchmark_id=bid, metric="eci", value=v, ci95=(hi - lo) / 2 if (hi := fnum(r["eci_ci_high"])) is not None and (lo := fnum(r["eci_ci_low"])) is not None else None,
                       rank=k, rank_of=of, checkpoint=hit[1], reasoning_effort=hit[2], source_kind="independent_run",
                       trust_tier="A", source_id=sid, origin="Epoch ECI", url="https://epoch.ai/eci", raw_model_label=label,
                       raw_import_id=raw_id)
