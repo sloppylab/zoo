@@ -41,7 +41,7 @@ function render(el,arg,P,rest){
   return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(r){
     CAT=r[0];FA.setDatasets(r[1]);st.F=filt(P);st.el=el;
     var slug=arg;
-    if(!slug){var L=filtered(st.F),d=L.filter(function(m){return m.cls==='fully_open'})[0]||L[0]||CAT.models[0];slug=d&&d.slug}
+    if(!slug){var L=filtered(st.F),d=L[0]||CAT.models[0];slug=d&&d.slug}   // the top of the list as shown, so the detail always belongs to the filtered set
     st.slug=slug;st.tab=rest||'ov';
     var first=!el.querySelector('#list');
     if(first)el.innerHTML='<div class="layout"><aside class="panel list" id="list"></aside><section class="panel detail" id="detail"></section></div>';
@@ -63,7 +63,7 @@ function renderList(){
   '<select id="org" aria-label="Organization"><option value="">All organizations</option>'+orgs().map(function(o){return '<option'+(F.f.org===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'+
   '<div style="display:flex;gap:6px"><select id="fresh" aria-label="Freshness" style="flex:1">'+FRESH.map(function(x){return '<option value="'+x[0]+'"'+(F.fresh==x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'+
   '<select id="sort" aria-label="Sort" style="flex:1">'+SORTS.map(function(x){return '<option value="'+x[0]+'"'+(F.sort===x[0]?' selected':'')+'>Sort: '+x[1]+'</option>'}).join('')+'</select></div>'+
-  '<details id="more"'+(nFacets(F)?' open':'')+'><summary style="cursor:pointer;color:var(--mute);font-size:12px">More filters <small id="nf"></small></summary><div id="facets" style="max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></details>'+
+  '<details id="more"><summary style="cursor:pointer;color:var(--mute);font-size:12px">More filters <small id="nf"></small></summary><div id="facets" style="max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></details>'+
   '</div><div class="rows" id="rows"></div>';
   $('#list',el).innerHTML=f;
   function sync(){Z.setParams(keep(F));el.dataset.q=JSON.stringify(F)}
