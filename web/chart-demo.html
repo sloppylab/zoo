@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart demo</title>
+<style>
+:root{--bg:#0f1117;--panel:#171a23;--fg:#e6e8ee;--mute:#8d93a3;--grid:#2a2f3c;
+--c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#0ca30c;--c7:#9085e9;--c8:#e66767;
+--open:#199e70;--weights:#c98500;--closed:#e66767}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;display:grid;gap:20px}
+section{background:var(--panel);border:1px solid var(--grid);border-radius:10px;padding:16px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 10px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Chart demo</h1>
+<section><h2>Benchmark score vs parameters</h2><div id="sc"></div></section>
+<section><h2>Benchmark correlation</h2><div id="hm"></div></section>
+<section><h2>Score by source</h2><div id="dt"></div></section>
+<section><h2>Data mix</h2><div id="br"></div></section>
+</main>
+<script src="js/charts.js"></script>
+<script>
+var seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+var fams = ['Qwen', 'Llama', 'Gemma', 'Mistral', 'Phi', 'OLMo'];
+var cols = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c7)'];
+var sizes = [0.135e9, 0.36e9, 0.5e9, 1e9, 1.7e9, 3e9, 4e9, 7e9, 8e9, 14e9, 27e9, 32e9, 70e9, 120e9, 235e9];
+var pts = [];
+for (var i = 0; i < 40; i++) {
+  var f = Math.floor(rnd() * 6), p = sizes[Math.floor(rnd() * sizes.length)] * (0.9 + rnd() * 0.2);
+  var y = 22 + 9.5 * Math.log10(p / 1e8) + (f === 0 ? 4 : 0) + (rnd() - 0.5) * 12;
+  pts.push({ x: p, y: Math.min(94, Math.max(15, y)), label: fams[f] + '-' + fmtB(p), color: cols[f], href: i % 3 ? '#/model/' + fams[f].toLowerCase() : null });
+}
+function fmtB(p) { return p >= 1e9 ? +(p / 1e9).toPrecision(2) + 'B' : Math.round(p / 1e6) + 'M'; }
+Z.chart.scatter(document.getElementById('sc'), { points: pts, xLog: true, xLabel: 'Parameters', yLabel: 'MMLU-Pro score', frontier: true, baseline: 10,
+  legend: fams.map(function (n, i) { return { label: n, color: cols[i] }; }) });
+
+var bn = ['MMLU', 'GSM8K', 'HumanEval', 'ARC-C', 'HellaSwag', 'GPQA', 'MATH', 'IFEval'];
+var corr = {};
+Z.chart.heatmap(document.getElementById('hm'), { rows: bn, cols: bn,
+  value: function (r, c) {
+    if (r === c) return 1;
+    if (r === 'GPQA' && c === 'HellaSwag' || r === 'HellaSwag' && c === 'GPQA') return null;
+    var k = [r, c].sort().join('|'); if (!(k in corr)) corr[k] = Math.round((0.95 - rnd() * 1.1) * 100) / 100; return corr[k];
+  }, href: function (r, c) { return '#/divergence/' + r + '/' + c; } });
+
+var bm = ['MMLU', 'GSM8K', 'HumanEval', 'ARC-C', 'GPQA', 'MATH'], src = [['Paper', 'var(--c1)'], ['Leaderboard', 'var(--c2)'], ['Model card', 'var(--c3)'], ['Third party', 'var(--c4)']];
+Z.chart.dots(document.getElementById('dt'), { xLabel: 'Score', legend: src.map(function (s) { return { label: s[0], color: s[1] }; }),
+  rows: bm.map(function (b) { var base = 40 + rnd() * 45; return { label: b, points: src.map(function (s) {
+    return { x: Math.round((base + (rnd() - 0.5) * 14) * 10) / 10, color: s[1], title: b + ' / ' + s[0] }; }) }; }) });
+
+var mix = [['Web', 'var(--c1)'], ['Code', 'var(--c2)'], ['Math', 'var(--c3)'], ['Books', 'var(--c4)']];
+function mixRow(l, v) { return { label: l, parts: mix.map(function (m, i) { return { v: v[i], color: m[1], title: m[0] + ' (' + l + ')' }; }) }; }
+Z.chart.bars(document.getElementById('br'), { stacked: true, xLabel: 'Training tokens (T)', legend: mix.map(function (m) { return { label: m[0], color: m[1] }; }),
+  rows: [mixRow('Qwen3-8B', [24e12, 6e12, 4e12, 2e12]), mixRow('OLMo-3-7B', [3.5e12, 0.8e12, 0.5e12, 0.2e12]),
+    mixRow('SmolLM3-3B', [8e12, 2e12, 1e12, 0]), mixRow('Llama-3.1-8B', [11e12, 2.5e12, 1e12, 0.5e12])] });
+</script>
+</body>
+</html>
