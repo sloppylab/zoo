@@ -13,6 +13,8 @@ anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rusqlite = { version = "0.43", features = ["bundled"] }
 
+serde_json = "1"   # report --json (code.md names serde_json for JSON output)
+
 [dev-dependencies]
 tempfile = "3"
 
