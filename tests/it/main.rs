@@ -1,6 +1,7 @@
 //! The one integration binary. Each file here is a module; tests run the real `zoo` binary on scratch databases.
 
 mod add_api;
+mod eval_pick;
 mod init;
 mod report_bench;
 mod report_data;
