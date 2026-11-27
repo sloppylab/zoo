@@ -2,6 +2,7 @@
 //! (docs/PORT_STATUS.md). Rules: docs/rules/rust.md.
 
 mod db;
+mod derive;
 mod http;
 mod report;
 mod seeds;
@@ -35,11 +36,22 @@ enum Cmd {
         #[arg(long, requires = "api")]
         list: Option<PathBuf>,
     },
+    /// Computations over the database.
+    Derive {
+        #[command(subcommand)]
+        cmd: DeriveCmd,
+    },
     /// Text reports over the database (stdout).
     Report {
         #[command(subcommand)]
         cmd: ReportCmd,
     },
+}
+
+#[derive(Subcommand)]
+enum DeriveCmd {
+    /// CSV of benchmark pairs that look like one benchmark (same normalised name or same scores); read-only, for review.
+    BenchMergeCandidates,
 }
 
 #[derive(Subcommand)]
@@ -71,6 +83,9 @@ fn main() -> Result<()> {
             }
             sources::openrouter_models::run(&cli.db, list.as_deref())
         }
+        Cmd::Derive { cmd } => match cmd {
+            DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
+        },
         Cmd::Report { cmd } => match cmd {
             ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
             ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
