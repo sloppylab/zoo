@@ -6,9 +6,9 @@ Used by `zoo report compare`, `/api/compare` and the UI Compare "Head-to-head". 
 ## 1. Which rows count
 Input is the view `v_eval_pick` (sql/views/v_eval_pick.sql): `eval_results` with `dup_of IS NULL AND mirror_of IS NULL`,
 `value_pct IS NOT NULL`, benchmark resolved through `merged_into` to its **identity** (`bench_id`), effort normalised
-(`effort` ∈ `none|low|medium|high|xhigh|max|default`), and exactly one row per
+(`effort` ∈ `none|minimal|low|medium|high|xhigh|max|default`), and exactly one row per
 `(model_id, bench_id, subset, cond)` where `cond = (effort, checkpoint, variant, harness, n_shot, cot, tools)`.
-Pick rule inside a group: `source_kind` independent_run > leaderboard > human_preference > self_reported; then
+Pick rule inside a group: `source_kind` independent_run > leaderboard > human_preference > third_party_paper > self_reported; then
 `trust_tier` A > B > C; then latest `eval_date`; then lowest `id`.
 
 Tier C (self-reported) rows are excluded unless `--include-self-reported`.
@@ -17,7 +17,7 @@ Tier C (self-reported) rows are excluded unless `--include-self-reported`.
 For each model and `(bench_id, subset)`, the candidate conditions are its rows. Pair the two models:
 1. **Same cond** present for both → use it (if several, the one with the highest effort rank). `matched = exact`.
 2. Else **same effort**, other cond fields differ → use it. `matched = effort`.
-3. Else each model's **best effort** row (highest effort rank: max > xhigh > high > default > medium > low > none;
+3. Else each model's **best effort** row (highest effort rank: max > xhigh > high > default > medium > low > minimal > none;
    ties → higher value). `matched = best_vs_best`, flagged in output and UI (the user sees "max vs high").
 Never pair rows from different `n_shot` when both are non-null and differ, unless rule 3 applies (flagged).
 
