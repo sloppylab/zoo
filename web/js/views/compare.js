@@ -85,10 +85,13 @@ function blockMix(m){
 }
 function isMoe(m){var e=maxLayer(m,'experts');return e!=null&&e>1}
 function price(a,kind){var best=null;a.prices.forEach(function(p){if(p.token_kind!==kind||p.usd_per_mtok==null)return;if(p.time_window!=='any'&&best!=null)return;if(best==null||p.usd_per_mtok<best)best=p.usd_per_mtok});return best}
+function isBatch(a){return /batch/i.test(a.provider||'')||/batch/i.test(a.api_model_id||'')}  /* no batch flag in the data: batch tiers are told apart by name */
+function listed(m){return m.api.filter(function(a){return !isBatch(a)})}
+function median(v){v=v.filter(function(x){return x!=null}).sort(function(a,b){return a-b});var n=v.length;return n?(n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2):null}
 function cheapest(m){
   var b=null;
-  m.api.forEach(function(a){var o=price(a,'output'),i=price(a,'input');if(o==null&&i==null)return;if(!b||(o!=null&&(b.o==null||o<b.o))||(o===b.o&&i!=null&&(b.i==null||i<b.i)))b={o:o,i:i,c:price(a,'cached_input'),prov:a.provider,fp:a.is_first_party,url:a.source_url,asof:a.as_of}});
-  return b?(b.n=m.api.length,b):null;
+  listed(m).forEach(function(a){var o=price(a,'output'),i=price(a,'input');if(o==null&&i==null)return;if(!b||(o!=null&&(b.o==null||o<b.o))||(o===b.o&&i!=null&&(b.i==null||i<b.i)))b={o:o,i:i,c:price(a,'cached_input'),prov:a.provider,fp:a.is_first_party,url:a.source_url,asof:a.as_of}});
+  return b?(b.n=listed(m).length,b):null;
 }
 function trainDs(m){return m.ds.filter(function(d){return d.role!=='eval'&&d.role!=='referenced'})}
 function modelColors(ms){return ms.map(function(m,i){return 'c'+(i%8+1)})}
@@ -532,21 +535,62 @@ function costHtml(ms){
   rows.push('<tr><td class="k">Cheapest output / 1M tokens'+logTag(so)+'</td>'+cell(function(c,i){return c.o==null?'<td class="gr">'+NA+'</td>':'<td'+(c.o===mn&&outs.filter(function(x){return x===mn}).length===1&&mn<Infinity?' class="best" title="cheapest of the compared models"':'')+'>'+usd(c.o)+'<small>'+(isFinite(mn)&&mn>0&&c.o>mn?fx(c.o/mn)+' the cheapest':'')+'</small>'+barHtml(so,c.o,ms[i].cn)+'</td>'})+'</tr>');
   rows.push('<tr><td class="k">Input / 1M tokens at that provider'+logTag(si)+'</td>'+cell(function(c,i){return c.i==null?'<td class="gr">'+NA+'</td>':'<td'+(c.i===mni&&ins.filter(function(x){return x===mni}).length===1?' class="best" title="cheapest of the compared models"':'')+'>'+usd(c.i)+barHtml(si,c.i,ms[i].cn)+'</td>'})+'</tr>');
   rows.push('<tr><td class="k">Provider</td>'+cell(function(c){return '<td>'+(c.url?Z.ext(c.url,c.prov):esc(c.prov))+(c.fp?' <span class="pill p-open">first party</span>':'')+'<small>'+(c.asof?'as of '+esc(Z.fmt.date(c.asof)):'')+'</small></td>'})+'</tr>');
-  var spv=mkScale(ms.map(function(m){return m.api.length||null}));
-  rows.push('<tr><td class="k">Providers listed'+logTag(spv)+'</td>'+ms.map(function(m,i){return '<td>'+(m.api.length||'<span style="color:var(--na)">0</span>')+barHtml(spv,m.api.length,m.cn)+'</td>'}).join('')+'</tr>');
-  /* decode */
-  /* match on (GPU type, ctx, batch); per model keep the smallest device count that has a row (scenario hw is "<n>x <GPU>") */
-  var sc={},gmin=ms.map(function(){return {}}),dec=ms.map(function(m,mi){var o={};m.der.forEach(function(d){if(d.metric!=='decode_tok_s_per_gpu')return;var s;try{s=JSON.parse(d.scenario)}catch(e){return}var hm=/^(\d+)x (.+)$/.exec(s.hw||''),n=hm?+hm[1]:1,g=hm?hm[2]:(s.hw||'?');var k=g+' · ctx '+ctxFmt(s.ctx)+' · batch '+s.B;if(!o[k]||n<o[k].n){if(!o[k])sc[k]=(sc[k]||0)+1;o[k]={n:n,g:g,v:d.value}}if(!(g in gmin[mi])||n<gmin[mi][g])gmin[mi][g]=n});return o});
-  var keys=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||a.localeCompare(b)}).filter(function(k){return sc[k]>=Math.min(2,ms.length)}).slice(0,10);
+  var med=ms.map(function(m){return median(listed(m).map(function(a){return price(a,'output')}))}),sm=mkScale(med);
+  rows.push('<tr><td class="k">Median listed output / 1M tokens'+logTag(sm)+'</td>'+ms.map(function(m,i){return med[i]==null?'<td class="gr">'+NA+'</td>':'<td>'+usd(med[i])+'<small>across '+listed(m).length+' provider'+(listed(m).length===1?'':'s')+'</small>'+barHtml(sm,med[i],m.cn)+'</td>'}).join('')+'</tr>');
+  var nb=ms.map(function(m){return m.api.length-listed(m).length});
+  var spv=mkScale(ms.map(function(m){return listed(m).length||null}));
+  rows.push('<tr><td class="k">Providers listed'+logTag(spv)+'</td>'+ms.map(function(m,i){return '<td>'+(listed(m).length||'<span style="color:var(--na)">0</span>')+(nb[i]?'<small>+ '+nb[i]+' batch tier'+(nb[i]>1?'s':'')+' not counted</small>':'')+barHtml(spv,listed(m).length,m.cn)+'</td>'}).join('')+'</tr>');
   var h='<div class="tw"><table class="mt"><thead><tr>'+th+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
-  h+='<h3 class="h3">Decode speed per GPU <small>derived roofline upper bound (memory-bound), not a measurement</small></h3>';
-  if(!keys.length)return h+'<div class="empty">No derived decode speed shared by 2+ of these models.</div>';
-  var gpus=[];keys.forEach(function(k){var g=k.split(' · ')[0];if(gpus.indexOf(g)<0)gpus.push(g)});
-  var minRows=gpus.map(function(g){return '<tr><td class="k">Min GPUs to fit · '+esc(g)+'</td>'+gmin.map(function(o){return g in o?'<td>'+o[g]+'× '+esc(g)+'</td>':'<td class="gr">'+NA+'<small>does not fit</small></td>'}).join('')+'</tr>'}).join('');
-  h+='<div class="tw"><table class="mt"><thead><tr><th>Scenario</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+esc(nm(m))+'</th>'}).join('')+'</tr></thead><tbody>'+minRows+keys.map(function(k){
-    var vs=dec.map(function(o){return o[k]?o[k].v:null}),mx=Math.max.apply(null,vs.filter(function(x){return x!=null})),sd=mkScale(vs);
-    return '<tr><td class="k">'+esc(k)+logTag(sd)+'</td>'+dec.map(function(o,i){var c=o[k],v=vs[i];return v==null?'<td class="gr">'+NA+'</td>':'<td'+(v===mx&&sd?' class="best" title="fastest per GPU of the compared models"':'')+'>'+c.n+'× '+esc(c.g)+' · '+Math.round(v).toLocaleString('en-US')+' tok/s/GPU<small>'+Math.round(v*c.n).toLocaleString('en-US')+' tok/s total on '+c.n+' GPU'+(c.n>1?'s':'')+'</small>'+barHtml(sd,v,ms[i].cn)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
-  return h;
+  h+='<h3 class="h3">Serving on your own GPUs <small>computed on demand by <span class="mono">zoo report fit</span>: a roofline upper bound, not a measurement</small></h3>';
+  return h+serveControls()+'<div id="cmp-serve"></div>';
+}
+
+/* ---------- self-hosted serving: one Rust calculation (/api/fit), pickers on top ---------- */
+var SERVE={gpu:'B200',gpus:'',ctx:131072,batch:1},SCTX=[8192,32768,131072,262144,1048576],SBATCH=[1,8,32,128];
+function serveControls(){
+  var L='display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)';
+  var sel=function(id,lab,opts){return '<label style="'+L+'">'+lab+'<select id="'+id+'" aria-label="'+lab+'">'+opts+'</select></label>'};
+  var o=function(v,t,cur){return '<option value="'+v+'"'+(String(v)===String(cur)?' selected':'')+'>'+t+'</option>'};
+  return '<div class="panel" style="padding:10px;display:grid;grid-template-columns:minmax(170px,2fr) repeat(3,minmax(90px,1fr));gap:8px;align-items:end;margin:8px 0">'+
+    sel('sv-gpu','GPU type','<option>'+esc(SERVE.gpu)+'</option>')+
+    sel('sv-n','GPU count',o('','auto (min that fits)',SERVE.gpus)+[1,2,4,8,16,32].map(function(n){return o(n,n+'×',SERVE.gpus)}).join(''))+
+    sel('sv-ctx','Context',SCTX.map(function(c){return o(c,ctxFmt(c),SERVE.ctx)}).join(''))+
+    sel('sv-b','Batch (concurrent requests)',SBATCH.map(function(c){return o(c,c,SERVE.batch)}).join(''))+'</div>';
+}
+function serveRows(ms,F){
+  var by={};F.models.forEach(function(r){by[r.slug]=r});
+  var R=ms.map(function(m){return by[m.slug]||{error:'no answer'}});
+  var cell=function(f,sc,key){return R.map(function(r,i){if(r.error)return '<td class="gr">'+NA+'<small>'+esc(r.error)+'</small></td>';var c=f(r,i);return c?c:'<td class="gr">'+NA+'</td>'}).join('')};
+  var vals=function(k){return R.map(function(r){return r.error?null:r[k]})};
+  var num_=function(label,k,fmt,opt){
+    opt=opt||{};var v=vals(k),sc=mkScale(v),ok=v.filter(function(x){return x!=null}),best=ok.length>1?(opt.max?Math.max.apply(null,ok):Math.min.apply(null,ok)):null;
+    return '<tr><td class="k"'+(opt.tip?' title="'+esc(opt.tip)+'"':'')+'>'+label+logTag(sc)+'</td>'+cell(function(r,i){var x=r[k];if(x==null)return null;return '<td'+(x===best?' class="best" title="'+(opt.max?'highest':'lowest')+' of the compared models"':'')+'>'+fmt(x,r)+(opt.sub?'<small>'+opt.sub(r)+'</small>':'')+barHtml(sc,x,ms[i].cn)+'</td>'})+'</tr>'};
+  var g1=function(x){return x>=100?Math.round(x).toLocaleString('en-US'):x>=10?x.toFixed(1):x.toFixed(2)};
+  var gn=F.gpu.name,P=F.price;
+  var out=[];
+  out.push('<tr><td class="k" title="smallest GPU count where weights + batch x KV cache fit in 90% of device memory">Min GPUs to fit</td>'+cell(function(r,i){return r.min_gpus==null?'<td class="gr">'+NA+'<small>does not fit on '+F.max_gpus_searched+' GPUs</small></td>':'<td>'+r.min_gpus+'× '+esc(gn)+'<small>'+(r.gpus!==r.min_gpus&&r.gpus!=null?'using '+r.gpus+'×'+(r.fits?'':', does not fit'):'using '+r.gpus+'×')+'</small></td>'})+'</tr>');
+  out.push(num_('Memory: weights + KV','total_gb',function(x,r){return g1(r.weights_gb)+' + '+g1(r.kv_gb)+' GB'},{sub:function(r){return 'total '+g1(r.total_gb)+' GB'+(r.fits?'':' · <b>does not fit</b>')}}));
+  out.push(num_('Decode tok/s per GPU','decode_tok_s_per_gpu',function(x){return g1(x)},{max:1,tip:'whole batch, divided by GPU count'}));
+  out.push(num_('Decode tok/s total','decode_tok_s_total',function(x){return g1(x)},{max:1,sub:function(r){return g1(r.tok_s_per_user)+' tok/s per request'}}));
+  out.push('<tr><td class="k" title="which limit sets the step time: reading bytes from memory, or tensor-core FLOPs">Bound</td>'+cell(function(r){return r.bound?'<td>'+esc(r.bound)+'<small>'+esc(r.tensor_precision)+' peak</small></td>':null})+'</tr>');
+  out.push(num_('GFLOP per token','gflop_per_token',function(x){return g1(x)},{tip:'2 x active params + attention over the context'}));
+  out.push(num_('TFLOP per 1M tokens','tflop_per_1m_tokens',function(x){return Math.round(x).toLocaleString('en-US')}));
+  out.push(num_('Self-hosted $ / 1M output tokens','self_hosted_usd_per_1m_tokens',function(x){return usd(x)},{sub:function(r){return P?r.gpus+'× '+esc(gn)+' at $'+P.usd_per_hour+'/h':''},tip:'GPUs x cheapest rental $/h / (total tok/s x 3600) x 1e6, full utilisation'}));
+  return '<div class="tw"><table class="mt"><thead><tr><th>'+esc(gn)+' · '+ctxFmt(F.ctx)+' · batch '+F.batch+'</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+esc(nm(m))+'</th>'}).join('')+'</tr></thead><tbody>'+out.join('')+'</tbody></table></div>'+
+    '<p class="rs">Cheapest rental: '+(P?esc(P.provider)+', $'+P.usd_per_hour+'/GPU-hour, as of '+esc(P.as_of||'?'):'no rental price recorded for this GPU')+'. '+esc(F.assumptions.slice(0,5).join(' '))+'</p>';
+}
+function wireServe(el,ms){
+  var box=el.querySelector('#cmp-serve');if(!box)return;
+  var $=function(id){return el.querySelector('#'+id)};
+  function load(){
+    box.innerHTML='<div class="empty">Computing…</div>';
+    Z.data.fit(ms.map(function(m){return m.slug}),SERVE).then(function(F){box.innerHTML=serveRows(ms,F)}).catch(function(e){box.innerHTML='<div class="empty">Serving calculation unavailable: '+esc(e.message)+'</div>'});
+  }
+  Z.data.hardware().then(function(HW){
+    var g=$('sv-gpu');g.innerHTML=HW.slice().sort(function(a,b){return a.memory_gb-b.memory_gb||a.name.localeCompare(b.name)}).map(function(h){return '<option value="'+esc(h.name)+'"'+(h.name===SERVE.gpu?' selected':'')+'>'+esc(h.name)+' · '+h.memory_gb+' GB</option>'}).join('');
+  });
+  [['sv-gpu','gpu'],['sv-n','gpus'],['sv-ctx','ctx'],['sv-b','batch']].forEach(function(p){$(p[0]).onchange=function(){SERVE[p[1]]=this.value;load()}});
+  load();
 }
 
 function openHtml(ms,CAT){
@@ -637,9 +681,9 @@ function render(el,arg,params){
       sec('cmp-bench','Benchmarks','Comparable results are paired; wins count only rows where 2+ models share a protocol. Higher is assumed better.',benchSection(ms,rows,all))+
       sec('cmp-pq','Price vs quality','Does paying more buy a better score? Only benchmarks every plotted model has under the same protocol are averaged.',priceQuality(ms,rows))+
       sec('cmp-data','Training data','Datasets each model links to (evaluation sets excluded). A model that lists none has published nothing about its training data.',dataHtml(ms,DS))+
-      sec('cmp-cost','Cost &amp; serving','Cheapest listed API price per model (OpenRouter-style listings) and the roofline decode speed derived from the architecture.',costHtml(ms))+
+      sec('cmp-cost','Cost &amp; serving','Cheapest and median listed API price per model (batch tiers excluded), and what serving it yourself would need and cost, computed from the architecture for the GPU you pick.',costHtml(ms))+
       sec('cmp-open','Openness','Component by component, from the openness audit.',openHtml(ms,C))+'</div>';
-    wire(el,C,ms);
+    wire(el,C,ms);wireServe(el,ms);
     ZH2H.mount(el.querySelector('#h2-body'),ms,el.querySelector('#h2-sent'));
     var cd=el.querySelector('#cmp-diff');
     if(cd)cd.onchange=function(){Z.setParams({diff:cd.checked?null:'0'});el.querySelector('#cmp-spec .body').innerHTML=specHtml(ms,cd.checked);rebind()};

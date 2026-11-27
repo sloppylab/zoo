@@ -8,12 +8,13 @@ Weights come from `tensors` (real safetensors headers). Attention cost is modele
   hybrid linear (DeltaNet)  constant-cost recurrent layers + full-attention layers
   DeepSeek V4 (CSA/HCA)     ratio-4 layers: indexer + top-k sparse; ratio-128 layers: dense over compressed KV; + sliding window
   DeepSeek V4.1 (CSA2)      cross-layer KV reuse, top-k + window, indexer over candidate blocks
-Results go to derived_metrics / param_breakdown / training_compute(basis='estimated') with ASSUMPTIONS attached.
+Results go to models.params_active / model_params / param_breakdown / training_compute(basis='estimated').
+Decode speed, fit and cost are NOT written here: they are computed on demand by `zoo report fit` (served as /api/fit).
 """
 import json, math, sqlite3, sys
 
 ASSUMPTIONS = {
-    "bw_eff": 0.80, "compute_eff": 0.50, "mem_usable": 0.90, "pue": 1.2,
+    "pue": 1.2,
     "train_seq_len": 4096, "routing": "uniform", "calibration": "DeepSeek-V3 reported H800-hours",
 }
 CONTEXTS = (8192, 131072)
@@ -22,11 +23,6 @@ DENSE = ("attention", "linear_attn", "dense_mlp", "shared_expert", "router", "lo
 
 def q(db, sql, *a):
     return db.execute(sql, a).fetchall()
-
-
-def put(db, mid, metric, value, unit, scenario, method):
-    db.execute("INSERT INTO derived_metrics(model_id,metric,scenario,value,unit,method,assumptions) VALUES (?,?,?,?,?,?,?)",
-               (mid, metric, json.dumps(scenario, sort_keys=True), value, unit, method, json.dumps(ASSUMPTIONS)))
 
 
 class Model:
@@ -118,8 +114,7 @@ class Model:
 def main():
     db = sqlite3.connect(sys.argv[1])
     db.execute("""CREATE TABLE IF NOT EXISTS derived_metrics (id INTEGER PRIMARY KEY, model_id INTEGER REFERENCES models ON DELETE CASCADE,
-        metric TEXT NOT NULL, scenario JSON, value REAL, unit TEXT, method TEXT, assumptions JSON, computed_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
-    db.execute("DELETE FROM derived_metrics")
+        metric TEXT NOT NULL, scenario JSON, value REAL, unit TEXT, method TEXT, assumptions JSON, computed_at TEXT DEFAULT CURRENT_TIMESTAMP)""")  # kept empty: old readers (compare.py, cost_report.sql, catalogue) still select from it
     hw = {n: dict(zip(("id", "mem", "bw", "bf16", "fp8", "tdp"), r)) for n, *r in
           q(db, "SELECT name,id,memory_gb,mem_bandwidth_tbs,bf16_tflops,fp8_tflops,tdp_watts FROM hardware")}
     calc = q(db, "SELECT id FROM sources WHERE name='calc'")[0][0]
@@ -151,34 +146,6 @@ def main():
         use = {"routed_expert": f"top_{m.K}_of_{m.E}", "lookup_table": "lookup_only", "mtp": "draft_only", "vision": "images_only", "embed_in": "lookup_only"}
         for comp, (p, b) in m.comp.items():
             db.execute("INSERT INTO param_breakdown VALUES (?,?,?,?,?,?)", (m.id, comp, p, None, b, use.get(comp, "all")))
-
-        # roofline sweep
-        for name, h in hw.items():
-            if name == "H800 SXM":                      # training-calibration part, not an inference target
-                continue
-            peak = "fp8" if m.low_precision and h["fp8"] else "bf16"
-            ngpu = next((n for n in (1, 2, 4, 8) if m.weights_b <= 0.8 * n * h["mem"] * 1e9), None)
-            if ngpu is None:                            # would need >8 devices: not a realistic deployment
-                continue
-            for ctx in CONTEXTS:
-                if not m.kv_tok and not m.state:
-                    continue
-                free = ngpu * h["mem"] * 1e9 * A["mem_usable"] - m.weights_b
-                bmax = int(free // m.mem_user(ctx))
-                for B in sorted({1, 8, 32, 64, 128, 256, 512, 1024, 2048, bmax}):
-                    if B < 1 or B > bmax:
-                        continue
-                    distinct = m.E * (1 - (1 - m.K / m.E) ** B) if m.E else 0
-                    wbytes = (m.dense_b + m.head_b + m.moe_layers * distinct * m.exp_b) if m.E else m.bytes_b1
-                    byts = wbytes + B * m.kv_read(ctx)
-                    flops = B * (2 * m.act_decode + m.attn_flops(ctx))
-                    tb = byts / (ngpu * h["bw"] * 1e12 * A["bw_eff"])
-                    tc = flops / (ngpu * h[peak] * 1e12 * A["compute_eff"])
-                    t = max(tb, tc)
-                    sc = {"hw": f"{ngpu}x {name}", "ctx": ctx, "B": B}
-                    put(db, m.id, "decode_tok_s_per_gpu", B / t / ngpu, "tok/s", sc, f"roofline, {peak} peak, {'memory' if tb > tc else 'compute'}-bound")
-                    put(db, m.id, "joules_per_token", ngpu * h["tdp"] * A["pue"] / (B / t), "J", sc, "roofline")
-                    put(db, m.id, "tok_s_per_user", 1 / t, "tok/s", sc, "roofline")
 
         # training estimate: tokens from Epoch / report, else parent model, else scenarios
         D = q(db, """SELECT training_tokens FROM training_compute WHERE model_id=? AND training_tokens IS NOT NULL

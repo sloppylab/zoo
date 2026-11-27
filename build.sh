@@ -66,7 +66,7 @@ python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.
 sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
 python3 -I py/check_evals.py registry.db
 python3 -I py/divergence.py registry.db > reports/divergence_report.txt
-python3 -I py/physics.py registry.db > reports/physics_report.txt
+python3 -I py/physics.py registry.db > reports/physics_report.txt   # params_active, param_breakdown, training estimates; decode/fit/cost are on demand (zoo report fit)
 sqlite3 -box registry.db < sql/reports/cost_report.sql > reports/cost_report.txt
 sqlite3 -box registry.db < sql/reports/bench_report.sql > reports/bench_report.txt
 python3 -I py/compare.py deepseek-v4.1-flash qwen3.8-27b > reports/compare_report.txt

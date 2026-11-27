@@ -85,6 +85,8 @@ Z.data={
   divergence:function(){return once('divergence',function(){return getJson('api/divergence').catch(function(){return {items:[],bias:[],bench:[]}})})},
   external:function(){return once('external',function(){return getJson('api/external')})},
   hardware:function(){return once('hardware',function(){return getJson('api/hardware')})},
+  /* the one serving calculation (zoo report fit via /api/fit); o = {gpu,gpus,ctx,batch,quant} */
+  fit:function(slugs,o){var q='models='+encodeURIComponent(slugs.join(','))+'&gpu='+encodeURIComponent(o.gpu)+'&ctx='+(o.ctx||131072)+'&batch='+(o.batch||1)+(o.gpus?'&gpus='+o.gpus:'')+(o.quant?'&quant='+o.quant:'');return getJson('api/fit?'+q)},
   model:function(slug){return Z.data.catalog().then(function(c){return c.models.filter(function(m){return m.slug===slug})[0]})},
   modelById:function(id){return Z.data.catalog().then(function(c){return c.models.filter(function(m){return m.id==id})[0]})},
   invalidate:function(){cache={}}
