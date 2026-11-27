@@ -26,8 +26,11 @@ echo "zoo update $(date '+%F %T')"
 # One rolling safety copy: a bad importer run can be undone with `cp backups/registry-last-update.db registry.db`.
 step backup sqlite3 registry.db ".backup backups/registry-last-update.db"
 
-cargo build -q --release || { echo "!! cargo build failed; abort"; exit 1; }
-ZOO="$(cargo metadata --format-version 1 --no-deps | python3 -Ic 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release/zoo"
+# ZOO=<path> uses a prebuilt binary (e.g. from a branch); default: build this checkout.
+if [ -z "${ZOO:-}" ]; then
+  cargo build -q --release || { echo "!! cargo build failed; abort"; exit 1; }
+  ZOO="$(cargo metadata --format-version 1 --no-deps | python3 -Ic 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release/zoo"
+fi
 
 # 1. Models: closed/API-only models first, so the benchmark importers below can match their labels.
 step add-api              "$ZOO" --db registry.db add --api
