@@ -1,0 +1,8 @@
+/* oss.js: what "true OSS" means. Route: #/oss */
+(function(){
+var Z=window.Z,esc=Z.esc;
+function barView(el,CAT){
+  el.innerHTML='<section class="panel detail"><h2>What "true OSS" means here</h2><p style="max-width:80ch">A model counts as true OSS only when everything needed to rebuild it is public. Open weights alone do not count. The verdict is computed from the 11 required components below. Nobody types it by hand.</p><div class="note">Licenses are checked only for software and weights. For data, what matters is that it is publicly accessible with named sources. The licenses of individual data sources are recorded but do not decide the verdict. A detailed blog plus configs counts as a technical report. Components that do not apply (for example post-training data of a base model) are excluded.</div><div class="tw"><table><thead><tr><th>Component</th><th>Required</th><th>OSI license needed</th><th>What it means</th></tr></thead><tbody>'+CAT.components.map(function(c){return '<tr><td><b>'+esc(c.name.replace(/_/g,' '))+'</b></td><td>'+(c.req?'yes':'bonus')+'</td><td>'+(c.gate?'yes':'—')+'</td><td class="ev">'+esc(c.description)+'</td></tr>'}).join('')+'</tbody></table></div><h3 class="h3">Status values</h3><p>'+['open','partial','closed','unknown','na'].map(function(s){return Z.pill(s)}).join(' ')+'</p><p style="color:var(--mute);max-width:80ch">Open: public and enough to reproduce. Partial: something real is missing. Closed: not released. Unchecked: nobody has verified it yet, so the verdict stays undecided. n/a: not applicable.</p></section>';
+}
+Z.view('oss',{title:'What "true OSS" means',nav:true,render:function(el){return Z.data.catalog().then(function(c){barView(el,c)})}});
+})();

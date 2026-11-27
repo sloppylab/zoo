@@ -6,7 +6,7 @@
    (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
 import os, sys, json, time, threading, subprocess, sqlite3
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, HERE); import export_catalog
 _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []
 def dbkey():
@@ -45,10 +45,17 @@ class H(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         try:
             if p in ("/", "/index.html"): return self._send(200, open(os.path.join(WEB, "index.html"), "rb").read(), "text/html; charset=utf-8")
+            if not p.startswith("/api/"):  # static web files (js, css, svg), never outside web/
+                f = os.path.realpath(os.path.join(WEB, p.lstrip("/")))
+                ct = {".js": "text/javascript", ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json"}.get(os.path.splitext(f)[1])
+                if ct and f.startswith(os.path.realpath(WEB) + os.sep) and os.path.isfile(f): return self._send(200, open(f, "rb").read(), ct + "; charset=utf-8")
             if p == "/api/version": return self._send(200, json.dumps({"v": list(dbkey()), "log": _log[-5:]}))
             if p == "/api/catalog": return self._send(200, json.dumps(data()[0], separators=(",", ":")))
             if p == "/api/datasets": return self._send(200, json.dumps(data()[1], separators=(",", ":")))
             if p == "/api/external": return self._send(200, json.dumps(data()[2], separators=(",", ":")))
+            if p == "/api/hardware":
+                c = sqlite3.connect("file:%s?mode=ro" % DB, uri=True); c.row_factory = sqlite3.Row
+                return self._send(200, json.dumps([dict(r) for r in c.execute("select * from hardware order by memory_gb, name")], separators=(",", ":")))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
