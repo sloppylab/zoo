@@ -19,6 +19,14 @@ pub fn open(path: &Path) -> Result<Connection> {
     Ok(conn)
 }
 
+/// Opens an existing database read-only (reports): it can never write, even by mistake.
+pub fn open_ro(path: &Path) -> Result<Connection> {
+    let conn = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .with_context(|| format!("open {} read-only", path.display()))?;
+    conn.busy_timeout(std::time::Duration::from_secs(30))?;
+    Ok(conn)
+}
+
 /// Deletes `path` (and its -wal/-shm) and creates an empty database from the schema.
 pub fn init(path: &Path) -> Result<()> {
     for suffix in ["", "-wal", "-shm"] {
