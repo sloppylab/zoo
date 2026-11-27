@@ -107,7 +107,7 @@ fn gpt_6_2_astra_gpqa_diamond_resolves_to_one_identity() -> Result<()> {
         .iter()
         .filter(|f| f["name"].as_str().is_some_and(|n| n.to_lowercase().starts_with("gpqa")))
         .count();
-    assert!(n <= 1, "GPQA diamond counted {n} times");
+    assert_eq!(n, 1, "GPQA diamond must be counted exactly once");
     Ok(())
 }
 
