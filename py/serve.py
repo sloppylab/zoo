@@ -5,6 +5,7 @@
  - new data arrives by: (a) any importer/loader writing registry.db, (b) dropping research JSON into data/oss_research/ (auto-loaded within seconds),
    (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
 import os, sys, json, time, threading, subprocess, sqlite3
+from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, HERE); import export_catalog
@@ -17,6 +18,10 @@ def data():
         if _cache["key"] != k:
             cat, ds, ext = export_catalog.build(DB); _cache.update(key=k, data=(cat, ds, ext))
         return _cache["data"]
+def zoo_bin():
+    if os.environ.get("ZOO_BIN"): return os.environ["ZOO_BIN"]
+    td = json.loads(subprocess.run(["cargo", "metadata", "--no-deps", "--format-version", "1"], capture_output=True, text=True, cwd=ROOT, check=True).stdout)["target_directory"]
+    return os.path.join(td, "release" if os.path.exists(os.path.join(td, "release", "zoo")) else "debug", "zoo")
 def log(m): _log.append(time.strftime("%H:%M:%S ") + m); del _log[:-50]; print(m, flush=True)
 def ingest(files):
     r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "load_oss.py"), DB] + files, capture_output=True, text=True, cwd=ROOT)
@@ -56,6 +61,12 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/hardware":
                 c = sqlite3.connect("file:%s?mode=ro" % DB, uri=True); c.row_factory = sqlite3.Row
                 return self._send(200, json.dumps([dict(r) for r in c.execute("select * from hardware order by memory_gb, name")], separators=(",", ":")))
+            if p == "/api/compare":  # head-to-head: the Rust rule (docs/rules/compare.md), shelled out until serve is ported
+                q = parse_qs(urlparse(self.path).query); a, b = (q.get("a") or [""])[0], (q.get("b") or [""])[0]
+                if not a or not b: return self._send(400, '{"error":"need a and b (model slugs)"}')
+                cmd = [zoo_bin(), "--db", DB, "report", "compare", a, b, "--json"] + (["--include-self-reported"] if (q.get("self") or ["0"])[0] == "1" else [])
+                r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+                return self._send(200, r.stdout) if r.returncode == 0 else self._send(500, json.dumps({"error": r.stderr.strip()[-300:]}))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
