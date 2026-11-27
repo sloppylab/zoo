@@ -53,6 +53,7 @@ step bench-categories     sh -c 'sqlite3 registry.db < sql/bench_categories_appl
 step regrade-oss          python3 -I py/regrade_oss.py registry.db
 step classify             python3 -I py/classify_models.py registry.db
 step bench-identity       python3 -I py/apply_bench_identity.py registry.db
+step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'
 step check-evals          python3 -I py/check_evals.py registry.db
 step physics              sh -c 'python3 -I py/physics.py registry.db > reports/physics_report.txt'   # params_active etc.
 step divergence         sh -c 'python3 -I py/divergence.py registry.db > reports/divergence_report.txt'
