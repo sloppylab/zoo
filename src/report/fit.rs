@@ -29,6 +29,21 @@ pub struct Args {
     /// Print JSON instead of text.
     #[arg(long)]
     json: bool,
+    /// Serving query (JSON): model slugs, comma separated. Needs --gpu; uses the first --ctx.
+    #[arg(long, value_delimiter = ',', conflicts_with_all = ["slug", "all"], requires = "gpu")]
+    model: Vec<String>,
+    /// Serving query: hardware name, id or unique part of the name.
+    #[arg(long)]
+    gpu: Option<String>,
+    /// Serving query: GPU count (default: the smallest count that fits).
+    #[arg(long)]
+    gpus: Option<u64>,
+    /// Serving query: store weights at bf16, fp8 or q4 instead of the published checkpoint bytes.
+    #[arg(long)]
+    quant: Option<String>,
+    /// Serving query: concurrent sequences.
+    #[arg(long, default_value_t = 1)]
+    batch: u64,
 }
 
 // ---------------------------------------------------------------- model description
@@ -812,6 +827,25 @@ fn summary(conn: &Connection) -> Result<String> {
 
 #[allow(clippy::print_stdout)]
 pub fn run(conn: &Connection, args: &Args) -> Result<()> {
+    if !args.model.is_empty() {
+        let kv_b = if args.kv == "fp8" { 1.0 } else { 2.0 };
+        let gpu = args.gpu.as_deref().context("--model needs --gpu")?;
+        let ctx = args.ctx.first().copied().unwrap_or(DEFAULT_CTX[1]);
+        let quant = match args.quant.as_deref() {
+            None => None,
+            Some("bf16") => Some(2.0),
+            Some("fp8") => Some(1.0),
+            Some("q4") => Some(0.5),
+            Some(o) => bail!("--quant must be bf16, fp8 or q4, got {o}"),
+        };
+        let q = super::fit_query::Query {
+            gpus: args.gpus,
+            ctx,
+            batch: args.batch,
+            kv_b,
+        };
+        return super::fit_query::run(conn, &args.model, gpu, q, quant);
+    }
     if args.all {
         print!("{}", summary(conn)?);
         return Ok(());

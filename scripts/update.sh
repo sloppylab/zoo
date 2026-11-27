@@ -56,7 +56,7 @@ step bench-identity       python3 -I py/apply_bench_identity.py registry.db
 step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'
 step bench-merge-candidates sh -c "\"$ZOO\" --db registry.db derive bench-merge-candidates > reports/bench_merge_candidates.csv"   # review report: accept pairs into seeds/bench_merges.csv
 step check-evals          python3 -I py/check_evals.py registry.db
-step physics              sh -c 'python3 -I py/physics.py registry.db > reports/physics_report.txt'   # params_active etc.
+step physics              sh -c 'python3 -I py/physics.py registry.db > reports/physics_report.txt'   # params_active, param_breakdown, training estimates (decode/fit/cost are on demand: zoo report fit)
 step divergence         sh -c 'python3 -I py/divergence.py registry.db > reports/divergence_report.txt'
 
 sqlite3 registry.db "select 'models: '||count(*)||' (api_only '||sum(access_type='api_only')||')' from models;

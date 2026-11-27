@@ -17,6 +17,24 @@ def data():
         if _cache["key"] != k:
             cat, ds, ext = export_catalog.build(DB); _cache.update(key=k, data=(cat, ds, ext))
         return _cache["data"]
+def zoo_bin():
+    """The Rust binary: $ZOO_BIN, else the cargo release build. The server never builds it: run `cargo build --release` first."""
+    if os.environ.get("ZOO_BIN"): return os.environ["ZOO_BIN"]
+    for d in (os.environ.get("CARGO_TARGET_DIR"), os.path.join(ROOT, "target"), os.path.join(ROOT, "..", ".cache", "target")):
+        if d and os.path.exists(os.path.join(d, "release", "zoo")): return os.path.join(d, "release", "zoo")
+    raise RuntimeError("zoo binary not found: set ZOO_BIN or run `cargo build --release`")
+def fit_api(qs):
+    """/api/fit?models=a,b&gpu=B200&gpus=&ctx=131072&batch=1[&quant=bf16|fp8|q4&kv=fp8]: the one serving calculation (zoo report fit)."""
+    from urllib.parse import parse_qs
+    q = {k: v[0] for k, v in parse_qs(qs).items()}
+    if not q.get("models") or not q.get("gpu"): return 400, json.dumps({"error": "models and gpu are required"})
+    args = [zoo_bin(), "--db", DB, "report", "fit", "--model", q["models"], "--gpu", q["gpu"], "--ctx", str(int(q.get("ctx") or 131072)), "--batch", str(int(q.get("batch") or 1))]
+    if q.get("gpus"): args += ["--gpus", str(int(q["gpus"]))]
+    if q.get("quant"): args += ["--quant", q["quant"]]
+    if q.get("kv"): args += ["--kv", q["kv"]]
+    r = subprocess.run(args, capture_output=True, text=True, timeout=60)
+    if r.returncode != 0: return 400, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]})
+    return 200, r.stdout
 def log(m): _log.append(time.strftime("%H:%M:%S ") + m); del _log[:-50]; print(m, flush=True)
 def ingest(files):
     r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "load_oss.py"), DB] + files, capture_output=True, text=True, cwd=ROOT)
@@ -56,6 +74,8 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/hardware":
                 c = sqlite3.connect("file:%s?mode=ro" % DB, uri=True); c.row_factory = sqlite3.Row
                 return self._send(200, json.dumps([dict(r) for r in c.execute("select * from hardware order by memory_gb, name")], separators=(",", ":")))
+            if p == "/api/fit":
+                code, body = fit_api(self.path.partition("?")[2]); return self._send(code, body)
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
