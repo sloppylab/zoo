@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/R9qlzepXWOgEJc0X31ub79/5L18</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.20218&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-28T15:37:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2611.20218" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.20218v1</id>
+    <title>SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations</title>
+    <updated>2026-11-15T19:39:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.20218v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.20218v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A coding agent working within a software organization must establish what to build, collaborate with colleagues, and verify what it delivers. We introduce SWE-CoWork, a benchmark comprising 101 development assignments across 101 real repositories, 11 programming languages, and 12 application domains. Each assignment places an agent in a simulated engineering organization with 26 colleagues who have distinct responsibilities, bounded knowledge, and controlled collaboration behavior. Starting from a brief handoff, agents must recover requirements distributed across colleagues and workplace records, reconcile conflicting evidence, and implement changes evaluated by private executable tests. We evaluate eleven models and find a substantial gap between partial implementation and complete task delivery. The two leading models satisfy approximately 63% of fail-to-pass (F2P) tests but complete fewer than 8% of assignments. Providing complete requirements upfront improves F2P by approximately 16 percentage points for Seed Evolving and GPT-6 Astra, yet leaves complete task success unchanged. Requirement-level trajectory analysis reveals failures throughout the delivery process: Claude-Opus-5.5 directs a mean of 93% of first questions about queried cards to their accountable owners across runs but obtains only 64% of colleague-held requirements. Deferred questions go unfollowed, implementations remain incomplete even after requirements are acquired, and 31% of requirements reported as completed fail their tests. These findings highlight sustained requirement tracking, from clarification through implementation, verification, and handoff, as a key challenge for reliable autonomous software engineering.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-15T19:39:01Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xinping Lei</name>
+    </author>
+    <author>
+      <name>Minghao Liu</name>
+    </author>
+    <author>
+      <name>Ruijie Zhu</name>
+    </author>
+    <author>
+      <name>Xiaohui Hu</name>
+    </author>
+    <author>
+      <name>Xingqiao Li</name>
+    </author>
+    <author>
+      <name>Ao Zhang</name>
+    </author>
+    <author>
+      <name>Wenhao Chai</name>
+    </author>
+    <author>
+      <name>Han Li</name>
+    </author>
+    <author>
+      <name>Tao Wang</name>
+    </author>
+    <author>
+      <name>Jingyuan Zhang</name>
+    </author>
+    <author>
+      <name>Enduo Zhao</name>
+    </author>
+    <author>
+      <name>Yunfeng Shi</name>
+    </author>
+    <author>
+      <name>Yiming Liang</name>
+    </author>
+    <author>
+      <name>Zetao Yang</name>
+    </author>
+    <author>
+      <name>Xingjian Wang</name>
+    </author>
+    <author>
+      <name>Yifan Yao</name>
+    </author>
+    <author>
+      <name>Xinkai Ma</name>
+    </author>
+    <author>
+      <name>Yingru Li</name>
+    </author>
+    <author>
+      <name>Tianhan Yang</name>
+    </author>
+    <author>
+      <name>Huan Zhou</name>
+    </author>
+    <author>
+      <name>Weiran Shi</name>
+    </author>
+    <author>
+      <name>Shen Yan</name>
+    </author>
+    <author>
+      <name>Jiaheng Liu</name>
+    </author>
+    <author>
+      <name>Stephen Huang</name>
+    </author>
+    <author>
+      <name>Eli Cheung</name>
+    </author>
+    <author>
+      <name>Weihao Xuan</name>
+    </author>
+  </entry>
+</feed>

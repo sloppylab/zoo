@@ -26,15 +26,31 @@ impl Client {
 
     /// GET `url` as text. Retries 429, 5xx and transport errors up to 3 times (1 s, 2 s, 4 s); other 4xx fail at once.
     pub fn get_text(&self, url: &str) -> Result<String> {
+        self.get_text_opt(url)?
+            .with_context(|| format!("GET {url}: 404 not found"))
+    }
+
+    /// Like `get_text`, but a 404 is `Ok(None)` (a normal answer for lookups such as HF paper pages).
+    pub fn get_text_opt(&self, url: &str) -> Result<Option<String>> {
+        self.fetch(url, |mut r| r.body_mut().read_to_string())
+    }
+
+    /// GET `url` as bytes (up to 256 MB), same retry and 404 rules as `get_text_opt`.
+    pub fn get_bytes_opt(&self, url: &str) -> Result<Option<Vec<u8>>> {
+        self.fetch(url, |mut r| r.body_mut().with_config().limit(256 << 20).read_to_vec())
+    }
+
+    fn fetch<T>(
+        &self,
+        url: &str,
+        read: impl Fn(ureq::http::Response<ureq::Body>) -> std::result::Result<T, ureq::Error>,
+    ) -> Result<Option<T>> {
         let mut attempt = 0;
         loop {
-            let res = self
-                .agent
-                .get(url)
-                .call()
-                .and_then(|mut r| r.body_mut().read_to_string());
+            let res = self.agent.get(url).call().and_then(&read);
             match res {
-                Ok(body) => return Ok(body),
+                Ok(body) => return Ok(Some(body)),
+                Err(ureq::Error::StatusCode(404)) => return Ok(None),
                 Err(e) if attempt < RETRIES && retryable(&e) => {
                     std::thread::sleep(Duration::from_secs(1 << attempt));
                     attempt += 1;

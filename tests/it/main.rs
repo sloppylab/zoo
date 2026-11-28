@@ -5,6 +5,7 @@ mod compare_golden;
 mod derive_bench_merge;
 mod eval_pick;
 mod init;
+mod papers;
 mod report_bench;
 mod report_data;
 mod report_fit;

@@ -4,6 +4,7 @@
 mod db;
 mod derive;
 mod http;
+mod papers;
 mod report;
 mod seeds;
 mod sources;
@@ -41,6 +42,8 @@ enum Cmd {
         #[command(subcommand)]
         cmd: DeriveCmd,
     },
+    /// Papers: library of arXiv/HF metadata, links to models, datasets and benchmarks (docs/PAPERS.md).
+    Paper(papers::Args),
     /// Text reports over the database (stdout).
     Report {
         #[command(subcommand)]
@@ -94,6 +97,7 @@ fn main() -> Result<()> {
             }
             sources::openrouter_models::run(&cli.db, list.as_deref())
         }
+        Cmd::Paper(args) => papers::run(&cli.db, args),
         Cmd::Derive { cmd } => match cmd {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
         },

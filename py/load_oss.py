@@ -56,12 +56,16 @@ def load_family(f):
         db.execute("insert into code_repos(url,name,org_id,kind,license_id,language,framework,last_commit,notes) values(?,?,?,?,?,?,?,?,?) on conflict(url) do update set kind=excluded.kind,license_id=excluded.license_id,last_commit=excluded.last_commit,framework=excluded.framework,notes=excluded.notes",
                    (r["url"], r.get("name"), org(f.get("org")), r.get("kind"), lic(r.get("license")), r.get("language"), r.get("framework"), r.get("last_commit"), r.get("notes")))
         repos[r["url"]] = one("select id from code_repos where url=?", (r["url"],))
+    paper_ids = []
     for p in f.get("papers", []):
         if p.get("arxiv_id"):
             db.execute("insert or ignore into papers(title,arxiv_id,url) values(?,?,?)", (p["title"], p["arxiv_id"], p["url"]))
             db.execute("update papers set title=? where arxiv_id=? and title like 'arXiv:%'", (p["title"], p["arxiv_id"]))
+            paper_ids.append(one("select id from papers where arxiv_id=?", (p["arxiv_id"],)))
     for m in f.get("models", []):
         mid = ensure_model(m, f)
+        # The research files list papers per family, not per model: every model of the family references them all.
+        for pid in paper_ids: db.execute("insert or ignore into model_papers(model_id,paper_id,role) values(?,?,'references')", (mid, pid))
         db.execute("delete from model_openness_items where model_id=? and source_id=?", (mid, SRC))
         for comp, it in m.get("openness", {}).items():
             if not one("select 1 from openness_components where name=?", (comp,)): print("unknown component", comp); continue

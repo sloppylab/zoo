@@ -60,6 +60,8 @@ runs/.venv/bin/python py/import_bench_harness.py registry.db $Z
 python3 -I py/import_openllm.py registry.db
 python3 -I py/import_helm.py registry.db
 python3 -I py/import_papers.py registry.db
+$ZOO --db registry.db paper discover   # arXiv ids from the DB and checked-in files (no network)
+$ZOO --db registry.db paper load       # library/ + model_papers/dataset_papers -> paper_links (library is filled by update.sh: paper fetch)
 python3 -I py/fill_dataset_meta.py registry.db
 python3 -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
 python3 -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv + seeds/dataset_fixes.csv: missing corpora, renames, merges

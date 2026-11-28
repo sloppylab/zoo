@@ -55,6 +55,13 @@ step classify             python3 -I py/classify_models.py registry.db
 step bench-identity       python3 -I py/apply_bench_identity.py registry.db
 step dataset-fixes        python3 -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv, seeds/dataset_fixes.csv
 step ablation-links       python3 -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv
+# Papers (docs/PAPERS.md): ids from the DB and checked-in files, then METADATA ONLY into library/ (arXiv Atom + HF paper + HF repos:
+# small, fine on mobile data; arXiv 3 s and HF 1 s between requests, so --limit bounds one run). Bodies (`paper fetch --bulk`) are
+# never fetched here: run that by hand on wifi. Then library/ -> DB.
+step paper-migrate        "$ZOO" --db registry.db paper migrate
+step paper-discover       "$ZOO" --db registry.db paper discover
+step paper-fetch          "$ZOO" --db registry.db paper fetch --limit 300
+step paper-load           "$ZOO" --db registry.db paper load
 step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'
 step bench-merge-candidates sh -c "\"$ZOO\" --db registry.db derive bench-merge-candidates > reports/bench_merge_candidates.csv"   # review report: accept pairs into seeds/bench_merges.csv
 step check-evals          python3 -I py/check_evals.py registry.db

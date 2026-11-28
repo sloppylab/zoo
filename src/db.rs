@@ -6,9 +6,10 @@ use anyhow::{Context, Result};
 use rusqlite::Connection;
 
 /// Schema files, applied in this order. Embedded so the binary works from any cwd.
-const SCHEMA: [(&str, &str); 2] = [
+const SCHEMA: [(&str, &str); 3] = [
     ("sql/schema.sql", include_str!("../sql/schema.sql")),
     ("sql/schema_ext.sql", include_str!("../sql/schema_ext.sql")),
+    ("sql/schema_papers.sql", include_str!("../sql/schema_papers.sql")),
 ];
 
 /// Opens an existing database with the settings every command relies on.
@@ -53,12 +54,18 @@ mod tests {
         let path = dir.path().join("r.db");
         std::fs::write(&path, b"not a database")?; // init must replace, not open, an old file
         init(&path)?;
-        let tables: i64 = open(&path)?.query_row("select count(*) from sqlite_master where type='table'", [], |r| {
-            r.get(0)
-        })?;
+        // FTS5 virtual tables add shadow tables (chunks_fts_data, ...): count the virtual table, not its shadows.
+        let tables: i64 = open(&path)?.query_row(
+            "select count(*) from sqlite_master where type='table' and name not glob 'chunks_fts_*'",
+            [],
+            |r| r.get(0),
+        )?;
         let expected = SCHEMA
             .iter()
-            .map(|(_, sql)| sql.to_lowercase().matches("create table").count())
+            .map(|(_, sql)| {
+                let sql = sql.to_lowercase();
+                sql.matches("create table").count() + sql.matches("create virtual table").count()
+            })
             .sum::<usize>();
         assert_eq!(tables as usize, expected);
         Ok(())
