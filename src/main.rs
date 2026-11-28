@@ -3,6 +3,7 @@
 
 mod db;
 mod derive;
+mod hf;
 mod http;
 mod papers;
 mod report;
@@ -37,6 +38,8 @@ enum Cmd {
         #[arg(long, requires = "api")]
         list: Option<PathBuf>,
     },
+    /// Fetch the small files of known HF repos (tokenizer/generation/preprocessor config, chat template, safetensors index).
+    FetchFiles(hf::files::Args),
     /// Computations over the database.
     Derive {
         #[command(subcommand)]
@@ -103,6 +106,7 @@ fn main() -> Result<()> {
             }
             sources::openrouter_models::run(&cli.db, list.as_deref())
         }
+        Cmd::FetchFiles(args) => hf::files::run(&cli.db, &args),
         Cmd::Paper(args) => papers::run(&cli.db, args),
         Cmd::Derive { cmd } => match cmd {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
