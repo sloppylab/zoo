@@ -20,6 +20,11 @@ For each model and `(bench_id, subset)`, the candidate conditions are its rows. 
 3. Else each model's **best effort** row (highest effort rank: max > xhigh > high > default > medium > low > minimal > none;
    ties → higher value). `matched = best_vs_best`, flagged in output and UI (the user sees "max vs high").
 Never pair rows from different `n_shot` when both are non-null and differ, unless rule 3 applies (flagged).
+4. **Effort mismatch is not counted.** If the chosen pair has different efforts on any subset (e.g. `max` vs `none`, or `default`
+   vs `high`), the family is still listed (`counted: false`, with `effort_a`/`effort_b`) but is excluded from wins, ties, the
+   category mean z, the overall score and the CI. `overall.n_excluded` and `categories[].n_excluded` say how many. The UI
+   shows them hatched with the chip "effort differs: max vs none". `default` means the source did not state an effort
+   (shown as "unspecified"); `none` means reasoning off.
 
 ## 3. Families
 A benchmark identity with subsets is one **family**. The family score of a model = mean of `value_pct` over subsets
@@ -46,7 +51,7 @@ result (min 5 models; fewer → `sd = NULL`, family still counted in wins but no
 { "a": slug, "b": slug, "policy": {"include_self_reported": bool, "effort": "match"},
   "overall": {"score": f, "ci95": [lo, hi], "winner": slug|null, "wins": {"a": n, "b": n, "tie": n}, "n_comparable": n},
   "categories": [{"category", "score", "n", "wins": {...}}],
-  "families": [{"bench_id", "name", "category", "a": v, "b": v, "diff", "z", "matched", "effort_a", "effort_b",
+  "families": [{"bench_id", "name", "category", "a": v, "b": v, "diff", "z", "matched", "effort_a", "effort_b", "counted",
                 "subsets": [{"subset", "a", "b"}], "source_a", "source_b"}] }
 ```
 

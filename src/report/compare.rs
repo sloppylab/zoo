@@ -92,7 +92,10 @@ pub struct Overall {
     pub ci95: Option<[f64; 2]>,
     pub winner: Option<String>,
     pub wins: Wins,
+    /// families that count (same effort on both sides)
     pub n_comparable: usize,
+    /// families listed but not counted: the efforts differ (e.g. max vs none), so the pair says nothing about the models
+    pub n_excluded: usize,
 }
 
 #[derive(Serialize, Debug)]
@@ -101,6 +104,7 @@ pub struct CategoryOut {
     pub score: Option<f64>,
     pub n: usize,
     pub wins: Wins,
+    pub n_excluded: usize,
 }
 
 #[derive(Serialize, Debug)]
@@ -130,6 +134,8 @@ pub struct FamilyOut {
     // additions to the spec'd fields: the UI renders these instead of recomputing the tie rule.
     pub result: &'static str,
     pub sd: Option<f64>,
+    /// false when effort_a != effort_b on any subset: shown, but not in wins, ties, category z or the CI
+    pub counted: bool,
 }
 
 #[derive(Serialize, Debug)]
@@ -390,6 +396,7 @@ pub fn compute(
             None
         };
 
+        let counted = fp.subsets.iter().all(|s| s.1.cond.effort == s.2.cond.effort);
         let result = if diff.abs() < MIN_TIE.max(sea + seb) {
             "tie"
         } else if diff > 0.0 {
@@ -444,6 +451,7 @@ pub fn compute(
                 source_b: joined(&|s| s.2.source_kind.clone()),
                 result,
                 sd,
+                counted,
             },
         ));
     }
@@ -454,8 +462,11 @@ pub fn compute(
         let mut wins = Wins::default();
         let mut zs = Vec::new();
         let mut n = 0;
+        let mut n_excluded = 0;
         for (c, f) in &fams {
-            if *c == ci {
+            if *c == ci && !f.counted {
+                n_excluded += 1;
+            } else if *c == ci {
                 tally(&mut wins, f.result);
                 tally(&mut overall_wins, f.result);
                 n += 1;
@@ -467,10 +478,15 @@ pub fn compute(
             score: mean(&zs),
             n,
             wins,
+            n_excluded,
         });
     }
     cat_out.sort_by(|x, y| x.category.cmp(&y.category));
-    let items: Vec<(usize, f64)> = fams.iter().filter_map(|(c, f)| f.z.map(|z| (*c, z))).collect();
+    let items: Vec<(usize, f64)> = fams
+        .iter()
+        .filter(|(_, f)| f.counted)
+        .filter_map(|(c, f)| f.z.map(|z| (*c, z)))
+        .collect();
     let score = balanced_score(&items);
     let ci95 = bootstrap_ci(&items);
     let winner = match (score, ci95) {
@@ -495,7 +511,8 @@ pub fn compute(
             ci95,
             winner,
             wins: overall_wins,
-            n_comparable: families.len(),
+            n_comparable: families.iter().filter(|f| f.counted).count(),
+            n_excluded: families.iter().filter(|f| !f.counted).count(),
         },
         categories: cat_out,
         families,
@@ -626,8 +643,8 @@ pub fn text(r: &Report, top: usize) -> String {
     }
     let _ = writeln!(
         s,
-        "wins {} {} / {} {} / ties {}   comparable families: {}\n",
-        r.a, o.wins.a, r.b, o.wins.b, o.wins.tie, o.n_comparable
+        "wins {} {} / {} {} / ties {}   comparable families: {} (+{} effort-mismatched, not counted)\n",
+        r.a, o.wins.a, r.b, o.wins.b, o.wins.tie, o.n_comparable, o.n_excluded
     );
     let _ = writeln!(
         s,
@@ -649,9 +666,10 @@ pub fn text(r: &Report, top: usize) -> String {
         "family", "category", "A", "B", "diff", "z"
     );
     for f in r.families.iter().take(top) {
-        let flag = match f.matched {
-            "exact" => String::new(),
-            m => format!("  [{m}]"),
+        let flag = match (f.matched, f.counted) {
+            (_, false) => "  [effort differs, not counted]".to_string(),
+            ("exact", _) => String::new(),
+            (m, _) => format!("  [{m}]"),
         };
         let _ = writeln!(
             s,
@@ -764,6 +782,22 @@ mod tests {
         let b2 = vec![row(2, 1, None, "low", 5.0)];
         assert_eq!(pair_rows(&refs(&a2), &refs(&b2), true).map(|p| p.0.value), Some(20.0));
         assert_eq!(pair_rows(&refs(&a2), &refs(&b2), false).map(|p| p.0.value), Some(10.0));
+    }
+
+    #[test]
+    fn effort_mismatched_family_is_listed_but_not_counted() {
+        let benches = HashMap::from([(1, info("B", "c", true)), (2, info("M", "c", true))]);
+        let mut rows = six_models(1, 60.0, 40.0);
+        rows.extend(six_models(2, 60.0, 40.0));
+        rows[0].cond.effort = "max".into(); // bench 1: a=max, b=default
+        let r = compute(&rows, &benches, (1, "a"), (2, "b"), false);
+        assert_eq!(
+            (r.families.len(), r.overall.n_comparable, r.overall.n_excluded),
+            (2, 1, 1)
+        );
+        assert_eq!(r.overall.wins, Wins { a: 1, b: 0, tie: 0 });
+        assert_eq!(r.categories[0].n_excluded, 1);
+        assert!(r.families.iter().any(|f| !f.counted && f.matched == "best_vs_best"));
     }
 
     #[test]
