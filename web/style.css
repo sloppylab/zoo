@@ -101,3 +101,25 @@ a.fl.vchip{display:inline-block;text-decoration:none;font-size:12px;line-height:
 a.fl.vchip:hover,a.fl.vchip:focus-visible{border-color:var(--accent);color:var(--accent)}
 .filters .cnt{font-size:12px;color:var(--ink)}.filters .cnt b{font-family:var(--font-mono)}
 .filters #act:empty{display:none}
+
+/* readability pass: numbers, labels, tables */
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+table,.stat b,.cnt b,.kv span{font-variant-numeric:tabular-nums}
+.na{color:var(--na);cursor:help} .mute{color:var(--mute)}
+code.rk{font-family:var(--font-mono);font-size:10.5px;color:var(--mute);background:var(--soft);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.kn{font-weight:500}
+td.pv{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kvh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:16px 0 4px}
+.kv{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 10px}
+.kv .wide{grid-column:1/-1}
+.kv div{border-radius:8px;padding:8px 12px}
+.kv small{margin-bottom:2px;cursor:help;font-size:11.5px}
+.kv span{overflow-wrap:anywhere}
+.h3.sec{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.h3{margin:22px 0 8px}
+th{color:var(--ink);opacity:.8;border-bottom:1px solid var(--line)}
+tbody tr:hover td{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+td.num{font-size:12.5px}
+.empty{line-height:1.5} .empty b{color:var(--ink)} .empty small{display:block;margin-top:4px}
+.tw{border-radius:8px}
+table.pt{table-layout:fixed}table.pt th:nth-child(1){width:36%}table.pt th:nth-child(2){width:44%}table.pt th:nth-child(3){width:12%}

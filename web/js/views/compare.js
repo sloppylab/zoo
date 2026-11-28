@@ -295,7 +295,7 @@ function specRows(ms){
   /* ---- Training ---- */
   grp('Training');
   add('Training tokens',function(m){return ft(m).tokens},{kind:'num',fmt:num,field:'tokens',sub:function(m){var b=ciT(m);return b&&b!=='reported'?b:''}});
-  add('Training compute',function(m){return ft(m).flop},{kind:'num',fmt:function(x){return x.toExponential(1).replace('e+',' × 10^')+' FLOP'},field:'flop'});
+  add('Training compute',function(m){return ft(m).flop},{kind:'num',fmt:function(x){return Z.sciText(x,1)+' FLOP'},html:function(x){return Z.sci(x,1)+' FLOP'},field:'flop'});
   add('Tokens per active parameter',function(m){var t=ft(m).tokens,a=m.active||m.ptot;return t&&a?t/a:null},{kind:'num',fmt:function(x){return Math.round(x).toLocaleString('en-US')},field:'tpp'});
   add('Training stages recorded',function(m){return m.stages.length||null},{kind:'num',field:'stages'});
   add('Training datasets',function(m){var t=trainDs(m);return t.length?t:null},{kind:'ds'});
@@ -304,7 +304,7 @@ function specRows(ms){
   add('Openness',function(m){return m.cls},{kind:'chips',field:'cls',best:'open',lab:function(v){return (Z.CLS[v]||[v])[0]}});
   add('License',function(m){return m.lic},{kind:'chips',field:'lic'});
   add('License kind',function(m){return m.lic_kind},{kind:'chips',field:'lick'});
-  add('Access',function(m){return m.access},{kind:'chips',field:'access',lab:function(v){return v.replace(/_/g,' ')}});
+  add('Access',function(m){return m.access},{kind:'chips',field:'access',lab:Z.lab});
   add('Organization',function(m){return m.org?m.org.split(/[(\/,]/)[0].trim():null},{kind:'chips',field:'org'});
   add('Architecture class',function(m){return m.facts&&m.facts.architecture_class},{kind:'chips',field:'class'});
   add('Paradigm',function(m){return m.facts&&m.facts.paradigm},{kind:'chips',field:'paradigm'});
@@ -319,7 +319,7 @@ function specRows(ms){
   G='More configuration keys (present for at least one of these models)';
   Object.keys(cnt).sort().forEach(function(k){
     if(DIFFSKIP[k]===1||USED[k]===1)return;
-    add(k.replace(/_/g,' '),function(m){var v=P(m,k);return v===undefined||v===null?null:v},{kind:'text',pkey:k,fmt:function(x){return typeof x==='number'?(Math.abs(x)>=1e5?num(x):String(x)):typeof x==='object'?JSON.stringify(x):String(x)}});
+    add(Z.keyLabel(k).t,function(m){var v=P(m,k);return v===undefined||v===null?null:v},{kind:'text',pkey:k,rawkey:k,fmt:function(x){var f=Z.val(x,k);return f?f.text:String(x)}});
   });
   R.forEach(function(r){
     r.sig=r.vals.map(function(v){return v==null||v===''?null:r.kind==='ds'?v.map(function(d){return d.dataset_id}).sort().join(','):JSON.stringify(v)});
@@ -338,9 +338,9 @@ function stackColors(ms,r){
 }
 function cellHtml(r,v,i,ms,m,sc,sub,ctx){
   var inner='';
-  if(r.kind==='chips'){var arr=Array.isArray(v)?v:[v];inner=arr.map(function(x){var t=r.lab?r.lab(x):String(x);return r.field?FA.chip(r.field,x,t):r.pkey?FA.pa(r.pkey,x,t,1):chipSpan(t)}).join('')}
+  if(r.kind==='chips'){var arr=Array.isArray(v)?v:[v];inner=arr.map(function(x){var t=r.lab?r.lab(x):Z.lab(String(x));return r.field?FA.chip(r.field,x,t):r.pkey?FA.pa(r.pkey,x,t,1):chipSpan(t)}).join('')}
   else if(r.kind==='html')inner=r.h(m);
-  else if(r.kind==='num'){var t=r.fmt?r.fmt(v):String(v);inner=(r.field?FA.a(r.field,v,t):r.pkey?FA.pa(r.pkey,v,t):esc(t))+(sub||'')+barHtml(sc,v,ms[i].cn)}
+  else if(r.kind==='num'){var t=r.fmt?r.fmt(v):String(v);if(r.html)t=r.html(v);inner=(r.field?FA.a(r.field,v,t,r.html?{html:true,title:'Show models with this training compute (within a factor of 2)'}:null):r.pkey?FA.pa(r.pkey,v,t):esc(t))+(sub||'')+barHtml(sc,v,ms[i].cn)}
   else if(r.kind==='ds'){var shown=v.slice(0,6);inner='<span class="dsc">'+shown.map(function(d){var x=DSMAP[d.dataset_id]||{};return '<a class="fl vchip" href="'+esc(FA.href('dataset',d.dataset_id))+'" title="Models trained on '+esc(x.name||'')+' ('+esc(d.role)+')">'+esc(x.name||'#'+d.dataset_id)+'</a>'}).join('')+(v.length>6?'<small>+ '+(v.length-6)+' more: <a class="fl" href="'+Z.link('model',m.slug+'/data')+'">all '+v.length+'</a></small>':'')+'</span>'}
   else if(r.kind==='stack'){inner=stackHtml(r.stack(m,ctx.col),r.sum(m),r.sumLink?r.sumLink(m):null,r.sfield)||esc(String(v))}
   else{var tt=r.fmt?r.fmt(v):String(v);inner=r.field?FA.a(r.field,v,tt):r.pkey?FA.pa(r.pkey,v,tt):esc(tt)}
@@ -361,7 +361,7 @@ function specHtml(ms,onlyDiff){
     }
     var mn2=null;if(r.ratio){var pv=r.vals.filter(function(v){return typeof v==='number'&&v>0});if(pv.length>1)mn2=Math.min.apply(null,pv)}
     var sc=r.bar100?{log:false,f:function(v){return Math.max(2,Math.min(100,v))}}:r.kind==='num'?mkScale(r.vals):null,ctx=r.kind==='stack'?stackColors(ms,r):null;
-    var keyCell='<td class="k sticky">'+esc(r.k)+(sc?logTag(sc):'')+(r.note?'<div class="lgd"><span>'+esc(r.note)+'</span></div>':'')+(ctx?'<div class="lgd">'+ctx.order.slice(0,8).map(function(k,i){return '<span><i style="background:var(--'+(i<7?'c'+(i+1):'c8')+')"></i>'+esc(ctx.lab(k))+'</span>'}).join('')+'</div>':'')+'</td>';
+    var keyCell='<td class="k sticky"'+(r.rawkey&&Z.KEYS[r.rawkey]?' title="'+esc(Z.KEYS[r.rawkey][1])+'"':'')+'>'+esc(r.k)+(r.rawkey&&r.rawkey!==r.k?' <code class="rk">'+esc(r.rawkey)+'</code>':'')+(sc?logTag(sc):'')+(r.note?'<div class="lgd"><span>'+esc(r.note)+'</span></div>':'')+(ctx?'<div class="lgd">'+ctx.order.slice(0,8).map(function(k,i){return '<span><i style="background:var(--'+(i<7?'c'+(i+1):'c8')+')"></i>'+esc(ctx.lab(k))+'</span>'}).join('')+'</div>':'')+'</td>';
     rows.push('<tr>'+keyCell+r.vals.map(function(v,i){
       if(v==null||v==='')return '<td class="gr">'+NA+'</td>';
       var sub=mn2&&typeof v==='number'&&Math.abs(v/mn2-1)>.02?'<small>'+fx(v/mn2)+' the smallest</small>':'';
