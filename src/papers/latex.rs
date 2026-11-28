@@ -3,8 +3,8 @@
 
 mod bib;
 mod inline;
-mod role;
-mod table;
+pub mod role;
+pub mod table;
 #[cfg(test)]
 mod table_tests;
 #[cfg(test)]

@@ -90,34 +90,35 @@ impl Table {
 
     /// One text line per row (header first); cells joined by " | ", colspan copies blank, trailing blanks dropped.
     pub fn row_texts(&self) -> Vec<String> {
-        self.all_rows()
-            .map(|r| {
-                let mut cells: Vec<String> = r
-                    .iter()
-                    .map(|c| {
-                        if c.span == Some(Span::Col) {
-                            String::new()
-                        } else {
-                            match &c.mark {
-                                Some(m) => format!("{}{m}", c.text),
-                                None => c.text.clone(),
-                            }
-                        }
-                    })
-                    .collect();
-                while cells.last().is_some_and(String::is_empty) {
-                    cells.pop();
-                }
-                cells.join(" | ")
-            })
-            .filter(|l| !l.is_empty())
-            .collect()
+        self.all_rows().map(|r| row_text(r)).filter(|l| !l.is_empty()).collect()
     }
 
     /// Plain text of the table, one row per line.
     pub fn render(&self) -> String {
         self.row_texts().join("\n")
     }
+}
+
+/// The rendering of one row: cells joined by " | ", colspan copies blank, footnote marks appended, trailing blanks
+/// dropped. A quote of a table row must be a substring of this.
+pub fn row_text(r: &[Cell]) -> String {
+    let mut cells: Vec<String> = r
+        .iter()
+        .map(|c| {
+            if c.span == Some(Span::Col) {
+                String::new()
+            } else {
+                match &c.mark {
+                    Some(m) => format!("{}{m}", c.text),
+                    None => c.text.clone(),
+                }
+            }
+        })
+        .collect();
+    while cells.last().is_some_and(String::is_empty) {
+        cells.pop();
+    }
+    cells.join(" | ")
 }
 
 const TABULAR: &[&str] = &[
