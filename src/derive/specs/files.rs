@@ -149,7 +149,12 @@ pub fn derive(f: &Files) -> Vec<Out> {
         }
         // weights: the dominant format's files only (a repo may carry safetensors and a .bin copy, or many gguf quants)
         let mut by_fmt: Vec<(&str, i64, usize)> = Vec::new();
+        let sharded = files.iter().any(|(p, _)| p.ends_with(".safetensors") && !p.starts_with("consolidated"));
         for (p, s) in files {
+            // a `consolidated*.safetensors` next to the sharded files is a second copy of the same weights
+            if sharded && p.starts_with("consolidated") {
+                continue;
+            }
             if let Some(fm) = weight_format(p) {
                 match by_fmt.iter_mut().find(|x| x.0 == fm) {
                     Some(x) => {

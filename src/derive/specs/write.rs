@@ -296,7 +296,10 @@ impl<'a> Writer<'a> {
         let (col, val) = match (f.vtype.as_str(), v) {
             (_, Value::Array(_) | Value::Object(_)) | ("json", _) => ("value_json", Sql::Text(v.to_string())),
             ("int" | "bool", _) => ("value_int", to_sql(v)),
-            ("real", _) => ("value_real", to_sql(v)),
+            ("real", _) => ("value_real", match to_sql(v) {
+                Sql::Integer(i) => Sql::Real(i as f64),
+                o => o,
+            }),
             _ => ("value_text", to_sql(v)),
         };
         let cur: Option<Sql> = self
@@ -310,8 +313,14 @@ impl<'a> Writer<'a> {
         if cur.as_ref() == Some(&val) {
             return Ok(());
         }
-        if let (Some(Sql::Text(a)), Sql::Text(b), "value_json") = (&cur, &val, col) {
-            if serde_json::from_str::<Value>(a).ok() == serde_json::from_str::<Value>(b).ok() {
+        if col == "value_json" {
+            let parsed = match &cur {
+                Some(Sql::Integer(i)) => Some(json!(i)),
+                Some(Sql::Real(x)) => Some(json!(x)),
+                Some(Sql::Text(t)) => serde_json::from_str::<Value>(t).ok(),
+                _ => None,
+            };
+            if parsed.as_ref() == Some(v) {
                 return Ok(());
             }
         }
@@ -319,6 +328,9 @@ impl<'a> Writer<'a> {
             if (a - b).abs() <= 1e-9 * a.abs().max(1.0) {
                 return Ok(());
             }
+        }
+        if std::env::var_os("ZOO_DEBUG_SYNC").is_some() {
+            eprintln!("sync {} {} cur={cur:?} new={val:?} via {}", model_id, f.key, w.method);
         }
         let src = self.source_id(w.source.as_deref().unwrap_or("calc"));
         let computed = i64::from(matches!(w.method.as_str(), "calc" | "file_header"));

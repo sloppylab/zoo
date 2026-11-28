@@ -197,7 +197,8 @@ fn derive_model(conn: &Connection, m: &ModelRow, defs: &[Def], or_entries: &BTre
     if ts.n > 0 {
         let top_k = flat.as_ref().and_then(|f| ["num_experts_per_tok", "num_experts_per_token", "moe_top_k"].iter().find_map(|k| f.get(*k).and_then(Value::as_f64)));
         let have: Option<f64> = conn.query_row("select params_active from models where id=?1", [m.id], |r| r.get(0))?;
-        outs.extend(tensors::derive(&ts, top_k, have.unwrap_or(0.0) > 0.0));
+        let layers = flat.as_ref().and_then(|f| f.get("num_hidden_layers").and_then(Value::as_i64));
+        outs.extend(tensors::derive(&ts, top_k, have.unwrap_or(0.0) > 0.0, layers));
     }
     cache.summaries.insert(m.id, ts);
     Ok((outs, flat))

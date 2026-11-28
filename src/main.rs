@@ -72,6 +72,8 @@ enum ReportCmd {
     Fit(report::fit::Args),
     /// Quality card per benchmark: is it still worth reading? One row per benchmark, or the full card for one.
     Bench(report::bench::Args),
+    /// Spec sheet of one model (`--model`) or coverage of the spec catalogue over all models (`--coverage`).
+    Specs(report::specs::Args),
     /// Head-to-head of two models on benchmarks (docs/rules/compare.md): z-scores, wins, bootstrap CI.
     Compare(report::compare::Args),
     /// Which pretraining dataset wins on which benchmark, from published ablations.
@@ -116,6 +118,7 @@ fn main() -> Result<()> {
         },
         Cmd::Report { cmd } => match cmd {
             ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
+            ReportCmd::Specs(args) => report::specs::run(&cli.db, &args),
             ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
             ReportCmd::Compare(args) => report::compare::run(&cli.db, &args),
             ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&cli.db, &ids),
