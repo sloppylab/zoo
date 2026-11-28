@@ -61,11 +61,12 @@ step ablation-links       python3 -I py/apply_ablation_links.py registry.db   # 
 step paper-migrate        "$ZOO" --db registry.db paper migrate
 step paper-discover       "$ZOO" --db registry.db paper discover
 # External discovery, metadata only (small): HF daily papers since yesterday, the arXiv AI listing (the API lags ~2 days, so the
-# last 4 days are asked again), OpenAlex references/citations of up to 200 linked papers not yet done. Raw responses are cached in
+# last 4 days are asked again), OpenAlex references/citations of up to 50 linked papers not yet done. Raw responses are cached in
 # library/_discovery/, so nothing is fetched twice. Venues (openalex-venues) and hf-cards are run by hand.
 step paper-hf-daily       sh -c "\"$ZOO\" --db registry.db paper discover --source hf-daily --since \$(date -u -v-1d +%F)"
 step paper-arxiv-new      sh -c "\"$ZOO\" --db registry.db paper discover --source arxiv --since \$(date -u -v-4d +%F)"
-step paper-openalex-refs  "$ZOO" --db registry.db paper discover --source openalex-refs --limit 200
+# Keyless OpenAlex shares a $0.10/day budget per IP; set OPENALEX_API_KEY to raise it.
+step paper-openalex-refs  "$ZOO" --db registry.db paper discover --source openalex-refs --limit 50
 step paper-fetch          "$ZOO" --db registry.db paper fetch --limit 300
 step paper-load           "$ZOO" --db registry.db paper load
 step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'

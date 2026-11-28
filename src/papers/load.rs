@@ -340,10 +340,13 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
 
     mirror_links(&tx)?;
     benchmark_links(&tx)?;
+    // Every paper gets a tier: `linked` when anything in the registry points at it, else `count_only`.
     tx.execute(
-        "update papers set fetch_tier='linked' where id in (select paper_id from paper_links) and fetch_tier is not 'linked'",
+        "update papers set fetch_tier='linked' where fetch_tier is not 'linked' and id in (
+           select paper_id from paper_links union select paper_id from model_papers union select paper_id from dataset_papers)",
         [],
     )?;
+    tx.execute("update papers set fetch_tier='count_only' where fetch_tier is null", [])?;
     tx.execute("insert into chunks_fts(chunks_fts) values('rebuild')", [])?;
     let links: i64 = tx.query_row("select count(*) from paper_links", [], |r| r.get(0))?;
     tx.commit()?;
