@@ -338,7 +338,7 @@ function stackColors(ms,r){
   var tot={};ms.forEach(function(m){(r.weigh?r.weigh(m):r.colKey(m).map(function(k){return [k,1]})).forEach(function(p){tot[p[0]]=(tot[p[0]]||0)+p[1]})});
   var order=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),col={};
   order.forEach(function(k,i){col[k]=i<7?'c'+(i+1):'c8'});
-  return {col:function(k){return col[k]||'c8'},order:order,lab:r.label||function(k){return k}};
+  return {col:function(k){return col[k]||'c8'},order:order,lab:r.label||function(k){return Z.lab(k)}};
 }
 function cellHtml(r,v,i,ms,m,sc,sub,ctx){
   var inner='';

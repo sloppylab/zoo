@@ -23,7 +23,7 @@ Z.fmt.tokens=Z.fmt.params;
 /* signed one-decimal number, used by divergence tables */
 Z.f1=function(x){return x==null?'—':(+x).toFixed(1)};
 /* signed one-decimal number with a real minus sign: +7.3, −0.6 */
-Z.fs=function(x){return x==null?'—':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)};
+Z.fs=function(x){if(x==null)return '—';var a=Math.abs(x).toFixed(1);return (a==='0.0'?'':x>0?'+':'−')+a};
 /* value or a grey dash (html) */
 Z.dash=function(v){return v==null||v===''?Z.na():esc(v)};
 /* external <a>; (Z.link is the route link) */
@@ -77,6 +77,14 @@ Z.lab=function(raw){if(raw==null||raw==='')return '';var s=String(raw);if(Z.LABE
 Z.title=function(raw){var l=Z.lab(raw);return UP[String(raw)]?l:l.charAt(0).toUpperCase()+l.slice(1)};
 /* html: label with the raw id as tooltip when they differ */
 Z.labHtml=function(raw){if(raw==null||raw==='')return Z.na();var l=Z.lab(raw);return l===String(raw)?esc(l):'<span title="'+esc(raw)+'">'+esc(l)+'</span>'};
+/* benchmark source ids -> readable names; raw id kept as tooltip (Z.srcHtml) */
+Z.SRC={'paper_tables:competitor':'Paper tables (competitor rows)','paper_tables:own':'Paper tables (authors\' own rows)',paper_tables:'Paper tables','llm-stats':'LLM Stats (aggregator)',model_card_readme:'Model card README',epoch_benchmarks:'Epoch AI benchmarks',hf_eval_results:'HF eval results',artificialanalysis:'Artificial Analysis','terminal-bench-leaderboard':'Terminal-Bench leaderboard',livebench:'LiveBench',helm:'HELM','scale-labs-seal':'Scale SEAL',vals_ai:'Vals AI',matharena:'MathArena','swebench-leaderboard':'SWE-bench leaderboard',open_llm_leaderboard_v1:'Open LLM Leaderboard v1',open_llm_leaderboard_v2:'Open LLM Leaderboard v2'};
+Z.srcLab=function(raw){if(raw==null||raw==='')return '';var s=String(raw);return Z.SRC[s]||s.replace(/_/g,' ')};
+Z.srcHtml=function(raw){if(raw==null||raw==='')return Z.na();var l=Z.srcLab(raw);return l===String(raw)?esc(l):'<span title="'+esc(raw)+'">'+esc(l)+'</span>'};
+/* one-line explainer under a section title */
+Z.sx=function(t){return '<p class="sx">'+t+'</p>'};
+/* a "lo-hi" range, or one value when they are equal at the shown precision */
+Z.range=function(lo,hi){var a=Z.f1(lo),b=Z.f1(hi);return a===b?a:a+'–'+b};
 
 /* config keys (model_params): readable name + what it is. Raw key is shown small next to it. [label, tooltip] */
 Z.KEYS={
@@ -205,7 +213,7 @@ Z.val=function(v,key,unit){
   var l=Z.lab(v);return {text:l,html:Z.labHtml(v),raw:v,enum:l!==String(v)}};
 Z.STAT_LABEL={open:'open',partial:'partial',closed:'closed',unknown:'unchecked',na:'n/a'};
 Z.pill=function(s){return '<span class="pill p-'+s+'">'+Z.STAT_LABEL[s]+'</span>'};
-Z.tbl=function(head,rows,empty){if(!rows.length)return '<div class="empty">'+esc(empty||'Nothing recorded.')+'</div>';return '<div class="tw"><table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'};
+Z.tbl=function(head,rows,empty){if(!rows.length)return '<div class="empty">'+esc(empty||'Nothing recorded.')+'</div>';return '<div class="tw"><table><thead><tr>'+head.map(function(x){return x.charAt(0)==='>'?'<th class="r">'+x.slice(1)+'</th>':'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'};
 Z.CLS={fully_open:['Fully open','p-open','Weights, training data, code and recipe all public (true OSS)'],
  open_science:['Open science','p-partial','Weights plus substantial data and code public, but not every part'],
  open_weights_permissive:['Open weights · permissive','p-unknown','Weights under an OSI license (Apache-2.0, MIT, …); data and code closed or not audited'],
@@ -223,8 +231,9 @@ Z.verdict=function(m){
 };
 Z.CAUSE={same_protocol:'same protocol: real disagreement',effort_mismatch:'different reasoning effort',harness_or_scaffold:'different harness / agent scaffold',vendor_vs_independent:'vendor vs independent run',unknown:'unknown',identical_copy:'identical (copied)'};
 /* one divergence table row (benchmark, lowest, highest, spread, vendor gap, cause) with a tooltip of every source */
-Z.divRow=function(d){var f1=Z.f1;var t=Object.keys(d.detail).map(function(k){var x=d.detail[k];return k+': '+f1(x.pct)+(x.effort?' ('+x.effort+')':'')+(x.harness?' ['+x.harness+']':'')}).join('\n');
-  return '<tr title="'+esc(t)+'"><td>'+esc(d.bench)+(d.subset?' <small>'+esc(d.subset)+'</small>':'')+'</td><td class="num">'+f1(d.lo)+' <small>'+esc(d.lo_src)+'</small></td><td class="num">'+f1(d.hi)+' <small>'+esc(d.hi_src)+'</small></td><td class="num"><b>'+f1(d.spread)+'</b></td><td class="num">'+(d.gap!=null?Z.fs(d.gap):'—')+'</td><td>'+esc(Z.CAUSE[d.cause]||d.cause)+'</td></tr>'};
+Z.divRow=function(d){var f1=Z.f1;var t=Object.keys(d.detail).map(function(k){var x=d.detail[k];return Z.srcLab(k)+(Z.srcLab(k)!==k?' ('+k+')':'')+': '+f1(x.pct)+(x.effort?' ('+x.effort+')':'')+(x.harness?' ['+x.harness+']':'')}).join('\n');
+  var bl=Z.link('bench',d.bench);
+  return '<tr title="'+esc(t)+'"><td><a href="'+esc(bl)+'">'+esc(d.bench)+'</a>'+(d.subset?' <small>'+esc(d.subset)+'</small>':'')+'</td><td class="num">'+f1(d.lo)+' <small>'+Z.srcHtml(d.lo_src)+'</small></td><td class="num">'+f1(d.hi)+' <small>'+Z.srcHtml(d.hi_src)+'</small></td><td class="num"><b>'+f1(d.spread)+'</b></td><td class="num">'+(d.gap!=null?Z.fs(d.gap):'—')+'</td><td>'+esc(Z.CAUSE[d.cause]||d.cause)+'</td></tr>'};
 /* data-pipeline step list of a dataset (html) */
 Z.pipeHtml=function(x){var num=Z.fmt.params;
   return '<div class="pipe">'+x.pipe.map(function(p,i){var cnt=[];if(p.docs_in!=null||p.docs_out!=null)cnt.push('docs '+num(p.docs_in)+' → '+num(p.docs_out));if(p.tokens_in!=null||p.tokens_out!=null)cnt.push('tokens '+num(p.tokens_in)+' → '+num(p.tokens_out));
