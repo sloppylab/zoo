@@ -23,8 +23,8 @@ params_total,architecture,5,Total parameters,count,int,models:params_total,file_
 params_active,architecture,6,Active parameters per token,count,int,models:params_active,calc|manual,"calc: dense part plus the routed share of experts, from tensor sizes",moe,tensors,,Weights actually used to produce one token
 params_embedding,architecture,7,Embedding parameters,count,int,param,file_header,file_header: embed_tokens and lm_head tensors,open,tensors,,Input embedding plus an untied output head
 params_non_embedding,architecture,8,Non-embedding parameters,count,int,param,calc,"calc: total minus embeddings, vision and audio",open,tensors,,Parameters of the transformer body
-hidden_size,architecture,9,Hidden size,count,int,param,file_header|config,file_header: embed_shape_1,open,"config,tensors",hidden_size|n_embd|d_model|dim,Model width d_model
-num_layers,architecture,10,Layers,count,int,param,file_header|config,file_header: max_layer_index_plus_1,open,"config,tensors",num_hidden_layers|n_layer|num_layers,Number of transformer blocks
+hidden_size,architecture,9,Hidden size,count,int,param,config|file_header,file_header: embed_shape_1,open,"config,tensors",hidden_size|n_embd|d_model|dim,Model width d_model
+num_layers,architecture,10,Layers,count,int,param,config|file_header,file_header: max_layer_index_plus_1,open,"config,tensors",num_hidden_layers|n_layer|num_layers,Number of transformer blocks
 layer_pattern,architecture,11,Layer pattern,,text,param,config,config: layer_types or the hybrid pattern string,open,config,,"Compact layer mix, for example 48 linear attention + 16 full attention"
 intermediate_size,architecture,12,FFN width,count,int,param,file_header|config,file_header: mlp_up_shape_0,open,"config,tensors",intermediate_size|n_inner|d_ff|ffn_dim,Dense FFN width d_ff
 activation,architecture,13,Activation function,,text,param,config,"config: hidden_act,activation_function",open,config,hidden_act|activation_function|hidden_activation,FFN activation
@@ -57,7 +57,7 @@ residual_streams,architecture,39,Residual streams,count,int,param,config,config:
 swiglu_limit,architecture,40,SwiGLU clamp,,real,param,config,config: swiglu_limit,open,config,swiglu_limit,Clamp on SwiGLU activations
 attention_type,attention,0,Attention type,,text,param,calc,"calc: heads, KV heads, kv_lora_rank, layer types",open,config,,"MHA, GQA, MQA, MLA, or a hybrid with linear or SSM layers"
 num_attention_heads,attention,1,Attention heads,count,int,param,config,"config: num_attention_heads,n_head",open,config,num_attention_heads|n_head,Query heads
-num_key_value_heads,attention,2,KV heads,count,int,param,file_header|config,file_header: k_proj_shape_0_div_head_dim,open,"config,tensors",num_key_value_heads,KV heads (GQA/MQA)
+num_key_value_heads,attention,2,KV heads,count,int,param,config|file_header,file_header: k_proj_shape_0_div_head_dim,open,"config,tensors",num_key_value_heads,KV heads (GQA/MQA)
 gqa_group_size,attention,3,Query heads per KV head,count,int,param,calc,calc: heads / KV heads,open,config,,
 head_dim,attention,4,Head dimension,count,int,param,config,calc: hidden_size/num_attention_heads,open,config,head_dim,Per-head dimension
 sliding_window,attention,5,Sliding-window size,tokens,int,param,config,config: sliding_window,open,config,sliding_window,Local attention window
@@ -136,7 +136,7 @@ router_scoring,moe,21,Router scoring,,text,param,config,config: scoring_func,moe
 topk_groups,moe,22,Groups selected,count,int,param,config,config: topk_group,moe,config,topk_group,Groups selected per token
 tokenizer_type,tokenizer,0,Tokenizer type,,text,param,file_header|config,"tree: tokenizer.model = SentencePiece, merges.txt = BPE, *.tiktoken = tiktoken; tokenizer.json model.type (big file)",open,"tree,tokenizer_json",,"BPE, SentencePiece, tiktoken, WordPiece, Unigram"
 tokenizer_class,tokenizer,1,Tokenizer class,,text,param,config,tokenizer_config.json,open,small_files,tokenizer_class,Hugging Face tokenizer class
-vocab_size,tokenizer,2,Vocabulary size,count,int,param,file_header|config,file_header: embed_shape_0,open,"config,tensors",vocab_size,Vocabulary size
+vocab_size,tokenizer,2,Vocabulary size,count,int,param,config|file_header,file_header: embed_shape_0,open,"config,tensors",vocab_size,Vocabulary size
 embedding_rows,tokenizer,3,Embedding rows,count,int,param,file_header,file_header: embed_tokens shape,open,tensors,,Rows of the input embedding matrix; can exceed the vocabulary
 added_tokens_count,tokenizer,4,Added tokens,count,int,param,config,tokenizer_config.json added_tokens_decoder,open,small_files,,Tokens added on top of the base vocabulary
 special_tokens_count,tokenizer,5,Special tokens,count,int,param,config,tokenizer_config.json: added tokens marked special,open,small_files,,

@@ -101,33 +101,68 @@ pub fn classify(name: &str) -> Class {
     }
 }
 
-/// `zoo derive tensor-classes`: rewrites the three derived columns where they differ.
+/// Logical parameter count of one tensor: quantization scales, shapes and mask/frequency buffers are not parameters;
+/// FP4 packed two per byte (I8/U8) and int4 packed eight per int32 count unpacked.
+pub fn logical(name: &str, dtype: &str, n_params: i64) -> i64 {
+    let buffer = name.ends_with("inv_freq")
+        || name.ends_with("masked_bias")
+        || ((dtype == "U8" || dtype == "BOOL") && (name.ends_with(".attention.bias") || name.ends_with(".attn.bias")));
+    let meta = name.ends_with(".scale")
+        || name.ends_with("_scale_inv")
+        || name.ends_with("_scale")
+        || name.ends_with("weight_scale_2")
+        || name.ends_with(".weight_shape")
+        || name.ends_with("weight_zero_point")
+        || name.ends_with(".g_idx");
+    if buffer || meta {
+        0
+    } else if name.ends_with(".weight_packed") && dtype == "I32" {
+        n_params * 8
+    } else if dtype == "I8" || dtype == "U8" {
+        n_params * 2
+    } else {
+        n_params
+    }
+}
+
+/// `zoo derive tensor-classes`: rewrites the derived columns where they differ and drops a `consolidated*` checkpoint
+/// that duplicates the sharded one (mistral-7b-instruct-v0.3 counted 14.5B parameters).
 pub fn run(db_path: &Path) -> Result<()> {
     let mut conn = db::open(db_path)?;
     let tx = conn.transaction()?;
+    let dup = tx.execute(
+        "delete from tensors where shard like 'consolidated%' and exists
+           (select 1 from tensors o where o.artifact_id=tensors.artifact_id and o.shard not like 'consolidated%')",
+        [],
+    )?;
     let mut changed = 0usize;
     let mut total = 0usize;
     let mut moved: std::collections::BTreeMap<(String, &'static str), usize> = Default::default();
+    let mut logical_fixed = 0usize;
     {
-        let mut read = tx.prepare(
-            "select rowid, name, component, layer_index, expert_index from tensors",
-        )?;
-        let mut upd = tx.prepare("update tensors set component=?2, layer_index=?3, expert_index=?4 where rowid=?1")?;
+        let mut read = tx.prepare("select rowid, name, component, layer_index, expert_index, dtype, n_params, params_logical from tensors")?;
+        let mut upd = tx.prepare("update tensors set component=?2, layer_index=?3, expert_index=?4, params_logical=?5 where rowid=?1")?;
         let mut pending = Vec::new();
         let mut rows = read.query([])?;
         while let Some(r) = rows.next()? {
             total += 1;
             let (id, name): (i64, String) = (r.get(0)?, r.get(1)?);
             let (comp, layer, expert): (Option<String>, Option<i64>, Option<i64>) = (r.get(2)?, r.get(3)?, r.get(4)?);
+            let (dtype, n, old): (String, Option<i64>, Option<i64>) = (r.get(5)?, r.get(6)?, r.get(7)?);
             let c = classify(&name);
-            if comp.as_deref() != Some(c.component) || layer != c.layer || expert != c.expert {
-                *moved.entry((comp.unwrap_or_default(), c.component)).or_default() += 1;
-                pending.push((id, c));
+            let lg = logical(&name, &dtype, n.unwrap_or(0));
+            let lg_changed = old != Some(lg);
+            if comp.as_deref() != Some(c.component) || layer != c.layer || expert != c.expert || lg_changed {
+                if comp.as_deref() != Some(c.component) {
+                    *moved.entry((comp.unwrap_or_default(), c.component)).or_default() += 1;
+                }
+                logical_fixed += usize::from(lg_changed);
+                pending.push((id, c, lg));
             }
         }
         drop(rows);
-        for (id, c) in pending {
-            upd.execute(rusqlite::params![id, c.component, c.layer, c.expert])?;
+        for (id, c, lg) in pending {
+            upd.execute(rusqlite::params![id, c.component, c.layer, c.expert, lg])?;
             changed += 1;
         }
     }
@@ -135,7 +170,7 @@ pub fn run(db_path: &Path) -> Result<()> {
     for ((from, to), n) in moved {
         eprintln!("  {from:>14} -> {to:<14} {n}");
     }
-    eprintln!("tensor-classes: {changed} of {total} tensors re-classified");
+    eprintln!("tensor-classes: {changed} of {total} tensors updated ({logical_fixed} parameter counts), {dup} duplicate-checkpoint tensors dropped");
     Ok(())
 }
 
@@ -171,6 +206,17 @@ mod tests {
         assert_eq!(classify("model.layers.0.linear_attn.A_log").component, "linear_attn");
         assert_eq!(classify("model.embed_tokens.weight").component, "embed_in");
         assert_eq!(classify("lm_head.weight").component, "lm_head");
+    }
+
+    #[test]
+    fn scales_buffers_and_packed_weights_count_correctly() {
+        assert_eq!(logical("a.down_proj.weight_scale", "BF16", 458752), 0);
+        assert_eq!(logical("a.down_proj.weight_packed", "I32", 10), 80);
+        assert_eq!(logical("a.down_proj.weight_shape", "I32", 2), 0);
+        assert_eq!(logical("gpt_neox.layers.3.attention.bias", "U8", 4194304), 0);
+        assert_eq!(logical("gpt_neox.layers.3.attention.rotary_emb.inv_freq", "F16", 16), 0);
+        assert_eq!(logical("a.w", "U8", 10), 20);
+        assert_eq!(logical("a.w", "BF16", 10), 10);
     }
 
     #[test]

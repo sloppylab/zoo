@@ -59,6 +59,8 @@ enum DeriveCmd {
     SpecFields,
     /// Re-classify tensors.component from tensor names (fused experts, vision towers); run before physics.py.
     TensorClasses,
+    /// Fill the spec catalogue from stored payloads and tensors, record provenance, select winners (run after physics.py).
+    Specs,
 }
 
 #[derive(Subcommand)]
@@ -106,6 +108,7 @@ fn main() -> Result<()> {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
             DeriveCmd::SpecFields => derive::spec_fields::run(&cli.db),
             DeriveCmd::TensorClasses => derive::tensor_class::run(&cli.db),
+            DeriveCmd::Specs => derive::specs::run(&cli.db),
         },
         Cmd::Report { cmd } => match cmd {
             ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
