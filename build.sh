@@ -62,6 +62,7 @@ python3 -I py/import_helm.py registry.db
 python3 -I py/import_papers.py registry.db
 python3 -I py/fill_dataset_meta.py registry.db
 python3 -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
+python3 -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv -> dataset_id on unlinked ablation rows
 python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.py: seeds/*.csv, never deletes
 sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
 python3 -I py/check_evals.py registry.db
