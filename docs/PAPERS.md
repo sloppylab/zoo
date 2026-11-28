@@ -32,7 +32,7 @@ library/arxiv/2611/2611.20218/
   v1/source.tar.gz        arXiv e-print (LaTeX), only with --bulk (wifi)
   v1/paper.pdf            only with --bulk
   parsed/doc.json         parse output (format below)
-  extract/ideas.<ver>.json  LLM idea/finding extraction (later phase)
+  extract/<pass>.<ver>.json  one file per extraction pass: ideas | specs | data | evals (see "Extraction passes")
   status.json             {"fetched": {...}, "parsed": {"input_sha":..,"version":..}, ...}
 ```
 Non-arXiv papers go under `library/doi/<urlencoded-doi>/`. Network rules:
@@ -43,11 +43,16 @@ Non-arXiv papers go under `library/doi/<urlencoded-doi>/`. Network rules:
 
 ### `parsed/doc.json`
 ```json
-{"version": "latex-1", "input_sha": "<sha256 of source.tar.gz>", "main_tex": "main.tex",
+{"version": "latex-4", "input_sha": "<sha256 of source.tar.gz>", "main_tex": "main.tex",
  "title": "...", "abstract": "...",
- "chunks": [{"anchor": "abstract", "kind": "abstract", "section": null, "text": "..."},
-            {"anchor": "s3.1p2", "kind": "para", "section": "3.1 Digital employees", "text": "..."},
-            {"anchor": "T2", "kind": "caption", "section": "6.1", "text": "..."}],
+ "chunks": [{"anchor": "abstract", "kind": "abstract", "section": null, "role": "abstract", "text": "..."},
+            {"anchor": "s3.1p2", "kind": "para", "section": "3.1 Digital employees", "role": "architecture", "text": "..."},
+            {"anchor": "F2", "kind": "caption", "section": "6.1 Results", "role": "eval", "text": "..."},
+            {"anchor": "T3", "kind": "table", "section": "6.1 Results", "role": "eval",
+             "caption": "Main results (%).", "text": "Main results (%).\nModel | AIME | GSM8K\nQwen3 8B | 70.1 | 93.2",
+             "table": {"columns": ["Model", "Math / AIME", "Math / GSM8K"],
+                       "header": [[{"text": "Model"}, {"text": "Math"}, {"text": "Math", "span": "col"}], ...],
+                       "rows": [[{"text": "Qwen3 8B"}, {"text": "70.1", "bold": true}, {"text": "93.2", "underline": true, "mark": "†"}]]}}],
  "bib":  [{"key": "jimenez2024swebench", "raw": "...", "arxiv_id": "2310.06770", "doi": null, "title": "..."}],
  "cites": [{"key": "jimenez2024swebench", "anchor": "s2p1"}],
  "urls": [{"url": "https://github.com/...", "anchor": "s1p3"}]}
@@ -55,6 +60,88 @@ Non-arXiv papers go under `library/doi/<urlencoded-doi>/`. Network rules:
 Chunk text is macro-stripped: `\provisional{49}` becomes `49`, `\emph{x}` becomes `x`, `\cite{..}` is dropped,
 and user `\newcommand`s with no arguments are expanded (`\bench` becomes `SWE-CoWork`). Anchors are stable for a
 given source.
+
+### Tables and roles (parser `latex-2` to `latex-4`)
+**Tables.** `tabular`, `tabularx`, `tabular*`, `tabulary`, `longtable`, `xltabular`, `supertabular` and `NiceTabular` are parsed
+into a chunk of kind `table` whose anchor is the caption's (`T3`; a second tabular in the same float is `T3.2`; a tabular without
+a caption is `U1`). It replaces the caption chunk, so old code that reads `text` still sees the caption (first line) and the
+rows. A float with a caption but no tabular (an image) stays a `caption` chunk.
+- `text` = caption, then one line per row, cells joined by ` | `. This is what quote checks and prompts use.
+- `table.header` / `table.rows`: rows of cells `{text, bold?, underline?, mark?, span?}`. `text` is macro-stripped (`$\pm$` is
+  `±`, `$\times$` is `×`, `\checkmark` is `✓`); a trailing footnote mark (`$^\dagger$`, `\tnote{a}`) moves to `mark`.
+  `\multicolumn` and `\multirow` are expanded into the grid: the copies carry `span: "col"` (blank in the rendering) or
+  `span: "row"` (shown). Every row has the same number of cells.
+- The header is the rows before the first `\midrule` or `\hline` after row 0 (a `\cmidrule` does not end it); without rules, the
+  leading rows without numbers; a first row that is mostly numbers is data, not a header (key/value tables).
+  `table.columns` = the header cells of each column joined by ` / `.
+- A table quote is valid when it sits inside the caption or inside ONE row.
+- Not parsed: tables built from macros the parser cannot see through, `tabu`, `tblr`, tables pasted as images.
+
+**Roles.** `role` is set on every chunk from the headings, deterministically (`src/papers/latex/role.rs`, rule table in code with
+tests): `abstract intro related architecture data training infra eval ablation safety limitations conclusion references other`;
+inside an appendix `appendix-<role>` (plain `appendix` when the heading says nothing). A rule is a list of keywords matched
+as word prefixes of the heading; rules are tried in order (references, limitations, safety, ablation, eval, infra, data,
+training, architecture, related, intro, conclusion). A subsection whose heading matches nothing keeps its parent's role.
+A table or figure caption that names a role of its own (hyperparameters, ablation, GPU hours, results) overrides the section.
+Check what a paper got with `python3 -I -c 'import json,collections;d=json.load(open("parsed/doc.json"));print(collections.Counter(c["role"] for c in d["chunks"]))'`.
+
+## Extraction passes (`zoo paper extract --pass ...`)
+One LLM request per paper was too much: `deepseek-v4.1-flash` spends most of its output on reasoning, so a full paper overflowed
+and unrelated tasks competed. Now each pass is independent:
+
+| Pass | Reads (role, kind) | Output array |
+|---|---|---|
+| `ideas` | abstract, intro, architecture (not appendix); abstract, para, caption | `ideas`, `findings`, `entities` |
+| `specs` | abstract, intro, architecture, training, infra (also in appendices); para, caption, table | `facts` |
+| `data` | abstract, data, training; para, caption, table (appendix data: tables only) | `datasets` |
+| `evals` | tables in eval, ablation, safety, training, other sections | `results` |
+
+- **File**: `extract/<pass>.<model>.<hash>.json`. `<hash>` covers the pass's static prompt, schema revision and (specs) the rule
+  version. The spec key list is read from `param_definitions` (DB copy) for the prompt but is not part of the hash: unknown
+  keys come back as `other:<name>` and a longer catalogue does not re-run old papers.
+- **Input sha** = sha256 of exactly what the pass would send (blocks of the selected chunks, the rule line). A pass is skipped
+  when its file has the same input sha and `complete: true`. A new parser version that changes nothing in the selected chunks
+  re-runs nothing. A request that failed leaves `complete: false` and `errors`; the next run redoes the paper.
+- **Requests**: blocks are grouped under 40,000 characters (about 11k tokens in). A bigger table is split by rows with its
+  header repeated (`[T3] (table, part 2 of 5)`). `--dry-run` prints requests and sizes per pass without sending.
+- **Rules first (specs)**: `latex`-independent code in `extract/rules.rs`, version `r1`. Text: "we pre-train on 36T tokens"
+  (needs a train verb, a preposition and a first-person or "the model" subject, and at least 100M tokens), "supports 119
+  languages", "context length of 128K" (K and M are binary). Tables: hyperparameter tables with a row per parameter and a column
+  per model, or a row per model and a column per parameter (labels mapped through an alias table to `param_definitions` keys,
+  else `other:<name>`). A table the rules read to 60 percent or more is removed from the LLM input; the facts found are
+  listed in its prompt so it does not repeat them. `--rules-only` runs only this part, free, and marks the file incomplete.
+- **Every item** keeps `anchor` and a verbatim `quote`, checked by `verify_quote`; a table fact's quote must be inside one row
+  (rule facts quote the whole row). An item whose quote is not in its anchor but in another sent chunk gets the anchor
+  fixed (`anchor_fixed`); otherwise `verified: false`. Unverified items stay in the file and are never loaded.
+
+File format (all passes):
+```json
+{"paper": "2506.00338", "pass": "specs", "version": "deepseek-v4.1-flash.daf9626e", "model": "deepseek-v4.1-flash",
+ "input_sha": "...", "doc_input_sha": "...", "doc_version": "latex-4", "complete": true, "run_at_unix": 1764300000,
+ "chunks_selected": 29, "tables_covered_by_rules": 0, "request_count": 1, "requests": [{"chunks":..,"chars":..,"session":..,"usage":..}],
+ "errors": [], "usage": {"prompt_tokens": 7293, "completion_tokens": 12407, "list_cost": 0.0085},
+ "stats": {"items": 32, "verified": 32, "anchor_fixed": 0, "rule_items": 1},
+ "facts": [{"model": "OWSM v4", "key": "optimizer", "value": "AdamW", "unit": "", "stage": "pretrain",
+            "anchor": "s2.2p2", "quote": "We use the AdamW optimizer with a batch size of 320", "verified": true},
+           {"model": null, "key": "languages", "value": 75, "unit": "count", "stage": "", "anchor": "abstract",
+            "quote": "across 75 languages", "source": "rule", "rule": "text_languages", "verified": true}]}
+```
+`data`: `datasets: [{dataset, model, stage, role (trains_on|introduces|filtered_from), share, tokens, note, anchor, quote}]`.
+`evals`: `results: [{model, benchmark, setting, score, unit, anchor, quote}]`. `ideas`: unchanged (`ideas`, `findings`, `entities`).
+
+**Spec keys.** `param_definitions` keys when one fits (`hidden_size`, `num_layers`, `params_total`, ...), plus `training_tokens`,
+`languages`, `tokenizer`, `vocab_size`, `context_length`, `batch_size_tokens`, `lr_schedule`, `optimizer`, `hardware`, `gpu_hours`,
+`carbon_kgco2e`, `knowledge_cutoff`; anything else is `other:<snake_name>`. Data mix shares live in the `data` pass.
+
+**Loading specs** (`zoo paper load`, `src/papers/specs_load.rs`): every `extract/*.json` becomes an `extractions` row; the
+newest `specs` file's verified facts become `field_provenance` rows: `entity='model_params'`, `entity_id` = the model, `field` =
+key as extracted, `value` JSON, `method='paper'`, `source_id` = source `paper`, `confidence` 0.9 (verified table rule), 0.8
+(verified LLM fact), 0.7 (verified text rule), `is_selected=0` always, `raw_value` = `{paper, anchor, quote, stage, unit, model,
+source, rule, pass_version}`. The model is resolved among the models linked to the paper (role other than `references` when
+the paper has any): a fact without a model name needs exactly one candidate; a name matches by size token (`22B`) or by
+containment of the normalised names, and only when exactly one candidate matches. Unresolved facts are counted and not loaded.
+All `method='paper'` rows are deleted and rebuilt on every load. Choosing which source's value is selected is the selection
+rule's job, not the loader's.
 
 ## Schema (`sql/schema_papers.sql`, applied by `zoo init`)
 The existing `papers`, `model_papers` and `dataset_papers` tables stay as they are, because Python scripts write
@@ -135,9 +222,10 @@ CREATE INDEX ix_eval_paper ON eval_results(paper_id);
 |---|---|---|
 | `discover [--source S] [--since D] [--limit N] [--venue V]` | Default `--source local`: collects arXiv ids from the DB and checked-in files into `papers` + `paper_ids` (`papers`, `benchmark_info.arxiv_id`, `seeds/arch_concepts.csv`, `data/research/**`, `data/oss_research/*.json`), no network. Other sources: see "Discovery sources". | local: none |
 | `fetch [--bulk] [--limit N] [--dry-run] [--hf-workers N] [--min-score S] [ids]` | Writes metadata to `library/` (arXiv batch, HF paper, HF repos), skipping what already exists, in priority order (registry links, benchmarks with results, datasets, open models first; `count_only` last), 100 papers per progress line. arXiv on one thread, HF on N threads with N requests per second at most, 429/503 back off per host (30 s to 10 min). `--bulk` also fetches source and PDF. | small / wifi |
-| `parse [ids]` | Turns `v1/source.tar.gz` into `parsed/doc.json`. Skips when `status.json` already has the same input sha and parser version. | none |
-| `load` | Loads `library/` + `seeds/` into the DB, idempotently: metadata, authors, `paper_ids`, chunks + FTS, `paper_links` (HF repos, LaTeX URLs, the model/dataset_papers mirror), citations resolved through `paper_ids`. Run by `build.sh`. | none |
-| `report` | Coverage: entities without papers, papers without metadata, unresolved links. | none |
+| `parse [--force] [ids]` | Turns `v1/source.tar.gz` into `parsed/doc.json` (tables, roles). Skips when `status.json` already has the same input sha and parser version (a new parser version re-parses everything); `--force` parses again. | none |
+| `extract [--pass ideas,specs,data,evals\|all] [--dry-run] [--rules-only] [--limit N] [ids]` | Extraction passes into `extract/<pass>.<ver>.json` (default pass `ideas`). OpenCode Go, `deepseek-v4.1-flash` only; key from `$OPENCODE_GO_API_KEY` or `secrets/env` next to `--db`; the DB is read only for the spec key list. See "Extraction passes". | LLM |
+| `load` | Loads `library/` + `seeds/` into the DB, idempotently: metadata, authors, `paper_ids`, chunks + FTS, `paper_links` (HF repos, LaTeX URLs, the model/dataset_papers mirror), citations resolved through `paper_ids`, `extractions` rows for every extract file and verified `specs` facts as `field_provenance` (method `paper`). Run by `build.sh`. | none |
+| `report` | Coverage: entities without papers, papers without metadata, unresolved links, and per extraction pass the papers, items, verified items, rule items, tokens and cost of the newest file per paper. | none |
 
 ## Discovery sources (`zoo paper discover --source ...`)
 Every source writes its raw responses to `library/_discovery/<source>/<parameters>.<ext>` (one file per request) and skips a
@@ -166,10 +254,14 @@ openalex-refs (`--limit 200`); venues and hf-cards are run by hand.
 
 ## Phases
 1. **(now)** Schema, `discover`, `fetch` (metadata), `load`, LaTeX `parse`, and the missing link in `load_oss.py`.
-2. Idea and finding extraction. One model only: `deepseek-v4.1-flash` via OpenCode Go (owner decision 2026-11-28: no
-   Pro tier). It reads the abstract plus intro for every linked paper, and the full `doc.json` for core papers. The output goes to `extract/ideas.<ver>.json`. Seed `ideas` from
-   `seeds/arch_concepts.csv`, with review through `seeds/ideas.csv`.
-3. Tables to `eval_results` (with `scaffold` and `provisional`). Link `dataset_quality_evals.paper` to `papers`.
+2. Granular parsing: tables as structured chunks, section roles (`latex-2` to `latex-4`). **Done 2026-11-28.**
+3. Multi-pass extraction (`ideas`, `specs`, `data`, `evals`), one model only: `deepseek-v4.1-flash` via OpenCode Go (owner
+   decision 2026-11-28: no Pro tier); deterministic spec rules first; verified `specs` facts loaded as `field_provenance`
+   rows. **Done for specs; `data` and `evals` write files only.** Next: load `data` into dataset links and `evals` into
+   `eval_results` (with `scaffold` and `provisional`; needs model and benchmark name resolution like the specs loader), seed
+   `ideas` from `seeds/arch_concepts.csv` with review through `seeds/ideas.csv`, link `dataset_quality_evals.paper` to `papers`.
+   Open: store the chunk role in `paper_chunks` (schema change: owner), more rule shapes (training-compute and data-mix
+   tables), a pass for `limitations`/`safety` sections.
 4. Discovery from cited-by (OpenAlex) and the daily arXiv listing in `update.sh`. Paper and idea pages in the UI.
 5. Optional: `sqlite-vec` embeddings for "papers like this".
 
