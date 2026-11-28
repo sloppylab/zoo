@@ -5,7 +5,7 @@ var Z=window.Z,esc=Z.esc,$=Z.$,num=Z.fmt.params,link=Z.ext,dash=Z.dash,pill=Z.pi
 var CAT=null,DS={},DIV=null,FA=Z.facet;
 var FACTF={architecture_class:'class',paradigm:'paradigm',model_type:'mtype',is_moe:'moe',is_multimodal:'mm',params_total:'params',params_active:'active',context_length:'ctx',release_date:'rel',access_type:'access',openness_class:'cls',license_kind:'lick',license_tag:'lic'};
 function reqComps(){return CAT.components.filter(function(c){return c.req})}
-var TABS=[['ov','Overview'],['spec','Specs'],['price','Pricing & serving'],['comp','Compute'],['open','Openness'],['train','Training'],['data','Datasets'],['pipe','Pipelines'],['bench','Benchmarks'],['code','Code & papers']];
+var TABS=[['ov','Overview'],['spec','Specs'],['price','Pricing & serving'],['comp','Compute'],['open','Openness'],['train','Training'],['data','Datasets'],['lang','Languages'],['pipe','Pipelines'],['bench','Benchmarks'],['code','Code & papers']];
 Z.MODEL_TABS=TABS;
 Z.renderModel=function(el,slug,tab){
   tab=tab||'ov';
@@ -29,6 +29,7 @@ function draw(el,m,tab){
   el.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){var P=Z.params().params;Z.go('model',m.slug+(b.dataset.t==='ov'?'':'/'+b.dataset.t),P)}});
   var T=$('#tab',el);
   if(tab==='ov')T.innerHTML=tabOv(m);else if(tab==='spec')T.innerHTML=tabSpec(m);else if(tab==='price')T.innerHTML=tabPrice(m);else if(tab==='comp')T.innerHTML=tabComp(m);else if(tab==='open')T.innerHTML=tabOpen(m);else if(tab==='train')T.innerHTML=tabTrain(m);else if(tab==='data')T.innerHTML=tabData(m);
+  else if(tab==='lang'){T.innerHTML='<div></div>';Z.langModel(T.firstChild,m)}
   else if(tab==='pipe')T.innerHTML=tabPipe(m);else if(tab==='bench')T.innerHTML=tabBench(m);else T.innerHTML=tabCode(m);
   T.querySelectorAll('[data-ds]').forEach(function(b){b.onclick=function(){Z.go('dataset',b.dataset.ds)}});
 }

@@ -83,6 +83,7 @@ function renderList(){
       '<div>'+lab('Architecture')+multi('arch',ARCHS)+'</div>'+
       '<div>'+lab('Feature pages')+'<div class="chips">'+[['attn','MLA'],['attn','GQA'],['attn','sparse attention'],['attn','linear hybrid'],['pos','YaRN'],['p.load_balancing','noaux_tc'],['engram','yes'],['mtp','yes'],['prec','fp8']].map(function(x){return '<a class="fl vchip" href="'+esc(Z.featLink(x[0],x[1]))+'">'+esc(x[1]==='yes'?x[0]:x[1])+'</a>'}).join('')+'</div></div>'+
       '<div>'+lab('Engram (n-gram lookup memory)')+multi('engram',[['yes','Has Engram'],['no','No Engram']])+'</div>'+
+      '<div>'+lab('Supports language')+langCtl(F.f.lang||'')+'</div>'+
       '<div>'+lab('Minimum context')+sel('fctx',[['','Any']].concat(CTXS.map(function(x){return [x[0],x[1]]})),ctxv)+'</div>'+
       '<div>'+lab('License kind')+multi('lic',LICS)+'</div>'+
       '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="find"'+(F.f.indep?' checked':'')+'> Has independent results <small style="color:var(--mute)">(not self-reported)</small></label>'+
@@ -90,6 +91,7 @@ function renderList(){
       '<input type="number" id="fmin" placeholder="min" step="any" value="'+esc(F.min)+'" style="width:72px;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)" aria-label="Minimum score"'+(F.f.bench?'':' disabled')+'></div>'+(F.f.bench?'<div style="font-size:11px;color:var(--mute);margin-top:2px">Best reported score; sources and settings can differ.</div>':'')+'</div>';
     var d=$('#facets',el);
     d.querySelectorAll('[data-tog]').forEach(function(b){b.onclick=function(){tog(b.dataset.tog,b.dataset.v)}});
+    langBind(d,function(v){chg('lang',v)});
     $('#fact',el).onchange=function(e){chg('active',e.target.value)};
     $('#fctx',el).onchange=function(e){chg('ctx',e.target.value)};
     $('#find',el).onchange=function(e){chg('indep',e.target.checked?'1':'')};
@@ -112,6 +114,12 @@ function renderList(){
   $('#clsrow',el).querySelectorAll('.chip').forEach(function(b){b.onclick=function(){chg('cls',b.dataset.v==='all'?'':b.dataset.v,false);renderList()}});
   rows();
 }
+/* language filter: f.lang=<code>[:claimed|trained|measured]; the evidence kinds are explained in views/langs.js */
+function langCtl(cur){var i=cur.indexOf(':'),code=i<0?cur:cur.slice(0,i),ev=i<0?'':cur.slice(i+1).split(',')[0],o=Z.lang?Z.lang.options(CAT):[];
+  if(code&&!o.some(function(x){return x[0]===code}))o=[[code,Z.lang.name(code)]].concat(o);
+  return '<div style="display:flex;gap:6px"><select id="flang" aria-label="Language" style="flex:1;min-width:0"><option value="">Any language</option>'+o.map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===code?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select>'+
+    '<select id="flev" aria-label="Kind of evidence" title="claimed: the maker says so. trained on: a training dataset has it. measured: a multilingual benchmark result." style="flex:1;min-width:0">'+[['','any evidence'],['claimed','claimed'],['trained','trained on'],['measured','measured']].map(function(x){return '<option value="'+x[0]+'"'+(ev===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div>'}
+function langBind(d,cb){var a=$('#flang',d),b=$('#flev',d);if(!a)return;var f=function(){cb(a.value?a.value+(b.value?':'+b.value:''):'')};a.onchange=f;b.onchange=f}
 function nFacets(F){return Object.keys(F.f).filter(function(k){return k!=='cls'&&k!=='org'}).length}
 function markCurrent(){st.el.querySelectorAll('#rows .row').forEach(function(r){r.setAttribute('aria-current',r.dataset.slug===st.slug)})}
 function sv(m,k){var v={params:['total',m.ptot,Z.fmt.params],active:['active',m.active,Z.fmt.params],ctx:['ctx',m.ctx,function(x){return x>=1e6?(x/1e6)+'M':Math.round(x/1000)+'k'}],n:['results',m.evals.length,String]}[k];

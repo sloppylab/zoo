@@ -28,6 +28,7 @@ write it locally in your view and say so in your report, and the caller moves it
 | `#/compare/<slug>,<slug>,...` | `compare.js` | side-by-side comparison of 2 to 6 models |
 | `#/frontier?bench=&x=params\|active&max=` | `frontier.js` | score vs size, Pareto line |
 | `#/bench/<name>`, `#/benches` | `bench.js` | benchmark page; benchmark x benchmark correlation |
+| `#/langs`, `#/lang/<code>`, `#/model/<slug>/lang` | `langs.js` | languages: claimed / trained on / measured, kept apart; also the `f.lang=<code>[:claimed\|trained\|measured]` filter |
 | `#/gpu?hw=&quant=&ctx=` | `gpu.js` | what fits on which GPU and how fast |
 Old hashes from the single-file page (`#<slug>` etc.) redirect to the new ones in `core.js`.
 
