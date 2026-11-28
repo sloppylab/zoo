@@ -134,7 +134,7 @@ CREATE INDEX ix_eval_paper ON eval_results(paper_id);
 | Command | Does | Network |
 |---|---|---|
 | `discover [--source S] [--since D] [--limit N] [--venue V]` | Default `--source local`: collects arXiv ids from the DB and checked-in files into `papers` + `paper_ids` (`papers`, `benchmark_info.arxiv_id`, `seeds/arch_concepts.csv`, `data/research/**`, `data/oss_research/*.json`), no network. Other sources: see "Discovery sources". | local: none |
-| `fetch [--bulk] [--limit N] [ids]` | Writes metadata to `library/` (arXiv batch, HF paper, HF repos), skipping what already exists. `--bulk` also fetches source and PDF. | small / wifi |
+| `fetch [--bulk] [--limit N] [--dry-run] [--hf-workers N] [--min-score S] [ids]` | Writes metadata to `library/` (arXiv batch, HF paper, HF repos), skipping what already exists, in priority order (registry links, benchmarks with results, datasets, open models first; `count_only` last), 100 papers per progress line. arXiv on one thread, HF on N threads with N requests per second at most, 429/503 back off per host (30 s to 10 min). `--bulk` also fetches source and PDF. | small / wifi |
 | `parse [ids]` | Turns `v1/source.tar.gz` into `parsed/doc.json`. Skips when `status.json` already has the same input sha and parser version. | none |
 | `load` | Loads `library/` + `seeds/` into the DB, idempotently: metadata, authors, `paper_ids`, chunks + FTS, `paper_links` (HF repos, LaTeX URLs, the model/dataset_papers mirror), citations resolved through `paper_ids`. Run by `build.sh`. | none |
 | `report` | Coverage: entities without papers, papers without metadata, unresolved links. | none |

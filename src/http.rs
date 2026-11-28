@@ -35,9 +35,19 @@ impl Client {
         self.fetch(url, |mut r| r.body_mut().read_to_string())
     }
 
-    /// GET `url` as bytes (up to 256 MB), same retry and 404 rules as `get_text_opt`.
-    pub fn get_bytes_opt(&self, url: &str) -> Result<Option<Vec<u8>>> {
-        self.fetch(url, |mut r| r.body_mut().with_config().limit(256 << 20).read_to_vec())
+    /// Like `get_text_opt`, but 429 and 503 come back as `Reply::Busy` at once so the caller can back off per host.
+    /// Other 5xx and transport errors are still retried here.
+    pub fn get_text_reply(&self, url: &str) -> Result<Reply<String>> {
+        self.attempt(url, |mut r| r.body_mut().read_to_string(), false)
+    }
+
+    /// Bytes variant of `get_text_reply` (up to 256 MB).
+    pub fn get_bytes_reply(&self, url: &str) -> Result<Reply<Vec<u8>>> {
+        self.attempt(
+            url,
+            |mut r| r.body_mut().with_config().limit(256 << 20).read_to_vec(),
+            false,
+        )
     }
 
     fn fetch<T>(
@@ -45,12 +55,26 @@ impl Client {
         url: &str,
         read: impl Fn(ureq::http::Response<ureq::Body>) -> std::result::Result<T, ureq::Error>,
     ) -> Result<Option<T>> {
+        match self.attempt(url, read, true)? {
+            Reply::Body(b) => Ok(Some(b)),
+            _ => Ok(None),
+        }
+    }
+
+    /// One logical request. Retries transport errors and 5xx (and 429/503 too when `retry_busy`).
+    fn attempt<T>(
+        &self,
+        url: &str,
+        read: impl Fn(ureq::http::Response<ureq::Body>) -> std::result::Result<T, ureq::Error>,
+        retry_busy: bool,
+    ) -> Result<Reply<T>> {
         let mut attempt = 0;
         loop {
             let res = self.agent.get(url).call().and_then(&read);
             match res {
-                Ok(body) => return Ok(Some(body)),
-                Err(ureq::Error::StatusCode(404)) => return Ok(None),
+                Ok(body) => return Ok(Reply::Body(body)),
+                Err(ureq::Error::StatusCode(404)) => return Ok(Reply::NotFound),
+                Err(ureq::Error::StatusCode(429 | 503)) if !retry_busy => return Ok(Reply::Busy),
                 Err(e) if attempt < RETRIES && retryable(&e) => {
                     std::thread::sleep(Duration::from_secs(1 << attempt));
                     attempt += 1;
@@ -59,6 +83,14 @@ impl Client {
             }
         }
     }
+}
+
+/// Outcome of a request whose rate-limit handling is left to the caller.
+pub enum Reply<T> {
+    Body(T),
+    NotFound,
+    /// HTTP 429 or 503.
+    Busy,
 }
 
 fn retryable(e: &ureq::Error) -> bool {

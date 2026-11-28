@@ -1,14 +1,20 @@
 //! `zoo paper fetch`: writes paper metadata into the library (arXiv Atom entry, HF paper, HF repos), and with `--bulk`
-//! the LaTeX source and the PDF. Skips what exists. arXiv requests are 3 s apart, HF requests 1 s apart.
+//! the LaTeX source and the PDF. Skips what exists. Papers go in priority order (`priority.rs`), 100 at a time: arXiv
+//! requests (batched metadata, then bodies) run on one thread 3 s apart, HF requests on `--hf-workers` threads that
+//! share a limit of that many requests per second. 429/503 back off per host (`pace.rs`).
 
-use std::path::Path;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::collections::{BTreeMap, HashSet};
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result, bail};
-use rusqlite::params;
 use serde_json::{Map, Value, json};
 
-use super::{Library, Throttle, normalize_id};
+use super::pace::Host;
+use super::priority::{self, Scored};
+use super::{Library, normalize_id};
 use crate::{db, http};
 
 const ARXIV_BATCH: usize = 100;
@@ -164,8 +170,12 @@ fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
+/// Serialises the read-modify-write of status.json between the arXiv thread and the HF workers.
+static STATUS: Mutex<()> = Mutex::new(());
+
 /// Merges `{"fetched": {key: value}}` into the paper's status.json.
 fn mark(dir: &Path, key: &str, value: Value) -> Result<()> {
+    let _g = STATUS.lock().unwrap_or_else(|e| e.into_inner());
     let path = dir.join("status.json");
     let mut status: Map<String, Value> = std::fs::read_to_string(&path)
         .ok()
@@ -175,100 +185,272 @@ fn mark(dir: &Path, key: &str, value: Value) -> Result<()> {
     if let Some(m) = fetched.as_object_mut() {
         m.insert(key.into(), value);
     }
-    std::fs::write(&path, serde_json::to_string_pretty(&status)? + "\n")
-        .with_context(|| format!("write {}", path.display()))
+    write_meta(&path, serde_json::to_string_pretty(&status)? + "\n")
 }
 
+/// Writes `path` through a temporary file in the same directory and renames it, so a kill never leaves half a file.
 pub fn write_meta(path: &Path, body: impl AsRef<[u8]>) -> Result<()> {
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).with_context(|| format!("create {}", d.display()))?;
     }
-    std::fs::write(path, body).with_context(|| format!("write {}", path.display()))
+    let name = path
+        .file_name()
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+    let tmp = path.with_file_name(format!(".{name}.tmp"));
+    std::fs::write(&tmp, body).with_context(|| format!("write {}", tmp.display()))?;
+    std::fs::rename(&tmp, path).with_context(|| format!("rename {} to {}", tmp.display(), path.display()))
 }
 
 #[derive(Default)]
 struct Counts {
-    arxiv: usize,
-    hf: usize,
-    hf_missing: usize,
-    repos: usize,
-    bulk: usize,
-    skipped: usize,
+    arxiv: AtomicUsize,
+    hf: AtomicUsize,
+    hf_missing: AtomicUsize,
+    repos: AtomicUsize,
+    bulk: AtomicUsize,
+    errors: AtomicUsize,
 }
 
-pub fn run(db_path: &Path, lib: &Library, bulk: bool, limit: Option<usize>, explicit: &[String]) -> Result<()> {
-    let candidates: Vec<String> = if explicit.is_empty() {
-        let conn = db::open_ro(db_path)?;
-        let mut st = conn.prepare(
-            "select pi.value from paper_ids pi join papers p on p.id = pi.paper_id where pi.scheme = 'arxiv' order by p.id",
-        )?;
-        st.query_map(params![], |r| r.get::<_, String>(0))?
-            .collect::<std::result::Result<_, _>>()?
-    } else {
-        explicit
+fn bump(c: &AtomicUsize) {
+    c.fetch_add(1, Ordering::Relaxed);
+}
+
+fn get(c: &AtomicUsize) -> usize {
+    c.load(Ordering::Relaxed)
+}
+
+pub struct Opts {
+    pub bulk: bool,
+    pub limit: Option<usize>,
+    pub ids: Vec<String>,
+    pub dry_run: bool,
+    pub hf_workers: usize,
+    pub min_score: Option<f64>,
+    pub root: Option<PathBuf>,
+}
+
+const CHUNK: usize = 100;
+
+/// Papers to fetch, best first: explicit ids in the order given, else the whole DB by priority score. Only papers
+/// with something missing on disk are returned.
+fn plan(db_path: &Path, lib: &Library, o: &Opts) -> Result<Vec<Scored>> {
+    let conn = db::open_ro(db_path)?;
+    let mut all = priority::score_all(&conn, o.root.as_deref())?;
+    if !o.ids.is_empty() {
+        let want: Vec<String> = o
+            .ids
             .iter()
             .map(|s| normalize_id(s).with_context(|| format!("not an arXiv id: {s}")))
-            .collect::<Result<_>>()?
-    };
-    let exists = |id: &str, f: &str| lib.dir(id).join(f).exists();
-    let mut todo: Vec<String> = candidates
-        .into_iter()
-        .filter(|id| {
-            !exists(id, "meta/arxiv.xml")
-                || !exists(id, "meta/hf.json")
-                || !exists(id, "meta/hf_repos.json")
-                || (bulk && !lib.has_body(id))
-        })
-        .collect();
-    if let Some(n) = limit {
-        todo.truncate(n);
+            .collect::<Result<_>>()?;
+        all = want
+            .into_iter()
+            .map(|id| {
+                all.iter().find(|p| p.id == id).cloned().unwrap_or(Scored {
+                    title: String::new(),
+                    tier: None,
+                    score: 0.0,
+                    parts: Vec::new(),
+                    id,
+                })
+            })
+            .collect();
     }
-    eprintln!("paper fetch: {} papers to do (bulk: {bulk})", todo.len());
+    let exists = |id: &str, f: &str| lib.dir(id).join(f).exists();
+    all.retain(|p| {
+        let id = p.id.as_str();
+        (!exists(id, "meta/arxiv.xml")
+            || !exists(id, "meta/hf.json")
+            || !exists(id, "meta/hf_repos.json")
+            || (o.bulk && !lib.has_body(id)))
+            && o.min_score.is_none_or(|m| p.score >= m)
+    });
+    if let Some(n) = o.limit {
+        all.truncate(n);
+    }
+    Ok(all)
+}
 
-    let client = http::Client::new();
-    let mut c = Counts::default();
-    let mut failed = false;
+pub fn run(db_path: &Path, lib: &Library, o: &Opts) -> Result<()> {
+    let todo = plan(db_path, lib, o)?;
+    if o.dry_run {
+        dry_run(&todo);
+        return Ok(());
+    }
+    eprintln!(
+        "paper fetch: {} papers to do (bulk: {}, hf workers: {})",
+        todo.len(),
+        o.bulk,
+        o.hf_workers
+    );
+    let net = Net {
+        client: http::Client::new(),
+        lib,
+        bulk: o.bulk,
+        arxiv: Host::new("arxiv", Duration::from_secs(3), BACKOFF_START, BACKOFF_MAX),
+        hf: Host::new(
+            "huggingface",
+            Duration::from_secs_f64(1.0 / o.hf_workers.max(1) as f64),
+            BACKOFF_START,
+            BACKOFF_MAX,
+        ),
+        counts: Counts::default(),
+    };
+    let started = Instant::now();
+    let mut arxiv_failed = false;
+    let mut done = 0;
+    for chunk in todo.chunks(CHUNK) {
+        let ids: Vec<&str> = chunk.iter().map(|p| p.id.as_str()).collect();
+        arxiv_failed |= net.run_chunk(&ids, o.hf_workers.max(1));
+        done += ids.len();
+        progress(&net.counts, done, todo.len(), started.elapsed());
+    }
+    let c = &net.counts;
+    eprintln!(
+        "paper fetch: arxiv {}, hf {} ({} missing on HF), hf repos {}, bulk {}, errors {}",
+        get(&c.arxiv),
+        get(&c.hf),
+        get(&c.hf_missing),
+        get(&c.repos),
+        get(&c.bulk),
+        get(&c.errors)
+    );
+    if arxiv_failed {
+        bail!("some arXiv requests failed (see above); fetched data was kept");
+    }
+    Ok(())
+}
 
-    // arXiv metadata in batches of 100.
-    let mut arxiv_gate = Throttle::new(Duration::from_secs(3));
-    let need: Vec<&String> = todo.iter().filter(|id| !exists(id, "meta/arxiv.xml")).collect();
-    for batch in need.chunks(ARXIV_BATCH) {
-        let ids: Vec<&str> = batch.iter().map(|s| s.as_str()).collect();
-        let url = format!(
-            "https://export.arxiv.org/api/query?id_list={}&max_results={ARXIV_BATCH}",
-            ids.join(",")
-        );
-        arxiv_gate.wait();
-        let feed = match client.get_text(&url) {
-            Ok(f) => f,
-            Err(e) => {
-                eprintln!("paper fetch: arxiv batch failed: {e:#}");
-                failed = true;
-                continue;
+const BACKOFF_START: Duration = Duration::from_secs(30);
+const BACKOFF_MAX: Duration = Duration::from_secs(600);
+
+fn progress(c: &Counts, done: usize, total: usize, elapsed: Duration) {
+    let eta = if done == 0 {
+        0.0
+    } else {
+        elapsed.as_secs_f64() / done as f64 * (total - done) as f64
+    };
+    eprintln!(
+        "paper fetch: {done}/{total} arxiv ok {} hf ok {} hf missing {} errors {} elapsed {} eta {}",
+        get(&c.arxiv),
+        get(&c.hf),
+        get(&c.hf_missing),
+        get(&c.errors),
+        hms(elapsed.as_secs_f64()),
+        hms(eta)
+    );
+}
+
+fn hms(secs: f64) -> String {
+    let s = secs.round() as u64;
+    if s >= 3600 {
+        format!("{}h{:02}m", s / 3600, s % 3600 / 60)
+    } else {
+        format!("{}m{:02}s", s / 60, s % 60)
+    }
+}
+
+/// Everything the worker threads share.
+struct Net<'a> {
+    client: http::Client,
+    lib: &'a Library,
+    bulk: bool,
+    arxiv: Host,
+    hf: Host,
+    counts: Counts,
+}
+
+impl Net<'_> {
+    /// One chunk: the arXiv thread (batch metadata, then bodies) and the HF workers run side by side.
+    /// True when an arXiv request failed.
+    fn run_chunk(&self, ids: &[&str], workers: usize) -> bool {
+        let next = AtomicUsize::new(0);
+        std::thread::scope(|s| {
+            let arxiv = s.spawn(|| self.arxiv_thread(ids));
+            for _ in 0..workers {
+                s.spawn(|| {
+                    while let Some(id) = ids.get(next.fetch_add(1, Ordering::Relaxed)) {
+                        self.hf_paper(id);
+                    }
+                });
             }
-        };
-        let mut got = std::collections::HashSet::new();
-        for entry in split_entries(&feed) {
+            arxiv.join().unwrap_or(true)
+        })
+    }
+
+    fn arxiv_thread(&self, ids: &[&str]) -> bool {
+        let mut failed = false;
+        let need: Vec<&str> = ids
+            .iter()
+            .copied()
+            .filter(|id| !self.lib.dir(id).join("meta/arxiv.xml").exists())
+            .collect();
+        if !need.is_empty() {
+            let url = format!(
+                "https://export.arxiv.org/api/query?id_list={}&max_results={ARXIV_BATCH}",
+                need.join(",")
+            );
+            let feed = match self.arxiv.request(|| self.client.get_text_reply(&url)) {
+                Ok(http::Reply::Body(f)) => Some(f),
+                Ok(_) => None,
+                Err(e) => {
+                    eprintln!("paper fetch: arxiv batch failed: {e:#}");
+                    None
+                }
+            };
+            match feed {
+                Some(feed) => {
+                    let got = self.store_feed(&feed, &need);
+                    for id in need.iter().filter(|i| !got.contains(**i)) {
+                        eprintln!("paper fetch: arxiv has no entry for {id}");
+                        bump(&self.counts.errors);
+                    }
+                }
+                None => {
+                    failed = true;
+                    self.counts.errors.fetch_add(need.len(), Ordering::Relaxed);
+                }
+            }
+        }
+        if self.bulk {
+            for id in ids {
+                if let Err(e) = self.fetch_body(id) {
+                    eprintln!("paper fetch: bulk {id}: {e:#}");
+                    bump(&self.counts.errors);
+                    failed = true;
+                }
+            }
+        }
+        failed
+    }
+
+    fn store_feed(&self, feed: &str, ids: &[&str]) -> HashSet<String> {
+        let mut got = HashSet::new();
+        for entry in split_entries(feed) {
             let Ok(meta) = parse_entry(entry) else { continue };
             if !ids.contains(&meta.id.as_str()) {
                 continue;
             }
-            let dir = lib.dir(&meta.id);
-            write_meta(&dir.join("meta/arxiv.xml"), format!("{entry}\n"))?;
-            mark(&dir, "arxiv", json!(now()))?;
-            got.insert(meta.id);
-            c.arxiv += 1;
+            let dir = self.lib.dir(&meta.id);
+            let wrote = write_meta(&dir.join("meta/arxiv.xml"), format!("{entry}\n"))
+                .and_then(|()| mark(&dir, "arxiv", json!(now())));
+            match wrote {
+                Ok(()) => {
+                    bump(&self.counts.arxiv);
+                    got.insert(meta.id);
+                }
+                Err(e) => {
+                    eprintln!("paper fetch: {e:#}");
+                    bump(&self.counts.errors);
+                    got.insert(meta.id); // reported once, as an error
+                }
+            }
         }
-        for id in ids.iter().filter(|i| !got.contains(**i)) {
-            eprintln!("paper fetch: arxiv has no entry for {id}");
-            c.skipped += 1;
-        }
+        got
     }
 
-    // HF paper page and linked repos, one request each, 1 s apart.
-    let mut hf_gate = Throttle::new(Duration::from_secs(1));
-    for id in &todo {
-        let dir = lib.dir(id);
+    /// HF paper page and linked repos of one paper.
+    fn hf_paper(&self, id: &str) {
+        let dir = self.lib.dir(id);
         for (file, key, url) in [
             ("meta/hf.json", "hf", format!("https://huggingface.co/api/papers/{id}")),
             (
@@ -280,75 +462,93 @@ pub fn run(db_path: &Path, lib: &Library, bulk: bool, limit: Option<usize>, expl
             if dir.join(file).exists() {
                 continue;
             }
-            hf_gate.wait();
-            match client.get_text_opt(&url) {
-                Ok(Some(body)) => {
-                    write_meta(&dir.join(file), body)?;
-                    mark(&dir, key, json!(now()))?;
+            let reply = self.hf.request(|| self.client.get_text_reply(&url));
+            let (body, status, counter) = match reply {
+                Ok(http::Reply::Body(b)) => (
+                    b,
+                    json!(now()),
                     if key == "hf" {
-                        c.hf += 1;
+                        &self.counts.hf
                     } else {
-                        c.repos += 1;
-                    }
-                }
-                Ok(None) => {
-                    write_meta(&dir.join(file), MISSING)?;
-                    mark(&dir, key, json!("missing"))?;
-                    c.hf_missing += 1;
-                }
+                        &self.counts.repos
+                    },
+                ),
+                Ok(http::Reply::NotFound) => (MISSING.to_string(), json!("missing"), &self.counts.hf_missing),
+                Ok(http::Reply::Busy) => continue, // Host::request never returns Busy
                 Err(e) => {
                     eprintln!("paper fetch: {e:#}");
-                    c.skipped += 1;
+                    bump(&self.counts.errors);
+                    continue;
+                }
+            };
+            match write_meta(&dir.join(file), body).and_then(|()| mark(&dir, key, status)) {
+                Ok(()) => bump(counter),
+                Err(e) => {
+                    eprintln!("paper fetch: {e:#}");
+                    bump(&self.counts.errors);
                 }
             }
         }
     }
 
-    if bulk {
-        for id in &todo {
-            if let Err(e) = fetch_body(&client, &mut arxiv_gate, lib, id, &mut c) {
-                eprintln!("paper fetch: bulk {id}: {e:#}");
-                c.skipped += 1;
+    /// LaTeX source and PDF of the latest version known from the Atom entry (v1 without one).
+    fn fetch_body(&self, id: &str) -> Result<()> {
+        let dir = self.lib.dir(id);
+        let version = std::fs::read_to_string(dir.join("meta/arxiv.xml"))
+            .ok()
+            .and_then(|x| parse_entry(&x).ok())
+            .map_or(1, |m| m.version);
+        let vdir = dir.join(format!("v{version}"));
+        for (file, url) in [
+            ("source.tar.gz", format!("https://arxiv.org/e-print/{id}")),
+            ("paper.pdf", format!("https://arxiv.org/pdf/{id}v{version}")),
+        ] {
+            if vdir.join(file).exists() {
+                continue;
+            }
+            match self.arxiv.request(|| self.client.get_bytes_reply(&url))? {
+                http::Reply::Body(bytes) => {
+                    write_meta(&vdir.join(file), bytes)?;
+                    mark(&dir, file, json!(now()))?;
+                    bump(&self.counts.bulk);
+                }
+                _ => eprintln!("paper fetch: 404 for {url}"),
             }
         }
+        Ok(())
     }
-
-    eprintln!(
-        "paper fetch: arxiv {}, hf {} ({} missing on HF), hf repos {}, bulk {}, skipped {}",
-        c.arxiv, c.hf, c.hf_missing, c.repos, c.bulk, c.skipped
-    );
-    if failed {
-        bail!("some arXiv batches failed (see above); fetched data was kept");
-    }
-    Ok(())
 }
 
-/// LaTeX source and PDF of the latest version known from the Atom entry (v1 without one).
-fn fetch_body(client: &http::Client, gate: &mut Throttle, lib: &Library, id: &str, c: &mut Counts) -> Result<()> {
-    let dir = lib.dir(id);
-    let version = std::fs::read_to_string(dir.join("meta/arxiv.xml"))
-        .ok()
-        .and_then(|x| parse_entry(&x).ok())
-        .map_or(1, |m| m.version);
-    let vdir = dir.join(format!("v{version}"));
-    for (file, url) in [
-        ("source.tar.gz", format!("https://arxiv.org/e-print/{id}")),
-        ("paper.pdf", format!("https://arxiv.org/pdf/{id}v{version}")),
-    ] {
-        if vdir.join(file).exists() {
-            continue;
-        }
-        gate.wait();
-        match client.get_bytes_opt(&url)? {
-            Some(bytes) => {
-                write_meta(&vdir.join(file), bytes)?;
-                mark(&dir, file, json!(now()))?;
-                c.bulk += 1;
-            }
-            None => eprintln!("paper fetch: 404 for {url}"),
-        }
+/// `--dry-run`: the top of the queue with score breakdowns and counts per tier. No network.
+#[allow(clippy::print_stdout)]
+fn dry_run(todo: &[Scored]) {
+    println!("paper fetch --dry-run: {} papers to do, top 30 by priority", todo.len());
+    for p in todo.iter().take(30) {
+        let title: String = p.title.chars().take(60).collect();
+        println!("{:>7.1}  {:<16} {}  [{}]", p.score, p.id, title, p.breakdown());
     }
-    Ok(())
+    let mut tiers: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut bands: BTreeMap<&str, usize> = BTreeMap::new();
+    for p in todo {
+        *tiers.entry(p.tier.as_deref().unwrap_or("(none)")).or_default() += 1;
+        let band = match p.score {
+            s if s >= 150.0 => "a  >= 150",
+            s if s >= 100.0 => "b  100-149",
+            s if s >= 50.0 => "c  50-99",
+            s if s >= 20.0 => "d  20-49",
+            s if s >= 0.0 => "e  0-19",
+            _ => "f  < 0 (count_only)",
+        };
+        *bands.entry(band).or_default() += 1;
+    }
+    println!("by fetch_tier:");
+    for (k, n) in &tiers {
+        println!("  {k:<12} {n}");
+    }
+    println!("by score band:");
+    for (k, n) in &bands {
+        println!("  {k:<20} {n}");
+    }
 }
 
 #[cfg(test)]

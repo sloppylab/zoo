@@ -7,7 +7,9 @@ mod discover;
 mod fetch;
 pub mod latex;
 mod load;
+mod pace;
 mod parse;
+mod priority;
 mod report;
 pub mod sources;
 
@@ -57,9 +59,21 @@ enum Cmd {
         /// Also fetch the LaTeX source and the PDF (large: use wifi).
         #[arg(long)]
         bulk: bool,
-        /// Handle at most this many papers.
+        /// Handle at most this many papers (the highest-priority ones).
         #[arg(long)]
         limit: Option<usize>,
+        /// Print the top 30 of the queue with score breakdowns and counts per tier, then stop (no network).
+        #[arg(long)]
+        dry_run: bool,
+        /// Parallel HF requests; also the most HF requests per second.
+        #[arg(long, default_value_t = 3)]
+        hf_workers: usize,
+        /// Stop below this priority score.
+        #[arg(long)]
+        min_score: Option<f64>,
+        /// Repository root holding seeds/ and data/ for the priority score (default: the directory of the database).
+        #[arg(long)]
+        root: Option<PathBuf>,
         /// arXiv ids or URLs (default: every id in the database).
         ids: Vec<String>,
     },
@@ -101,7 +115,27 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             };
             sources::run(db_path, &lib, source, &opts)
         }
-        Cmd::Fetch { bulk, limit, ids } => fetch::run(db_path, &lib, bulk, limit, &ids),
+        Cmd::Fetch {
+            bulk,
+            limit,
+            dry_run,
+            hf_workers,
+            min_score,
+            root,
+            ids,
+        } => {
+            let root = root.or_else(|| db_path.parent().map(Path::to_path_buf));
+            let opts = fetch::Opts {
+                bulk,
+                limit,
+                ids,
+                dry_run,
+                hf_workers,
+                min_score,
+                root,
+            };
+            fetch::run(db_path, &lib, &opts)
+        }
         Cmd::Parse { ids } => parse::run(&lib, &ids),
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
