@@ -141,8 +141,8 @@ CREATE INDEX ix_eval_paper ON eval_results(paper_id);
 
 ## Phases
 1. **(now)** Schema, `discover`, `fetch` (metadata), `load`, LaTeX `parse`, and the missing link in `load_oss.py`.
-2. Idea and finding extraction. Run the cheap model (OpenCode Go) on the abstract plus intro for every linked paper,
-   and on the full `doc.json` for core papers. The output goes to `extract/ideas.<ver>.json`. Seed `ideas` from
+2. Idea and finding extraction. One model only: `deepseek-v4.1-flash` via OpenCode Go (owner decision 2026-11-28: no
+   Pro tier). It reads the abstract plus intro for every linked paper, and the full `doc.json` for core papers. The output goes to `extract/ideas.<ver>.json`. Seed `ideas` from
    `seeds/arch_concepts.csv`, with review through `seeds/ideas.csv`.
 3. Tables to `eval_results` (with `scaffold` and `provisional`). Link `dataset_quality_evals.paper` to `papers`.
 4. Discovery from cited-by (OpenAlex) and the daily arXiv listing in `update.sh`. Paper and idea pages in the UI.
