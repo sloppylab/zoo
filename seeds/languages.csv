@@ -1,0 +1,273 @@
+code,name,iso3,family,script,aliases
+aa,Afar,aar,,,aar
+ab,Abkhazian,abk,,,abk
+ae,Avestan,ave,,,ave
+af,Afrikaans,afr,Germanic,,afr
+ak,Akan,aka,,,aka
+am,Amharic,amh,Semitic,Ethiopic,Amharic|amh
+an,Aragonese,arg,,,arg
+ar,Arabic,ara,Semitic,Arabic,Arabic|ara|arb|Modern Standard Arabic|MSA
+as,Assamese,asm,Indo-Aryan,Bengali,asm
+av,Avaric,ava,,,ava
+ay,Aymara,aym,,,aym
+az,Azerbaijani,aze,Turkic,,Azerbaijani|aze|azj|azerbaijani (north)
+ba,Bashkir,bak,Turkic,,bak
+be,Belarusian,bel,Slavic,Cyrillic,bel
+bg,Bulgarian,bul,Slavic,Cyrillic,bul
+bh,Bhojpuri,bih,,,bih
+bi,Bislama,bis,,,bis
+bm,Bambara,bam,,,bam
+bn,Bangla,ben,Indo-Aryan,Bengali,Bengali|Bangla|ben
+bo,Tibetan,bod,Sino-Tibetan,Tibetan,bod
+br,Breton,bre,Celtic,,bre
+bs,Bosnian,bos,Slavic,,bos
+ca,Catalan,cat,Romance,,cat
+ce,Chechen,che,,,che
+ch,Chamorro,cha,,,cha
+co,Corsican,cos,Romance,,cos
+cr,Cree,cre,,,cre
+cs,Czech,ces,Slavic,,Czech|ces|cze
+cu,Church Slavic,chu,,,chu
+cv,Chuvash,chv,Turkic,,chv
+cy,Welsh,cym,Celtic,,Welsh|cym|wel
+da,Danish,dan,Germanic,,dan
+de,German,deu,Germanic,,German|deu|ger
+dv,Divehi,div,,Thaana,div
+dz,Dzongkha,dzo,,,dzo
+ee,Ewe,ewe,,,ewe
+el,Greek,ell,Hellenic,Greek,Greek|ell|gre|Modern Greek
+en,English,eng,Germanic,,English|eng|en-us|en-gb
+eo,Esperanto,epo,Constructed,,epo
+es,Spanish,spa,Romance,,Spanish|spa|Castilian
+et,Estonian,est,Uralic,,est
+eu,Basque,eus,Isolate,,Basque|eus|baq
+fa,Persian,fas,Iranian,Arabic,Persian|Farsi|fas|pes|prs|Western Persian|Dari
+ff,Fula,ful,,,ful
+fi,Finnish,fin,Uralic,,fin
+fj,Fijian,fij,,,fij
+fo,Faroese,fao,,,fao
+fr,French,fra,Romance,,French|fra|fre
+fy,Western Frisian,fry,Germanic,,fry
+ga,Irish,gle,Celtic,,Irish|gle
+gd,Scottish Gaelic,gla,Celtic,,Scottish Gaelic|Gaelic|gla
+gl,Galician,glg,Romance,,Galician|glg
+gn,Guarani,grn,,,grn
+gu,Gujarati,guj,Indo-Aryan,Gujarati,guj
+gv,Manx,glv,Celtic,,glv
+ha,Hausa,hau,Chadic,,Hausa|hau
+he,Hebrew,heb,Semitic,Hebrew,Hebrew|heb|iw
+hi,Hindi,hin,Indo-Aryan,Devanagari,Hindi|hin
+ho,Hiri Motu,hmo,,,hmo
+hr,Croatian,hrv,Slavic,,hrv
+ht,Haitian Creole,hat,Creole,,Haitian Creole|Haitian|hat
+hu,Hungarian,hun,Uralic,,hun
+hy,Armenian,hye,Armenian,Armenian,Armenian|hye|arm
+hz,Herero,her,,,her
+ia,Interlingua,ina,Constructed,,ina
+id,Indonesian,ind,Austronesian,,Indonesian|ind|in|Bahasa Indonesia
+ie,Interlingue,ile,,,ile
+ig,Igbo,ibo,Niger-Congo,,Igbo|ibo
+ii,Sichuan Yi,iii,,,iii
+ik,Inupiaq,ipk,,,ipk
+io,Ido,ido,,,ido
+is,Icelandic,isl,Germanic,,Icelandic|isl|ice
+it,Italian,ita,Romance,,ita
+iu,Inuktitut,iku,,,iku
+ja,Japanese,jpn,Japonic,Japanese,Japanese|jpn
+jv,Javanese,jav,Austronesian,,Javanese|jav|jw
+ka,Georgian,kat,Kartvelian,Georgian,Georgian|kat|geo
+kg,Kongo,kon,,,kon
+ki,Kikuyu,kik,,,kik
+kj,Kuanyama,kua,,,kua
+kk,Kazakh,kaz,Turkic,Cyrillic,kaz
+kl,Kalaallisut,kal,,,kal
+km,Khmer,khm,Austroasiatic,Khmer,Khmer|khm
+kn,Kannada,kan,Dravidian,Kannada,kan
+ko,Korean,kor,Koreanic,Hangul,Korean|kor
+kr,Kanuri,kau,,,kau
+ks,Kashmiri,kas,,,kas
+ku,Kurdish,kur,Iranian,Arabic,Kurdish|kur|kmr|Northern Kurdish
+kv,Komi,kom,,,kom
+kw,Cornish,cor,Celtic,,cor
+ky,Kyrgyz,kir,Turkic,Cyrillic,Kyrgyz|Kirghiz|kir
+la,Latin,lat,Romance,,Latin|lat
+lb,Luxembourgish,ltz,Germanic,,ltz
+lg,Ganda,lug,Niger-Congo,,lug
+li,Limburgish,lim,,,lim
+ln,Lingala,lin,Niger-Congo,,lin
+lo,Lao,lao,Kra-Dai,Lao,Lao|lao
+lt,Lithuanian,lit,Baltic,,lit
+lu,Luba-Katanga,lub,,,lub
+lv,Latvian,lav,Baltic,,lav
+mg,Malagasy,mlg,Austronesian,,Malagasy|mlg|plt
+mh,Marshallese,mah,,,mah
+mi,Māori,mri,Austronesian,,mri
+mk,Macedonian,mkd,Slavic,Cyrillic,Macedonian|mkd|mac
+ml,Malayalam,mal,Dravidian,Malayalam,mal
+mn,Mongolian,mon,Mongolic,Cyrillic,Mongolian|mon|khk
+mr,Marathi,mar,Indo-Aryan,Devanagari,mar
+ms,Malay,msa,Austronesian,,Malay|msa|zsm|zlm|Standard Malay
+mt,Maltese,mlt,Semitic,,mlt
+my,Burmese,mya,Sino-Tibetan,Myanmar,Burmese|mya|bur|Myanmar
+na,Nauru,nau,,,nau
+nb,Norwegian Bokmål,nob,Germanic,,Norwegian Bokmal|Norwegian Bokmål|nob
+nd,North Ndebele,nde,,,nde
+ne,Nepali,nep,Indo-Aryan,Devanagari,Nepali|nep|npi
+ng,Ndonga,ndo,,,ndo
+nl,Dutch,nld,Germanic,,Dutch|nld|dut|Flemish
+nn,Norwegian Nynorsk,nno,Germanic,,Norwegian Nynorsk|nno
+no,Norwegian,nor,Germanic,,Norwegian|nor
+nr,South Ndebele,nbl,,,nbl
+nv,Navajo,nav,,,nav
+ny,Nyanja,nya,Niger-Congo,,Chichewa|Nyanja|nya
+oc,Occitan,oci,Romance,,oci
+oj,Ojibwa,oji,,,oji
+om,Oromo,orm,Cushitic,,orm
+or,Odia,ori,Indo-Aryan,Odia,ori
+os,Ossetic,oss,Iranian,,oss
+pa,Punjabi,pan,Indo-Aryan,Gurmukhi,Punjabi|Panjabi|pan
+pi,Pali,pli,,,pli
+pl,Polish,pol,Slavic,,pol
+ps,Pashto,pus,Iranian,Arabic,Pashto|pus|pbt
+pt,Portuguese,por,Romance,,Portuguese|por|pt-br|pt-pt|Brazilian Portuguese
+qu,Quechua,que,,,que
+rm,Romansh,roh,Romance,,roh
+rn,Rundi,run,,,run
+ro,Romanian,ron,Romance,,Romanian|ron|rum|Moldavian|mol
+ru,Russian,rus,Slavic,Cyrillic,Russian|rus
+rw,Kinyarwanda,kin,Niger-Congo,,kin
+sa,Sanskrit,san,Indo-Aryan,Devanagari,san
+sc,Sardinian,srd,Romance,,srd
+sd,Sindhi,snd,Indo-Aryan,Arabic,snd
+se,Northern Sami,sme,Uralic,,sme
+sg,Sango,sag,,,sag
+si,Sinhala,sin,Indo-Aryan,Sinhala,Sinhala|Sinhalese|sin
+sk,Slovak,slk,Slavic,,Slovak|slk|slo
+sl,Slovenian,slv,Slavic,,slv
+sm,Samoan,smo,Austronesian,,Samoan|smo
+sn,Shona,sna,Niger-Congo,,Shona|sna
+so,Somali,som,Cushitic,,Somali|som
+sq,Albanian,sqi,Albanian,,Albanian|sqi|als|alb
+sr,Serbian,srp,Slavic,Cyrillic,Serbian|srp
+ss,Swati,ssw,,,ssw
+st,Southern Sotho,sot,Niger-Congo,,Sesotho|Southern Sotho|sot
+su,Sundanese,sun,Austronesian,,Sundanese|sun
+sv,Swedish,swe,Germanic,,swe
+sw,Swahili,swa,Niger-Congo,,Swahili|swa|swh|Kiswahili
+ta,Tamil,tam,Dravidian,Tamil,tam
+te,Telugu,tel,Dravidian,Telugu,tel
+tg,Tajik,tgk,Iranian,Cyrillic,Tajik|tgk
+th,Thai,tha,Kra-Dai,Thai,tha
+ti,Tigrinya,tir,Semitic,Ethiopic,tir
+tk,Turkmen,tuk,Turkic,,tuk
+tl,Filipino,tgl,Austronesian,,Tagalog|tgl|Filipino (Tagalog)
+tn,Tswana,tsn,Niger-Congo,,tsn
+to,Tongan,ton,,,ton
+tr,Turkish,tur,Turkic,,tur
+ts,Tsonga,tso,,,tso
+tt,Tatar,tat,Turkic,,tat
+tw,Akan,twi,,,twi
+ty,Tahitian,tah,,,tah
+ug,Uyghur,uig,Turkic,Arabic,Uyghur|Uighur|uig
+uk,Ukrainian,ukr,Slavic,Cyrillic,ukr
+ur,Urdu,urd,Indo-Aryan,Arabic,urd
+uz,Uzbek,uzb,Turkic,,Uzbek|uzb|uzn
+ve,Venda,ven,,,ven
+vi,Vietnamese,vie,Austroasiatic,,vie
+vo,Volapük,vol,Constructed,,vol
+wa,Walloon,wln,,,wln
+wo,Wolof,wol,Niger-Congo,,wol
+xh,Xhosa,xho,Niger-Congo,,Xhosa|xho
+yi,Yiddish,yid,Germanic,Hebrew,Yiddish|yid|ji|ydd
+yo,Yoruba,yor,Niger-Congo,,Yoruba|yor
+za,Zhuang,zha,,,zha
+zh,Chinese,zho,Sinitic,Han,Chinese|Mandarin|zho|cmn|zh-cn|zh-tw|zh-hans|zh-hant|zh_hans|zh_hant|Simplified Chinese|Traditional Chinese|Mandarin Chinese|Simplified Mandarin|Traditional Mandarin|chinese (simplified)|chinese (traditional)
+zu,Zulu,zul,Niger-Congo,,Zulu|zul
+abq,Abaza,abq,,,
+ace,Acehnese,ace,,,
+acm,Mesopotamian Arabic,acm,,,
+acq,Ta'izzi-Adeni Arabic,acq,,,
+ady,Adyghe,ady,,,
+aeb,Tunisian Arabic,aeb,,,
+afb,Gulf Arabic,afb,,,
+ang,Old English,ang,,,
+apc,Levantine Arabic,apc,,,
+apd,Sudanese Arabic,apd,,,
+ars,Najdi Arabic,ars,,,
+ary,Moroccan Arabic,ary,,,
+arz,Egyptian Arabic,arz,,,
+ast,Asturian,ast,,,
+awa,Awadhi,awa,,,
+ayl,Libyan Arabic,ayl,,,
+azb,South Azerbaijani,azb,,,
+ban,Balinese,ban,,,
+bho,Bhojpuri,bho,,,
+brx,Bodo,brx,,,
+bug,Buginese,bug,,,
+ceb,Cebuano,ceb,Austronesian,,
+chr,Cherokee,chr,,,
+ckb,Central Kurdish,ckb,,,
+ckm,Chakavian,ckm,,,
+crh,Crimean Tatar,crh,,,
+doi,Dogri,doi,,,
+dsb,Lower Sorbian,dsb,,,
+fil,Filipino,fil,Austronesian,,Filipino|Pilipino
+fon,Fon,fon,,,
+fur,Friulian,fur,,,
+gom,Goan Konkani,gom,,,
+grc,Ancient Greek,grc,,,
+gug,Paraguayan Guarani,gug,,,
+hak,Hakka Chinese,hak,,,
+haw,Hawaiian,haw,Austronesian,,
+hmn,Hmong,hmn,,,
+hne,Chhattisgarhi,hne,,,
+hsb,Upper Sorbian,hsb,,,
+ilo,Ilocano,ilo,,,
+kab,Kabyle,kab,,,
+kam,Kamba,kam,,,
+kbd,Kabardian,kbd,,,
+kha,Khasi,kha,,,
+kmb,Kimbundu,kmb,,,
+kok,Konkani,kok,,,
+krc,Karachay-Balkar,krc,,,
+lez,Lezgian,lez,,,
+lij,Ligurian,lij,,,
+lmo,Lombard,lmo,,,
+ltg,Latgalian,ltg,,,
+lua,Luba-Lulua,lua,,,
+luo,Luo,luo,,,
+lus,Mizo,lus,,,
+lzh,Classical Chinese,lzh,,,
+mad,Madurese,mad,,,
+mag,Magahi,mag,,,
+mai,Maithili,mai,,,
+min,Minangkabau,min,,,
+mni,Manipuri,mni,,,
+mos,Mossi,mos,,,
+nah,Nahuatl,nah,,,
+nan,Min Nan Chinese,nan,,,
+njz,Nyishi,njz,,,
+nso,Northern Sotho,nso,,,
+pag,Pangasinan,pag,,,
+pam,Kapampangan,pam,,,
+pap,Papiamento,pap,,,
+quy,Ayacucho Quechua,quy,,,
+quz,Cusco Quechua,quz,,,
+sah,Yakut,sah,,,
+sat,Santali,sat,,,
+scn,Sicilian,scn,,,
+sco,Scots,sco,,,
+shn,Shan,shn,,,
+taq,Tamasheq,taq,,,
+tpi,Tok Pisin,tpi,,,
+tyv,Tuvan,tyv,,,
+tzm,Central Atlas Tamazight,tzm,,,
+umb,Umbundu,umb,,,
+uzs,Southern Uzbek,uzs,,,
+vec,Venetian,vec,,,
+war,Waray,war,,,
+wuu,Wu Chinese,wuu,,,
+xmf,Mingrelian,xmf,,,
+yua,Yucatec Maya,yua,,,
+yue,Cantonese,yue,Sinitic,Han,Cantonese|Yue Chinese|Chinese (Cantonese)
+mul,Multilingual (unspecified),mul,,,multilingual|multi-lingual|multiple languages|many languages|more than 100 languages

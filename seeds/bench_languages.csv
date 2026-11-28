@@ -1,0 +1,33 @@
+benchmark,mode,prefix,langs,n_langs,note
+C-Eval,fixed,,zh,,Chinese exam questions
+CMMLU,fixed,,zh,,Chinese MMLU
+Chinese-SimpleQA,fixed,,zh,,
+CLUEWSC,fixed,,zh,,Chinese Winograd
+XNLI-zh,fixed,,zh,,Chinese part of XNLI
+XCOPA-zh,fixed,,zh,,Chinese part of XCOPA
+XStoryCloze-zh,fixed,,zh,,Chinese part of XStoryCloze
+XWinograd-zh,fixed,,zh,,Chinese part of XWinograd
+OCRBench-V2 (zh),fixed,,zh,,reading Chinese text in images
+Belebele,subset,,,122,one result per language when the source lists them
+Flores-200,subset,,,200,one result per language when the source lists them
+Global MMLU (CF),subset,,,42,one result per language when the source lists them
+facebook/multiloko,subset,em_,,31,MultiLoKo exact match per language (em_<language>); gap and mother-tongue subsets are ignored
+MMMLU,fixed,,mul,14,OpenAI MMLU translated into 14 languages
+Multilingual MMLU,fixed,,mul,,
+MMLU-ProX,fixed,,mul,29,
+Global-MMLU-Lite,fixed,,mul,15,
+Global MMLU,fixed,,mul,42,
+include,fixed,,mul,44,regional exams in 44 languages
+PolyMATH,fixed,,mul,18,
+mgsm,fixed,,mul,10,
+Multilingual MGSM (CoT),fixed,,mul,10,
+WMT24++,fixed,,mul,55,machine translation
+WMT 2014,fixed,,mul,,machine translation into English from 5 languages
+MEGA MLQA,fixed,,mul,,
+MEGA TyDi QA,fixed,,mul,,
+MEGA UDPOS,fixed,,mul,,
+MEGA XCOPA,fixed,,mul,,
+MEGA XStoryCloze,fixed,,mul,,
+Multi-IF,fixed,,mul,8,multi-turn instruction following in 8 languages
+MultiNRC,fixed,,mul,,multilingual native reasoning
+global_piqa,fixed,,mul,100,

@@ -1,0 +1,8 @@
+dataset,languages,note
+Nemotron-CC-v2,en|mul,"card: English, multilingual in v2"
+SYNTH,en:0.8|fr|de|it|es|pl|nl|la|pt|uk|ar|ru|hi|ja|el,"en ~80%; pt uk ar ru hi ja el in small amounts (paper)"
+Common Corpus,en|fr|de|it|es|pl|nl|la|ru|ar|zh|ja|ko|mul,"13 listed plus about 30 more"
+Poro 2 instruction collection,fi|en,"English-Finnish translation pairs"
+TxT360-3efforts,en|mul,"English plus a 10-language self-identity subset and multilingual safety transformations"
+"ROOTS (46 languages, 13 programming languages)",mul=46,"46 natural languages, list not stored"
+Croissant-Aligned-Instruct,fr|en|es|it|de,"French and English; the Europarl part also Spanish, Italian, German"

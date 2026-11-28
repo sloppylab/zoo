@@ -114,7 +114,7 @@ CREATE TABLE model_tasks (
 CREATE TABLE model_tags (
   model_id INTEGER REFERENCES models ON DELETE CASCADE, tag_id INTEGER REFERENCES tags, PRIMARY KEY (model_id, tag_id)
 );
-CREATE TABLE model_languages (model_id INTEGER REFERENCES models ON DELETE CASCADE, lang TEXT, PRIMARY KEY (model_id, lang));
+-- model_languages: see sql/schema_lang.sql
 CREATE TABLE external_ids (
   model_id INTEGER REFERENCES models ON DELETE CASCADE, source_id INTEGER REFERENCES sources,
   external_id TEXT NOT NULL, url TEXT, PRIMARY KEY (source_id, external_id)
