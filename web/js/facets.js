@@ -20,7 +20,7 @@ var SIZES=[['lt1b','<1B',0,1e9],['1-10b','1-10B',1e9,1e10],['10-40b','10-40B',1e
 F.SIZES=SIZES;
 function fmtN(x){if(x==null)return '?';if(x>=1e12)return +(x/1e12).toPrecision(3)+'T';if(x>=1e9)return +(x/1e9).toPrecision(3)+'B';if(x>=1e6)return +(x/1e6).toPrecision(3)+'M';if(x>=1e3)return +(x/1e3).toPrecision(3)+'K';return String(+x.toPrecision(4))}
 function fmtCtx(x){return x>=1e6?+(x/1e6).toPrecision(3)+'M':x>=1e3?+(x/1e3).toPrecision(3)+'K':String(x)}
-function fmtB(x){return x>=1e6?fmtN(x):String(Math.round(x))+(x>=1024?' ('+(x/1024)+' KiB)':'')}
+function fmtB(x){return Z.fmt.bytes(x)}
 
 /* Engram (n-gram hash lookup memory): any lookup_ or engram config key or lookup_table/engram breakdown component */
 function jl(v){if(Array.isArray(v))return v;if(typeof v==='string'&&v.charAt(0)==='['){try{return JSON.parse(v)}catch(e){}}return v==null?[]:[v]}
@@ -102,7 +102,7 @@ numf('layers','Layers',function(m){return feat(m).layers});
 numf('hidden','Hidden size',function(m){return feat(m).hidden});
 /* attention */
 cat('attn','Attention',function(m){return feat(m).attn});
-cat('block','Block type',function(m){return feat(m).block});
+cat('block','Block type',function(m){return feat(m).block},{vlabel:Z.lab});
 numf('heads','Attention heads',function(m){return feat(m).heads});
 numf('kvheads','KV heads',function(m){return feat(m).kvheads});
 numf('headdim','Head dim',function(m){return feat(m).headdim});
@@ -120,9 +120,9 @@ numf('engshare','Engram share of total params',function(m){return eng(m).share},
 numf('experts','Routed experts',function(m){return feat(m).experts});
 numf('topk','Experts per token',function(m){return feat(m).topk});
 numf('shared','Shared experts',function(m){return feat(m).shared});
-cat('router','Router scoring',function(m){return feat(m).router});
+cat('router','Router scoring',function(m){return feat(m).router},{vlabel:Z.lab});
 cat('ffn','FFN type',function(m){return feat(m).ffn});
-cat('act','Activation',function(m){return feat(m).act});
+cat('act','Activation',function(m){return feat(m).act},{vlabel:Z.lab});
 /* context, position, memory */
 numf('ctx','Context',function(m){return m.ctx},fmtCtx,{plain:'ge',bucket:function(v){var T=[4000,8000,16000,32000,64000,128000,200000,256000,512000,1000000,2000000,10000000],lo=null;T.forEach(function(t){if(t<=v*1.0001)lo=t});return lo==null?[v,null]:[lo,null]}});
 cat('pos','Position encoding',function(m){return feat(m).pos});
@@ -134,7 +134,7 @@ cat('tie','Embeddings',function(m){return feat(m).tie});
 cat('prec','Precision',function(m){return feat(m).prec});
 /* training */
 numf('tokens','Training tokens',function(m){return feat(m).tokens},fmtN,{bucket:function(v){return [v/1.6,v*1.6]}});
-numf('flop','Training compute',function(m){return feat(m).flop},function(x){return x.toExponential(1).replace('e+',' × 10^')+' FLOP'},{bucket:function(v){return [v/2,v*2]}});
+numf('flop','Training compute',function(m){return feat(m).flop},function(x){return Z.sciText(x,1)+' FLOP'},{html:function(x){return Z.sci(x,1)+' FLOP'},bucket:function(v){return [v/2,v*2]}});
 numf('share','Active share',function(m){return m.ptot&&m.active?m.active/m.ptot*100:null},function(x){return (+x.toPrecision(3))+'%'},{bucket:function(v){return [v*.75,v*1.25]}});
 numf('ckpt','Checkpoint size',function(m){var t=0;m.arts.forEach(function(a){t+=a.total_size_bytes||0});return t||null},function(x){return fmtN(x)+'B'},{bucket:function(v){return [v/1.5,v*1.5]}});
 numf('shards','Shards',function(m){var t=0;m.arts.forEach(function(a){t+=a.shard_count||0});return t||null});
@@ -142,17 +142,17 @@ numf('tpp','Tokens per active param',function(m){var t=feat(m).tokens,a=m.active
 numf('stages','Training stages',function(m){return m.stages.length||null});
 numf('embshare','Embedding + LM head share',function(m){var t=0,e=0;m.brk.forEach(function(b){t+=b.params_logical||0;if(b.component==='embed_in'||b.component==='lm_head')e+=b.params_logical||0});return t&&e?e/t*100:null},function(x){return (+x.toPrecision(3))+'%'},{bucket:function(v){return [v*.75,v*1.25]}});
 cat('wfmt','Weight format',function(m){return uniq(m.arts.map(function(a){return a.format}))});
-cat('comp','Parameter component',function(m){return uniq(m.brk.map(function(b){return b.component}))},{vlabel:function(v){return COMPL[v]||v.replace(/_/g,' ')}});
-F.compLabel=function(v){return COMPL[v]||v.replace(/_/g,' ')};
+cat('comp','Parameter component',function(m){return uniq(m.brk.map(function(b){return b.component}))},{vlabel:function(v){return COMPL[v]||Z.lab(v)}});
+F.compLabel=function(v){return COMPL[v]||Z.lab(v)};
 /* identity, license, openness */
 cat('cls','Openness',function(m){return arr(m.cls)},{vlabel:function(v){return (Z.CLS[v]||[v])[0]}});
-cat('access','Access',function(m){return arr(m.access)},{vlabel:function(v){return v.replace(/_/g,' ')}});
+cat('access','Access',function(m){return arr(m.access)},{vlabel:Z.lab});
 cat('lic','License',function(m){return uniq([m.lic,m.lic_kind])},{note:'license tag or kind'});
 cat('lick','License kind',function(m){return arr(m.lic_kind)},{vlabel:function(v){return {osi:'OSI license',restricted:'restricted / custom',noncommercial:'non-commercial'}[v]||v}});
 cat('org','Organization',function(m){return arr(short(m.org))},{startsWith:true});
-cat('class','Architecture class',function(m){return arr((m.facts||{}).architecture_class)});
-cat('paradigm','Paradigm',function(m){return arr((m.facts||{}).paradigm)});
-cat('mtype','Model type',function(m){return arr((m.facts||{}).model_type)});
+cat('class','Architecture class',function(m){return arr((m.facts||{}).architecture_class)},{vlabel:Z.lab});
+cat('paradigm','Paradigm',function(m){return arr((m.facts||{}).paradigm)},{vlabel:Z.lab});
+cat('mtype','Model type',function(m){return arr((m.facts||{}).model_type)},{vlabel:Z.lab});
 cat('mm','Multimodal',function(m){var v=(m.facts||{}).is_multimodal;return v==null?[]:[v?'yes':'no']},{vlabel:function(v){return v==='yes'?'multimodal':'text only'}});
 numf('rel','Released',function(m){return null},function(x){return x},{kind:'date'});
 R.rel.kind='date';R.rel.getS=function(m){return m.rel||null};
@@ -164,7 +164,7 @@ R.indep={k:'indep',label:'Independent results',kind:'rel'};
 var ALIASES={};F.alias=ALIASES;
 
 /* generic: any model_params key. f.p.<key>=<value> (string/bool/number exact, or lo..hi) */
-function pdef(k){return typeof k==='string'&&k.indexOf('p.')===0?{k:k,key:k.slice(2),label:k.slice(2),kind:'param'}:null}
+function pdef(k){return typeof k==='string'&&k.indexOf('p.')===0?{k:k,key:k.slice(2),label:Z.keyLabel(k.slice(2)).t,kind:'param'}:null}
 function dget(k){return R[k]||pdef(k)}
 F.paramMatch=function(m,key,raw){
   var l=String(raw).toLowerCase(),i=l.indexOf('..'),lo=null,hi=null,x=null;
@@ -255,10 +255,10 @@ F.href=function(k,v,opts){
 /* html: a subtle link to the list filtered by field=value. text defaults to the value. */
 F.a=function(k,v,text,opts){
   if(v==null||v==='')return text==null?'':esc(text);
-  if(F.featOk&&F.featOk(k,v)&&(typeof v!=='number'||k.indexOf('p.')===0))return '<a class="fl" href="'+esc(Z.featLink(k,v))+'" title="About this feature">'+esc(text!=null?text:String(v))+'</a>'+F.featSide(k,v,opts);
-  var d=dget(k),t=text!=null?text:(d&&d.kind==='num'&&typeof v==='number'?d.fmt(v):d&&d.vlabel?d.vlabel(String(v)):String(v));
+  var d=dget(k),ht=!(opts&&opts.html)&&d&&d.html&&text==null&&typeof v==='number',t=text!=null?text:(d&&d.kind==='num'&&typeof v==='number'?(ht?d.html(v):d.fmt(v)):d&&d.vlabel?d.vlabel(String(v)):String(v)),raw_=(opts&&opts.html)||ht;
+  if(F.featOk&&F.featOk(k,v)&&(typeof v!=='number'||k.indexOf('p.')===0))return '<a class="fl" href="'+esc(Z.featLink(k,v))+'" title="About this feature">'+(raw_?t:esc(t))+'</a>'+F.featSide(k,v,opts);
   var tip=(opts&&opts.title)||'Show models with '+F.label(k).toLowerCase()+': '+F.valueLabel(k,F.raw(k,v));
-  return '<a class="fl" href="'+esc(F.href(k,v,opts))+'" title="'+esc(tip)+'">'+esc(t)+'</a>'};
+  return '<a class="fl" href="'+esc(F.href(k,v,opts))+'" title="'+esc(tip)+'">'+(raw_?t:esc(t))+'</a>'};
 /* category chip(s): a link styled as a small pill */
 F.chip=function(k,v,text,opts){
   if(v==null||v==='')return '';var d=dget(k),t=text!=null?text:(d&&d.vlabel?d.vlabel(String(v)):String(v));

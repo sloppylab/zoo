@@ -14,7 +14,7 @@ Z.fmt={
   /* generic number; digits optional (default: integer if whole, else 1 decimal) */
   num:function(x,d){if(x==null||isNaN(x))return '—';return d==null?(Math.abs(x-Math.round(x))<1e-9?String(Math.round(x)):(+x).toFixed(1)):(+x).toFixed(d)},
   /* 1.2B, 15T, 340M, 8.0K: used for params, tokens, counts */
-  params:function(n){if(n==null)return'—';if(n>=1e12)return(n/1e12).toFixed(n>=1e13?0:1)+'T';if(n>=1e9)return(n/1e9).toFixed(n>=1e10?0:1)+'B';if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return String(n)},
+  params:function(n){if(n==null)return'—';var u=[[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']];for(var i=0;i<u.length;i++)if(n>=u[i][0])return String(+(n/u[i][0]).toPrecision(3))+u[i][1];return String(n)},
   pct:function(x,d){return x==null||isNaN(x)?'—':(+x).toFixed(d==null?1:d)+'%'},
   date:function(s){return s?String(s).slice(0,10):''},
   ago:function(d){var a=Z.ageM(d);if(a==null)return '';if(a<1)return Math.max(0,Math.round(a*30.4))+' d ago';if(a<24)return Math.round(a)+' mo ago';return (a/12).toFixed(1)+' yr ago'}
@@ -22,10 +22,187 @@ Z.fmt={
 Z.fmt.tokens=Z.fmt.params;
 /* signed one-decimal number, used by divergence tables */
 Z.f1=function(x){return x==null?'—':(+x).toFixed(1)};
+/* signed one-decimal number with a real minus sign: +7.3, −0.6 */
+Z.fs=function(x){return x==null?'—':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)};
 /* value or a grey dash (html) */
-Z.dash=function(v){return v==null||v===''?'<span style="color:var(--na)">—</span>':esc(v)};
+Z.dash=function(v){return v==null||v===''?Z.na():esc(v)};
 /* external <a>; (Z.link is the route link) */
 Z.ext=function(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||u.replace(/^https?:\/\//,'').slice(0,50))+'</a>':''};
+/* ---------- number formatting (shared) ---------- */
+var SUPC={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺'};
+Z.supText=function(n){return String(n).replace(/[-−+0-9]/g,function(c){return SUPC[c]})};
+function sciParts(x,d){if(d==null){var m3=(+x).toExponential(2).split('e'),mm3=parseFloat(m3[0]);d=Number.isInteger(mm3)?0:(Number.isInteger(mm3*10)?1:2)}
+  var s=(+x).toExponential(d).split('e');return {m:s[0],e:parseInt(s[1],10),d:d}}
+/* scientific notation, html: 8.0 × 10<sup>24</sup>. d = mantissa decimals; omitted = as few as needed, and a mantissa of 1 is dropped (1e-20 -> 10<sup>−20</sup>) */
+Z.sci=function(x,d){if(x==null||x===''||!isFinite(x))return '—';if(+x===0)return '0';var p=sciParts(Math.abs(x),d),mm=p.m==='1'&&d==null?'':p.m+' × ';
+  return (x<0?'−':'')+mm+'10<sup>'+(p.e<0?'−':'')+Math.abs(p.e)+'</sup>'};
+/* same, plain text with unicode superscripts (title attributes, chips, labels): 8.0 × 10²⁴ */
+Z.sciText=function(x,d){if(x==null||x===''||!isFinite(x))return '—';if(+x===0)return '0';var p=sciParts(Math.abs(x),d),mm=p.m==='1'&&d==null?'':p.m+' × ';
+  return (x<0?'−':'')+mm+'10'+Z.supText(p.e)};
+/* html-escape text and turn 2.77e+24 style numbers inside it into 2.77 × 10<sup>24</sup> */
+Z.sciIn=function(t){return esc(t).replace(/(\d+(?:\.\d+)?)e([+-]?\d+)\b/g,function(_,m,e){return m+' × 10<sup>'+(e<0?'−':'')+Math.abs(e)+'</sup>'})};
+Z.group=function(n){return n==null||isNaN(n)?'—':(+n).toLocaleString('en-US')};
+/* compact with 4 significant digits: 763205315794 -> 763.2B ; 27781427952 -> 27.78B */
+Z.fmt.big=function(n){if(n==null||isNaN(n))return '—';var a=Math.abs(n),u=[[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']];
+  for(var i=0;i<u.length;i++)if(a>=u[i][0])return String(+(n/u[i][0]).toPrecision(4))+u[i][1];return String(+(+n).toPrecision(4))};
+/* big integer as html: compact text, exact value on hover */
+Z.bigHtml=function(n){if(n==null)return '—';if(Math.abs(n)<1e5)return Z.group(n);return '<span title="'+esc(Z.group(n))+'">'+Z.fmt.big(n)+'</span>'};
+/* bytes, binary units: 28672 -> 28 KiB */
+Z.fmt.bytes=function(b){if(b==null||isNaN(b))return '—';var u=['B','KiB','MiB','GiB','TiB'],i=0,x=Math.abs(b);while(x>=1024&&i<u.length-1){x/=1024;i++}
+  return (b<0?'-':'')+(i?String(+x.toPrecision(3)):String(Math.round(x)))+' '+u[i]};
+/* "—" for a missing value, with the reason on hover */
+Z.NA_TIP='not published / not recorded';
+Z.na=function(){return '<span class="na" title="'+Z.NA_TIP+'">—</span>'};
+
+/* ---------- human labels for raw identifiers ---------- */
+/* raw id -> label; the raw id stays available as a tooltip (Z.labHtml). Fallback: underscores to spaces, first letter capital. */
+Z.LABEL={
+  encoder_decoder:'Encoder–decoder',decoder_only:'Decoder-only',encoder_only:'Encoder-only',
+  open_weights:'Open weights',open_llm_leaderboard_v2:'Open LLM Leaderboard v2',open_llm_leaderboard_v1:'Open LLM Leaderboard v1',paper_tables:'paper tables',hf_eval_results:'HF eval results',model_card_readme:'model card README',api_only:'API only',closed:'Closed',
+  moe:'Mixture of experts',dense:'Dense',hybrid:'Hybrid',
+  qwen2:'Qwen2',qwen3:'Qwen3',qwen3_moe:'Qwen3 MoE',qwen3_5:'Qwen3.5',qwen3_next:'Qwen3-Next',llama:'Llama',gpt_neox:'GPT-NeoX',gpt2:'GPT-2',
+  deepseek_v3:'DeepSeek V3',deepseek_v32:'DeepSeek V3.2',deepseek_v4:'DeepSeek V4',deepseek_v41:'DeepSeek V4.1',lfm2:'LFM2',mistral:'Mistral',mixtral:'Mixtral',gemma2:'Gemma 2',gemma3:'Gemma 3',
+  sqrtsoftplus:'√softplus',sigmoid:'sigmoid',softmax:'softmax',noaux_tc:'aux-loss-free (noaux_tc)',
+  silu:'SiLU',gelu:'GELU',relu:'ReLU',swiglu:'SwiGLU',
+  dynamic:'dynamic',static:'static',
+  linear_attn:'linear attention',embed_in:'input embeddings',lm_head:'output head (LM head)',dense_mlp:'dense MLP',routed_expert:'routed experts',shared_expert:'shared experts',
+  fully_open:'Fully open',self_reported:'self-reported',independent:'independent',
+  osi:'OSI license',restricted:'restricted / custom',noncommercial:'non-commercial',
+  full_attention:'full attention',sliding_attention:'sliding attention',linear_attention:'linear attention',
+  decode_tok_s_per_gpu:'Decode speed per GPU',tok_s_per_user:'Decode speed per user',joules_per_token:'Energy per token'};
+var UP={moe:'MoE',mla:'MLA',gqa:'GQA',mqa:'MQA',mlp:'MLP',ffn:'FFN',kv:'KV',lm:'LM',mtp:'MTP',rope:'RoPE',ssm:'SSM',llm:'LLM',hf:'HF',gpu:'GPU',api:'API',osi:'OSI',url:'URL',id:'ID',ctx:'context',tok:'tokens'};
+Z.lab=function(raw){if(raw==null||raw==='')return '';var s=String(raw);if(Z.LABEL[s]!=null)return Z.LABEL[s];if(Z.CLS&&Z.CLS[s])return Z.CLS[s][0];
+  if(!/^[a-z0-9_]+$/.test(s)||(s.indexOf('_')<0&&!UP[s]))return s;var t=s.replace(/_/g,' ').split(' ').map(function(w){return UP[w]||w}).join(' ');return t.charAt(0).toUpperCase()+t.slice(1)};
+/* section / group heading: label with a capital first letter */
+Z.title=function(raw){var l=Z.lab(raw);return UP[String(raw)]?l:l.charAt(0).toUpperCase()+l.slice(1)};
+/* html: label with the raw id as tooltip when they differ */
+Z.labHtml=function(raw){if(raw==null||raw==='')return Z.na();var l=Z.lab(raw);return l===String(raw)?esc(l):'<span title="'+esc(raw)+'">'+esc(l)+'</span>'};
+
+/* config keys (model_params): readable name + what it is. Raw key is shown small next to it. [label, tooltip] */
+Z.KEYS={
+  attention_bias:['Attention projection bias','Whether the Q/K/V/O linear layers have bias terms'],
+  head_dim:['Head dimension','Width of one attention head'],
+  num_attention_heads:['Attention heads','Number of query heads'],
+  num_key_value_heads:['KV heads','Number of key/value heads; fewer than query heads = grouped-query attention (GQA), 1 = multi-query (MQA)'],
+  sliding_window:['Sliding-window size','Each token attends only to this many previous tokens in sliding-window layers'],
+  hidden_size:['Hidden size','Width of the residual stream (d_model)'],
+  layer_types:['Layer types','Per-layer attention kind (full / sliding / linear)'],
+  max_position_embeddings:['Max positions (config)','Longest sequence the config declares; the usable context may differ'],
+  num_layers:['Layers','Number of transformer blocks'],
+  params_active_decode:['Active params, decode','Parameters touched per generated token'],
+  params_active_draft:['Active params, draft','Parameters touched by the speculative-decoding draft head'],
+  params_active_prefill:['Active params, prefill','Parameters touched per prompt token'],
+  tie_word_embeddings:['Tied embeddings','Input embedding and output head share one weight matrix'],
+  activation:['Activation function','Non-linearity in the feed-forward block'],
+  intermediate_size:['FFN width','Hidden width of the dense feed-forward block'],
+  kv_cache_bytes_per_token:['KV cache per token','Bytes of attention cache stored per token of context (computed from the config)'],
+  norm_eps:['Norm epsilon','Small constant added inside RMSNorm / LayerNorm for numerical stability'],
+  weights_dtype:['Weights dtype','Numeric format of the published weights'],
+  initializer_range:['Init std-dev','Standard deviation of the weight initialisation'],
+  vocab_size:['Vocabulary size','Number of tokens in the tokenizer'],
+  num_experts:['Routed experts','Experts per MoE layer that the router chooses from'],
+  num_experts_per_tok:['Experts per token','How many routed experts each token is sent to (top-k)'],
+  num_shared_experts:['Shared experts','Experts every token always passes through'],
+  quant_method:['Quantization method','Quantization scheme of the published weights'],
+  kv_lora_rank:['KV latent rank (MLA)','Rank of the compressed KV latent in multi-head latent attention'],
+  o_groups:['Output projection groups','Grouped output projection of attention'],
+  q_lora_rank:['Query latent rank','Low-rank bottleneck of the query projection'],
+  qk_rope_head_dim:['RoPE head dimension','Part of each Q/K head that carries rotary position information'],
+  sparse_attn_indexer_head_dim:['Sparse indexer head dim','Head width of the lightweight indexer that picks tokens for sparse attention'],
+  sparse_attn_indexer_heads:['Sparse indexer heads','Heads of the sparse-attention indexer'],
+  sparse_attn_topk:['Sparse attention top-k','Tokens each query attends to under sparse attention'],
+  lookup_hash_vocab:['Engram hash vocabulary','Hash slots of the n-gram lookup table'],
+  lookup_max_ngram:['Engram max n-gram','Longest n-gram the lookup memory hashes'],
+  lookup_table_layers:['Engram layers','Layers that read from the lookup memory'],
+  num_nextn_predict_layers:['MTP layers','Multi-token-prediction layers (predict extra future tokens)'],
+  residual_streams:['Residual streams','Parallel residual streams (hyper-connections)'],
+  swiglu_limit:['SwiGLU clamp','Clamp applied to SwiGLU activations'],
+  first_k_dense_layers:['Leading dense layers','First layers that use a dense FFN instead of MoE'],
+  moe_intermediate_size:['Expert FFN width','Hidden width of one routed expert'],
+  n_expert_groups:['Expert groups','Groups the experts are split into for group-limited routing'],
+  norm_topk_prob:['Normalise top-k weights','Renormalise the selected experts’ routing weights to sum to 1'],
+  routed_scaling_factor:['Routed scaling factor','Multiplier on the routed experts’ output'],
+  topk_groups:['Groups selected','Expert groups kept per token in group-limited routing'],
+  load_balancing:['Load balancing','How the router keeps experts evenly used (noaux_tc = auxiliary-loss-free balancing with a learned bias)'],
+  moe_layer_frequency:['MoE layer frequency','Every n-th layer is MoE'],
+  mrope_interleaved:['M-RoPE interleaved','Multimodal RoPE sections interleaved rather than concatenated'],
+  mrope_section:['M-RoPE sections','Rotary dimensions split across (time, height, width)'],
+  rope_theta:['RoPE base (theta)','Base frequency of rotary position embeddings; larger = longer wavelengths'],
+  kv_compress_ratios:['KV compression ratios','Per-layer compression factor of the cached keys/values'],
+  kv_shared_source_layers:['KV-sharing source layers','Layers whose KV cache other layers reuse'],
+  o_lora_rank:['Output latent rank','Low-rank bottleneck of the attention output projection'],
+  sparse_attn_block_size:['Sparse block size','Tokens per block in block-sparse attention'],
+  sparse_attn_candidate_blocks:['Sparse candidate blocks','Blocks considered by the sparse-attention indexer'],
+  sparse_attn_candidate_layer:['Sparse candidate layer','Layer at which sparse candidates are chosen'],
+  sparse_attn_index_layers:['Sparse indexer layers','Layers that compute sparse-attention indices'],
+  draft_block_size:['Draft block size','Tokens the draft head proposes per step'],
+  draft_markov_rank:['Draft Markov rank','Rank of the draft head’s Markov correction'],
+  draft_target_layers:['Draft target layers','Target-model layers the draft head reads from'],
+  encoder_layers:['Encoder layers','Layers in the encoder stack'],
+  lookup_compressed_vocab:['Engram compressed vocabulary','Vocabulary size after canonicalising tokens for n-gram hashing'],
+  lookup_heads:['Engram heads','Hash heads per n-gram order'],
+  lookup_table_dim:['Engram table dimension','Embedding width of the lookup table'],
+  lookup_table_rows:['Engram table rows','Rows of the lookup table(s)'],
+  residual_mixing_sinkhorn_iters:['Sinkhorn iterations','Iterations normalising the residual-stream mixing matrix'],
+  kv_bytes_per_token_reported:['KV cache per token (reported)','KV bytes per token as stated by the vendor, not computed'],
+  draft_experts:['Draft experts','Routed experts in the draft head'],
+  draft_experts_per_tok:['Draft experts per token','Experts per token in the draft head'],
+  router_scoring:['Router scoring','Function that turns router logits into expert scores'],
+  compressed_kv_rope_theta:['RoPE base, compressed KV','RoPE base for the compressed-KV layers'],
+  rope_scaling:['RoPE scaling','Context-extension scheme applied to the rotary embeddings (YaRN, LongRoPE, …)'],
+  expert_dtype:['Expert weight dtype','Numeric format of the routed-expert weights'],
+  quant_activation_scheme:['Activation quantization','Dynamic = scales computed at run time; static = fixed'],
+  quant_block_size:['Quantization block size','Weights per shared scale factor'],
+  quant_scale_format:['Quantization scale format','Numeric format of the block scales'],
+  partial_rotary_factor:['Rotary fraction','Fraction of each head that gets rotary embeddings'],
+  quant_format:['Quantization format','Low-precision number format of quantised weights'],
+  attn_output_gate:['Attention output gate','Output of attention is multiplied by a learned gate'],
+  full_attention_interval:['Full-attention interval','Every n-th layer is full attention, the others are linear / sliding'],
+  mtp_dedicated_embeddings:['MTP dedicated embeddings','MTP layers have their own embedding table'],
+  state_bytes_per_sequence:['Recurrent state per sequence','Fixed-size state bytes kept per sequence by linear-attention / SSM layers'],
+  router_aux_loss_coef:['Router aux-loss weight','Weight of the load-balancing loss during training'],
+  linear_conv_kernel:['Linear-attention conv kernel','Width of the short convolution in linear-attention layers'],
+  linear_key_head_dim:['Linear-attn key head dim','Key head width in linear-attention layers'],
+  linear_num_key_heads:['Linear-attn key heads','Key heads in linear-attention layers'],
+  linear_num_value_heads:['Linear-attn value heads','Value heads in linear-attention layers'],
+  linear_value_head_dim:['Linear-attn value head dim','Value head width in linear-attention layers'],
+  ssm_state_dtype:['Recurrent state dtype','Numeric format of the SSM / linear-attention state'],
+  attn_output_gate_type:['Attention gate type','Non-linearity of the attention output gate'],
+  hash_routed_layers:['Hash-routed layers','Layers where experts are chosen by a fixed hash instead of a learned router']};
+Z.BOOLKEYS={attention_bias:1,tie_word_embeddings:1,norm_topk_prob:1,mrope_interleaved:1,attn_output_gate:1,mtp_dedicated_embeddings:1,is_moe:1,is_multimodal:1,gated:1};
+/* {t: readable name, tip, raw} for a config key */
+Z.keyLabel=function(k){var d=Z.KEYS[k];return {t:d?d[0]:Z.lab(k),tip:d?d[1]:'',raw:k}};
+/* readable key (html) with the raw config key small beneath */
+Z.keyHtml=function(k){var d=Z.keyLabel(k);return '<span class="kn"'+(d.tip?' title="'+esc(d.tip)+'"':'')+'>'+esc(d.t)+'</span>'+(d.t!==k?' <code class="rk">'+esc(k)+'</code>':'')};
+
+/* generic value of a config key / fact: {text (plain), html, raw}. Handles 0/1 flags, big ints, arrays, tiny floats, JSON, enums, units. */
+function isPow10(x){if(!(x>0))return false;var e=Math.round(Math.log10(x));return Math.abs(x/Math.pow(10,e)-1)<1e-12}
+function numFmt(v,unit,inArr){
+  if(unit==='bytes'&&!inArr){var b=Z.fmt.bytes(v);return {text:b,html:'<span title="'+esc(Z.group(v)+' bytes')+'">'+esc(b)+'</span>'}}
+  var a=Math.abs(v);
+  if(a!==0&&a<1e-3)return {text:Z.sciText(v),html:Z.sci(v)};
+  if(Math.round(v)===v){
+    if(a>=1e5&&isPow10(a)&&!inArr&&unit!=='tokens')return {text:Z.sciText(v),html:Z.sci(v)};
+    if(a>=1e7&&!inArr)return {text:Z.fmt.big(v),html:Z.bigHtml(v),exact:Z.group(v)};
+    return {text:Z.group(v),html:Z.group(v)}}
+  var s=String(+(+v).toPrecision(6));return {text:s,html:s}}
+Z.val=function(v,key,unit){
+  if(v==null||v==='')return null;
+  if(typeof v==='boolean')return {text:v?'yes':'no',html:v?'yes':'no',raw:v};
+  if(Z.BOOLKEYS[key]&&(v===0||v===1))return {text:v?'yes':'no',html:v?'yes':'no',raw:v};
+  if(typeof v==='string'&&/^[\[{]/.test(v)){try{v=JSON.parse(v)}catch(e){
+    var tk=(v.match(/"[^"]+"/g)||[]).slice(0,3).map(function(x){return Z.lab(x.slice(1,-1))});
+    if(tk.length&&v.length>40){var t4=tk.join(' · ')+' … (list cut short in the registry)';return {text:t4,html:esc(t4),title:v,raw:v,long:true}}}}
+  if(Array.isArray(v)&&v.length>6&&v.every(function(x){return typeof x==='string'})){var c={},o=[];v.forEach(function(x){if(!c[x]){c[x]=0;o.push(x)}c[x]++});
+    if(o.length<=6){var t3=v.length+' entries: '+o.map(function(x){return c[x]+' × '+Z.lab(x)}).join(' · ');return {text:t3,html:esc(t3),title:v.join(', '),raw:v,long:true}}}
+  if(Array.isArray(v)){var n=v.length,cut=n>12,sh=cut?v.slice(0,6).concat(['…'],v.slice(-2)):v;
+    var parts=sh.map(function(x){return typeof x==='number'?numFmt(x,unit,true):{text:String(x),html:esc(String(x))}});
+    var t=parts.map(function(p){return p.text}).join(' · ')+(cut?' ('+n+' items)':'');
+    return {text:t,html:esc(t),title:cut?JSON.stringify(v):'',raw:v,long:true}}
+  if(v&&typeof v==='object'){var t2=Object.keys(v).map(function(k){var x=v[k];return k+': '+(Array.isArray(x)?(x.length>6?'['+x.length+' values]':JSON.stringify(x)):typeof x==='number'?numFmt(x,null,true).text:String(x))}).join(' · ');
+    return {text:t2,html:esc(t2),title:JSON.stringify(v),raw:v,long:true}}
+  if(typeof v==='number'){var r=numFmt(v,unit,false);return {text:r.text,html:r.html,exact:r.exact,raw:v}}
+  var l=Z.lab(v);return {text:l,html:Z.labHtml(v),raw:v,enum:l!==String(v)}};
 Z.STAT_LABEL={open:'open',partial:'partial',closed:'closed',unknown:'unchecked',na:'n/a'};
 Z.pill=function(s){return '<span class="pill p-'+s+'">'+Z.STAT_LABEL[s]+'</span>'};
 Z.tbl=function(head,rows,empty){if(!rows.length)return '<div class="empty">'+esc(empty||'Nothing recorded.')+'</div>';return '<div class="tw"><table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'};
@@ -47,7 +224,7 @@ Z.verdict=function(m){
 Z.CAUSE={same_protocol:'same protocol: real disagreement',effort_mismatch:'different reasoning effort',harness_or_scaffold:'different harness / agent scaffold',vendor_vs_independent:'vendor vs independent run',unknown:'unknown',identical_copy:'identical (copied)'};
 /* one divergence table row (benchmark, lowest, highest, spread, vendor gap, cause) with a tooltip of every source */
 Z.divRow=function(d){var f1=Z.f1;var t=Object.keys(d.detail).map(function(k){var x=d.detail[k];return k+': '+f1(x.pct)+(x.effort?' ('+x.effort+')':'')+(x.harness?' ['+x.harness+']':'')}).join('\n');
-  return '<tr title="'+esc(t)+'"><td>'+esc(d.bench)+(d.subset?' <small>'+esc(d.subset)+'</small>':'')+'</td><td class="num">'+f1(d.lo)+' <small>'+esc(d.lo_src)+'</small></td><td class="num">'+f1(d.hi)+' <small>'+esc(d.hi_src)+'</small></td><td class="num"><b>'+f1(d.spread)+'</b></td><td class="num">'+(d.gap!=null?(d.gap>0?'+':'')+f1(d.gap):'—')+'</td><td>'+esc(Z.CAUSE[d.cause]||d.cause)+'</td></tr>'};
+  return '<tr title="'+esc(t)+'"><td>'+esc(d.bench)+(d.subset?' <small>'+esc(d.subset)+'</small>':'')+'</td><td class="num">'+f1(d.lo)+' <small>'+esc(d.lo_src)+'</small></td><td class="num">'+f1(d.hi)+' <small>'+esc(d.hi_src)+'</small></td><td class="num"><b>'+f1(d.spread)+'</b></td><td class="num">'+(d.gap!=null?Z.fs(d.gap):'—')+'</td><td>'+esc(Z.CAUSE[d.cause]||d.cause)+'</td></tr>'};
 /* data-pipeline step list of a dataset (html) */
 Z.pipeHtml=function(x){var num=Z.fmt.params;
   return '<div class="pipe">'+x.pipe.map(function(p,i){var cnt=[];if(p.docs_in!=null||p.docs_out!=null)cnt.push('docs '+num(p.docs_in)+' → '+num(p.docs_out));if(p.tokens_in!=null||p.tokens_out!=null)cnt.push('tokens '+num(p.tokens_in)+' → '+num(p.tokens_out));

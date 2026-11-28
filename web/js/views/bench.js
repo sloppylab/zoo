@@ -145,7 +145,7 @@ function benchView(el,name,P){
   /* leaderboard */
   var shown=L.filter(function(c){return inSize(c,size)}).sort(function(p,q){return q.v-p.v});
   h+='<h3 class="h3">Leaderboard <small>best result per model; hover a score for its source and protocol</small></h3><div class="tabs" id="bsz">'+SIZES.map(function(s){var n=L.filter(function(c){return inSize(c,s[0])}).length;return '<button type="button" data-k="'+s[0]+'" aria-pressed="'+(size===s[0])+'">'+s[1]+' <small>'+n+'</small></button>'}).join('')+'</div>';
-  h+=Z.tbl(['#','Model','Params','Openness','Score','Kind','Source','Results'],shown.map(function(c,i){var m=c.m,k=Z.cls(m),e=c.ev;
+  h+=Z.tbl(['#','Model','Params','Openness','Score (%)','Kind','Source','Results'],shown.map(function(c,i){var m=c.m,k=Z.cls(m),e=c.ev;
     return '<tr><td class="num">'+(i+1)+'</td><td><a href="'+Z.link('model',m.slug+'/ov')+'">'+esc(m.name||m.slug)+'</a></td><td class="num">'+(m.ptot?Z.fmt.params(m.ptot):'—')+'</td><td><span class="pill '+k.c+'" title="'+esc(k.d)+'">'+esc(k.t)+'</span></td><td class="num"><b>'+Z.prov(e)+'</b></td><td>'+esc((e.kind||'').replace(/_/g,' '))+'</td><td>'+esc(e.src||'')+'</td><td class="num"'+(c.k>1?' title="'+c.k+' results, '+f1(c.lo)+' to '+f1(c.hi)+'"':'')+'>'+c.k+(c.k>1?' <small style="color:var(--mute)">'+f1(c.lo)+'–'+f1(c.hi)+'</small>':'')+'</td></tr>'}),'No models in this size class.');
   /* scatter */
   var pts=L.filter(function(c){return c.m.ptot}).map(function(c){return {x:c.m.ptot,y:c.v,label:(c.m.name||c.m.slug),color:opn(c.m)==='open'?'open':opn(c.m)==='closed'?'closed':'weights',href:Z.link('model',c.m.slug+'/ov')}});
