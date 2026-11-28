@@ -73,6 +73,12 @@ enum ReportCmd {
         /// Compare 2-6 datasets head to head, JSON: dataset ids, or `l:<label>` for an unlinked ablation label (`118,133,l:RefinedWeb`).
         #[arg(long, value_name = "IDS")]
         compare: Option<String>,
+        /// Every published ablation setup with its full table, JSON.
+        #[arg(long)]
+        setups: bool,
+        /// Dataset pairs never compared and the comparisons worth running first, JSON.
+        #[arg(long)]
+        gaps: bool,
         #[arg(long)]
         json: bool,
     },
@@ -96,6 +102,8 @@ fn main() -> Result<()> {
             ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
             ReportCmd::Compare(args) => report::compare::run(&cli.db, &args),
             ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&cli.db, &ids),
+            ReportCmd::Data { setups: true, .. } => report::data_setups::run(&cli.db, false),
+            ReportCmd::Data { gaps: true, .. } => report::data_setups::run(&cli.db, true),
             ReportCmd::Data {
                 bench, dataset, json, ..
             } => report::data::run(&cli.db, bench.as_deref(), dataset.as_deref(), json),

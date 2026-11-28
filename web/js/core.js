@@ -351,9 +351,9 @@ Z.refresh=route;   /* re-render the current view */
 /* ---------- shell: nav ---------- */
 /* sub-tabs: one top tab per subject (group), its views as a second row */
 var SUB={models:[['models','List'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
-  datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare']],
+  datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare'],['ablations','Ablations']],
   benches:[['benches','Leaderboards'],['divergence','Source divergence']]};
-var SUBOF={model:'models',feature:'models',dataset:'datasets',bench:'benches'};
+var SUBOF={model:'models',feature:'models',dataset:'datasets',ablation:'ablations',bench:'benches'};
 function drawSub(group,name){
   var app=$('#app');if(!app)return;var s=$('#subnav');
   if(!s){s=document.createElement('nav');s.id='subnav';s.className='subnav';s.setAttribute('aria-label','Section');app.parentNode.insertBefore(s,app)}
