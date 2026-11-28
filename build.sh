@@ -39,6 +39,7 @@ python3 -I py/import_readme.py registry.db
 python3 -I py/import_meta.py registry.db
 ./py/add_many.sh seeds/models/true_oss.txt 8
 ./py/add_many.sh seeds/models/compare.txt 6          # models that papers/leaderboards compare against (divergence)
+./py/add_many.sh seeds/models/registry_backfill.txt 6   # registry models added by other importers (load_oss, catalogs) that had no config
 grep -v '^$' seeds/models/compare.txt | xargs python3 -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
 sqlite3 registry.db "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 python3 -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
