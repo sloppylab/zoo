@@ -1,0 +1,3 @@
+dataset_label,variant,dataset_id,dataset_name,note
+RefinedWeb,,264,Falcon RefinedWeb,"DCLM paper's RefinedWeb baseline (same corpus the DataDecide 'Falcon' rows are linked to)"
+RefinedWeb,base only (100% CC-derived),264,Falcon RefinedWeb,"RefinedWeb alone; the 67% + 33% RPJ extras variant is a mix and stays unlinked"
