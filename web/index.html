@@ -3,13 +3,15 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>/* theme: auto|light|dark in localStorage "zoo.theme"; ?theme=dark overrides for testing */
+(function(){try{var q=/[?&]theme=(light|dark|auto)/.exec(location.search+location.hash);if(q)localStorage.setItem("zoo.theme",q[1]);var t=localStorage.getItem("zoo.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 
 <div class="wrap">
 <header>
   <div><h1>Open Model Registry</h1>
   <p>Which open models are truly open, and everything we hold about them: openness evidence, training stages, datasets, data pipelines, benchmarks, code.</p></div>
   <div class="nav" aria-label="View"><span id="nav" style="display:contents"></span>
-    <button id="add" title="Add a research JSON; it is loaded into the DB">Add data</button><input type="file" id="file" accept=".json" hidden><span class="mono" id="live" style="align-self:center;color:var(--mute);padding-left:8px">live</span>
+    <button id="add" title="Add a research JSON; it is loaded into the DB">Add data</button><input type="file" id="file" accept=".json" hidden><button id="theme" type="button" aria-label="Colour theme"></button><span class="mono" id="live" style="align-self:center;color:var(--mute);padding-left:8px">live</span>
   </div>
 </header>
 <div class="stats" id="stats"></div>
@@ -18,6 +20,7 @@
 <div id="tray" hidden></div>
 
 <script src="js/core.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/facets.js"></script>
 <script src="js/views/models.js"></script>

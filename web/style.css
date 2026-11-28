@@ -138,3 +138,4 @@ table.pt{table-layout:fixed}table.pt th:nth-child(1){width:36%}table.pt th:nth-c
 details.cmp-more{margin-top:12px}
 details.cmp-more>summary{cursor:pointer;font-weight:600;padding:6px 0}
 details.cmp-more>summary small{font-weight:400;color:var(--mute);margin-left:6px}
+#theme{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--mute);padding:4px 10px;border-radius:6px;cursor:pointer;align-self:center;margin-left:4px}#theme:hover{color:var(--ink)}
