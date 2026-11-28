@@ -56,6 +56,7 @@ runs/           separate Python eval harness (inspect-ai); secrets/, backups/ ar
 | `py/benchtable.py`, `py/evolution.py`, `py/valuerank.py`, `py/memctx.py` | ad-hoc reports |
 | `data/oss_research/` | raw agent research JSON (the source of truth for audits) + `BRIEF.md` |
 | `data/catalogs/` | snapshots of external openness catalogues (`zips/` = harness repos downloaded by build.sh, git-ignored) |
+| `py/import_languages.py`, `sql/schema_lang.sql`, `seeds/{languages,dataset_languages,bench_languages}.csv` | claimed / trained / measured languages per model: `docs/LANGUAGES.md` |
 | `docs/HANDOFF.md` | state + next steps; `docs/RUST_PORT.md` = Rust rewrite brief |
 
 ## "True OSS" in this registry

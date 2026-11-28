@@ -44,6 +44,7 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 | 36 | `py/benchtable.py, evolution.py, valuerank.py, memctx.py` | `zoo report <name>` | `report/*.rs` | todo: not in build.sh |
 | 37 | `py/add_anthropic.py` | `zoo add --api` | `sources/openrouter_models.rs` | green: replaced; now every closed model of seeds/api_vendors.csv from OpenRouter, not 4 Claude |
 | 38 | `py/merge_benchmarks.py` | (delete) | | todo: superseded by apply_bench_identity |
+| 39 | `py/import_languages.py` | `zoo derive languages` | `derive/languages.rs` | todo: offline; seeds/languages.csv, dataset_languages.csv, bench_languages.csv; schema `sql/schema_lang.sql`; see `docs/LANGUAGES.md` |
 
 ## New commands (not ports)
 | Command | What it does |
@@ -54,6 +55,8 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 
 ## Serve endpoints not yet in Rust
 - `GET /api/concepts` (py/serve.py): returns `seeds/arch_concepts.csv` as a JSON array of row objects (header names as keys, all strings), read on every request. Feature pages (`web/js/views/feature.js`) need it; the Rust serve must port it.
+
+- `GET /api/languages` (py/serve.py, `export_catalog.build_lang`): per language `{code,name,iso3,family,script,claimed:[model ids],trained:[..],measured:[..],scores:[{m,b,v,e}],datasets:[[id,share,n]],benches:[{id,name}]}`, one JSON object `{languages:[..]}`. The language page and `#/langs` need it. `py/import_languages.py` (row in `build.sh` / `update.sh`) is still Python; `/api/catalog` models gained `lang` and `/api/datasets` entries `langs`.
 
 ## Measurements
 | | Python | Rust |
