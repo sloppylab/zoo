@@ -26,11 +26,11 @@ function load(a,b,self){
 /* ---------- pieces ---------- */
 function ciBar(o,A,B){
   var s=o.score,lo=o.ci95[0],hi=o.ci95[1],L=Math.max(Math.abs(lo),Math.abs(hi),Math.abs(s),.1)*1.15;
-  function x(v){return 50+v/L*50}
+  function x(v){return 50-v/L*50}
   var col=s>=0?A.cn:B.cn;
   return '<div class="h2-ci" role="img" aria-label="overall score '+sg(s)+', 95% interval '+sg(lo)+' to '+sg(hi)+'">'+
-    '<span class="h2-lbl-l">'+esc(nm(B))+' ahead</span><span class="h2-lbl-r">'+esc(nm(A))+' ahead</span>'+
-    '<div class="h2-cit"><u class="h2-zero"></u><span class="h2-cir" style="left:'+x(lo).toFixed(2)+'%;width:'+(x(hi)-x(lo)).toFixed(2)+'%" title="95% CI '+sg(lo)+' to '+sg(hi)+'"></span>'+
+    '<span class="h2-lbl-l">'+esc(nm(A))+' ahead</span><span class="h2-lbl-r">'+esc(nm(B))+' ahead</span>'+
+    '<div class="h2-cit"><u class="h2-zero"></u><span class="h2-cir" style="left:'+x(hi).toFixed(2)+'%;width:'+(x(lo)-x(hi)).toFixed(2)+'%" title="95% CI '+sg(lo)+' to '+sg(hi)+'"></span>'+
     '<i class="h2-pt" style="left:'+x(s).toFixed(2)+'%;background:var(--'+col+')" title="score '+sg(s)+'"></i></div></div>';
 }
 function col(m){return 'var(--'+m.cn+')'}
@@ -41,37 +41,39 @@ function overallHtml(j,A,B){
   var big=win?'<span class="h2-big">'+dot(win)+mlink(win)+' leads</span> <span class="h2-bigs">'+L[0]+'–'+L[1]+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+'</span>'
     :'<span class="h2-big">No clear winner</span> <span class="h2-bigs">'+w.a+'–'+w.b+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+', the 95% interval includes 0</span>';
   return '<div class="h2-over"><div class="h2-verdict">'+big+'</div>'+
-    '<div class="h2-split"><div class="h2-sn"><span>'+dot(B)+esc(nm(B))+' wins</span><span>'+esc(nm(A))+' wins'+dot(A)+'</span></div><div id="h2-sp"></div>'+
+    '<div class="h2-split"><div class="h2-sn"><span>'+dot(A)+esc(nm(A))+' wins</span><span>'+esc(nm(B))+' wins'+dot(B)+'</span></div><div id="h2-sp"></div>'+
     '</div>'+
-    '<div class="h2-sc mono">overall score '+sg(o.score)+' z <small>(95% CI '+sg(o.ci95[0])+' to '+sg(o.ci95[1])+'; positive = '+esc(nm(A))+' ahead)</small></div>'+
+    '<div class="h2-sc">'+(win?'<b>'+esc(nm(win))+' ahead by '+Math.abs(o.score).toFixed(2)+' SD</b> <small>(95% CI '+Math.min(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+'–'+Math.max(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+')</small>':'<b>No clear leader</b> <small>(score '+sg(o.score)+' SD, 95% CI '+sg(o.ci95[0])+' to '+sg(o.ci95[1])+' includes 0)</small>')+'</div>'+
     ciBar(o,A,B)+
     '<p class="rs">Score = mean over categories of the mean z-score of the benchmark families (each category counts once; z = point lead / spread of all models on that benchmark).</p></div>';
 }
 function drawSplit(el,j,A,B){
   var w=j.overall.wins,t=el.querySelector('#h2-sp');if(!t)return;
   Z.chart.splitBar(t,{aria:nm(A)+' '+w.a+' wins, '+w.tie+' ties, '+nm(B)+' '+w.b+' wins',parts:[
-    {n:w.b,color:col(B),title:nm(B)+' wins '+w.b},{n:w.tie,color:'var(--line)',cls:'t',title:w.tie+' tied',label:w.tie},{n:w.a,color:col(A),title:nm(A)+' wins '+w.a}]});
+    {n:w.a,color:col(A),title:nm(A)+' wins '+w.a},{n:w.tie,color:'var(--line)',cls:'t',title:w.tie+' tied',label:w.tie},{n:w.b,color:col(B),title:nm(B)+' wins '+w.b}]});
 }
+function wl(w,A,B){return '<span style="color:'+col(A)+'">'+w.a+'</span> · '+w.tie+' · <span style="color:'+col(B)+'">'+w.b+'</span>'}
 function catOrder(j){return j.categories.slice().sort(function(p,q){return Math.abs(q.score)-Math.abs(p.score)})}
 function drawCats(el,j,A,B){
   var t=el.querySelector('#h2-catc');if(!t)return;
   var cs=catOrder(j);
-  Z.chart.diverging(t,{pos:{name:nm(A),color:col(A)},neg:{name:nm(B),color:col(B)},rows:cs.map(function(c){
-    var lo=c.ci95?c.ci95[0]:c.lo,hi=c.ci95?c.ci95[1]:c.hi;
-    return {label:esc(pretty(c.category)),v:c.score,lo:lo,hi:hi,left:'',right:'',note:'n='+c.n+' · '+c.wins.a+'–'+c.wins.tie+'–'+c.wins.b,
+  Z.chart.diverging(t,{pos:{name:nm(B),color:col(B)},neg:{name:nm(A),color:col(A)},rows:cs.map(function(c){
+    var lo=c.ci95?-c.ci95[1]:null,hi=c.ci95?-c.ci95[0]:null;
+    return {label:esc(pretty(c.category)),v:-c.score,lo:lo,hi:hi,left:null,right:null,note:'n='+c.n+' · '+wl(c.wins,A,B),
       title:pretty(c.category)+': score '+sg(c.score)+' over '+c.n+' families; '+nm(A)+' '+c.wins.a+' / '+nm(B)+' '+c.wins.b+' / tie '+c.wins.tie}}),
     max:Math.max.apply(null,cs.map(function(c){return Math.abs(c.score)}).concat([.3]))*1.1});
 }
 function catHtml(j){
   if(!j.categories.length)return '';
-  return '<h3 class="h3">By category <small>bar = mean z of the category’s families, toward the model that leads; label = n families and wins–ties–losses (first model first)</small></h3><div id="h2-catc"></div>';
+  return '<h3 class="h3">By category <small>bar = mean z of the category’s families, toward the model that leads; label = n families and wins as first model · ties · second model, in the model colours</small></h3><div id="h2-catc"></div>';
 }
+function effTxt(e){return !e||e==='none'?'default':e}
 function flagChips(f,A,B){
-  var c='';
-  if(f.matched&&f.matched!=='exact'){var t=(f.effort_a||'default')+' vs '+(f.effort_b||'default');
-    c+='<span class="zd-chip warn" title="'+esc('not measured under the identical condition: matched by '+f.matched.replace(/_/g,' ')+' ('+nm(A)+' '+(f.effort_a||'default')+', '+nm(B)+' '+(f.effort_b||'default')+')')+'">'+esc(t)+'</span>'}
-  else if(f.effort_a&&f.effort_a!=='default'&&f.effort_a!=='none')c+='<span class="zd-chip" title="same condition for both">'+esc(f.effort_a)+'</span>';
-  if(f.source_a==='self_reported'||f.source_b==='self_reported')c+='<span class="zd-chip warn" title="'+esc('self-reported by the model vendor: '+nm(A)+' '+(f.source_a||'?')+', '+nm(B)+' '+(f.source_b||'?'))+'">self-rep</span>';
+  var c='',ea=effTxt(f.effort_a),eb=effTxt(f.effort_b),tip=nm(A)+': '+ea+' · '+nm(B)+': '+eb;
+  if(f.matched&&f.matched!=='exact')
+    c+='<span class="zd-chip warn" title="'+esc('Not the identical condition (matched by '+f.matched.replace(/_/g,' ')+'). Reasoning effort used: '+tip)+'">effort: '+esc(ea===eb?ea:ea+' vs '+eb)+'</span>';
+  else if(ea!=='default')c+='<span class="zd-chip" title="'+esc('Same condition for both. Reasoning effort used: '+tip)+'">effort: '+esc(ea)+'</span>';
+  if(f.source_a==='self_reported'||f.source_b==='self_reported')c+='<span class="zd-chip warn" title="'+esc('self-reported by the model vendor: '+nm(A)+' '+(f.source_a||'?')+', '+nm(B)+' '+(f.source_b||'?'))+'">self-reported</span>';
   return c;
 }
 function drawFams(el,j,A,B,st){
@@ -79,15 +81,15 @@ function drawFams(el,j,A,B,st){
   var raw=st.unit==='raw',order={};catOrder(j).forEach(function(c,i){order[c.category]=i});
   var F=j.families.slice().sort(function(p,q){return (order[p.category]-order[q.category])||(Math.abs(raw?q.diff:(q.z||0))-Math.abs(raw?p.diff:(p.z||0)))});
   var cat={};j.categories.forEach(function(c){cat[c.category]=c});
-  var val=function(f){return raw?f.diff:f.z};
+  var val=function(f){return raw?-f.diff:(f.z==null?null:-f.z)};
   var rows=F.map(function(f){
     var v=val(f),n=f.subsets&&f.subsets.length>1?' <small>'+f.subsets.length+' subsets</small>':'',c=cat[f.category];
-    return {group:esc(pretty(f.category)),groupNote:c?'score '+sg(c.score)+' · '+c.wins.a+'–'+c.wins.tie+'–'+c.wins.b:'',
+    return {group:esc(pretty(f.category)),groupNote:c?'z '+sg(-c.score)+' · '+wl(c.wins,A,B):'',
       label:benchLink(f.name)+(f.version?' <small>v'+esc(f.version)+'</small>':'')+n,chip:flagChips(f,A,B),v:v==null?0:v,
-      left:f1(f.b),right:f1(f.a),note:raw?(f.z==null?'':'z '+sg(f.z,1)):'Δ '+sg(f.diff,1),
+      left:f1(f.a),right:f1(f.b),note:raw?(f.z==null?'':'z '+sg(-f.z,1)):'Δ '+sg(-f.diff,1),
       title:f.name+': '+nm(A)+' '+f1(f.a)+' vs '+nm(B)+' '+f1(f.b)+' (Δ '+sg(f.diff,1)+(f.z==null?'':', z '+sg(f.z,2))+')'}});
   var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r.v)}).concat([.1]))*1.08;
-  Z.chart.diverging(t,{pos:{name:nm(A),color:col(A)},neg:{name:nm(B),color:col(B)},rows:rows,max:mx});
+  Z.chart.diverging(t,{pos:{name:nm(B),color:col(B)},neg:{name:nm(A),color:col(A)},rows:rows,max:mx});
 }
 function badge(f){
   if(f.matched==='exact'||!f.matched)return '';
@@ -141,7 +143,7 @@ function body(j,A,B,st,ms){
     '<span class="h2-pol" title="docs/rules/compare.md section 2">effort matching: same condition if both have it, else same effort, else each model’s best effort (flagged)'+(flag?' · <b>'+flag+' of '+n+'</b> flagged':'')+'</span>'+
     (j.preview?'<span class="h2-prev" title="/api/compare is not available on this server; showing bundled sample numbers ('+esc(j.mock_of.join(' vs '))+'), not real data">preview data</span>':'')+'</div>'+
     overallHtml(j,A,B)+catHtml(j)+
-    (st.view==='chart'?'<h3 class="h3">Benchmark families <small>grouped by category, biggest lead first; the two raw scores sit at the ends ('+esc(nm(B))+' left, '+esc(nm(A))+' right); chips mark a different effort or a self-reported score</small></h3>'+
+    (st.view==='chart'?'<h3 class="h3">Benchmark families <small>grouped by category, biggest lead first; the two raw scores sit at the ends ('+esc(nm(A))+' left, '+esc(nm(B))+' right); Δ = '+esc(nm(B))+' minus '+esc(nm(A))+'; chips mark a different effort or a self-reported score</small></h3>'+
       '<div class="ctl"><label><input type="radio" name="h2-unit" value="z"'+(st.unit==='z'?' checked':'')+'> bar = z</label><label><input type="radio" name="h2-unit" value="raw"'+(st.unit==='raw'?' checked':'')+'> bar = raw Δ points</label></div><div id="h2-famc"></div>'
     :'<h3 class="h3">Benchmarks <small>'+(st.view==='family'?'sorted by |z|, biggest separation first; click a row with subsets to expand':'one row per subset, sorted by |diff|')+'; a badge marks a pair that was not measured under the identical condition (hover for the efforts)</small></h3>'+famHtml(j,A,B,st.view));
 }

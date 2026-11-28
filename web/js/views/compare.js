@@ -438,7 +438,7 @@ function protoOf(e){return kindTag(e)+(e.eff?' · effort '+e.eff:'')+(e.harness?
 /* heatmap: rows = benchmarks (grouped by category), cols = models; colour = position inside the row among comparable cells (min..max) */
 function heatHtml(ms,rws){
   if(!rws.length)return '';
-  var R=rws.slice().sort(function(a,b){return (a.cat||'~').localeCompare(b.cat||'~')||a.bench.localeCompare(b.bench)}),CAP=150;
+  var R=rws.slice().sort(function(a,b){return (a.cat||'zzzz').localeCompare(b.cat||'zzzz')||a.bench.localeCompare(b.bench)}),CAP=150;
   var h='<h3 class="h3">Heatmap <small>colour = position within the row among models with a comparable result (darkest = best, lightest = worst); grey = other protocol, shown for reference; – = no result</small></h3><div class="tw"><table class="mt hm"><thead><tr><th>Benchmark</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+mlink(m)+'</th>'}).join('')+'</tr></thead><tbody>',last='\u0000';
   R.slice(0,CAP).forEach(function(r){
     var c=r.cat||'uncategorised';
@@ -459,7 +459,7 @@ function benchSection(ms,rows,all){
   var full=rows.filter(function(r){return r.have===ms.length}),shown=all?rows:full;
   var h='<div class="ctl"><label><input type="radio" name="cmp-bf" value="common"'+(all?'':' checked')+'> only benchmarks all '+ms.length+' models have <b>('+full.length+')</b></label><label><input type="radio" name="cmp-bf" value="all"'+(all?' checked':'')+'> all benchmarks with a result <b>('+rows.length+')</b></label></div>';
   if(!shown.length)return h+'<div class="empty">'+(all?'None of these models has a benchmark result.':'No benchmark has a result for all '+ms.length+' models. Switch to "all benchmarks" to see the partial overlap.')+'</div>';
-  shown=shown.slice().sort(function(a,b){return (a.cat||'~').localeCompare(b.cat||'~')||b.ncmp-a.ncmp||b.have-a.have||a.bench.localeCompare(b.bench)});
+  shown=shown.slice().sort(function(a,b){return (a.cat||'zzzz').localeCompare(b.cat||'zzzz')||b.ncmp-a.ncmp||b.have-a.have||a.bench.localeCompare(b.bench)});
   var CAP=500,cut=shown.length>CAP;if(cut)shown=shown.slice(0,CAP);
   var cmpRows=rows.filter(function(r){return r.ncmp>=2&&(all||r.have===ms.length)});
   if(ms.length>2)h+=heatHtml(ms,cmpRows);
@@ -470,7 +470,7 @@ function benchSection(ms,rows,all){
     var hi=Math.max.apply(null,all2),lo=Math.min.apply(null,all2);
     var spread=Math.max.apply(null,vs)-Math.min.apply(null,vs),off=hi>100||lo<0;
     return {r:r,spread:spread,off:off,lo:off?Math.min(0,lo):0,hi:off?hi*1.05:100};
-  }).sort(function(a,b){return (a.r.cat||'~').localeCompare(b.r.cat||'~')||b.spread-a.spread||a.r.bench.localeCompare(b.r.bench)});
+  }).sort(function(a,b){return (a.r.cat||'zzzz').localeCompare(b.r.cat||'zzzz')||b.spread-a.spread||a.r.bench.localeCompare(b.r.bench)});
   var CAPS=120,more=sr.length>CAPS;
   h+='<h3 class="h3">Benchmark by benchmark <small>one dot per model, grouped by category, most separating first; filled = comparable protocol, hollow = other protocol (reference only); hover a dot for source and protocol</small></h3>'+legendHtml(ms);
   h+=sr.length?stripsHtml(ms,sr.slice(0,CAPS).map(function(x){var r=x.r;
@@ -564,7 +564,7 @@ function costHtml(ms){
   rows.push('<tr><td class="k">Input / 1M tokens at that provider'+logTag(si)+'</td>'+cell(function(c,i){return c.i==null?'<td class="gr">'+NA+'</td>':'<td'+(c.i===mni&&ins.filter(function(x){return x===mni}).length===1?' class="best" title="cheapest of the compared models"':'')+'>'+usd(c.i)+barHtml(si,c.i,ms[i].cn)+'</td>'})+'</tr>');
   rows.push('<tr><td class="k">Provider</td>'+cell(function(c){return '<td>'+(c.url?Z.ext(c.url,c.prov):esc(c.prov))+(c.fp?' <span class="pill p-open">first party</span>':'')+'<small>'+(c.asof?'as of '+esc(Z.fmt.date(c.asof)):'')+'</small></td>'})+'</tr>');
   var med=ms.map(function(m){return median(listed(m).map(function(a){return price(a,'output')}))}),sm=mkScale(med);
-  rows.push('<tr><td class="k">Median listed output / 1M tokens'+logTag(sm)+'</td>'+ms.map(function(m,i){return med[i]==null?'<td class="gr">'+NA+'</td>':'<td>'+usd(med[i])+'<small>across '+listed(m).length+' provider'+(listed(m).length===1?'':'s')+'</small>'+barHtml(sm,med[i],m.cn)+'</td>'}).join('')+'</tr>');
+  rows.push('<tr><td class="k">Median listed output / 1M tokens'+logTag(sm)+'</td>'+ms.map(function(m,i){return med[i]==null||!isFinite(med[i])?'<td class="gr" title="no API listing">'+NA+'</td>':'<td>'+usd(med[i])+'<small>across '+listed(m).length+' provider'+(listed(m).length===1?'':'s')+'</small>'+barHtml(sm,med[i],m.cn)+'</td>'}).join('')+'</tr>');
   var nb=ms.map(function(m){return m.api.length-listed(m).length});
   var spv=mkScale(ms.map(function(m){return listed(m).length||null}));
   rows.push('<tr><td class="k">Providers listed'+logTag(spv)+'</td>'+ms.map(function(m,i){return '<td>'+(listed(m).length||'<span style="color:var(--na)">0</span>')+(nb[i]?'<small>+ '+nb[i]+' batch tier'+(nb[i]>1?'s':'')+' not counted</small>':'')+barHtml(spv,listed(m).length,m.cn)+'</td>'}).join('')+'</tr>');
