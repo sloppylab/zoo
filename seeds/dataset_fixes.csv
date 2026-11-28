@@ -1,0 +1,12 @@
+action,a,b,c,note
+# rename: a=hf_id of the row, b=old name (safety check), c=new name. Skipped if the row is not found or already renamed.
+rename,allenai/dolma,Dolma peS2o,Dolma v1.7,"hf_id allenai/dolma is the whole Dolma corpus; its description, 8 pipeline steps and 15 components are the v1.7 recipe. peS2o is its own row (allenai/peS2o)."
+rename,HuggingFaceFW/fineweb,FineWeb-HQ top 33%,FineWeb,"Name came from the Apertus component 'FineWeb-HQ top 33%' that carried plain FineWeb's hf_id; all 20 ablation rows on it are plain FineWeb."
+# merge: a=keep key, b=drop key (name:<n> or hf:<id>); every FK reference to drop is moved to keep, then drop is deleted.
+merge,name:FineWeb2-HQ,hf:epfml/FineWeb2-HQ,,"FineWeb2-HQ existed twice (load_oss row with a non-existent HuggingFaceFW/fineweb-2-hq id, and the ablation importer row)."
+# sethf: a=name key of the row, b=hf_id to set (url follows). Only if no other row holds that hf_id.
+sethf,name:FineWeb2-HQ,epfml/FineWeb2-HQ,,"the real repo is epfml/FineWeb2-HQ"
+# repoint_component: a=parent key, b=component name, c=new child key. Moves dataset_components.child_id.
+repoint_component,"name:Apertus pretraining corpus (v1, 15T tokens; reused as v1.0 base for v1.5)",FineWeb-HQ top 33%,hf:epfml/FineWeb-HQ,"Apertus's FineWeb-HQ is the EPFL model-filtered FineWeb subset, not plain FineWeb."
+# unlink_ablation: a=dataset_label. Clears dataset_id on the ablation rows with that label (the apply-links seed then does not re-link them).
+unlink_ablation,Dolma1.6++,,,"DataDecide's Dolma 1.6++ is its own recipe (Dolma 1.6 plus extra sources), not a Dolma release; allenai/dolma does not list it."

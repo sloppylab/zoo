@@ -53,6 +53,7 @@ step bench-categories     sh -c 'sqlite3 registry.db < sql/bench_categories_appl
 step regrade-oss          python3 -I py/regrade_oss.py registry.db
 step classify             python3 -I py/classify_models.py registry.db
 step bench-identity       python3 -I py/apply_bench_identity.py registry.db
+step dataset-fixes        python3 -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv, seeds/dataset_fixes.csv
 step ablation-links       python3 -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv
 step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'
 step bench-merge-candidates sh -c "\"$ZOO\" --db registry.db derive bench-merge-candidates > reports/bench_merge_candidates.csv"   # review report: accept pairs into seeds/bench_merges.csv

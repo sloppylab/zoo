@@ -1,3 +1,18 @@
 dataset_label,variant,dataset_id,dataset_name,note
-RefinedWeb,,264,Falcon RefinedWeb,"DCLM paper's RefinedWeb baseline (same corpus the DataDecide 'Falcon' rows are linked to)"
-RefinedWeb,base only (100% CC-derived),264,Falcon RefinedWeb,"RefinedWeb alone; the 67% + 33% RPJ extras variant is a mix and stays unlinked"
+RefinedWeb,,,Falcon RefinedWeb,DCLM paper's RefinedWeb baseline (same corpus the DataDecide 'Falcon' rows are linked to)
+RefinedWeb,base only (100% CC-derived),,Falcon RefinedWeb,RefinedWeb alone; the 67% + 33% RPJ extras variant is a mix and stays unlinked
+Dolma v1,,,Dolma v1,"DCLM paper's Dolma-V1 baseline; which v1.x it used is not stated, linked to the v1 release"
+Dolma1.7,v1.7,,Dolma v1.7,DataDecide Dolma 1.7 baseline (the registry's allenai/dolma row is v1.7). Dolma1.7 'no Flan/Reddit/code/math' ablations and Dolma1.6++ are recipes and stay unlinked
+FineWeb,,,FineWeb,plain FineWeb (HuggingFaceFW/fineweb)
+"FineWeb (English, 6 latest dumps subset)",6 most recent dumps,,FineWeb,6-dump subset of FineWeb used as the FineWeb2-HQ paper's baseline
+FineWeb filtered by MLP MKC+ classifier (top 10%),top 10% of FineWeb 6-dump subset,,FineWeb-HQ,FineWeb-HQ = top 10% of FineWeb by the MKC+ classifier; paper ran it on a 6-dump subset
+FineWeb-Pro,FineWeb-Pro,,FineWeb-Pro,DataDecide FineWeb-Pro (ProX-refined FineWeb)
+OSCAR,,,OSCAR 23.01,"Common Pile OSCAR baseline; OSCAR release not stated in the paper, 23.01 assumed (linked at the family level)"
+KL3M,,,KL3M data,Common Pile KL3M baseline; KL3M is published as many kl3m-data-* repos
+MagPie-Pro,,,Magpie-Pro-300K-Filtered,SmolLM2 paper 'MagPie-Pro'; the 300K filtered Llama-3-70B release is assumed
+MagPie-Pro-MT,,,Magpie-Pro-MT-300K-v0.1,SmolLM2 paper 'MagPie-Pro-MT'
+MagPie-Ultra,,,Magpie-Ultra v1.0,"SmolLM2 paper 'MagPie-Ultra' (argilla, Llama-3.1-405B); NOT Smol-Magpie-Ultra. 'MagPie-Ultra+' is a mix and stays unlinked"
+StarCoder2Data,C++ (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
+StarCoder2Data,Java (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
+StarCoder2Data,JavaScript (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
+StarCoder2Data,Python (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
