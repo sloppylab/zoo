@@ -18,7 +18,8 @@ use crate::http;
 const MODEL: &str = "deepseek-v4.1-flash";
 const ENDPOINT: &str = "https://opencode.ai/zen/go/v1/chat/completions";
 const TIMEOUT: Duration = Duration::from_secs(900);
-const MAX_TOKENS: u64 = 16000;
+/// Flash spends most of its output on reasoning (11k of 14k on the pilot), so the cap must leave room for the JSON.
+const MAX_TOKENS: u64 = 48000;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum)]
 pub enum Scope {
@@ -148,7 +149,15 @@ fn verify(reply: &mut Value, chunks: &[&Chunk]) -> Stats {
         for it in items {
             let Some(obj) = it.as_object_mut() else { continue };
             st.items += 1;
-            let anchor = obj.get("anchor").and_then(Value::as_str).unwrap_or("").to_string();
+            // The prompt shows anchors as "[s1p1]"; models sometimes echo the brackets.
+            let anchor = obj
+                .get("anchor")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .trim()
+                .trim_matches(['[', ']'])
+                .to_string();
+            obj.insert("anchor".into(), json!(anchor));
             let quote = obj.get("quote").and_then(Value::as_str).unwrap_or("").to_string();
             let at_anchor = chunks
                 .iter()
@@ -216,8 +225,15 @@ fn chat(client: &http::Client, key: &str, session: &str, system: &str, user: &st
     let content = v
         .pointer("/choices/0/message/content")
         .and_then(Value::as_str)
-        .context("response has no choices[0].message.content")?
+        .with_context(|| format!("response has no choices[0].message.content (usage {})", v["usage"]))?
         .to_string();
+    if content.trim().is_empty() {
+        bail!(
+            "empty reply, finish_reason {}, usage {}",
+            v.pointer("/choices/0/finish_reason").unwrap_or(&Value::Null),
+            v["usage"]
+        );
+    }
     let usage = v.get("usage").cloned().unwrap_or(Value::Null);
     let mut meta = Map::new();
     for k in ["id", "model", "opencode", "allowance"] {
@@ -496,6 +512,16 @@ Done."#;
         assert_eq!(v["ideas"][1]["anchor"], "s2p1");
         assert_eq!(v["ideas"][1]["anchor_fixed"], "s1p1");
         assert_eq!(v["findings"][0]["verified"], false);
+        let mut b = json!({"ideas":[{"anchor":"[s1p1]","quote":"brief handoff"}]});
+        assert_eq!(
+            verify(&mut b, &all),
+            Stats {
+                items: 1,
+                verified: 1,
+                fixed: 0
+            }
+        );
+        assert_eq!(b["ideas"][0]["anchor"], "s1p1");
         Ok(())
     }
 
