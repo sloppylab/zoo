@@ -340,6 +340,7 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
 
     mirror_links(&tx)?;
     benchmark_links(&tx)?;
+    let ideas = super::ideas::load_seed(&tx)?;
     tx.execute(
         "update papers set fetch_tier='linked' where id in (select paper_id from paper_links) and fetch_tier is not 'linked'",
         [],
@@ -350,6 +351,10 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     eprintln!(
         "paper load: {} library papers ({} not in DB), {} with metadata, {} with HF, {} parsed, {} chunks, {links} links",
         st.papers, st.not_in_db, st.meta, st.hf, st.docs, st.chunks
+    );
+    eprintln!(
+        "paper load: {} ideas ({} with a parent), {} proposes links, {} seed source papers not in DB",
+        ideas.ideas, ideas.with_parent, ideas.proposes, ideas.papers_missing
     );
     Ok(())
 }
