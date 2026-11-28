@@ -62,16 +62,26 @@ pub fn plan(tree: &Value, have: &BTreeSet<String>, big: bool) -> Vec<Want> {
         .as_array()
         .into_iter()
         .flatten()
-        .filter_map(|f| Some((f.get("path")?.as_str()?, f.get("size").and_then(Value::as_i64).unwrap_or(0))))
+        .filter_map(|f| {
+            Some((
+                f.get("path")?.as_str()?,
+                f.get("size").and_then(Value::as_i64).unwrap_or(0),
+            ))
+        })
         .collect();
     let mut out = Vec::new();
     for name in SMALL.iter().chain(std::iter::once(&INDEX)).chain(big.then_some(&BIG)) {
-        let Some((_, size)) = files.iter().find(|(p, _)| p == name) else { continue };
+        let Some((_, size)) = files.iter().find(|(p, _)| p == name) else {
+            continue;
+        };
         let limit = if *name == INDEX { MAX_INDEX } else { MAX_SMALL };
         if have.contains(*name) || (*name != BIG && *size > limit) {
             continue;
         }
-        out.push(Want { file: name, size: *size });
+        out.push(Want {
+            file: name,
+            size: *size,
+        });
     }
     out
 }
@@ -79,7 +89,11 @@ pub fn plan(tree: &Value, have: &BTreeSet<String>, big: bool) -> Vec<Want> {
 /// What the registry keeps of tokenizer.json.
 pub fn tokenizer_summary(t: &Value) -> Value {
     let model = t.get("model").cloned().unwrap_or(Value::Null);
-    let ty = |k: &str| t.pointer(&format!("/{k}/type")).and_then(Value::as_str).map(str::to_string);
+    let ty = |k: &str| {
+        t.pointer(&format!("/{k}/type"))
+            .and_then(Value::as_str)
+            .map(str::to_string)
+    };
     let pre = t.get("pre_tokenizer").map(Value::to_string).unwrap_or_default();
     json!({
         "model_type": model.get("type"),
@@ -106,7 +120,9 @@ fn store(conn: &Connection, src: i64, repo: &str, kind: &str, payload: &Value) -
 
 pub fn run(db_path: &Path, a: &Args) -> Result<()> {
     let mut conn = db::open(db_path)?;
-    let src: i64 = conn.query_row("select id from sources where name='hf_config'", [], |r| r.get(0)).context("source hf_config")?;
+    let src: i64 = conn
+        .query_row("select id from sources where name='hf_config'", [], |r| r.get(0))
+        .context("source hf_config")?;
     let repos: Vec<String> = if a.repos.is_empty() {
         conn.prepare("select external_id from external_ids where source_id=?1 and external_id not like '%#%' order by external_id")?
             .query_map([src], |r| r.get(0))?
@@ -119,15 +135,24 @@ pub fn run(db_path: &Path, a: &Args) -> Result<()> {
     let tx = conn.transaction()?;
     for repo in &repos {
         let tree: Option<String> = tx
-            .query_row("select payload from raw_imports where external_id=?1 order by id desc limit 1", [format!("{repo}#tree")], |r| r.get(0))
+            .query_row(
+                "select payload from raw_imports where external_id=?1 order by id desc limit 1",
+                [format!("{repo}#tree")],
+                |r| r.get(0),
+            )
             .optional()?;
         let Some(tree) = tree.and_then(|t| serde_json::from_str::<Value>(&t).ok()) else {
             missing_tree += 1;
             continue;
         };
         let have: BTreeSet<String> = {
-            let mut st = tx.prepare("select substr(external_id, length(?1)+2) from raw_imports where external_id like ?2 escape '\\'")?;
-            let pat = format!("{}#%", repo.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_"));
+            let mut st = tx.prepare(
+                "select substr(external_id, length(?1)+2) from raw_imports where external_id like ?2 escape '\\'",
+            )?;
+            let pat = format!(
+                "{}#%",
+                repo.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")
+            );
             let rows = st.query_map(params![repo, pat], |r| r.get::<_, String>(0))?;
             let mut s: BTreeSet<String> = rows.collect::<rusqlite::Result<_>>()?;
             if s.contains("tokenizer.json.summary") {
@@ -145,7 +170,12 @@ pub fn run(db_path: &Path, a: &Args) -> Result<()> {
         n_repos += 1;
         if a.dry_run {
             let b: i64 = wants.iter().map(|w| w.size).sum();
-            eprintln!("{repo}: {} files, {} KB: {}", wants.len(), b / 1024, wants.iter().map(|w| w.file).collect::<Vec<_>>().join(" "));
+            eprintln!(
+                "{repo}: {} files, {} KB: {}",
+                wants.len(),
+                b / 1024,
+                wants.iter().map(|w| w.file).collect::<Vec<_>>().join(" ")
+            );
             n_files += wants.len();
             bytes += b;
             continue;
@@ -181,7 +211,11 @@ pub fn run(db_path: &Path, a: &Args) -> Result<()> {
         "fetch-files: {n_repos} repos, {n_files} files, {} KB{}{}",
         bytes / 1024,
         if a.dry_run { " (dry run, nothing fetched)" } else { "" },
-        if missing_tree > 0 { format!("; {missing_tree} repos without a stored tree skipped") } else { String::new() }
+        if missing_tree > 0 {
+            format!("; {missing_tree} repos without a stored tree skipped")
+        } else {
+            String::new()
+        }
     );
     Ok(())
 }
@@ -200,7 +234,15 @@ mod tests {
         let have: BTreeSet<String> = ["config.json".to_string()].into();
         let p = plan(&tree, &have, false);
         let names: Vec<&str> = p.iter().map(|w| w.file).collect();
-        assert_eq!(names, ["tokenizer_config.json", "special_tokens_map.json", "chat_template.jinja"], "index over 1 MB and tokenizer.json skipped");
+        assert_eq!(
+            names,
+            [
+                "tokenizer_config.json",
+                "special_tokens_map.json",
+                "chat_template.jinja"
+            ],
+            "index over 1 MB and tokenizer.json skipped"
+        );
         assert!(plan(&tree, &have, true).iter().any(|w| w.file == "tokenizer.json"));
     }
 

@@ -3,6 +3,7 @@
 mod add_api;
 mod compare_golden;
 mod derive_bench_merge;
+mod derive_specs;
 mod eval_pick;
 mod init;
 mod papers;

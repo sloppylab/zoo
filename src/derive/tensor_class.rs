@@ -41,9 +41,20 @@ fn has_seg(name: &str, seg: &str) -> bool {
 /// Non-text towers and their glue (images only, audio only): all counted as `vision`, the component `physics.py` and
 /// `zoo report fit` already leave out of the per-token weights.
 fn is_tower(n: &str) -> bool {
-    ["vit.", "visual.", "vision.", "aligner.", "image_", "audio.", "audio_", "speech_", "mm_projector", "projector."]
-        .iter()
-        .any(|p| n.starts_with(p))
+    [
+        "vit.",
+        "visual.",
+        "vision.",
+        "aligner.",
+        "image_",
+        "audio.",
+        "audio_",
+        "speech_",
+        "mm_projector",
+        "projector.",
+    ]
+    .iter()
+    .any(|p| n.starts_with(p))
         || n.contains("vision_tower")
         || n.contains("visual_tower")
         || n.contains("multi_modal_projector")
@@ -140,8 +151,12 @@ pub fn run(db_path: &Path) -> Result<()> {
     let mut moved: std::collections::BTreeMap<(String, &'static str), usize> = Default::default();
     let mut logical_fixed = 0usize;
     {
-        let mut read = tx.prepare("select rowid, name, component, layer_index, expert_index, dtype, n_params, params_logical from tensors")?;
-        let mut upd = tx.prepare("update tensors set component=?2, layer_index=?3, expert_index=?4, params_logical=?5 where rowid=?1")?;
+        let mut read = tx.prepare(
+            "select rowid, name, component, layer_index, expert_index, dtype, n_params, params_logical from tensors",
+        )?;
+        let mut upd = tx.prepare(
+            "update tensors set component=?2, layer_index=?3, expert_index=?4, params_logical=?5 where rowid=?1",
+        )?;
         let mut pending = Vec::new();
         let mut rows = read.query([])?;
         while let Some(r) = rows.next()? {
@@ -170,7 +185,9 @@ pub fn run(db_path: &Path) -> Result<()> {
     for ((from, to), n) in moved {
         eprintln!("  {from:>14} -> {to:<14} {n}");
     }
-    eprintln!("tensor-classes: {changed} of {total} tensors updated ({logical_fixed} parameter counts), {dup} duplicate-checkpoint tensors dropped");
+    eprintln!(
+        "tensor-classes: {changed} of {total} tensors updated ({logical_fixed} parameter counts), {dup} duplicate-checkpoint tensors dropped"
+    );
     Ok(())
 }
 
@@ -199,10 +216,19 @@ mod tests {
 
     #[test]
     fn shared_experts_router_and_attention_are_told_apart() {
-        assert_eq!(classify("model.layers.5.mlp.shared_experts.down_proj.weight").component, "shared_expert");
+        assert_eq!(
+            classify("model.layers.5.mlp.shared_experts.down_proj.weight").component,
+            "shared_expert"
+        );
         assert_eq!(classify("model.layers.5.mlp.gate.weight").component, "router");
-        assert_eq!(classify("model.layers.5.mlp.gate.e_score_correction_bias").component, "router");
-        assert_eq!(classify("model.layers.5.self_attn.q_b_proj.weight").component, "attention");
+        assert_eq!(
+            classify("model.layers.5.mlp.gate.e_score_correction_bias").component,
+            "router"
+        );
+        assert_eq!(
+            classify("model.layers.5.self_attn.q_b_proj.weight").component,
+            "attention"
+        );
         assert_eq!(classify("model.layers.0.linear_attn.A_log").component, "linear_attn");
         assert_eq!(classify("model.embed_tokens.weight").component, "embed_in");
         assert_eq!(classify("lm_head.weight").component, "lm_head");

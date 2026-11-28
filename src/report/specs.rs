@@ -76,10 +76,19 @@ fn entity_field(f: &Field) -> Option<(&'static str, String)> {
 
 fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
     let fields = spec_fields::fields()?;
-    let hf: i64 = conn.query_row("select id from sources where name='hf_config'", [], |r| r.get(0)).unwrap_or(-1);
+    let hf: i64 = conn
+        .query_row("select id from sources where name='hf_config'", [], |r| r.get(0))
+        .unwrap_or(-1);
     // model -> repo and openrouter id
     let mut ext: HashMap<i64, (Option<String>, bool)> = HashMap::new();
-    for r in conn.prepare("select e.model_id, e.external_id, e.source_id=?1 from external_ids e where e.external_id not like '%#%'")?.query_map([hf], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, bool>(2)?)))? {
+    for r in conn
+        .prepare(
+            "select e.model_id, e.external_id, e.source_id=?1 from external_ids e where e.external_id not like '%#%'",
+        )?
+        .query_map([hf], |r| {
+            Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, bool>(2)?))
+        })?
+    {
         let (m, id, is_hf) = r?;
         let e = ext.entry(m).or_default();
         if is_hf {
@@ -89,13 +98,18 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         }
     }
     let mut kinds: HashMap<String, HashSet<String>> = HashMap::new();
-    for r in conn.prepare("select external_id from raw_imports where external_id like '%#%'")?.query_map([], |r| r.get::<_, String>(0))? {
+    for r in conn
+        .prepare("select external_id from raw_imports where external_id like '%#%'")?
+        .query_map([], |r| r.get::<_, String>(0))?
+    {
         if let Some((repo, k)) = r?.split_once('#') {
             kinds.entry(repo.to_string()).or_default().insert(k.to_string());
         }
     }
     let with_tensors: HashSet<i64> = conn
-        .prepare("select distinct model_id from artifacts a where exists (select 1 from tensors t where t.artifact_id=a.id)")?
+        .prepare(
+            "select distinct model_id from artifacts a where exists (select 1 from tensors t where t.artifact_id=a.id)",
+        )?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
     let papers: HashMap<i64, i64> = conn
@@ -104,8 +118,12 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         .collect::<rusqlite::Result<_>>()?;
     let mut models = Vec::new();
     let sel = "select id, slug, coalesce(access_type,''), is_moe, is_multimodal from models";
-    let mut st = conn.prepare(&format!("{sel} {} order by id", if only.is_some() { "where slug=?1" } else { "" }))?;
-    let map = |r: &rusqlite::Row| -> rusqlite::Result<(i64, String, String, Option<i64>, Option<i64>)> {
+    let mut st = conn.prepare(&format!(
+        "{sel} {} order by id",
+        if only.is_some() { "where slug=?1" } else { "" }
+    ))?;
+    type ModelRow = (i64, String, String, Option<i64>, Option<i64>);
+    let map = |r: &rusqlite::Row| -> rusqlite::Result<ModelRow> {
         Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
     };
     let rows: Vec<_> = match only {
@@ -118,8 +136,19 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         let has_k = |n: &str| k.is_some_and(|k| k.contains(n));
         let mut files = HashSet::new();
         if let Some(r) = &repo {
-            let tree: Option<String> = conn.query_row("select payload from raw_imports where external_id=?1 order by id desc limit 1", [format!("{r}#tree")], |r| r.get(0)).ok();
-            for f in tree.and_then(|t| serde_json::from_str::<Value>(&t).ok()).iter().filter_map(Value::as_array).flatten() {
+            let tree: Option<String> = conn
+                .query_row(
+                    "select payload from raw_imports where external_id=?1 order by id desc limit 1",
+                    [format!("{r}#tree")],
+                    |r| r.get(0),
+                )
+                .ok();
+            for f in tree
+                .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+                .iter()
+                .filter_map(Value::as_array)
+                .flatten()
+            {
                 if let Some(p) = f.get("path").and_then(Value::as_str) {
                     files.insert(p.to_string());
                 }
@@ -176,19 +205,37 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
     }
     // canonical stores (fallback when no provenance row exists)
     let mut canon = HashMap::new();
-    let mut st = conn.prepare("select model_id, key, value_int, value_real, value_text, value_json from model_params where stage=''")?;
+    let mut st = conn.prepare(
+        "select model_id, key, value_int, value_real, value_text, value_json from model_params where stage=''",
+    )?;
     let mut rows = st.query([])?;
     while let Some(r) = rows.next()? {
         let id: i64 = r.get(0)?;
         if !ids.contains(&id) {
             continue;
         }
-        let v = [2, 3, 4].iter().find_map(|i| sql_json(r.get::<_, Sql>(*i).ok()?)).or_else(|| r.get::<_, Option<String>>(5).ok().flatten().and_then(|t| serde_json::from_str(&t).ok()));
+        let v = [2, 3, 4]
+            .iter()
+            .find_map(|i| sql_json(r.get::<_, Sql>(*i).ok()?))
+            .or_else(|| {
+                r.get::<_, Option<String>>(5)
+                    .ok()
+                    .flatten()
+                    .and_then(|t| serde_json::from_str(&t).ok())
+            });
         if let Some(v) = v {
             canon.insert((id, r.get::<_, String>(1)?), v);
         }
     }
-    let cols: BTreeSet<String> = fields.iter().filter_map(|f| f.store.strip_prefix("models:").map(str::to_string)).collect();
+    let have: Vec<String> = conn
+        .prepare("select name from pragma_table_info('models')")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    let cols: BTreeSet<String> = fields
+        .iter()
+        .filter_map(|f| f.store.strip_prefix("models:").map(str::to_string))
+        .filter(|c| have.contains(c))
+        .collect();
     for c in cols {
         let mut st = conn.prepare(&format!("select id, {c} from models"))?;
         let mut rows = st.query([])?;
@@ -204,14 +251,20 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         let q = &f.store[4..];
         let mut st = conn.prepare(q)?;
         for m in &models {
-            if let Ok(v) = st.query_row([m.id], |r| r.get::<_, Sql>(0)) {
-                if let Some(v) = sql_json(v) {
-                    conn_sql.insert((m.id, f.key.clone()), v);
-                }
+            if let Ok(v) = st.query_row([m.id], |r| r.get::<_, Sql>(0))
+                && let Some(v) = sql_json(v)
+            {
+                conn_sql.insert((m.id, f.key.clone()), v);
             }
         }
     }
-    Ok(Data { fields, models, prov, canon, conn_sql })
+    Ok(Data {
+        fields,
+        models,
+        prov,
+        canon,
+        conn_sql,
+    })
 }
 
 fn applies(f: &Field, m: &M) -> Option<&'static str> {
@@ -238,14 +291,20 @@ fn why(f: &Field, m: &M) -> (&'static str, String, Vec<&'static str>) {
             "config" if !h.config => pending.push(("config", "config.json not fetched")),
             "config" => read_any = true,
             "tensors" if m.api_only => {}
-            "tensors" if !h.tensors && (h.files.iter().any(|p| p.ends_with(".safetensors")) || !h.tree) => pending.push(("tensors", "tensor headers not fetched (HTTP range reads, wifi)")),
+            "tensors" if !h.tensors && (h.files.iter().any(|p| p.ends_with(".safetensors")) || !h.tree) => {
+                pending.push(("tensors", "tensor headers not fetched (HTTP range reads, wifi)"))
+            }
             "tensors" if h.tensors => read_any = true,
             "tree" if !h.tree && !m.api_only => pending.push(("tree", "file tree not fetched")),
             "tree" => read_any = true,
             "small_files" if m.api_only => {}
-            "small_files" if !h.tok_cfg && (h.files.contains("tokenizer_config.json") || !h.tree) => pending.push(("small_files", "tokenizer/generation files not fetched (kilobytes)")),
+            "small_files" if !h.tok_cfg && (h.files.contains("tokenizer_config.json") || !h.tree) => {
+                pending.push(("small_files", "tokenizer/generation files not fetched (kilobytes)"))
+            }
             "small_files" => read_any = true,
-            "tokenizer_json" if !h.tok_summary && h.files.contains("tokenizer.json") => pending.push(("tokenizer_json", "tokenizer.json not read (megabytes, wifi, --big)")),
+            "tokenizer_json" if !h.tok_summary && h.files.contains("tokenizer.json") => {
+                pending.push(("tokenizer_json", "tokenizer.json not read (megabytes, wifi, --big)"))
+            }
             "tokenizer_json" => read_any = true,
             "api" if !h.info && !h.or => pending.push(("api", "hub or provider API payload not fetched")),
             "api" => read_any = true,
@@ -265,9 +324,30 @@ fn why(f: &Field, m: &M) -> (&'static str, String, Vec<&'static str>) {
         return ("pending", t, hard);
     }
     if read_any {
-        return ("absent", "the files read do not state it".into(), vec![]);
+        let missing_file = f.needs_list().contains(&"small_files")
+            && h.tree
+            && !h.tok_cfg
+            && !h.files.contains("tokenizer_config.json");
+        return (
+            "absent",
+            if missing_file {
+                "the repository has no such file"
+            } else {
+                "the files read do not state it"
+            }
+            .into(),
+            vec![],
+        );
     }
-    ("unknown", if m.api_only { "not published by the vendor".into() } else { "no source states it".into() }, vec![])
+    (
+        "unknown",
+        if m.api_only {
+            "not published by the vendor".into()
+        } else {
+            "no source states it".into()
+        },
+        vec![],
+    )
 }
 
 struct Cell {
@@ -281,10 +361,25 @@ struct Cell {
 
 fn cell(d: &Data, f: &Field, m: &M) -> Cell {
     let ef = entity_field(f);
-    let rows: Vec<Row> = ef.as_ref().and_then(|(e, fld)| d.prov.get(&(m.id, e.to_string(), fld.clone()))).cloned().unwrap_or_default();
+    let rows: Vec<Row> = ef
+        .as_ref()
+        .and_then(|(e, fld)| d.prov.get(&(m.id, e.to_string(), fld.clone())))
+        .cloned()
+        .unwrap_or_default();
     let rows: Vec<Row> = rows.into_iter().filter(|r| !r.value.is_null()).collect();
     let mut order: Vec<&str> = f.source_order();
-    if matches!(ef, Some(("models", _))) && !["model_type", "architecture_class", "paradigm", "is_moe", "is_multimodal", "params_total", "params_active"].contains(&f.key.as_str()) {
+    if matches!(ef, Some(("models", _)))
+        && ![
+            "model_type",
+            "architecture_class",
+            "paradigm",
+            "is_moe",
+            "is_multimodal",
+            "params_total",
+            "params_active",
+        ]
+        .contains(&f.key.as_str())
+    {
         order.insert(0, "legacy");
     }
     let winner = select::pick(&rows, &order);
@@ -294,8 +389,19 @@ fn cell(d: &Data, f: &Field, m: &M) -> Cell {
         _ => d.conn_sql.get(&(m.id, f.key.clone())),
     };
     let value = winner.map(|w| rows[w].value.clone()).or_else(|| canon.cloned());
-    let (status, why_t, pending) = if value.is_some() { ("value", String::new(), vec![]) } else { why(f, m) };
-    Cell { value, winner, rows, status, why: why_t, pending }
+    let (status, why_t, pending) = if value.is_some() {
+        ("value", String::new(), vec![])
+    } else {
+        why(f, m)
+    };
+    Cell {
+        value,
+        winner,
+        rows,
+        status,
+        why: why_t,
+        pending,
+    }
 }
 
 fn cell_json(f: &Field, c: &Cell) -> Value {
@@ -319,10 +425,25 @@ fn cell_json(f: &Field, c: &Cell) -> Value {
         o.insert("fetched_at".into(), json!(r.fetched_at));
         o.insert("prov_id".into(), json!(r.id));
         if let Some(cf) = select::conflict(&c.rows, w) {
-            o.insert("conflict".into(), json!(cf.groups.iter().map(|(v, ms)| json!({"value": v, "methods": ms})).collect::<Vec<_>>()));
+            o.insert(
+                "conflict".into(),
+                json!(
+                    cf.groups
+                        .iter()
+                        .map(|(v, ms)| json!({"value": v, "methods": ms}))
+                        .collect::<Vec<_>>()
+                ),
+            );
         }
     } else if c.value.is_some() {
-        o.insert("method".into(), json!(if f.store.starts_with("sql:") { "table" } else { "recorded" }));
+        o.insert(
+            "method".into(),
+            json!(if f.store.starts_with("sql:") {
+                "table"
+            } else {
+                "recorded"
+            }),
+        );
     }
     if c.rows.len() > 1 || c.winner.is_none() && !c.rows.is_empty() {
         let alts: Vec<Value> = c
@@ -345,26 +466,38 @@ pub fn run(db_path: &Path, a: &Args) -> Result<()> {
     if a.coverage {
         return coverage(&conn, a.json);
     }
-    let Some(slug) = &a.model else { bail!("give --model <slug> or --coverage") };
+    let Some(slug) = &a.model else {
+        bail!("give --model <slug> or --coverage")
+    };
     let d = load(&conn, Some(slug))?;
-    let Some(m) = d.models.first() else { bail!("no model {slug}") };
+    let Some(m) = d.models.first() else {
+        bail!("no model {slug}")
+    };
     let groups = spec_fields::groups()?;
     let mut out = Vec::new();
     let mut shown = 0;
     for g in &groups {
-        let fs: Vec<Value> = d.fields.iter().filter(|f| f.group == g.group).filter_map(|f| {
-            let c = cell(&d, f, m);
-            (c.status != "na").then(|| {
-                shown += usize::from(c.status == "value");
-                cell_json(f, &c)
+        let fs: Vec<Value> = d
+            .fields
+            .iter()
+            .filter(|f| f.group == g.group)
+            .filter_map(|f| {
+                let c = cell(&d, f, m);
+                (c.status != "na").then(|| {
+                    shown += usize::from(c.status == "value");
+                    cell_json(f, &c)
+                })
             })
-        }).collect();
+            .collect();
         out.push(json!({"group": g.group, "title": g.title, "description": g.description, "fields": fs}));
     }
     let total = d.fields.iter().filter(|f| applies(f, m).is_none()).count();
     #[allow(clippy::print_stdout)]
     {
-        println!("{}", json!({"slug": m.slug, "id": m.id, "api_only": m.api_only, "applicable": total, "filled": shown, "groups": out}));
+        println!(
+            "{}",
+            json!({"slug": m.slug, "id": m.id, "api_only": m.api_only, "applicable": total, "filled": shown, "groups": out})
+        );
     }
     Ok(())
 }
@@ -400,7 +533,12 @@ fn coverage(conn: &Connection, json_out: bool) -> Result<()> {
                     *e.by_method.entry(meth).or_default() += 1;
                     if let Some(cf) = c.winner.and_then(|w| select::conflict(&c.rows, w)) {
                         e.conflicts += 1;
-                        let t = cf.groups.iter().map(|(v, ms)| format!("{} [{}]", short(v), ms.join("+"))).collect::<Vec<_>>().join("  vs  ");
+                        let t = cf
+                            .groups
+                            .iter()
+                            .map(|(v, ms)| format!("{} [{}]", short(v), ms.join("+")))
+                            .collect::<Vec<_>>()
+                            .join("  vs  ");
                         conflicts.push((m.slug.clone(), f.key.clone(), t));
                     }
                 }
@@ -428,25 +566,69 @@ fn coverage(conn: &Connection, json_out: bool) -> Result<()> {
                 json!({"group": g.group, "title": g.title, "applicable": a, "value": v, "fields": fs})
             })
             .collect();
-        let cs: Vec<Value> = conflicts.iter().map(|(m, k, t)| json!({"model": m, "field": k, "values": t})).collect();
-        println!("{}", json!({"models": d.models.len(), "fields": d.fields.len(), "groups": gs, "conflicts": cs}));
+        let cs: Vec<Value> = conflicts
+            .iter()
+            .map(|(m, k, t)| json!({"model": m, "field": k, "values": t}))
+            .collect();
+        println!(
+            "{}",
+            json!({"models": d.models.len(), "fields": d.fields.len(), "groups": gs, "conflicts": cs})
+        );
     } else {
-        println!("Spec coverage: {} fields over {} models (applicable = the field makes sense for the model)\n", d.fields.len(), d.models.len());
-        let pend_classes = ["config", "tensors", "tree", "small_files", "tokenizer_json", "api", "card", "paper"];
+        println!(
+            "Spec coverage: {} fields over {} models (applicable = the field makes sense for the model)\n",
+            d.fields.len(),
+            d.models.len()
+        );
+        let pend_classes = [
+            "config",
+            "tensors",
+            "tree",
+            "small_files",
+            "tokenizer_json",
+            "api",
+            "card",
+            "paper",
+        ];
         for g in &groups {
             let fs: Vec<&Field> = d.fields.iter().filter(|f| f.group == g.group).collect();
-            let (a, v) = fs.iter().fold((0, 0), |s, f| (s.0 + cov[&f.key].applicable, s.1 + cov[&f.key].value));
-            println!("== {} ({} fields): {:.0}% of applicable cells filled ({v}/{a})", g.title, fs.len(), if a > 0 { v as f64 * 100.0 / a as f64 } else { 0.0 });
-            println!("{:34} {:>5} {:>5} {:>4}  {:42} {}", "field", "appl", "have", "conf", "from (selected method)", "pending: " );
+            let (a, v) = fs
+                .iter()
+                .fold((0, 0), |s, f| (s.0 + cov[&f.key].applicable, s.1 + cov[&f.key].value));
+            println!(
+                "== {} ({} fields): {:.0}% of applicable cells filled ({v}/{a})",
+                g.title,
+                fs.len(),
+                if a > 0 { v as f64 * 100.0 / a as f64 } else { 0.0 }
+            );
+            println!(
+                "{:34} {:>5} {:>5} {:>4}  {:42} pending (models still lacking a source)",
+                "field", "appl", "have", "conf", "from (selected method)"
+            );
             for f in fs {
                 let c = &cov[&f.key];
-                let meth = c.by_method.iter().map(|(k, n)| format!("{k} {n}")).collect::<Vec<_>>().join(", ");
-                let pend = pend_classes.iter().filter_map(|k| c.pending.get(k).map(|n| format!("{k} {n}"))).collect::<Vec<_>>().join(", ");
-                println!("{:34} {:>5} {:>5} {:>4}  {:42} {}", f.key, c.applicable, c.value, c.conflicts, meth, pend);
+                let meth = c
+                    .by_method
+                    .iter()
+                    .map(|(k, n)| format!("{k} {n}"))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                let pend = pend_classes
+                    .iter()
+                    .filter_map(|k| c.pending.get(k).map(|n| format!("{k} {n}")))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                println!(
+                    "{:34} {:>5} {:>5} {:>4}  {:42} {}",
+                    f.key, c.applicable, c.value, c.conflicts, meth, pend
+                );
             }
             println!();
         }
-        println!("== Conflicts ({}): the selected value is listed first; others are alternatives kept in field_provenance", conflicts.len());
+        println!(
+            "== Conflicts ({}): the selected value is listed first; others are alternatives kept in field_provenance",
+            conflicts.len()
+        );
         for (m, k, t) in &conflicts {
             println!("{m:44} {k:28} {t}");
         }
@@ -456,5 +638,9 @@ fn coverage(conn: &Connection, json_out: bool) -> Result<()> {
 
 fn short(v: &Value) -> String {
     let t = v.to_string();
-    if t.chars().count() > 40 { format!("{}...", t.chars().take(40).collect::<String>()) } else { t }
+    if t.chars().count() > 40 {
+        format!("{}...", t.chars().take(40).collect::<String>())
+    } else {
+        t
+    }
 }

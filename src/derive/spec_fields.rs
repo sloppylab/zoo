@@ -12,7 +12,16 @@ const FIELDS: &str = include_str!("../../seeds/spec_fields.csv");
 const GROUPS: &str = include_str!("../../seeds/spec_groups.csv");
 
 /// Methods a value can come from, best first by default. `legacy` = recorded before provenance existed.
-pub const METHOD_ORDER: [&str; 8] = ["file_header", "config", "calc", "api", "legacy", "card", "paper", "manual"];
+pub const METHOD_ORDER: [&str; 8] = [
+    "file_header",
+    "config",
+    "calc",
+    "api",
+    "legacy",
+    "card",
+    "paper",
+    "manual",
+];
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Field {
@@ -35,7 +44,11 @@ pub struct Field {
 impl Field {
     /// Ordered methods from the `sources` column (`file_header|config`).
     pub fn source_order(&self) -> Vec<&str> {
-        self.sources.split('|').map(str::trim).filter(|s| !s.is_empty()).collect()
+        self.sources
+            .split('|')
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .collect()
     }
     pub fn needs_list(&self) -> Vec<&str> {
         self.needs.split(',').map(str::trim).filter(|s| !s.is_empty()).collect()
@@ -45,7 +58,6 @@ impl Field {
 #[derive(Debug, Clone, Deserialize)]
 pub struct Group {
     pub group: String,
-    pub ord: i64,
     pub title: String,
     pub description: String,
 }
@@ -143,7 +155,11 @@ pub fn run(db: &std::path::Path) -> Result<()> {
     let tx = conn.transaction()?;
     let (i, u) = sync(&tx)?;
     tx.commit()?;
-    eprintln!("spec-fields: {} fields ({i} new, {u} updated), {} groups", i + u, groups()?.len());
+    eprintln!(
+        "spec-fields: {} fields ({i} new, {u} updated), {} groups",
+        i + u,
+        groups()?.len()
+    );
     Ok(())
 }
 
@@ -161,7 +177,12 @@ mod tests {
         keys.dedup();
         assert_eq!(n, keys.len(), "duplicate key in seeds/spec_fields.csv");
         for x in &f {
-            assert!(g.iter().any(|y| y.group == x.group), "{} has unknown group {}", x.key, x.group);
+            assert!(
+                g.iter().any(|y| y.group == x.group),
+                "{} has unknown group {}",
+                x.key,
+                x.group
+            );
             assert!(
                 matches!(x.vtype.as_str(), "int" | "real" | "text" | "bool" | "json"),
                 "{}: type {}",
@@ -188,7 +209,11 @@ mod tests {
         let path = dir.path().join("r.db");
         crate::db::init(&path)?;
         let conn = crate::db::open(&path)?;
-        let before: String = conn.query_row("select hf_keys from param_definitions where key='hidden_size'", [], |r| r.get(0))?;
+        let before: String = conn.query_row(
+            "select hf_keys from param_definitions where key='hidden_size'",
+            [],
+            |r| r.get(0),
+        )?;
         sync(&conn)?;
         let (g, hf): (String, String) = conn.query_row(
             "select spec_group, hf_keys from param_definitions where key='hidden_size'",
@@ -197,7 +222,9 @@ mod tests {
         )?;
         assert_eq!(g, "architecture");
         assert_eq!(hf, before);
-        let rope: String = conn.query_row("select hf_keys from param_definitions where key='rope_type'", [], |r| r.get(0))?;
+        let rope: String = conn.query_row("select hf_keys from param_definitions where key='rope_type'", [], |r| {
+            r.get(0)
+        })?;
         assert!(rope.contains("rope_scaling.type"));
         Ok(())
     }

@@ -70,8 +70,24 @@ pub struct Out {
 }
 
 impl Out {
-    pub fn new(key: &str, value: Value, raw: Option<Value>, method: &'static str, source: &'static str, from: Raw, conf: f64) -> Self {
-        Self { key: key.into(), value, raw, method, source, from, conf }
+    pub fn new(
+        key: &str,
+        value: Value,
+        raw: Option<Value>,
+        method: &'static str,
+        source: &'static str,
+        from: Raw,
+        conf: f64,
+    ) -> Self {
+        Self {
+            key: key.into(),
+            value,
+            raw,
+            method,
+            source,
+            from,
+            conf,
+        }
     }
 }
 
@@ -133,7 +149,13 @@ fn load_tensors(conn: &Connection, model_id: i64) -> Result<tensors::Summary> {
 }
 
 /// Everything derivable for one model.
-fn derive_model(conn: &Connection, m: &ModelRow, defs: &[Def], or_entries: &BTreeMap<String, Value>, cache: &mut RawCache) -> Result<(Vec<Out>, Option<config::Flat>)> {
+fn derive_model(
+    conn: &Connection,
+    m: &ModelRow,
+    defs: &[Def],
+    or_entries: &BTreeMap<String, Value>,
+    cache: &mut RawCache,
+) -> Result<(Vec<Out>, Option<config::Flat>)> {
     let mut outs = Vec::new();
     let mut flat = None;
     if let Some(repo) = &m.ext {
@@ -166,18 +188,44 @@ fn derive_model(conn: &Connection, m: &ModelRow, defs: &[Def], or_entries: &BTre
                 outs.extend(config::generic(defs, &f, Raw::Config, "config", "hf_config"));
                 outs.extend(config::derived(&f, pre.as_ref()));
                 if let Some(mt) = c.get("model_type").and_then(Value::as_str) {
-                    outs.push(Out::new("model_type", mt.into(), None, "config", "hf_config", Raw::Config, 0.95));
+                    outs.push(Out::new(
+                        "model_type",
+                        mt.into(),
+                        None,
+                        "config",
+                        "hf_config",
+                        Raw::Config,
+                        0.95,
+                    ));
                 }
                 flat = Some(f);
             }
             if let Some(t) = &tok {
-                outs.extend(config::generic(defs, &config::flatten(t), Raw::TokCfg, "config", "hf_config"));
+                outs.extend(config::generic(
+                    defs,
+                    &config::flatten(t),
+                    Raw::TokCfg,
+                    "config",
+                    "hf_config",
+                ));
             }
             if let Some(g) = &gen_ {
-                outs.extend(config::generic(defs, &config::flatten(g), Raw::GenCfg, "config", "hf_config"));
+                outs.extend(config::generic(
+                    defs,
+                    &config::flatten(g),
+                    Raw::GenCfg,
+                    "config",
+                    "hf_config",
+                ));
             }
             if let Some(p) = &pre {
-                outs.extend(config::generic(defs, &config::flatten(p), Raw::PreCfg, "config", "hf_config"));
+                outs.extend(config::generic(
+                    defs,
+                    &config::flatten(p),
+                    Raw::PreCfg,
+                    "config",
+                    "hf_config",
+                ));
             }
             outs.extend(files::derive(&files::Files {
                 tok_cfg: tok.as_ref(),
@@ -195,9 +243,15 @@ fn derive_model(conn: &Connection, m: &ModelRow, defs: &[Def], or_entries: &BTre
     }
     let ts = load_tensors(conn, m.id)?;
     if ts.n > 0 {
-        let top_k = flat.as_ref().and_then(|f| ["num_experts_per_tok", "num_experts_per_token", "moe_top_k"].iter().find_map(|k| f.get(*k).and_then(Value::as_f64)));
+        let top_k = flat.as_ref().and_then(|f| {
+            ["num_experts_per_tok", "num_experts_per_token", "moe_top_k"]
+                .iter()
+                .find_map(|k| f.get(*k).and_then(Value::as_f64))
+        });
         let have: Option<f64> = conn.query_row("select params_active from models where id=?1", [m.id], |r| r.get(0))?;
-        let layers = flat.as_ref().and_then(|f| f.get("num_hidden_layers").and_then(Value::as_i64));
+        let layers = flat
+            .as_ref()
+            .and_then(|f| f.get("num_hidden_layers").and_then(Value::as_i64));
         outs.extend(tensors::derive(&ts, top_k, have.unwrap_or(0.0) > 0.0, layers));
     }
     cache.summaries.insert(m.id, ts);
@@ -212,11 +266,17 @@ pub struct RawCache {
 
 fn defs(conn: &Connection) -> Result<Vec<Def>> {
     let mut st = conn.prepare("select key, value_type, hf_keys from param_definitions where hf_keys is not null")?;
-    let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?)))?;
+    let rows = st.query_map([], |r| {
+        Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?))
+    })?;
     let mut out = Vec::new();
     for r in rows {
         let (key, vtype, hf) = r?;
-        out.push(Def { key, vtype, hf_keys: serde_json::from_str(&hf).unwrap_or_default() });
+        out.push(Def {
+            key,
+            vtype,
+            hf_keys: serde_json::from_str(&hf).unwrap_or_default(),
+        });
     }
     Ok(out)
 }
@@ -224,8 +284,15 @@ fn defs(conn: &Connection) -> Result<Vec<Def>> {
 /// OpenRouter entries of the latest stored listing, by id.
 fn openrouter(conn: &Connection) -> Result<(Option<i64>, BTreeMap<String, Value>)> {
     let mut map = BTreeMap::new();
-    let Some((id, v)) = latest_payload(conn, "api/v1/models")? else { return Ok((None, map)) };
-    for e in v.as_array().into_iter().flatten().chain(v.get("data").and_then(Value::as_array).into_iter().flatten()) {
+    let Some((id, v)) = latest_payload(conn, "api/v1/models")? else {
+        return Ok((None, map));
+    };
+    for e in v
+        .as_array()
+        .into_iter()
+        .flatten()
+        .chain(v.get("data").and_then(Value::as_array).into_iter().flatten())
+    {
         if let Some(i) = e.get("id").and_then(Value::as_str) {
             map.insert(i.to_string(), e.clone());
         }
@@ -238,7 +305,8 @@ pub fn run(db_path: &Path) -> Result<()> {
     let tx = conn.transaction()?;
     let (ins, upd) = spec_fields::sync(&tx)?;
     eprintln!("specs: catalogue {ins} new + {upd} updated fields");
-    let cat: BTreeMap<String, spec_fields::Field> = spec_fields::fields()?.into_iter().map(|f| (f.key.clone(), f)).collect();
+    let cat: BTreeMap<String, spec_fields::Field> =
+        spec_fields::fields()?.into_iter().map(|f| (f.key.clone(), f)).collect();
     let defs = defs(&tx)?;
     let (or_id, or_entries) = openrouter(&tx)?;
     let mut w = write::Writer::new(&tx, &cat, or_id)?;
@@ -251,7 +319,15 @@ pub fn run(db_path: &Path) -> Result<()> {
                   order by (e.source_id=(select id from sources where name='hf_config')) desc limit 1)
              from models m order by m.id",
         )?;
-        st.query_map([], |r| Ok(ModelRow { id: r.get(0)?, slug: r.get(1)?, access: r.get(2)?, ext: r.get(3)? }))?.collect::<rusqlite::Result<_>>()?
+        st.query_map([], |r| {
+            Ok(ModelRow {
+                id: r.get(0)?,
+                slug: r.get(1)?,
+                access: r.get(2)?,
+                ext: r.get(3)?,
+            })
+        })?
+        .collect::<rusqlite::Result<_>>()?
     };
     let mut cache = RawCache::default();
     let (mut n_out, mut n_models) = (0usize, 0usize);
@@ -261,10 +337,10 @@ pub fn run(db_path: &Path) -> Result<()> {
         if !outs.is_empty() {
             n_models += 1;
         }
+        w.backfill_legacy(m.id)?; // before the derived rows: it records what was stored before this run
         w.store(m.id, &outs, &cache)?;
         w.layers_and_components(m.id, flat.as_ref(), cache.summaries.get(&m.id))?;
         cache.summaries.remove(&m.id);
-        w.backfill_legacy(m.id)?;
         w.select(m.id)?;
         let _ = &m.slug;
     }

@@ -11,7 +11,15 @@ use super::{RawCache, config, tensors};
 use crate::derive::spec_fields::Field;
 
 /// `models` columns the derivation owns: the selected evidence value replaces the stored one.
-const DERIVED_MODELS: [&str; 7] = ["model_type", "architecture_class", "paradigm", "is_moe", "is_multimodal", "params_total", "params_active"];
+const DERIVED_MODELS: [&str; 7] = [
+    "model_type",
+    "architecture_class",
+    "paradigm",
+    "is_moe",
+    "is_multimodal",
+    "params_total",
+    "params_active",
+];
 /// Columns that may be written back when the winner is evidence (derived ones always; the rest only into NULL).
 const WRITABLE_MODELS: [&str; 12] = [
     "model_type",
@@ -57,7 +65,10 @@ fn to_sql(v: &Value) -> Sql {
     match v {
         Value::Null => Sql::Null,
         Value::Bool(b) => Sql::Integer(i64::from(*b)),
-        Value::Number(n) => n.as_i64().map(Sql::Integer).unwrap_or_else(|| Sql::Real(n.as_f64().unwrap_or(0.0))),
+        Value::Number(n) => n
+            .as_i64()
+            .map(Sql::Integer)
+            .unwrap_or_else(|| Sql::Real(n.as_f64().unwrap_or(0.0))),
         Value::String(s) => Sql::Text(s.clone()),
         other => Sql::Text(other.to_string()),
     }
@@ -71,15 +82,32 @@ impl<'a> Writer<'a> {
             let (n, i) = r?;
             src.insert(n, i);
         }
-        let by_field = cat.values().filter_map(|f| entity_of(f).map(|(e, fld)| ((e.to_string(), fld), f))).collect();
-        Ok(Self { c, cat, src, or_id, by_field, stats: Stats::default() })
+        // columns added later by importers (hf_last_modified, openness_class ...) may not exist in a fresh schema
+        let have: Vec<String> = c
+            .prepare("select name from pragma_table_info('models')")?
+            .query_map([], |r| r.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        let by_field = cat
+            .values()
+            .filter_map(|f| entity_of(f).map(|(e, fld)| ((e.to_string(), fld), f)))
+            .filter(|((e, fld), _)| e != "models" || have.contains(fld))
+            .collect();
+        Ok(Self {
+            c,
+            cat,
+            src,
+            or_id,
+            by_field,
+            stats: Stats::default(),
+        })
     }
 
     /// Old import rows say `api` for what is a config.json read; one row per (field, method, source, value).
     pub fn normalise(&mut self) -> Result<()> {
         if let Some(h) = self.src.get("hf_config") {
             self.c.execute(
-                "update field_provenance set method='config' where entity='model_params' and method='api' and source_id=?1",
+                "update field_provenance set method='config' where entity='model_params' and method='api' and source_id=?1
+                   and raw_import_id in (select id from raw_imports where external_id like '%#config.json')",
                 [h],
             )?;
         }
@@ -94,7 +122,19 @@ impl<'a> Writer<'a> {
         self.src.get(name).copied()
     }
 
-    fn upsert(&mut self, entity: &str, id: i64, field: &str, method: &str, source: Option<i64>, value: &Value, raw: Option<&Value>, raw_import: Option<i64>, conf: f64) -> Result<()> {
+    #[allow(clippy::too_many_arguments)] // one provenance row's columns
+    fn upsert(
+        &mut self,
+        entity: &str,
+        id: i64,
+        field: &str,
+        method: &str,
+        source: Option<i64>,
+        value: &Value,
+        raw: Option<&Value>,
+        raw_import: Option<i64>,
+        conf: f64,
+    ) -> Result<()> {
         let existing: Option<i64> = self
             .c
             .query_row(
@@ -129,9 +169,23 @@ impl<'a> Writer<'a> {
                 self.stats.skipped += 1;
                 continue;
             };
-            let raw_import = if o.from == super::Raw::Or { self.or_id } else { cache.ids.get(&(model_id, o.from)).copied() };
+            let raw_import = if o.from == super::Raw::Or {
+                self.or_id
+            } else {
+                cache.ids.get(&(model_id, o.from)).copied()
+            };
             let src = self.source_id(o.source);
-            self.upsert(entity, model_id, &field, o.method, src, &o.value, o.raw.as_ref(), raw_import, o.conf)?;
+            self.upsert(
+                entity,
+                model_id,
+                &field,
+                o.method,
+                src,
+                &o.value,
+                o.raw.as_ref(),
+                raw_import,
+                o.conf,
+            )?;
         }
         Ok(())
     }
@@ -155,7 +209,12 @@ impl<'a> Writer<'a> {
                     Sql::Text(t) => json!(t),
                     _ => Value::Null,
                 };
-                Ok((r.get::<_, String>(0)?, v, r.get::<_, Option<i64>>(2)?, r.get::<_, i64>(3)? != 0))
+                Ok((
+                    r.get::<_, String>(0)?,
+                    v,
+                    r.get::<_, Option<i64>>(2)?,
+                    r.get::<_, i64>(3)? != 0,
+                ))
             })?
             .collect::<rusqlite::Result<_>>()?
         };
@@ -176,7 +235,12 @@ impl<'a> Writer<'a> {
             self.stats.legacy += 1;
         }
         // models columns of the catalogue
-        let cols: Vec<(String, String)> = self.by_field.iter().filter(|((e, _), _)| e == "models").map(|((_, c), f)| (c.clone(), f.vtype.clone())).collect();
+        let cols: Vec<(String, String)> = self
+            .by_field
+            .iter()
+            .filter(|((e, _), _)| e == "models")
+            .map(|((_, c), f)| (c.clone(), f.vtype.clone()))
+            .collect();
         let guess = self.guess_source(model_id)?;
         let active_calc: bool = self.c.query_row(
             "select exists(select 1 from model_params where model_id=?1 and key='params_active_decode' and is_computed=1)",
@@ -196,7 +260,11 @@ impl<'a> Writer<'a> {
             if has {
                 continue;
             }
-            let v: Sql = self.c.query_row(&format!("select {col} from models where id=?1"), [model_id], |r| r.get(0))?;
+            let v: Sql = self
+                .c
+                .query_row(&format!("select {col} from models where id=?1"), [model_id], |r| {
+                    r.get(0)
+                })?;
             let val = match v {
                 Sql::Null => continue,
                 Sql::Integer(i) if vtype == "bool" => json!(i != 0),
@@ -205,7 +273,11 @@ impl<'a> Writer<'a> {
                 Sql::Text(t) => json!(t),
                 Sql::Blob(_) => continue,
             };
-            let (method, source) = if col == "params_active" && active_calc { ("calc", self.source_id("calc")) } else { ("legacy", guess) };
+            let (method, source) = if col == "params_active" && active_calc {
+                ("calc", self.source_id("calc"))
+            } else {
+                ("legacy", guess)
+            };
             self.upsert("models", model_id, col, method, source, &val, None, None, 0.5)?;
             self.stats.legacy += 1;
         }
@@ -214,7 +286,11 @@ impl<'a> Writer<'a> {
 
     fn guess_source(&self, model_id: i64) -> Result<Option<i64>> {
         let hf = self.source_id("hf_config");
-        let has_hf: bool = self.c.query_row("select exists(select 1 from external_ids where model_id=?1 and source_id=?2)", params![model_id, hf], |r| r.get(0))?;
+        let has_hf: bool = self.c.query_row(
+            "select exists(select 1 from external_ids where model_id=?1 and source_id=?2)",
+            params![model_id, hf],
+            |r| r.get(0),
+        )?;
         Ok(if has_hf { hf } else { self.source_id("openrouter") })
     }
 
@@ -255,7 +331,9 @@ impl<'a> Writer<'a> {
             }
         }
         for ((entity, field), rows) in groups {
-            let Some(f) = self.by_field.get(&(entity.clone(), field.clone())).copied() else { continue };
+            let Some(f) = self.by_field.get(&(entity.clone(), field.clone())).copied() else {
+                continue;
+            };
             let rows: Vec<Row> = rows.into_iter().filter(|r| !r.value.is_null()).collect();
             let mut order: Vec<&str> = f.source_order();
             if entity == "models" && !DERIVED_MODELS.contains(&field.as_str()) {
@@ -274,14 +352,23 @@ impl<'a> Writer<'a> {
                 if !WRITABLE_MODELS.contains(&field.as_str()) {
                     continue;
                 }
-                let cur: Sql = self.c.query_row(&format!("select {field} from models where id=?1"), [model_id], |r| r.get(0))?;
+                let cur: Sql =
+                    self.c
+                        .query_row(&format!("select {field} from models where id=?1"), [model_id], |r| {
+                            r.get(0)
+                        })?;
                 let derived = DERIVED_MODELS.contains(&field.as_str());
                 if cur != Sql::Null && !derived {
                     continue;
                 }
                 let new = to_sql(&rows[w].value);
-                if cur != new && !(matches!((&cur, &new), (Sql::Integer(a), Sql::Real(b)) if (*a as f64 - b).abs() < 0.5)) {
-                    self.c.execute(&format!("update models set {field}=?2, updated_at=CURRENT_TIMESTAMP where id=?1"), params![model_id, new])?;
+                if cur != new
+                    && !(matches!((&cur, &new), (Sql::Integer(a), Sql::Real(b)) if (*a as f64 - b).abs() < 0.5))
+                {
+                    self.c.execute(
+                        &format!("update models set {field}=?2, updated_at=CURRENT_TIMESTAMP where id=?1"),
+                        params![model_id, new],
+                    )?;
                     self.stats.synced += 1;
                 }
             } else {
@@ -296,10 +383,13 @@ impl<'a> Writer<'a> {
         let (col, val) = match (f.vtype.as_str(), v) {
             (_, Value::Array(_) | Value::Object(_)) | ("json", _) => ("value_json", Sql::Text(v.to_string())),
             ("int" | "bool", _) => ("value_int", to_sql(v)),
-            ("real", _) => ("value_real", match to_sql(v) {
-                Sql::Integer(i) => Sql::Real(i as f64),
-                o => o,
-            }),
+            ("real", _) => (
+                "value_real",
+                match to_sql(v) {
+                    Sql::Integer(i) => Sql::Real(i as f64),
+                    o => o,
+                },
+            ),
             _ => ("value_text", to_sql(v)),
         };
         let cur: Option<Sql> = self
@@ -324,19 +414,24 @@ impl<'a> Writer<'a> {
                 return Ok(());
             }
         }
-        if let (Some(Sql::Real(a)), Sql::Real(b)) = (&cur, &val) {
-            if (a - b).abs() <= 1e-9 * a.abs().max(1.0) {
-                return Ok(());
-            }
+        if let (Some(Sql::Real(a)), Sql::Real(b)) = (&cur, &val)
+            && (a - b).abs() <= 1e-9 * a.abs().max(1.0)
+        {
+            return Ok(());
         }
         if std::env::var_os("ZOO_DEBUG_SYNC").is_some() {
             eprintln!("sync {} {} cur={cur:?} new={val:?} via {}", model_id, f.key, w.method);
         }
         let src = self.source_id(w.source.as_deref().unwrap_or("calc"));
         let computed = i64::from(matches!(w.method.as_str(), "calc" | "file_header"));
-        self.c.execute("delete from model_params where model_id=?1 and key=?2 and stage=''", params![model_id, f.key])?;
         self.c.execute(
-            &format!("insert into model_params(model_id,key,stage,{col},source_id,is_computed) values (?1,?2,'',?3,?4,?5)"),
+            "delete from model_params where model_id=?1 and key=?2 and stage=''",
+            params![model_id, f.key],
+        )?;
+        self.c.execute(
+            &format!(
+                "insert into model_params(model_id,key,stage,{col},source_id,is_computed) values (?1,?2,'',?3,?4,?5)"
+            ),
             params![model_id, f.key, val, src, computed],
         )?;
         self.stats.synced += 1;
@@ -344,18 +439,41 @@ impl<'a> Writer<'a> {
     }
 
     /// `model_components` from tensor names (or the vision/audio config block), and `model_layers` for hybrids the importer saw as all-attention.
-    pub fn layers_and_components(&mut self, model_id: i64, flat: Option<&config::Flat>, ts: Option<&tensors::Summary>) -> Result<()> {
-        self.c.execute("delete from model_components where model_id=?1 and description like 'derived:%'", [model_id])?;
+    pub fn layers_and_components(
+        &mut self,
+        model_id: i64,
+        flat: Option<&config::Flat>,
+        ts: Option<&tensors::Summary>,
+    ) -> Result<()> {
+        self.c.execute(
+            "delete from model_components where model_id=?1 and description like 'derived:%'",
+            [model_id],
+        )?;
         let mut roles: Vec<(&str, String, Value)> = Vec::new();
         if let Some(s) = ts.filter(|s| s.n > 0) {
-            for (role, p) in [("vision_encoder", s.vision), ("audio_encoder", s.audio), ("projector", s.projector)] {
+            for (role, p) in [
+                ("vision_encoder", s.vision),
+                ("audio_encoder", s.audio),
+                ("projector", s.projector),
+            ] {
                 if p > 0 {
-                    roles.push((role, format!("derived: {p} parameters in tensors named like {role}"), json!({"params": p})));
+                    roles.push((
+                        role,
+                        format!("derived: {p} parameters in tensors named like {role}"),
+                        json!({"params": p}),
+                    ));
                 }
             }
         } else if let Some(f) = flat {
             for (role, blk) in [("vision_encoder", "vision_config"), ("audio_encoder", "audio_config")] {
-                let sub: serde_json::Map<String, Value> = f.iter().filter_map(|(k, v)| k.strip_prefix(&format!("{blk}.")).filter(|k| !k.contains('.')).map(|k| (k.to_string(), v.clone()))).collect();
+                let sub: serde_json::Map<String, Value> = f
+                    .iter()
+                    .filter_map(|(k, v)| {
+                        k.strip_prefix(&format!("{blk}."))
+                            .filter(|k| !k.contains('.'))
+                            .map(|k| (k.to_string(), v.clone()))
+                    })
+                    .collect();
                 if !sub.is_empty() {
                     roles.push((role, format!("derived: from config.{blk}"), Value::Object(sub)));
                 }
@@ -368,18 +486,27 @@ impl<'a> Writer<'a> {
             )?;
         }
         let Some(f) = flat else { return Ok(()) };
-        let separate = ["hybrid_override_pattern", "layers_block_type"].iter().any(|k| f.contains_key(*k));
+        let separate = ["hybrid_override_pattern", "layers_block_type"]
+            .iter()
+            .any(|k| f.contains_key(*k));
         if !(separate || f.contains_key("linear_attn_config")) {
             return Ok(());
         }
-        let Some(kinds) = config::layer_kinds(f) else { return Ok(()) };
+        let Some(kinds) = config::layer_kinds(f) else {
+            return Ok(());
+        };
         let num = |k: &str| f.get(k).and_then(Value::as_i64);
         let (experts, top_k, first_dense) = (
-            ["n_routed_experts", "num_local_experts", "num_experts"].iter().find_map(|k| num(k)),
+            ["n_routed_experts", "num_local_experts", "num_experts"]
+                .iter()
+                .find_map(|k| num(k)),
             num("num_experts_per_tok"),
             num("first_k_dense_replace").unwrap_or(0),
         );
-        self.c.execute("delete from model_layers where model_id=?1 and stack='decoder'", [model_id])?;
+        self.c.execute(
+            "delete from model_layers where model_id=?1 and stack='decoder'",
+            [model_id],
+        )?;
         for (i, k) in kinds.iter().enumerate() {
             use config::Kind::*;
             let (block, scope, ffn): (Option<&str>, Option<&str>, Option<&str>) = match k {
@@ -391,8 +518,18 @@ impl<'a> Writer<'a> {
                 MoeOnly => (None, None, Some("moe")),
                 MlpOnly => (None, None, Some("dense")),
             };
-            let ffn = if separate { ffn } else if experts.is_some() && i as i64 >= first_dense { Some("moe") } else { Some("dense") };
-            let (ne, tk) = if ffn == Some("moe") { (experts, top_k) } else { (None, None) };
+            let ffn = if separate {
+                ffn
+            } else if experts.is_some() && i as i64 >= first_dense {
+                Some("moe")
+            } else {
+                Some("dense")
+            };
+            let (ne, tk) = if ffn == Some("moe") {
+                (experts, top_k)
+            } else {
+                (None, None)
+            };
             self.c.execute(
                 "insert into model_layers(model_id,layer_index,stack,block_type,attention_scope,window,uses_rope,ffn_type,num_experts,top_k,d_ff)
                  values (?1,?2,'decoder',?3,?4,?5,?6,?7,?8,?9,?10)",

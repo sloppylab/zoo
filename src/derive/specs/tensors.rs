@@ -61,7 +61,19 @@ impl Summary {
             "lm_head" => self.has_lm_head = true,
             "attention" => {
                 self.attn_seen = true;
-                if ["q_norm", "k_norm", "qk_norm", "qk_layernorm", "q_layernorm", "k_layernorm", "query_layernorm", "key_layernorm"].iter().any(|k| n.contains(k)) {
+                if [
+                    "q_norm",
+                    "k_norm",
+                    "qk_norm",
+                    "qk_layernorm",
+                    "q_layernorm",
+                    "k_layernorm",
+                    "query_layernorm",
+                    "key_layernorm",
+                ]
+                .iter()
+                .any(|k| n.contains(k))
+                {
                     self.qk_norm = true;
                 }
             }
@@ -84,7 +96,10 @@ impl Summary {
                 let l = n.to_lowercase();
                 if l.contains("audio") || l.contains("speech") || l.contains("whisper") {
                     self.audio += r.logical;
-                } else if ["projector", "merger", "aligner", "connector", "mm_proj"].iter().any(|k| l.contains(k)) {
+                } else if ["projector", "merger", "aligner", "connector", "mm_proj"]
+                    .iter()
+                    .any(|k| l.contains(k))
+                {
                     self.projector += r.logical;
                 } else {
                     self.vision += r.logical;
@@ -96,7 +111,15 @@ impl Summary {
             self.packed_i32 = true;
         }
         // only the block norms decide LayerNorm vs RMSNorm (indexer and QK norms may differ)
-        const BLOCK_NORMS: [&str; 7] = ["input_layernorm", "post_attention_layernorm", ".ln_1", ".ln_2", "model.norm", "ln_f", "final_layernorm"];
+        const BLOCK_NORMS: [&str; 7] = [
+            "input_layernorm",
+            "post_attention_layernorm",
+            ".ln_1",
+            ".ln_2",
+            "model.norm",
+            "ln_f",
+            "final_layernorm",
+        ];
         if r.component != "vision" && BLOCK_NORMS.iter().any(|k| n.contains(k)) {
             if n.ends_with(".weight") {
                 self.norm_seen = true;
@@ -106,10 +129,23 @@ impl Summary {
             }
         }
         if let Some(l) = r.layer {
-            if matches!(r.component, "attention" | "linear_attn" | "dense_mlp" | "routed_expert" | "shared_expert" | "router" | "norm" | "other") {
+            if matches!(
+                r.component,
+                "attention"
+                    | "linear_attn"
+                    | "dense_mlp"
+                    | "routed_expert"
+                    | "shared_expert"
+                    | "router"
+                    | "norm"
+                    | "other"
+            ) {
                 self.max_text_layer = Some(self.max_text_layer.map_or(l, |m| m.max(l)));
             }
-            if (n.contains(".mixer.") && n.contains("A_log")) || n.contains(".mamba.") || (n.contains(".ssm.") && n.contains("A_log")) {
+            if (n.contains(".mixer.") && n.contains("A_log"))
+                || n.contains(".mamba.")
+                || (n.contains(".ssm.") && n.contains("A_log"))
+            {
                 self.ssm_layers.insert(l);
             }
         }
@@ -127,8 +163,24 @@ impl Summary {
     /// Parameters used per token when `k` of the experts are selected (`physics.py` rule: dense part + routed share + output head).
     pub fn active(&self, k: f64) -> Option<i64> {
         let e = self.experts()? as f64;
-        let dense: i64 = ["attention", "linear_attn", "dense_mlp", "shared_expert", "router", "lookup_proj", "other", "norm"].iter().map(|c| self.comp(c)).sum();
-        let head = if self.has_lm_head { self.comp("lm_head") } else { self.comp("embed_in") };
+        let dense: i64 = [
+            "attention",
+            "linear_attn",
+            "dense_mlp",
+            "shared_expert",
+            "router",
+            "lookup_proj",
+            "other",
+            "norm",
+        ]
+        .iter()
+        .map(|c| self.comp(c))
+        .sum();
+        let head = if self.has_lm_head {
+            self.comp("lm_head")
+        } else {
+            self.comp("embed_in")
+        };
         Some(dense + head + (self.comp("routed_expert") as f64 * k / e).round() as i64)
     }
 }
@@ -163,15 +215,29 @@ pub fn derive(s: &Summary, top_k: Option<f64>, have_physics_active: bool, text_l
     put("tensor_count", json!(s.n), "file_header", 0.98);
     put("weights_total_bytes", json!(s.bytes), "file_header", 0.98);
     if s.logical > 0 {
-        put("bits_per_param", json!((s.bytes as f64 * 8.0 / s.logical as f64 * 100.0).round() / 100.0), "calc", 0.95);
+        put(
+            "bits_per_param",
+            json!((s.bytes as f64 * 8.0 / s.logical as f64 * 100.0).round() / 100.0),
+            "calc",
+            0.95,
+        );
     }
     if let Some((d, _)) = s.dtype_bytes.iter().max_by_key(|(_, b)| **b) {
-        let name = if d == "I32" && s.packed_i32 { "int4 (packed in int32)" } else { torch_dtype(d) };
+        let name = if d == "I32" && s.packed_i32 {
+            "int4 (packed in int32)"
+        } else {
+            torch_dtype(d)
+        };
         put("weights_dtype", json!(name), "file_header", 0.9);
     }
     let emb = s.comp("embed_in") + s.comp("lm_head");
     put("params_embedding", json!(emb), "file_header", 0.95);
-    put("params_non_embedding", json!(s.logical - emb - s.vision - s.audio - s.projector), "calc", 0.95);
+    put(
+        "params_non_embedding",
+        json!(s.logical - emb - s.vision - s.audio - s.projector),
+        "calc",
+        0.95,
+    );
     if let Some((_, rows, dim)) = s.embed {
         put("embedding_rows", json!(rows), "file_header", 0.95);
         put("hidden_size", json!(dim), "file_header", 0.9);
@@ -180,45 +246,86 @@ pub fn derive(s: &Summary, top_k: Option<f64>, have_physics_active: bool, text_l
     if let (Some(l), None) = (s.max_text_layer, text_layers) {
         put("num_layers", json!(l + 1), "file_header", 0.9);
     }
-    let moe_layers = s.moe_layers.iter().filter(|l| text_layers.is_none_or(|t| **l < t)).count();
+    let moe_layers = s
+        .moe_layers
+        .iter()
+        .filter(|l| text_layers.is_none_or(|t| **l < t))
+        .count();
     if s.attn_seen {
         put("qk_norm", json!(s.qk_norm), "file_header", 0.9);
     }
     if s.norm_seen {
-        out.push(Out::new("norm_type", json!(if s.norm_bias { "LayerNorm" } else { "RMSNorm" }), None, "file_header", "file_header", Raw::Tensors, 0.9));
+        out.push(Out::new(
+            "norm_type",
+            json!(if s.norm_bias { "LayerNorm" } else { "RMSNorm" }),
+            None,
+            "file_header",
+            "file_header",
+            Raw::Tensors,
+            0.9,
+        ));
     }
     let mut put = |key: &str, v: Value, method: &'static str, conf: f64| {
         let source = if method == "calc" { "calc" } else { "file_header" };
         out.push(Out::new(key, v, None, method, source, Raw::Tensors, conf));
     };
     if !s.linear_layers.is_empty() {
-        put("linear_attention_layers", json!(s.linear_layers.len()), "file_header", 0.9);
+        put(
+            "linear_attention_layers",
+            json!(s.linear_layers.len()),
+            "file_header",
+            0.9,
+        );
     }
     if !s.ssm_layers.is_empty() {
         put("ssm_layers", json!(s.ssm_layers.len()), "file_header", 0.9);
     }
-    for (k, v) in [("vision_params", s.vision), ("audio_params", s.audio), ("projector_params", s.projector)] {
+    for (k, v) in [
+        ("vision_params", s.vision),
+        ("audio_params", s.audio),
+        ("projector_params", s.projector),
+    ] {
         if v > 0 {
             put(k, json!(v), "file_header", 0.9);
         }
     }
     let routed = s.comp("routed_expert");
     put("is_moe", json!(routed > 0), "file_header", 0.9);
-    put("is_multimodal", json!(s.vision + s.audio + s.projector > 0), "file_header", 0.8);
+    put(
+        "is_multimodal",
+        json!(s.vision + s.audio + s.projector > 0),
+        "file_header",
+        0.8,
+    );
     if routed > 0 {
         put("moe_layers", json!(moe_layers), "file_header", 0.95);
         put("params_routed_experts", json!(routed), "file_header", 0.95);
-        put("params_shared_experts", json!(s.comp("shared_expert")), "file_header", 0.9);
-        put("expert_share_pct", json!((routed as f64 / s.logical as f64 * 1000.0).round() / 10.0), "calc", 0.95);
+        put(
+            "params_shared_experts",
+            json!(s.comp("shared_expert")),
+            "file_header",
+            0.9,
+        );
+        put(
+            "expert_share_pct",
+            json!((routed as f64 / s.logical as f64 * 1000.0).round() / 10.0),
+            "calc",
+            0.95,
+        );
         if let Some(e) = s.experts() {
             put("num_experts", json!(e), "file_header", 0.9);
             if moe_layers > 0 {
-                put("params_per_expert", json!(routed / (e * moe_layers as i64)), "calc", 0.9);
+                put(
+                    "params_per_expert",
+                    json!(routed / (e * moe_layers as i64)),
+                    "calc",
+                    0.9,
+                );
             }
-            if let (Some(k), false) = (top_k, have_physics_active) {
-                if let Some(a) = s.active(k) {
-                    put("params_active", json!(a), "calc", 0.85);
-                }
+            if let (Some(k), false) = (top_k, have_physics_active)
+                && let Some(a) = s.active(k)
+            {
+                put("params_active", json!(a), "calc", 0.85);
             }
         }
     }
@@ -231,7 +338,16 @@ mod tests {
 
     fn r<'a>(name: &'a str, comp: &'a str, shape: &'a [i64], layer: Option<i64>, expert: Option<i64>) -> Row<'a> {
         let n: i64 = shape.iter().product();
-        Row { name, dtype: "BF16", shape, logical: n, bytes: n * 2, layer, expert, component: comp }
+        Row {
+            name,
+            dtype: "BF16",
+            shape,
+            logical: n,
+            bytes: n * 2,
+            layer,
+            expert,
+            component: comp,
+        }
     }
 
     fn get<'a>(o: &'a [Out], k: &str) -> Option<&'a Value> {
@@ -244,9 +360,21 @@ mod tests {
         s.add(&r("model.embed_tokens.weight", "embed_in", &[100, 8], None, None));
         s.add(&r("lm_head.weight", "lm_head", &[100, 8], None, None));
         for l in 0..2 {
-            s.add(&r("model.layers.0.self_attn.q_norm.weight", "attention", &[8], Some(l), None));
+            s.add(&r(
+                "model.layers.0.self_attn.q_norm.weight",
+                "attention",
+                &[8],
+                Some(l),
+                None,
+            ));
             for e in 0..4 {
-                s.add(&r("model.layers.0.mlp.experts.0.w", "routed_expert", &[10, 8], Some(l), Some(e)));
+                s.add(&r(
+                    "model.layers.0.mlp.experts.0.w",
+                    "routed_expert",
+                    &[10, 8],
+                    Some(l),
+                    Some(e),
+                ));
             }
         }
         let o = derive(&s, Some(2.0), false, None);
@@ -266,7 +394,13 @@ mod tests {
     fn fused_experts_use_the_leading_dimension_and_tied_head_is_detected() {
         let mut s = Summary::default();
         s.add(&r("model.embed_tokens.weight", "embed_in", &[50, 4], None, None));
-        s.add(&r("model.layers.3.mlp.experts.down_proj", "routed_expert", &[256, 6, 4], Some(3), None));
+        s.add(&r(
+            "model.layers.3.mlp.experts.down_proj",
+            "routed_expert",
+            &[256, 6, 4],
+            Some(3),
+            None,
+        ));
         let o = derive(&s, None, true, None);
         assert_eq!(get(&o, "num_experts"), Some(&json!(256)));
         assert_eq!(get(&o, "tie_word_embeddings"), Some(&json!(true)));

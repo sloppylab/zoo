@@ -33,7 +33,11 @@ fn rank(method: &str, order: &[&str]) -> usize {
     if let Some(i) = order.iter().position(|m| *m == method) {
         return i;
     }
-    order.len() + METHOD_ORDER.iter().position(|m| *m == method).unwrap_or(METHOD_ORDER.len())
+    order.len()
+        + METHOD_ORDER
+            .iter()
+            .position(|m| *m == method)
+            .unwrap_or(METHOD_ORDER.len())
 }
 
 /// Index of the winning row, or `None` when `rows` is empty.
@@ -78,7 +82,9 @@ pub struct Conflict {
 /// Distinct values among the rows (paper and card claims included), or `None` when all agree.
 pub fn conflict(rows: &[Row], winner: usize) -> Option<Conflict> {
     let mut groups: Vec<(Value, Vec<String>)> = Vec::new();
-    let order: Vec<usize> = std::iter::once(winner).chain((0..rows.len()).filter(|i| *i != winner)).collect();
+    let order: Vec<usize> = std::iter::once(winner)
+        .chain((0..rows.len()).filter(|i| *i != winner))
+        .collect();
     for i in order {
         let r = &rows[i];
         match groups.iter_mut().find(|(v, _)| same(v, &r.value)) {
@@ -94,6 +100,7 @@ pub fn conflict(rows: &[Row], winner: usize) -> Option<Conflict> {
 }
 
 #[cfg(test)]
+#[allow(clippy::expect_used)]
 mod tests {
     use serde_json::json;
 
@@ -113,7 +120,11 @@ mod tests {
 
     #[test]
     fn file_header_beats_config_beats_api() {
-        let rows = [row(1, "api", json!(664944)), row(2, "file_header", json!(35107181936u64)), row(3, "config", json!(1))];
+        let rows = [
+            row(1, "api", json!(664944)),
+            row(2, "file_header", json!(35107181936u64)),
+            row(3, "config", json!(1)),
+        ];
         assert_eq!(pick(&rows, &["file_header", "config", "api"]), Some(1));
     }
 
@@ -148,9 +159,16 @@ mod tests {
 
     #[test]
     fn near_equal_numbers_are_not_a_conflict_but_a_wrong_total_is() {
-        let ok = [row(1, "file_header", json!(27781427952u64)), row(2, "api", json!(27781427952u64)), row(3, "paper", json!(27.8e9))];
+        let ok = [
+            row(1, "file_header", json!(27781427952u64)),
+            row(2, "api", json!(27781427952u64)),
+            row(3, "paper", json!(27.8e9)),
+        ];
         assert!(conflict(&ok, 0).is_none());
-        let bad = [row(1, "file_header", json!(35107181936u64)), row(2, "api", json!(664944))];
+        let bad = [
+            row(1, "file_header", json!(35107181936u64)),
+            row(2, "api", json!(664944)),
+        ];
         let c = conflict(&bad, 0).expect("conflict");
         assert_eq!(c.groups.len(), 2);
         assert_eq!(c.groups[0].1, vec!["file_header".to_string()]);
