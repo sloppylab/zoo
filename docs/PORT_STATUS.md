@@ -49,7 +49,7 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 | Command | What it does |
 |---|---|
 | `zoo report fit` | Memory and decode-speed calculator for one model (`--all`: data-coverage summary) |
-| `zoo report bench` | Quality card per benchmark: is it still worth reading? |
+| `zoo report bench` | Quality card per benchmark: is it still worth reading? `--json` includes `sota` (record-setting models by release date). `py/serve.py` shells out to it as `/api/report/bench` (all benchmarks, `--min-models 1`, cached per DB version) for the card on `#/bench/<name>` and the Verdict/Usefulness columns on `#/benches` |
 | `zoo report data` | Which pretraining dataset wins on which benchmark, from published ablations. `--compare <id,id,..>` (2-6 dataset ids or `l:<label>`) is the N-way head-to-head within shared setups (`report/data_compare.rs`); `py/serve.py` shells out to it as `/api/report/data` (ranking, `--json`) and `/api/dataset-compare?ids=` |
 
 ## Serve endpoints not yet in Rust
