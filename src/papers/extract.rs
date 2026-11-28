@@ -390,12 +390,7 @@ mod tests {
     use super::*;
 
     fn chunk(anchor: &str, kind: ChunkKind, section: Option<&str>, text: &str) -> Chunk {
-        Chunk {
-            anchor: anchor.into(),
-            kind,
-            section: section.map(Into::into),
-            text: text.into(),
-        }
+        Chunk::new(anchor, kind, section.map(Into::into), text.into())
     }
 
     fn doc() -> Doc {

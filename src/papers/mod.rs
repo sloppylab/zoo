@@ -81,6 +81,9 @@ enum Cmd {
     },
     /// Parse LaTeX sources in the library into parsed/doc.json; skips papers already parsed by this parser version.
     Parse {
+        /// Parse again even when the input sha and parser version match (for parser development).
+        #[arg(long)]
+        force: bool,
         /// arXiv ids (default: every paper in the library).
         ids: Vec<String>,
     },
@@ -150,7 +153,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             };
             fetch::run(db_path, &lib, &opts)
         }
-        Cmd::Parse { ids } => parse::run(&lib, &ids),
+        Cmd::Parse { force, ids } => parse::run(&lib, &ids, force),
         Cmd::Extract { limit, scope, ids } => extract::run(db_path, &lib, &ids, limit, scope),
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),

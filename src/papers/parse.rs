@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 use super::{Library, latex};
 
 #[allow(clippy::print_stdout)]
-pub fn run(lib: &Library, ids: &[String]) -> Result<()> {
+pub fn run(lib: &Library, ids: &[String], force: bool) -> Result<()> {
     let ids = if ids.is_empty() { lib.ids()? } else { ids.to_vec() };
     let (mut parsed, mut skipped, mut no_source, mut failed) = (0, 0, 0, 0);
     for id in &ids {
@@ -27,7 +27,7 @@ pub fn run(lib: &Library, ids: &[String]) -> Result<()> {
                 && p.get("version").and_then(Value::as_str) == Some(latex::VERSION)
                 && (p.get("error").is_some() || dir.join("parsed/doc.json").exists())
         });
-        if done {
+        if done && !force {
             skipped += 1;
             continue;
         }

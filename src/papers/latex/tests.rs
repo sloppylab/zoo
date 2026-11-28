@@ -33,7 +33,7 @@ fn chunk<'a>(d: &'a Doc, anchor: &str) -> &'a Chunk {
 fn single_gzipped_tex() {
     let tex = "\\documentclass{article}\n\\title{A \\emph{Fine} Paper}\n\\begin{document}\n\\begin{abstract}\nWe study 50\\% of things~here \\cite{k1}.\n\\end{abstract}\n\\section{Intro}\nHello \\textbf{world}, see \\url{https://example.org/x_y}. % comment\n\nSecond para.\n\\end{document}\n";
     let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
-    assert_eq!(d.version, "latex-1");
+    assert_eq!(d.version, "latex-2");
     assert_eq!(d.input_sha.len(), 64);
     assert_eq!(d.title.as_deref(), Some("A Fine Paper"));
     assert_eq!(chunk(&d, "abstract").text, "We study 50% of things here.");
@@ -86,7 +86,7 @@ fn tar_with_inputs_macros_bbl_and_appendix() {
     }));
     assert_eq!(chunk(&d, "F1").text, "A figure.");
     assert_eq!(chunk(&d, "F1").kind, ChunkKind::Caption);
-    assert_eq!(chunk(&d, "T1").text, "A table.");
+    assert_eq!(chunk(&d, "T1").text, "A table.\nx");
     assert_eq!(chunk(&d, "s2.1p2").text, "First item.");
     assert_eq!(chunk(&d, "s2.1p3").text, "Second item.");
     assert_eq!(chunk(&d, "sAp1").text, "Appendix text.");
