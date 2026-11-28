@@ -55,6 +55,7 @@ def put_param(db, model_id, key, vtype, value, src, raw_import_id, computed=Fals
         value = float(value)
     elif vtype == "bool":
         value = int(bool(value))
+    db.execute("DELETE FROM field_provenance WHERE entity='model_params' AND entity_id=? AND field=? AND method=?", (model_id, key, method))
     db.execute(f"INSERT OR REPLACE INTO model_params(model_id,key,stage,{col},source_id,is_computed) VALUES (?,?, '',?,?,?)",
                (model_id, key, value, src, int(computed)))
     db.execute("""INSERT INTO field_provenance(entity,entity_id,field,value,source_id,raw_import_id,method,confidence,is_selected,fetched_at)
@@ -117,8 +118,10 @@ def main():
     db.execute("""INSERT INTO models(slug,name,model_type,architecture_class,paradigm,is_moe,is_multimodal,
                     params_total,context_length,license_id,access_type,release_date,repo_url,model_card_url)
                   VALUES (?,?,?,?,?,?,?,?,?,?,'open_weights',?,?,?)
-                  ON CONFLICT(slug) DO UPDATE SET model_type=excluded.model_type, params_total=excluded.params_total,
-                    context_length=excluded.context_length, license_id=excluded.license_id, updated_at=CURRENT_TIMESTAMP""",
+                  ON CONFLICT(slug) DO UPDATE SET model_type=coalesce(excluded.model_type, model_type),
+                    params_total=coalesce(models.params_total, excluded.params_total),
+                    context_length=coalesce(models.context_length, excluded.context_length),
+                    license_id=coalesce(models.license_id, excluded.license_id), updated_at=CURRENT_TIMESTAMP""",
                (slug, a.name or a.repo.split("/")[-1], cfg.get("model_type"),
                 "hybrid" if layer_types and len(set(layer_types)) > 1 else "transformer", "decoder_only",
                 int(bool(n_experts)), int("vision_config" in cfg), st.get("total"),

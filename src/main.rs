@@ -55,6 +55,10 @@ enum Cmd {
 enum DeriveCmd {
     /// CSV of benchmark pairs that look like one benchmark (same normalised name or same scores); read-only, for review.
     BenchMergeCandidates,
+    /// Load seeds/spec_fields.csv (the spec catalogue) into param_definitions.
+    SpecFields,
+    /// Re-classify tensors.component from tensor names (fused experts, vision towers); run before physics.py.
+    TensorClasses,
 }
 
 #[derive(Subcommand)]
@@ -100,6 +104,8 @@ fn main() -> Result<()> {
         Cmd::Paper(args) => papers::run(&cli.db, args),
         Cmd::Derive { cmd } => match cmd {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
+            DeriveCmd::SpecFields => derive::spec_fields::run(&cli.db),
+            DeriveCmd::TensorClasses => derive::tensor_class::run(&cli.db),
         },
         Cmd::Report { cmd } => match cmd {
             ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),

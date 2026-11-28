@@ -155,7 +155,7 @@ model_max_length,tokenizer,17,Tokenizer max length,tokens,int,param,config,token
 padding_side,tokenizer,18,Padding side,,text,param,config,tokenizer_config.json,open,small_files,padding_side,
 byte_fallback,tokenizer,19,Byte fallback,,bool,param,file_header,tokenizer.json model.byte_fallback,open,tokenizer_json,,Unknown characters fall back to raw bytes
 tokenizer_files_bytes,tokenizer,20,Tokenizer files size,bytes,int,param,file_header,file tree sizes,open,tree,,"tokenizer.json, tokenizer.model, vocab and merges together"
-context_length,context,0,Context window,tokens,int,models:context_length,config|api|manual,config: max_position_embeddings; api: provider context,all,"config,api",,Longest input the model is documented to accept
+context_length,context,0,Context window,tokens,int,models:context_length,api|legacy|config|card|manual,"curated or provider value first; config max_position_embeddings only fills a gap (it is its own field)",all,"config,api",,Longest input the model is documented to accept
 max_position_embeddings,context,1,Max positions (config),tokens,int,param,config,"config: max_position_embeddings,n_positions",open,config,max_position_embeddings|n_positions|n_ctx,Max context in config
 context_extension,context,2,Context extension method,,text,param,config,config: rope scaling type,open,config,,"yarn, longrope, dynamic ..."
 gen_temperature,context,3,Default temperature,,real,param,config,generation_config.json,open,small_files,temperature,
