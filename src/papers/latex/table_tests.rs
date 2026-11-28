@@ -146,6 +146,16 @@ fn caption_without_tabular_stays_a_caption_and_doc_roundtrips() {
 }
 
 #[test]
+fn nested_math_marks_are_split_off() {
+    let d = doc_of(
+        r"\begin{table}\caption{C.}\begin{tabular}{lc}\toprule M & GPU h \\ \midrule A & 1.0k$^{$\dagger$}$ \\ B & 2.0k \\ \bottomrule\end{tabular}\end{table}",
+    );
+    let t = chunk(&d, "T1").table.as_ref().unwrap();
+    assert_eq!(t.rows[0][1].text, "1.0k");
+    assert_eq!(t.rows[0][1].mark.as_deref(), Some("†"));
+}
+
+#[test]
 fn numbers_parse_with_units_spreads_and_marks() {
     use table::number;
     assert_eq!(number("85.3"), Some(85.3));

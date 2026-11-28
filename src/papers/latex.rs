@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use tex::Files;
 
-pub const VERSION: &str = "latex-3";
+pub const VERSION: &str = "latex-4";
 const MAX_UNPACKED: u64 = 256 << 20;
 const MAX_FILE: u64 = 32 << 20;
 

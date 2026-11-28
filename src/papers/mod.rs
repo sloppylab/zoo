@@ -13,8 +13,8 @@ mod pace;
 mod parse;
 mod priority;
 mod report;
-mod specs_load;
 pub mod sources;
+mod specs_load;
 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};

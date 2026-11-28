@@ -402,6 +402,9 @@ fn spanning<'a>(raw: &'a str, cmd: &str) -> Option<(usize, &'a str)> {
 fn replace_symbols(raw: &str) -> String {
     let mut s = raw.to_string();
     for (a, b) in [
+        // nested math in a mark: `$^{$\dagger$}$`
+        ("$^{$", "$^{"),
+        ("$}$", "}$"),
         ("\\checkmark", "✓"),
         ("\\cmark", "✓"),
         ("\\xmark", "✗"),
