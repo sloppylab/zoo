@@ -15,5 +15,5 @@ function divView(el,DIV){
   el.innerHTML=h;
 }
 
-Z.view('divergence',{title:'Benchmark divergence',nav:true,render:function(el){el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';return Z.data.divergence().then(function(D){divView(el,D)})}});
+Z.view('divergence',{title:'Benchmark divergence',nav:false,group:'benches',render:function(el){el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';return Z.data.divergence().then(function(D){divView(el,D)})}});
 })();

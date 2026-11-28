@@ -63,5 +63,5 @@ function render(el,arg,P){
     Z.dtray();var cb=el.querySelector('#dt-un');if(cb)cb.onchange=function(){Z.go('data','',{unlinked:cb.checked?'1':null})};
   }).catch(function(e){el.innerHTML='<div class="dc"><section class="panel detail"><div class="empty">Could not load the dataset report: '+esc(e.message)+'</div></section></div>'});
 }
-Z.view('data',{title:'Data',nav:true,render:render});
+Z.view('data',{title:'Dataset ablation ranking',nav:false,group:'datasets',render:render});
 })();

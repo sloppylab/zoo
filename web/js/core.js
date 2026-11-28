@@ -325,7 +325,7 @@ function route(){
   if(legacy())return;
   var c=parse(),name=ALIAS[c.view]&&!views[c.view]?ALIAS[c.view]:c.view,v=views[name],main=$('#app');
   var n=++seq;
-  drawNav(v?v.group:name);
+  drawNav(v?v.group:name);drawSub(v?v.group:null,name);
   if(!v){
     rendered={group:null,el:null};
     main.innerHTML='<div class="soonbox"><h2>'+esc(planTitle(c.view)||c.view||'View')+'</h2><p>Coming soon.</p><p><a href="#/models">Back to models</a></p></div>';stats();return}
@@ -340,12 +340,25 @@ function planTitle(n){var r=PLANNED.filter(function(p){return p[0]===n})[0];retu
 Z.refresh=route;   /* re-render the current view */
 
 /* ---------- shell: nav ---------- */
+/* sub-tabs: one top tab per subject (group), its views as a second row */
+var SUB={models:[['models','List'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
+  datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare']],
+  benches:[['benches','Leaderboards'],['divergence','Source divergence']]};
+var SUBOF={model:'models',feature:'models',dataset:'datasets',bench:'benches'};
+function drawSub(group,name){
+  var app=$('#app');if(!app)return;var s=$('#subnav');
+  if(!s){s=document.createElement('nav');s.id='subnav';s.className='subnav';s.setAttribute('aria-label','Section');app.parentNode.insertBefore(s,app)}
+  var L=SUB[group];if(!L){s.hidden=true;s.innerHTML='';return}
+  var cur=SUBOF[name]||name;s.hidden=false;
+  s.innerHTML=L.filter(function(x){return views[x[0]]}).map(function(x){return '<a href="'+Z.link(x[0])+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+esc(x[1])+'</a>'}).join('');
+}
 var booted=false;
 function drawNav(active){
   var nav=$('#nav');if(!nav)return;
   if(active===undefined)active=nav.dataset.active;nav.dataset.active=active||'';
   var items=order.map(function(n){return views[n]}).filter(function(v){return v.nav});
-  PLANNED.forEach(function(p){if(!items.some(function(v){return v.name===p[0]||(ALIAS[p[0]]===v.name)}))items.push({name:p[0],title:p[1],group:p[0],soon:!views[ALIAS[p[0]]||p[0]]})});
+  PLANNED.forEach(function(p){if(views[p[0]]||views[ALIAS[p[0]]])return;if(!items.some(function(v){return v.name===p[0]||(ALIAS[p[0]]===v.name)}))items.push({name:p[0],title:p[1],group:p[0],soon:!views[ALIAS[p[0]]||p[0]]})});
+  var TOP=['models','datasets','benches','gpu','oss'];items.sort(function(x,y){var i=TOP.indexOf(x.name),j=TOP.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});
   nav.innerHTML=items.map(function(v){return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+'>'+esc(v.title||v.name)+'</a>'}).join('');
 }
 function stats(){

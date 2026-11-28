@@ -11,5 +11,5 @@ function coverage(el,CAT,DS){
   '<h3 class="h3">Is the family alive? <small>last public activity</small></h3><div class="tw"><table><thead><tr><th>Family</th><th>Status</th><th>Last model</th><th>Last code</th><th>Last data</th></tr></thead><tbody>'+fam+'</tbody></table></div>'+
   '<h3 class="h3">External catalogues <small>'+CAT.ext+' entries cross-checked</small></h3><p style="color:var(--mute);max-width:80ch">Model Openness Tool (isitopen.ai, 88 models, 9 Class I), Opening up ChatGPT (46 models, 2022 to 2024) and the OSAI Index (13 families). They are thin and partly stale, so this audit goes further than any of them.</p></section>';
 }
-Z.view('coverage',{title:'Coverage',nav:true,render:function(el){return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(a){coverage(el,a[0],a[1])})}});
+Z.view('coverage',{title:'Coverage',nav:false,group:'models',render:function(el){return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(a){coverage(el,a[0],a[1])})}});
 })();

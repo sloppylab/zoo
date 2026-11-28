@@ -722,5 +722,5 @@ function render(el,arg,params){
   });
 }
 
-Z.view('compare',{title:'Compare',nav:true,render:render});
+Z.view('compare',{title:'Compare models',nav:false,group:'models',render:render});
 })();

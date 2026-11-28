@@ -179,5 +179,5 @@ function render(el,arg,Q){
   });
 }
 
-Z.view('frontier',{title:'Frontier',nav:true,render:function(el,arg,params){el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';return render(el,arg,params||{})}});
+Z.view('frontier',{title:'Frontier',nav:false,group:'models',render:function(el,arg,params){el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';return render(el,arg,params||{})}});
 })();
