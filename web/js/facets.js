@@ -255,16 +255,29 @@ F.href=function(k,v,opts){
 /* html: a subtle link to the list filtered by field=value. text defaults to the value. */
 F.a=function(k,v,text,opts){
   if(v==null||v==='')return text==null?'':esc(text);
+  if(F.featOk&&F.featOk(k,v)&&(typeof v!=='number'||k.indexOf('p.')===0))return '<a class="fl" href="'+esc(Z.featLink(k,v))+'" title="About this feature">'+esc(text!=null?text:String(v))+'</a>'+F.featSide(k,v,opts);
   var d=dget(k),t=text!=null?text:(d&&d.kind==='num'&&typeof v==='number'?d.fmt(v):d&&d.vlabel?d.vlabel(String(v)):String(v));
   var tip=(opts&&opts.title)||'Show models with '+F.label(k).toLowerCase()+': '+F.valueLabel(k,F.raw(k,v));
   return '<a class="fl" href="'+esc(F.href(k,v,opts))+'" title="'+esc(tip)+'">'+esc(t)+'</a>'};
 /* category chip(s): a link styled as a small pill */
 F.chip=function(k,v,text,opts){
   if(v==null||v==='')return '';var d=dget(k),t=text!=null?text:(d&&d.vlabel?d.vlabel(String(v)):String(v));
+  if(F.featOk&&F.featOk(k,v))return '<a class="fl vchip" href="'+esc(Z.featLink(k,v))+'" title="'+esc('About '+t+' (paper, code, models)')+'">'+esc(t)+'</a>'+F.featSide(k,v,opts);
   return '<a class="fl vchip" href="'+esc(F.href(k,v,opts))+'" title="'+esc('Show models with '+F.label(k).toLowerCase()+': '+t)+'">'+esc(t)+'</a>'};
 F.chips=function(k,vs,opts){return (vs||[]).map(function(v){return F.chip(k,v,null,opts)}).join('')};
 
 /* ---------- filters from params ---------- */
 F.pa=function(key,v,text,chip){return (chip?F.chip:F.a)('p.'+key,v,text)};
 F.fromParams=function(P){var o={};Object.keys(P).forEach(function(k){if(k.indexOf('f.')===0&&k!=='f.fresh'&&k!=='f.min'&&P[k]!=='')o[k.slice(2)]=P[k]});return o};
+})();
+
+/* ---------- feature pages (#/feature/<facet>/<value>, see views/feature.js) ---------- */
+/* Z.featLink(facet,value): route link of the feature page. Chips and values of these facets open it; a small second link keeps "filter the models list". */
+(function(){
+var Z=window.Z,F=Z.facet,esc=Z.esc;
+F.featKeys={attn:1,pos:1,router:1,act:1,prec:1,tie:1,ffn:1,block:1,engram:1,moe:1,arch:1,class:1,paradigm:1,wfmt:1,'p.load_balancing':1,'p.attn_output_gate':1};
+Z.featLink=function(facet,value){if(facet==='p.attn_output_gate'&&/^(1|true|yes)$/i.test(String(value)))value='true';return Z.link('feature',[facet,String(value)])};
+F.featOk=function(k,v){return !!F.featKeys[k]&&v!=null&&v!==''&&String(v).indexOf(',')<0&&typeof v!=='object'};
+F.featSide=function(k,v,opts){return ' <a class="fl ff" href="'+esc(F.href(k,v,opts))+'" title="Filter the models list by this value">≡</a>'};
+var st=document.createElement('style');st.textContent='a.ff{font-size:10px;color:var(--mute);margin-left:2px;text-decoration:none}a.ff:hover{text-decoration:underline}';document.head.appendChild(st);
 })();

@@ -81,6 +81,7 @@ function renderList(){
       '<div>'+lab('Total parameters')+multi('size',FA.SIZES.map(function(x){return [x[0],x[1]]}))+'</div>'+
       '<div>'+lab('Active parameters at most (MoE)')+sel('fact',[['','Any']].concat(ACTIVE_STEPS.map(function(n){return [n,n+'B']})),actv)+'</div>'+
       '<div>'+lab('Architecture')+multi('arch',ARCHS)+'</div>'+
+      '<div>'+lab('Feature pages')+'<div class="chips">'+[['attn','MLA'],['attn','GQA'],['attn','sparse attention'],['attn','linear hybrid'],['pos','YaRN'],['p.load_balancing','noaux_tc'],['engram','yes'],['mtp','yes'],['prec','fp8']].map(function(x){return '<a class="fl vchip" href="'+esc(Z.featLink(x[0],x[1]))+'">'+esc(x[1]==='yes'?x[0]:x[1])+'</a>'}).join('')+'</div></div>'+
       '<div>'+lab('Engram (n-gram lookup memory)')+multi('engram',[['yes','Has Engram'],['no','No Engram']])+'</div>'+
       '<div>'+lab('Minimum context')+sel('fctx',[['','Any']].concat(CTXS.map(function(x){return [x[0],x[1]]})),ctxv)+'</div>'+
       '<div>'+lab('License kind')+multi('lic',LICS)+'</div>'+
@@ -99,7 +100,7 @@ function renderList(){
   }
   function acts(){
     var ks=Object.keys(F.f).filter(function(k){return k!=='cls'||true});
-    $('#act',el).innerHTML=ks.map(function(k){return '<button type="button" class="chip" data-rm="'+esc(k)+'" title="Remove filter" aria-pressed="true">'+esc(chipText(k,F.f[k],F))+' ×</button>'}).join('')+(ks.length>1?'<button type="button" class="chip" data-rm="*" title="Remove all filters">clear all</button>':'');
+    $('#act',el).innerHTML=ks.map(function(k){return '<button type="button" class="chip" data-rm="'+esc(k)+'" title="Remove filter" aria-pressed="true">'+esc(chipText(k,F.f[k],F))+' ×</button>'+(FA.featOk&&FA.featOk(k,F.f[k])?' <a class="fl ff" href="'+esc(Z.featLink(k,F.f[k]))+'" title="About this feature: paper, code, adoption">about</a>':'')}).join('')+(ks.length>1?'<button type="button" class="chip" data-rm="*" title="Remove all filters">clear all</button>':'');
     $('#nf',el).textContent=nFacets(F)?'('+nFacets(F)+' active)':'';
     $('#act',el).querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){if(b.dataset.rm==='*'){F.f={};F.min='';sync();renderList()}else{F.min=b.dataset.rm==='bench'?'':F.min;chg(b.dataset.rm,'');$('#clsrow',el).querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',(F.f.cls||'all')===c.dataset.v)})}}});
   }

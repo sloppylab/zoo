@@ -83,6 +83,9 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(500, json.dumps({"error": r.stderr.strip()[-300:]}))
             if p == "/api/fit":
                 code, body = fit_api(self.path.partition("?")[2]); return self._send(code, body)
+            if p == "/api/concepts":  # seeds/arch_concepts.csv: feature pages (#/feature/<facet>/<value>); the Rust serve must port this
+                import csv
+                with open(os.path.join(ROOT, "seeds", "arch_concepts.csv"), newline="", encoding="utf-8") as fh: return self._send(200, json.dumps(list(csv.DictReader(fh)), separators=(",", ":")))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
