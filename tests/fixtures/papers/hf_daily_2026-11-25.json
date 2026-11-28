@@ -1,0 +1,78 @@
+[
+ {
+  "paper": {
+   "id": "2611.30634",
+   "publishedAt": "2026-11-23T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-11-25T00:00:00.000Z",
+   "title": "Rewirable Circuits in Transformers with Loom Attention",
+   "summary": "We propose loom attention, which allows a Transformer to dynamically rewire its circuits at every token by interweaving a head's vertical attention over the outputs of earlier heads (to obtain its query, key and value) with its horizontal attention over tokens. We instantiate vertical attention effi",
+   "upvotes": 93,
+   "discussionId": "6b0537d0e7a4376c42cc90b0",
+   "githubRepo": "https://github.com/Caiyun-AI/LoomFormer",
+   "githubRepoAddedBy": "user",
+   "githubStars": 22
+  },
+  "publishedAt": "2026-11-22T19:00:00.000Z",
+  "title": "Rewirable Circuits in Transformers with Loom Attention",
+  "summary": "We propose loom attention, which allows a Transformer to dynamically rewire its circuits at every token by interweaving a head's vertical attention over the outputs of earlier heads (to obtain its query, key and value) with its horizontal attention over tokens. We instantiate vertical attention effi",
+  "numComments": 3,
+  "isAuthorParticipating": true
+ },
+ {
+  "paper": {
+   "id": "2611.31205",
+   "publishedAt": "2026-11-23T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-11-25T00:00:00.000Z",
+   "title": "ACAP: Asynchronous Coding Agents for Efficient Robot Control",
+   "summary": "Coding agents can construct and revise robot behavior during execution, but using one agent for the whole robot can delay otherwise independent work. We introduce Asynchronous Coding Agents as Policy (ACAP), an asynchronous framework that organizes one robot as a team of persistent agents. Each memb",
+   "upvotes": 67,
+   "discussionId": "6b054c84e7a4376c42cc9202",
+   "projectPage": "https://projects.zxhezexin.com/acap",
+   "organization": {
+    "_id": "62d55f243bf5e059f7ca25ba",
+    "name": "mmlab-ntu",
+    "fullname": "MMLab@NTU",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1658151991971-62b5777f593a2c49da69dc02.png"
+   }
+  },
+  "publishedAt": "2026-11-22T19:00:00.000Z",
+  "title": "ACAP: Asynchronous Coding Agents for Efficient Robot Control",
+  "summary": "Coding agents can construct and revise robot behavior during execution, but using one agent for the whole robot can delay otherwise independent work. We introduce Asynchronous Coding Agents as Policy (ACAP), an asynchronous framework that organizes one robot as a team of persistent agents. Each memb",
+  "numComments": 3,
+  "organization": {
+   "_id": "62d55f243bf5e059f7ca25ba",
+   "name": "mmlab-ntu",
+   "fullname": "MMLab@NTU",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1658151991971-62b5777f593a2c49da69dc02.png"
+  },
+  "isAuthorParticipating": true
+ },
+ {
+  "paper": {
+   "id": "2611.25403",
+   "publishedAt": "2026-11-19T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-11-25T00:00:00.000Z",
+   "title": "Antom 3-in-1 Transformer: A Payment Foundation Model",
+   "summary": "We report the development of Antom 3-in-1 Transformer, a payment foundation model that integrates sequence, tabular, and graph representations for payment risk detection. The model contains approximately 7B parameters, with approximately 1.7B activated per task route. Antom 3-in-1 Transformer is pre",
+   "upvotes": 67,
+   "discussionId": "6affb4748c0c69ddd0a94ccf",
+   "organization": {
+    "_id": "68d4ae9941614425f8aa7490",
+    "name": "ant-intl",
+    "fullname": "ant-international",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e9c86d2551cb38000fa77c/qG2KcieHqYFuWXi2-weuP.jpeg"
+   }
+  },
+  "publishedAt": "2026-11-18T19:00:00.000Z",
+  "title": "Antom 3-in-1 Transformer: A Payment Foundation Model",
+  "summary": "We report the development of Antom 3-in-1 Transformer, a payment foundation model that integrates sequence, tabular, and graph representations for payment risk detection. The model contains approximately 7B parameters, with approximately 1.7B activated per task route. Antom 3-in-1 Transformer is pre",
+  "numComments": 3,
+  "organization": {
+   "_id": "68d4ae9941614425f8aa7490",
+   "name": "ant-intl",
+   "fullname": "ant-international",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e9c86d2551cb38000fa77c/qG2KcieHqYFuWXi2-weuP.jpeg"
+  },
+  "isAuthorParticipating": true
+ }
+]

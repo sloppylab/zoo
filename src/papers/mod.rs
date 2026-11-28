@@ -9,6 +9,7 @@ pub mod latex;
 mod load;
 mod parse;
 mod report;
+pub mod sources;
 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -32,11 +33,24 @@ pub struct Args {
 enum Cmd {
     /// Apply sql/schema_papers.sql to an existing database (idempotent; skips ALTERs whose column exists).
     Migrate,
-    /// Collect arXiv ids from the DB and the checked-in files into `papers` + `paper_ids` (no network).
+    /// Collect papers into `papers` + `paper_ids`: from the DB and checked-in files (`--source local`, no network) or
+    /// from an external source. Raw responses are kept in library/_discovery/<source>/ and never fetched twice.
     Discover {
         /// Repository root holding seeds/ and data/ (default: the directory of the database).
         #[arg(long)]
         root: Option<PathBuf>,
+        #[arg(long, value_enum, default_value = "local")]
+        source: sources::Source,
+        /// First day (YYYY-MM-DD). Default per source: hf-daily 30 days ago, arxiv 7 days ago, openalex-venues this year.
+        #[arg(long)]
+        since: Option<String>,
+        /// Stop after about this many papers (arxiv, hf-daily, hf-cards: papers; openalex-refs: papers needing the
+        /// network; openalex-venues: works).
+        #[arg(long)]
+        limit: Option<usize>,
+        /// openalex-venues: only venues whose name contains this text.
+        #[arg(long)]
+        venue: Option<String>,
     },
     /// Write paper metadata (arXiv Atom, HF paper, HF repos) into the library; skips what already exists.
     Fetch {
@@ -64,9 +78,28 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
     let lib = Library::new(library_dir(db_path, args.library));
     match args.cmd {
         Cmd::Migrate => migrate(&db::open(db_path)?),
-        Cmd::Discover { root } => {
+        Cmd::Discover {
+            root,
+            source,
+            since,
+            limit,
+            venue,
+        } => {
             let root = root.unwrap_or_else(|| db_path.parent().map(Path::to_path_buf).unwrap_or_default());
-            discover::run(&mut db::open(db_path)?, &root)
+            if source == sources::Source::Local {
+                return discover::run(&mut db::open(db_path)?, &root);
+            }
+            if let Some(s) = &since {
+                sources::days_from_ymd(s).with_context(|| format!("--since {s}: want YYYY-MM-DD"))?;
+            }
+            let opts = sources::Opts {
+                since,
+                limit,
+                venue,
+                today: sources::today(),
+                root,
+            };
+            sources::run(db_path, &lib, source, &opts)
         }
         Cmd::Fetch { bulk, limit, ids } => fetch::run(db_path, &lib, bulk, limit, &ids),
         Cmd::Parse { ids } => parse::run(&lib, &ids),

@@ -318,7 +318,8 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     let tx = conn.transaction()?;
     let reg = Registry::load(&tx)?;
     tx.execute(&format!("delete from paper_links where method in ({OWN_METHODS})"), [])?;
-    tx.execute("delete from citations", [])?;
+    // OpenAlex rows (bib_key 'openalex') come from `paper discover`, not from library/: keep them.
+    tx.execute("delete from citations where bib_key is not 'openalex'", [])?;
 
     let mut st = Stats::default();
     for id in lib.ids()? {

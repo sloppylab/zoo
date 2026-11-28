@@ -1,0 +1,11 @@
+name,openalex_source_id
+# Resolved with /sources?search= on 2026-11-28 (OpenAlex source ids). Empty id = not an OpenAlex source, skipped.
+NeurIPS,S4363606243
+ICML,S4306419644
+ICLR,S4306419637
+ACL,S4393915740
+EMNLP,S4363608991
+NAACL,S4363608774
+CVPR,S4210176548
+AAAI,S4210191458
+COLM,

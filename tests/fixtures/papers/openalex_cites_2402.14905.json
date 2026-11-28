@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "count": 385,
+  "db_response_time_ms": 20,
+  "page": 1,
+  "per_page": 5,
+  "groups_count": null,
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W4411403346",
+   "doi": "https://doi.org/10.1145/3744746",
+   "title": "A Comprehensive Overview of Large Language Models",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4411403346",
+    "doi": "https://doi.org/10.1145/3744746",
+    "arxiv": "https://arxiv.org/abs/2307.06435"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10028",
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    }
+   },
+   "primary_location": {
+    "id": "doi:10.1145/3744746",
+    "doi": "https://doi.org/10.1145/3744746",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1145/3744746",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S2492086750",
+     "display_name": "ACM Transactions on Intelligent Systems and Technology",
+     "issn_l": "2157-6904",
+     "issn": [
+      "2157-6904",
+      "2157-6912"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": true,
+     "listed_in": [
+      "anvur-scientific",
+      "ccf-c",
+      "cwts-core",
+      "dongbi-b",
+      "jufo-1",
+      "norway-1",
+      "poland-140",
+      "russia-white-list-1",
+      "vabb-shw"
+     ],
+     "host_organization": "https://openalex.org/P4310319798",
+     "host_organization_name": "Association for Computing Machinery",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319798"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computing Machinery"
+     ],
+     "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ACM Transactions on Intelligent Systems and Technology",
+    "raw_type": "journal-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4412886823",
+   "doi": "https://doi.org/10.18653/v1/2025.acl-long.127",
+   "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4412886823",
+    "doi": "https://doi.org/10.18653/v1/2025.acl-long.127",
+    "arxiv": "https://arxiv.org/abs/2412.13663"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10028",
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    }
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2025.acl-long.127",
+    "doi": "https://doi.org/10.18653/v1/2025.acl-long.127",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2025.acl-long.127",
+    "pdf_url": "https://aclanthology.org/2025.acl-long.127.pdf",
+    "source": {
+     "id": "https://openalex.org/S4393915740",
+     "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+     "issn_l": "0736-587X",
+     "issn": [
+      "0736-587X"
+     ],
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "listed_in": [
+      "norway-1"
+     ],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4399115604",
+   "doi": "https://doi.org/10.48550/arxiv.2405.16406",
+   "title": "SpinQuant: LLM quantization with learned rotations",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4399115604",
+    "doi": "https://doi.org/10.48550/arxiv.2405.16406",
+    "arxiv": "https://arxiv.org/abs/2405.16406"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10036",
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    }
+   },
+   "primary_location": {
+    "id": "pmh:oai:proceedings.iclr.cc:2025/e5b1c0d4866f72393c522c8a00eed4eb",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/e5b1c0d4866f72393c522c8a00eed4eb-Abstract-Conference.html",
+    "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/e5b1c0d4866f72393c522c8a00eed4eb-Paper-Conference.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306419637",
+     "display_name": "International Conference on Learning Representations",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "International Conference on Learning Representations 2025",
+    "raw_type": "info:eu-repo/semantics/conferenceObject"
+   }
+  }
+ ],
+ "group_by": []
+}

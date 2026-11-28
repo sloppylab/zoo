@@ -70,3 +70,10 @@ ALTER TABLE eval_results ADD COLUMN paper_anchor TEXT;
 ALTER TABLE eval_results ADD COLUMN scaffold TEXT;      -- claude-code|codex|openhands|...
 ALTER TABLE eval_results ADD COLUMN provisional INTEGER;
 CREATE INDEX IF NOT EXISTS ix_eval_paper ON eval_results(paper_id);
+
+-- Where a paper was found (zoo paper discover --source ...): one row per (paper, source).
+CREATE TABLE IF NOT EXISTS paper_sources (paper_id INTEGER NOT NULL REFERENCES papers ON DELETE CASCADE,
+  source TEXT NOT NULL,        -- hf-daily|arxiv|openalex-refs|openalex-venues|hf-cards
+  first_seen TEXT NOT NULL,    -- YYYY-MM-DD
+  detail TEXT,                 -- source-specific JSON or text (HF upvotes, arXiv categories, "ref_of:<id>", venue and year)
+  PRIMARY KEY (paper_id, source));

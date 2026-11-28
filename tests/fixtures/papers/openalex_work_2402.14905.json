@@ -1,0 +1,53 @@
+{
+ "id": "https://openalex.org/W4392181736",
+ "doi": "https://doi.org/10.48550/arxiv.2402.14905",
+ "title": "MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases",
+ "publication_year": 2024,
+ "ids": {
+  "openalex": "https://openalex.org/W4392181736",
+  "doi": "https://doi.org/10.48550/arxiv.2402.14905",
+  "arxiv": "https://arxiv.org/abs/2402.14905"
+ },
+ "primary_topic": {
+  "id": "https://openalex.org/T10028",
+  "display_name": "Topic Modeling",
+  "score": 0.5532000064849854,
+  "subfield": {
+   "id": "https://openalex.org/subfields/1702",
+   "display_name": "Artificial Intelligence"
+  },
+  "field": {
+   "id": "https://openalex.org/fields/17",
+   "display_name": "Computer Science"
+  },
+  "domain": {
+   "id": "https://openalex.org/domains/3",
+   "display_name": "Physical Sciences"
+  }
+ },
+ "primary_location": {
+  "id": "pmh:oai:proceedings.mlr.press:v235/liu24ce",
+  "doi": null,
+  "is_oa": true,
+  "landing_page_url": "https://proceedings.mlr.press/v235/liu24ce.html",
+  "pdf_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24ce/liu24ce.pdf",
+  "source": {
+   "id": "https://openalex.org/S4306419644",
+   "display_name": "International Conference on Machine Learning",
+   "type": "conference"
+  },
+  "license": "other-oa",
+  "license_id": "https://openalex.org/licenses/other-oa",
+  "version": "publishedVersion",
+  "is_accepted": true,
+  "is_published": true,
+  "raw_source_name": "Proceedings of the 41st International Conference on Machine Learning",
+  "raw_type": "info:eu-repo/semantics/conferenceObject"
+ },
+ "referenced_works": [
+  "https://openalex.org/W1821462560",
+  "https://openalex.org/W2165473669",
+  "https://openalex.org/W2285660444"
+ ],
+ "cited_by_count": 443
+}

@@ -133,11 +133,36 @@ CREATE INDEX ix_eval_paper ON eval_results(paper_id);
 ## Commands (`zoo paper …`)
 | Command | Does | Network |
 |---|---|---|
-| `discover` | Collects arXiv ids from the DB and checked-in files into `papers` + `paper_ids`. Sources: `papers`, `benchmark_info.arxiv_id`, `seeds/arch_concepts.csv`, `data/research/**`, `data/oss_research/*.json`. | none |
+| `discover [--source S] [--since D] [--limit N] [--venue V]` | Default `--source local`: collects arXiv ids from the DB and checked-in files into `papers` + `paper_ids` (`papers`, `benchmark_info.arxiv_id`, `seeds/arch_concepts.csv`, `data/research/**`, `data/oss_research/*.json`), no network. Other sources: see "Discovery sources". | local: none |
 | `fetch [--bulk] [--limit N] [ids]` | Writes metadata to `library/` (arXiv batch, HF paper, HF repos), skipping what already exists. `--bulk` also fetches source and PDF. | small / wifi |
 | `parse [ids]` | Turns `v1/source.tar.gz` into `parsed/doc.json`. Skips when `status.json` already has the same input sha and parser version. | none |
 | `load` | Loads `library/` + `seeds/` into the DB, idempotently: metadata, authors, `paper_ids`, chunks + FTS, `paper_links` (HF repos, LaTeX URLs, the model/dataset_papers mirror), citations resolved through `paper_ids`. Run by `build.sh`. | none |
 | `report` | Coverage: entities without papers, papers without metadata, unresolved links. | none |
+
+## Discovery sources (`zoo paper discover --source ...`)
+Every source writes its raw responses to `library/_discovery/<source>/<parameters>.<ext>` (one file per request) and skips a
+request whose file exists, so nothing is fetched twice and a rebuilt DB is refilled from the files without network.
+Open windows are asked again (hf-daily: today; arxiv: the last 4 days; openalex-venues: the current year). Found works go
+into `papers` + `paper_ids` and `paper_sources(paper_id, source, first_seen, detail)`. A work is matched on **any** shared id
+(arxiv, doi, openalex, openreview, acl); rows that turn out to be one work are merged. Papers without an arXiv id have
+`arxiv_id` NULL. Bulk-discovered papers get `fetch_tier = 'count_only'`, or `linked` when they already link to a registry
+entity. Rate limits: arXiv 3 s, HF 1 s, OpenAlex 0.25 s between requests. OpenAlex gets `mailto` only from `OPENALEX_MAILTO`
+and `api_key` only from `OPENALEX_API_KEY` (keyless use now shares a small daily budget per IP; never hardcode either).
+
+| Source | Finds | Request | Default window | Scale |
+|---|---|---|---|---|
+| `local` | ids in DB and checked-in files | none | all | 2.6k ids |
+| `hf-daily` | HF daily papers: title, abstract, upvotes, comments, GitHub repo | `api/daily_papers?date=D&limit=100` (the default page of 50 truncates) | `--since` or 30 days | about 60 papers, 130-360 KB per weekday |
+| `arxiv` | new submissions in cs.AI cs.LG cs.CL cs.CV stat.ML cs.NE cs.IR cs.RO cs.MA, with full metadata (also written to `meta/arxiv.xml`, so `fetch` does not ask again) | `api/query` `submittedDate:[D0000 TO D2359]`, 500 per page | `--since` or 7 days | about 600 per weekday, 1.4 MB per day |
+| `openalex-refs` | references and first 200 citing works of `linked` papers, Computer Science only; citation rows (`bib_key 'openalex'`) | work by arXiv DOI, `filter=openalex:W..`, `filter=cites:W..` | `--limit N` papers per run | about 120 new papers and 130 KB per seed paper |
+| `openalex-venues` | works of the venues in `seeds/paper_venues.csv` (NeurIPS, ICML, ICLR, ACL, EMNLP, NAACL, CVPR, AAAI; COLM is not an OpenAlex source), also those not on arXiv | `works?filter=primary_location.source.id:S..,publication_year:Y`, cursor | current year (`--since`) | 1.4 KB per work; a venue-year is 2-6k works |
+| `hf-cards` | arXiv ids in text already in the DB (dataset cards, descriptions, source URLs, raw HF payloads) | none | all | one scan |
+| Semantic Scholar | | needs an API key | | pending owner (key) |
+| arXiv bulk metadata (Kaggle dump), OpenAlex snapshot | | multi-GB download | | pending owner (wifi) |
+
+Not found by any source yet: papers outside OpenAlex's computer-science field and venues without an OpenAlex source.
+`update.sh` runs hf-daily (since yesterday), arxiv (the API lags the submission date by about 2 days, so the last 4 days) and
+openalex-refs (`--limit 200`); venues and hf-cards are run by hand.
 
 ## Phases
 1. **(now)** Schema, `discover`, `fetch` (metadata), `load`, LaTeX `parse`, and the missing link in `load_oss.py`.

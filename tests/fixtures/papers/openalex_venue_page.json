@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "count": 903,
+  "db_response_time_ms": 51,
+  "page": null,
+  "per_page": 3,
+  "next_cursor": "IlsxMDAuMCwgMzIzLCAnaHR0cHM6Ly9vcGVuYWxleC5vcmcvVzQ0MTExMTk2MDgnXSI=",
+  "groups_count": null,
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W4411120082",
+   "doi": "https://doi.org/10.18653/v1/2025.naacl-long.342",
+   "title": "ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4411120082",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.342",
+    "arxiv": "https://arxiv.org/abs/2404.07738"
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2025.naacl-long.342",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.342",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2025.naacl-long.342",
+    "pdf_url": "https://aclanthology.org/2025.naacl-long.342.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608774",
+     "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4411120254",
+   "doi": "https://doi.org/10.18653/v1/2025.naacl-long.199",
+   "title": "Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4411120254",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.199",
+    "arxiv": "https://arxiv.org/abs/2403.03163"
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2025.naacl-long.199",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.199",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2025.naacl-long.199",
+    "pdf_url": "https://aclanthology.org/2025.naacl-long.199.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608774",
+     "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   }
+  },
+  {
+   "id": "https://openalex.org/W4411119608",
+   "doi": "https://doi.org/10.18653/v1/2025.naacl-long.520",
+   "title": "Simulating Classroom Education with LLM-Empowered Agents",
+   "publication_year": 2025,
+   "ids": {
+    "openalex": "https://openalex.org/W4411119608",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.520",
+    "arxiv": "https://arxiv.org/abs/2406.19226"
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2025.naacl-long.520",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-long.520",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2025.naacl-long.520",
+    "pdf_url": "https://aclanthology.org/2025.naacl-long.520.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608774",
+     "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   }
+  }
+ ],
+ "group_by": []
+}

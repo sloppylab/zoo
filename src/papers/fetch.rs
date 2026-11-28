@@ -179,7 +179,7 @@ fn mark(dir: &Path, key: &str, value: Value) -> Result<()> {
         .with_context(|| format!("write {}", path.display()))
 }
 
-fn write(path: &Path, body: impl AsRef<[u8]>) -> Result<()> {
+pub fn write_meta(path: &Path, body: impl AsRef<[u8]>) -> Result<()> {
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).with_context(|| format!("create {}", d.display()))?;
     }
@@ -254,7 +254,7 @@ pub fn run(db_path: &Path, lib: &Library, bulk: bool, limit: Option<usize>, expl
                 continue;
             }
             let dir = lib.dir(&meta.id);
-            write(&dir.join("meta/arxiv.xml"), format!("{entry}\n"))?;
+            write_meta(&dir.join("meta/arxiv.xml"), format!("{entry}\n"))?;
             mark(&dir, "arxiv", json!(now()))?;
             got.insert(meta.id);
             c.arxiv += 1;
@@ -283,7 +283,7 @@ pub fn run(db_path: &Path, lib: &Library, bulk: bool, limit: Option<usize>, expl
             hf_gate.wait();
             match client.get_text_opt(&url) {
                 Ok(Some(body)) => {
-                    write(&dir.join(file), body)?;
+                    write_meta(&dir.join(file), body)?;
                     mark(&dir, key, json!(now()))?;
                     if key == "hf" {
                         c.hf += 1;
@@ -292,7 +292,7 @@ pub fn run(db_path: &Path, lib: &Library, bulk: bool, limit: Option<usize>, expl
                     }
                 }
                 Ok(None) => {
-                    write(&dir.join(file), MISSING)?;
+                    write_meta(&dir.join(file), MISSING)?;
                     mark(&dir, key, json!("missing"))?;
                     c.hf_missing += 1;
                 }
@@ -341,7 +341,7 @@ fn fetch_body(client: &http::Client, gate: &mut Throttle, lib: &Library, id: &st
         gate.wait();
         match client.get_bytes_opt(&url)? {
             Some(bytes) => {
-                write(&vdir.join(file), bytes)?;
+                write_meta(&vdir.join(file), bytes)?;
                 mark(&dir, file, json!(now()))?;
                 c.bulk += 1;
             }

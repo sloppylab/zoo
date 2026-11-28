@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "count": 3,
+  "db_response_time_ms": 10,
+  "page": 1,
+  "per_page": 100,
+  "groups_count": null,
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W2285660444",
+   "doi": "https://doi.org/10.1145/3007787.3001163",
+   "title": "EIE: efficient inference engine on compressed deep neural network",
+   "publication_year": 2016,
+   "ids": {
+    "openalex": "https://openalex.org/W2285660444",
+    "doi": "https://doi.org/10.1145/3007787.3001163",
+    "mag": "2285660444"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10036",
+    "display_name": "Advanced Neural Network Applications",
+    "score": 0.9071999788284302,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  },
+  {
+   "id": "https://openalex.org/W2165473669",
+   "doi": "https://doi.org/10.1145/2366231.2337164",
+   "title": "Towards energy-proportional datacenter memory with mobile DRAM",
+   "publication_year": 2012,
+   "ids": {
+    "openalex": "https://openalex.org/W2165473669",
+    "doi": "https://doi.org/10.1145/2366231.2337164",
+    "mag": "2165473669"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10054",
+    "display_name": "Parallel Computing and Optimization Techniques",
+    "score": 0.9193999767303467,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1708",
+     "display_name": "Hardware and Architecture"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  },
+  {
+   "id": "https://openalex.org/W1821462560",
+   "doi": "https://doi.org/10.48550/arxiv.1503.02531",
+   "title": "Distilling the Knowledge in a Neural Network",
+   "publication_year": 2015,
+   "ids": {
+    "openalex": "https://openalex.org/W1821462560",
+    "doi": "https://doi.org/10.48550/arxiv.1503.02531",
+    "mag": "1821462560",
+    "arxiv": "https://arxiv.org/abs/1503.02531"
+   },
+   "primary_topic": {
+    "id": "https://openalex.org/T10036",
+    "display_name": "Advanced Neural Network Applications",
+    "score": 0.7949000000953674,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  }
+ ],
+ "group_by": []
+}
