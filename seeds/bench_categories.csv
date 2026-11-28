@@ -278,3 +278,17 @@ tau3 banking,agentic
 vending bench 2,agentic
 video mme,multimodal
 webdev arena,human_preference
+Finance Agent v2,finance
+FrontierCode 1.1,coding
+FrontierCode 1.1 (Extended),coding
+LiveCodeBench v5,coding
+LiveCodeBench v6,coding
+Arena-Hard v2,human_preference
+GDPval v2,productivity
+AlpacaEval 2.0,human_preference
+MBPP ++ base version,coding
+MBPP EvalPlus (base),coding
+BFCL v2,agentic
+HumanEval-Mul,coding
+Terminal-Bench 2.0,agentic
+PostTrainBench Lite,agentic
