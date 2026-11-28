@@ -132,6 +132,7 @@ pub fn year_before(as_of: &str) -> String {
 #[derive(Clone, Debug)]
 pub struct Scored {
     pub model: i64,
+    pub name: String,
     pub value: f64,
     pub release: Option<String>,
     pub params_active: Option<f64>,
@@ -163,6 +164,36 @@ pub struct Small {
     pub std: Option<f64>,
     /// Some(true) when the spread among small models exceeds twice the noise (floor 1 pt).
     pub signal: Option<bool>,
+}
+
+/// A new best score: the model, its release date and value.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Record {
+    pub date: String,
+    pub value: f64,
+    pub model: String,
+}
+
+/// Record-setting models in release order (models without a release date are skipped; ties keep the earlier one).
+pub fn sota(scores: &[Scored]) -> Vec<Record> {
+    let mut dated: Vec<(&str, &Scored)> = scores
+        .iter()
+        .filter_map(|s| s.release.as_deref().map(|d| (d, s)))
+        .collect();
+    dated.sort_by(|a, b| a.0.cmp(b.0).then_with(|| a.1.model.cmp(&b.1.model)));
+    let mut best = f64::NEG_INFINITY;
+    let mut out = Vec::new();
+    for (d, s) in dated {
+        if s.value > best {
+            best = s.value;
+            out.push(Record {
+                date: d.to_string(),
+                value: s.value,
+                model: s.name.clone(),
+            });
+        }
+    }
+    out
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -210,6 +241,8 @@ pub struct Card {
     pub corr: Vec<Corr>,
     pub small: Small,
     pub contam: Contam,
+    /// State of the art over time: each model that beat every earlier release.
+    pub sota: Vec<Record>,
     pub score: f64,
     pub verdict: Kind,
     pub reason: String,
@@ -292,6 +325,7 @@ pub fn build_card(inp: &Input, as_of: &str, min_models: usize) -> Option<Card> {
         corr: inp.corr.clone(),
         small,
         contam: inp.contam.clone(),
+        sota: sota(inp.scores),
         score: 0.0,
         verdict: Kind::Useful,
         reason: String::new(),
@@ -409,6 +443,7 @@ pub fn contamination(
 // ---------- loading ----------
 
 struct ModelInfo {
+    name: String,
     release: Option<String>,
     params_active: Option<f64>,
 }
@@ -443,6 +478,7 @@ impl BenchAgg {
                 let info = models.get(m)?;
                 Some(Scored {
                     model: *m,
+                    name: info.name.clone(),
                     value,
                     release: info.release.clone(),
                     params_active: info.params_active,
@@ -482,20 +518,22 @@ fn load(conn: &Connection) -> Result<Data> {
     let today: String = conn.query_row("select date('now')", [], |r| r.get(0))?;
     let mut models = HashMap::new();
     let mut st = conn.prepare(
-        "select id, coalesce(release_date, api_release_date, weights_release_date), params_active from models",
+        "select id, coalesce(release_date, api_release_date, weights_release_date), params_active, coalesce(name, slug) from models",
     )?;
     for r in st.query_map([], |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, Option<String>>(1)?,
             r.get::<_, Option<f64>>(2)?,
+            r.get::<_, String>(3)?,
         ))
     })? {
-        let (id, d, p) = r?;
+        let (id, d, p, name) = r?;
         let release = d.map(|d| d.chars().take(10).collect());
         models.insert(
             id,
             ModelInfo {
+                name,
                 release,
                 params_active: p,
             },
@@ -691,8 +729,20 @@ pub fn card_json(c: &Card) -> String {
             )
         }
     };
+    let sota: Vec<String> = c
+        .sota
+        .iter()
+        .map(|r| {
+            format!(
+                "{{\"date\":{},\"value\":{},\"model\":{}}}",
+                json_str(&r.date),
+                jnum(Some(r.value)),
+                json_str(&r.model)
+            )
+        })
+        .collect();
     format!(
-        "{{\"id\":{},\"name\":{},\"category\":{},\"n_models\":{},\"n_sources\":{},\"first_date\":{},\"last_date\":{},\"top1\":{},\"top5_mean\":{},\"top_moved_12m\":{},\"n_recent\":{},\"recent_iqr\":{},\"recent_std\":{},\"top10_iqr\":{},\"top10_std\":{},\"noise\":{},\"n_noise\":{},\"snr\":{},\"correlated\":[{}],\"small_models\":{{\"n\":{},\"median\":{},\"std\":{},\"signal\":{}}},\"contamination\":{},\"score\":{},\"verdict\":{},\"reason\":{}}}",
+        "{{\"id\":{},\"name\":{},\"category\":{},\"n_models\":{},\"n_sources\":{},\"first_date\":{},\"last_date\":{},\"top1\":{},\"top5_mean\":{},\"top_moved_12m\":{},\"n_recent\":{},\"recent_iqr\":{},\"recent_std\":{},\"top10_iqr\":{},\"top10_std\":{},\"noise\":{},\"n_noise\":{},\"snr\":{},\"correlated\":[{}],\"small_models\":{{\"n\":{},\"median\":{},\"std\":{},\"signal\":{}}},\"contamination\":{},\"sota\":[{}],\"score\":{},\"verdict\":{},\"reason\":{}}}",
         c.id,
         json_str(&c.name),
         jstr(&c.category),
@@ -717,6 +767,7 @@ pub fn card_json(c: &Card) -> String {
         jnum(c.small.std),
         c.small.signal.map_or("null".to_string(), |s| s.to_string()),
         contam,
+        sota.join(","),
         jnum(Some(c.score)),
         json_str(c.verdict.as_str()),
         json_str(&c.reason),
@@ -903,6 +954,7 @@ mod tests {
     fn sc(model: i64, value: f64, release: &str, params: Option<f64>) -> Scored {
         Scored {
             model,
+            name: format!("m{model}"),
             value,
             release: Some(release.to_string()),
             params_active: params,
@@ -927,6 +979,26 @@ mod tests {
         let r = spearman(&[1.0, 2.0, 3.0, 3.0, 5.0], &x).unwrap();
         assert!((r - 0.974_679_434).abs() < 1e-6, "{r}");
         assert_eq!(spearman(&x, &[7.0; 5]), None);
+    }
+
+    #[test]
+    fn sota_keeps_only_record_setters_in_release_order() {
+        let v = [
+            sc(1, 50.0, "2024-03-01", None),
+            sc(3, 60.0, "2024-05-01", None),
+            sc(2, 40.0, "2024-04-01", None),
+            sc(4, 60.0, "2024-06-01", None),
+            sc(5, 65.0, "2024-07-01", None),
+        ];
+        let got: Vec<(String, f64)> = sota(&v).into_iter().map(|x| (x.model, x.value)).collect();
+        assert_eq!(
+            got,
+            [
+                ("m1".to_string(), 50.0),
+                ("m3".to_string(), 60.0),
+                ("m5".to_string(), 65.0)
+            ]
+        );
     }
 
     #[test]

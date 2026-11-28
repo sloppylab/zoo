@@ -9,7 +9,7 @@ from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, HERE); import export_catalog
-_cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []
+_cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 def dbkey():
     return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
 def data():
@@ -89,6 +89,16 @@ class H(BaseHTTPRequestHandler):
                     cmd += ["--compare", ids]
                 r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=120)
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(400, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
+            if p == "/api/report/bench":  # quality card per benchmark: zoo report bench --json, cached until the DB changes
+                k = dbkey()
+                with _lock:
+                    hit = _bench_cache.get("key") == k and _bench_cache.get("body")
+                if not hit:
+                    r = subprocess.run([zoo_bin(), "--db", DB, "report", "bench", "--json", "--min-models", "1"], capture_output=True, text=True, cwd=ROOT, timeout=120)
+                    if r.returncode != 0: return self._send(500, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
+                    hit = r.stdout
+                    with _lock: _bench_cache.update(key=k, body=hit)
+                return self._send(200, hit)
             if p == "/api/fit":
                 code, body = fit_api(self.path.partition("?")[2]); return self._send(code, body)
             if p == "/api/concepts":  # seeds/arch_concepts.csv: feature pages (#/feature/<facet>/<value>); the Rust serve must port this
