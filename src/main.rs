@@ -4,6 +4,8 @@
 mod db;
 mod derive;
 mod http;
+#[allow(dead_code)]
+mod papers;
 mod report;
 mod seeds;
 mod sources;
