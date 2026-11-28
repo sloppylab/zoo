@@ -320,7 +320,7 @@ function specRows(ms){
   var cnt={};ms.forEach(function(m){var seen={};m.params.forEach(function(p){if(!seen[p.key]){seen[p.key]=1;cnt[p.key]=(cnt[p.key]||0)+1}})});
   var shown={};R.forEach(function(r){shown[r.k]=1});
   var USED={vocab_size:1,num_experts:1,num_experts_per_tok:1,sliding_window:1,hidden_size:1,num_attention_heads:1,num_key_value_heads:1,head_dim:1,kv_lora_rank:1,q_lora_rank:1,full_attention_interval:1,sparse_attn_topk:1,linear_num_key_heads:1,linear_num_value_heads:1,attn_output_gate:1,first_k_dense_layers:1,num_nextn_predict_layers:1,num_shared_experts:1,moe_intermediate_size:1,n_expert_groups:1,router_scoring:1,load_balancing:1,rope_theta:1,kv_cache_bytes_per_token:1,state_bytes_per_sequence:1,rope_scaling:1,mrope_section:1,partial_rotary_factor:1,activation:1,weights_dtype:1,quant_method:1,expert_dtype:1,layer_types:1,kv_compress_ratios:1,sparse_attn_index_layers:1,kv_shared_source_layers:1,intermediate_size:0,lookup_max_ngram:1,lookup_heads:1,lookup_hash_vocab:1,lookup_table_dim:1,lookup_compressed_vocab:1,lookup_table_layers:1};
-  G='More configuration keys (present for at least one of these models)';
+  G=MORE_KEYS;
   Object.keys(cnt).sort().forEach(function(k){
     if(DIFFSKIP[k]===1||USED[k]===1)return;
     add(Z.keyLabel(k).t,function(m){var v=P(m,k);return v===undefined||v===null?null:v},{kind:'text',pkey:k,rawkey:k,fmt:function(x){var f=Z.val(x,k);return f?f.text:String(x)}});
@@ -350,13 +350,15 @@ function cellHtml(r,v,i,ms,m,sc,sub,ctx){
   else{var tt=r.fmt?r.fmt(v):String(v);inner=r.field?FA.a(r.field,v,tt):r.pkey?FA.pa(r.pkey,v,tt):esc(tt)}
   return inner;
 }
+var MORE_KEYS='More configuration keys (present for at least one of these models)';
 function specHtml(ms,onlyDiff){
   var R=specRows(ms),hidden=R.filter(function(r){return !r.differs}).length;
   var th='<th></th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+mlink(m)+'</th>'}).join('');
-  var rows=[],lastGrp=null;
+  var main=[],more=[],lastGrp=null;
   R.forEach(function(r){
     if(onlyDiff&&!r.differs)return;
-    if(r.grp&&r.grp!==lastGrp){rows.push('<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(r.grp)+'</td></tr>');lastGrp=r.grp}
+    var rows=r.grp===MORE_KEYS?more:main;
+    if(r.grp&&r.grp!==lastGrp&&r.grp!==MORE_KEYS){rows.push('<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(r.grp)+'</td></tr>');lastGrp=r.grp}
     var bi=-1;
     if(r.differs&&r.best){
       var idx=[];r.vals.forEach(function(v,i){if(v!=null)idx.push(i)});
@@ -373,7 +375,8 @@ function specHtml(ms,onlyDiff){
       return '<td'+(i===bi?' class="best" title="best of the compared models"':'')+'>'+cellHtml(r,v,i,ms,ms[i],sc,sub,ctx)+(i===bi?'<span class="bt">best</span>':'')+'</td>'}).join('')+'</tr>');
   });
   return '<div class="ctl"><label><input type="checkbox" id="cmp-diff"'+(onlyDiff?' checked':'')+'> only differences</label>'+mute(onlyDiff?hidden+' identical row'+(hidden===1?'':'s')+' hidden':'showing all '+R.length+' rows')+mute(' · missing values (—) are not published or not recorded; every underlined value opens the Models list filtered by it; bold green = best where "better" is defined (context, release, openness, KV cache)')+'</div>'+
-    (rows.length?'<div class="tw"><table class="mt spec"><thead><tr>'+th+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="empty">No differences in the recorded specs.</div>');
+    (main.length?'<div class="tw"><table class="mt spec"><thead><tr>'+th+'</tr></thead><tbody>'+main.join('')+'</tbody></table></div>':'<div class="empty">No differences in the recorded specs.</div>')+
+    (more.length?'<details class="cmp-more" id="cmp-more"><summary>'+more.length+' more config key'+(more.length===1?'':'s')+' <small>present for at least one of these models</small></summary><div class="tw"><table class="mt spec"><thead><tr>'+th+'</tr></thead><tbody>'+more.join('')+'</tbody></table></div></details>':'');
 }
 
 function archHtml(ms){
@@ -685,6 +688,20 @@ function wire(el,C,ms){
   };
 }
 
+/* ---------- sticky table of contents ---------- */
+function wireToc(el){
+  var links=[].slice.call(el.querySelectorAll('.cmp-toc a'));
+  links.forEach(function(a){a.onclick=function(e){e.preventDefault();var t=el.querySelector('#'+a.dataset.to);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+  var secs=links.map(function(a){return el.querySelector('#'+a.dataset.to)});
+  function upd(){
+    var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<90)cur=i});
+    links.forEach(function(a,i){if(i===cur){a.setAttribute('aria-current','true');var bx=a.parentNode;if(bx.scrollWidth>bx.clientWidth)bx.scrollLeft=a.offsetLeft-20}else a.removeAttribute('aria-current')});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  var obs=new MutationObserver(function(){if(!document.body.contains(el)){window.removeEventListener('scroll',upd);obs.disconnect()}});
+  obs.observe(document.body,{childList:true,subtree:true});
+}
+
 /* ---------- view ---------- */
 function render(el,arg,params){
   injectCss();
@@ -700,18 +717,19 @@ function render(el,arg,params){
     var onlyDiff=params.diff!=='0',all=params.all==='1';
     var rows=buildBench(ms),sentences=diffs(ms,rows);
     var sec=function(id,title,sub,body){return '<section class="panel detail" id="'+id+'"><h2 class="sec">'+title+'</h2>'+(sub?'<p class="sec-sub">'+sub+'</p>':'')+'<div class="body">'+body+'</div></section>'};
-    el.innerHTML='<div class="cmp">'+
-      '<section class="panel detail">'+(bad.length?'<div class="note">Unknown model'+(bad.length>1?'s':'')+' ignored: '+esc(bad.join(', '))+'</div>':'')+head(ms)+
+    var TOC=[['cmp-sum','Summary'],['cmp-h2h','Head-to-head'],['cmp-bench','Benchmarks'],['cmp-pq','Price vs quality'],['cmp-spec','Specs'],['cmp-arch','Architecture'],['cmp-data','Training data'],['cmp-cost','Cost &amp; serving'],['cmp-open','Openness']];
+    el.innerHTML='<div class="cmp"><nav class="cmp-toc" aria-label="Sections">'+TOC.map(function(t){return '<a href="#" data-to="'+t[0]+'">'+t[1]+'</a>'}).join('')+'</nav>'+
+      '<section class="panel detail" id="cmp-sum">'+(bad.length?'<div class="note">Unknown model'+(bad.length>1?'s':'')+' ignored: '+esc(bad.join(', '))+'</div>':'')+head(ms)+
         '<h2 class="sec">What actually differs</h2><p class="sec-sub">Generated from the registry data for these '+ms.length+' models. Nothing is stated that the data does not support.</p><ol class="diffs">'+sentences.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>'+
+      sec('cmp-h2h','Head-to-head','Who is ahead on benchmarks, from the one comparison policy (docs/rules/compare.md): each family weighs 1, each category weighs 1, scores are z-normalised against all models.','<div id="h2-body"></div>')+
+      sec('cmp-bench','Benchmarks','Raw results by benchmark, grouped by category. The verdict (who is ahead, by how much) is only in Head-to-head, which applies the one comparison policy. Higher is assumed better.',benchSection(ms,rows,all))+
+      sec('cmp-pq','Price vs quality','Does paying more buy a better score? Only benchmarks every plotted model has under the same protocol are averaged.',priceQuality(ms,rows))+
       sec('cmp-spec','Specs','',specHtml(ms,onlyDiff))+
       sec('cmp-arch','Architecture side by side','Layer groups by block type, scaled by layer count.',archHtml(ms))+
-      sec('cmp-h2h','Head-to-head','Who is ahead on benchmarks, from the one comparison policy (docs/rules/compare.md): each family weighs 1, each category weighs 1, scores are z-normalised against all models.','<div id="h2-body"></div>')+
-      sec('cmp-bench','Benchmarks','Raw results by benchmark, grouped by category. The verdict (who is ahead, by how much) is only in Head-to-head above, which applies the one comparison policy. Higher is assumed better.',benchSection(ms,rows,all))+
-      sec('cmp-pq','Price vs quality','Does paying more buy a better score? Only benchmarks every plotted model has under the same protocol are averaged.',priceQuality(ms,rows))+
       sec('cmp-data','Training data','Datasets each model links to (evaluation sets excluded). A model that lists none has published nothing about its training data.',dataHtml(ms,DS))+
       sec('cmp-cost','Cost &amp; serving','Cheapest and median listed API price per model (batch tiers excluded), and what serving it yourself would need and cost, computed from the architecture for the GPU you pick.',costHtml(ms))+
       sec('cmp-open','Openness','Component by component, from the openness audit.',openHtml(ms,C))+'</div>';
-    wire(el,C,ms);wireServe(el,ms);
+    wire(el,C,ms);wireServe(el,ms);wireToc(el);
     ZH2H.mount(el.querySelector('#h2-body'),ms,el.querySelector('#h2-sent'));
     var cd=el.querySelector('#cmp-diff');
     if(cd)cd.onchange=function(){Z.setParams({diff:cd.checked?null:'0'});el.querySelector('#cmp-spec .body').innerHTML=specHtml(ms,cd.checked);rebind()};
