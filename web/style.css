@@ -139,3 +139,8 @@ details.cmp-more{margin-top:12px}
 details.cmp-more>summary{cursor:pointer;font-weight:600;padding:6px 0}
 details.cmp-more>summary small{font-weight:400;color:var(--mute);margin-left:6px}
 #theme{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--mute);padding:4px 10px;border-radius:6px;cursor:pointer;align-self:center;margin-left:4px}#theme:hover{color:var(--ink)}
+
+/* views pass: one-line explainers */
+.sx{color:var(--mute);font-size:12px;margin:2px 0 8px;max-width:95ch}
+.num-l{text-align:right!important}
+th.r{text-align:right}

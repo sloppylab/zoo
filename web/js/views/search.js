@@ -18,8 +18,8 @@ function build(){
     items.push({t:'model',slug:m.slug,label:m.slug,alt:(m.name||'')+' '+(m.org||''),href:Z.link('model',m.slug,{}),hint:[(m.org||'').split(/[(\/,]/)[0],m.ptot?Z.fmt.params(m.ptot):null,v.t].filter(Boolean).join(' · ')});
     var seen={};m.evals.forEach(function(e){if(e.bench&&!seen[e.bench]){seen[e.bench]=1;benches[e.bench]=(benches[e.bench]||0)+1}})});
   Object.keys(benches).forEach(function(b){items.push({t:'benchmark',label:b,alt:'',href:Z.link('bench',b),hint:benches[b]+(benches[b]===1?' model':' models')})});
-  Object.keys(DS||{}).forEach(function(k){var d=DS[k];items.push({t:'dataset',label:d.name,alt:d.hf_id||'',href:Z.link('dataset',d.id),hint:[d.kind,d.size_tokens?Z.fmt.params(d.size_tokens)+' tokens':null].filter(Boolean).join(' · ')})});
-  VIEWS.forEach(function(v){items.push({t:'view',label:v[0],alt:'',href:v[1],hint:'view'})});
+  Object.keys(DS||{}).forEach(function(k){var d=DS[k];items.push({t:'dataset',label:d.name,alt:d.hf_id||'',href:Z.link('dataset',d.id),hint:[Z.lab(d.kind||''),d.size_tokens?Z.fmt.params(d.size_tokens)+' tokens':null].filter(Boolean).join(' · ')})});
+  VIEWS.forEach(function(v){items.push({t:'view',label:v[0],alt:'',href:v[1],hint:'page'})});
   IDX=items;
 }
 /* rank: exact > prefix > word prefix > substring > in-order subsequence; 0 = no match */
@@ -41,7 +41,7 @@ function results(q){
 function draw(){
   var q=$i().value,R=results(q),h='';cur=[];
   R.groups.forEach(function(g){h+='<div class="grp">'+esc(g[0])+'</div>';g[1].forEach(function(it){h+='<a class="it" role="option" href="'+esc(it.href)+'" data-i="'+cur.length+'" aria-selected="false"><span>'+(q.trim()?hl(it.label,q.trim().toLowerCase()):esc(it.label))+'</span><span class="hint">'+esc(it.hint||'')+'</span></a>';cur.push(it)})});
-  if(!cur.length)h='<div class="grp">No matches for "'+esc(q)+'"</div>';
+  if(!cur.length)h='<div class="grp">No matches for "'+esc(q)+'"</div><div class="hint" style="padding:4px 16px 10px;white-space:normal">Search covers model slugs and names, benchmark names, dataset names and Hugging Face ids, and page names. Try fewer letters or part of a name.</div>';
   box.querySelector('.res').innerHTML=h;sel=0;mark();
   box.querySelectorAll('a.it').forEach(function(a){a.onmouseenter=function(){sel=+a.dataset.i;mark(true)};a.onclick=function(){remember(cur[+a.dataset.i]);close()}});
 }

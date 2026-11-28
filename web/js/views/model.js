@@ -74,16 +74,17 @@ function pvalCell(p){
   var h=FA.a('p.'+p.key,p.val,v.html,{html:true,title:tip});
   return (v.title?'<span title="'+esc(v.title)+'">'+h+'</span>':h)+u}
 function scenario(sc){try{var o=JSON.parse(sc),a=[];if(o.hw)a.push(String(o.hw).replace(/^(\d+)x /,'$1× '));if(o.B!=null)a.push('batch '+o.B);if(o.ctx!=null)a.push('context '+Z.group(o.ctx)+' tokens');return a.join(' · ')||sc}catch(e){return sc}}
+var BASIS_TIP={reported:'Stated by the vendor (here: GPU-hours times a price), not estimated by us.',estimated:'Our estimate from parameters and tokens (6ND plus attention and MTP terms, calibrated on DeepSeek-V3). The vendor did not state it.',epoch:'Taken from the Epoch AI database of notable models; the method column says how Epoch derived it.'};
 function engramHtml(m){
   var e=FA.eng(m);if(!e.has)return '';
   var r=[['Engram','<span class="pill p-na">yes</span> '+FA.chip('engram','yes','has Engram')],
     ['Layers',e.layers.length?e.layers.map(function(x){return FA.chip('englayer',String(x),'layer '+x)}).join(''):'—'],
     ['Max n-gram',e.ngram!=null?FA.a('engngram',e.ngram):'—'],['Heads',e.heads!=null?FA.a('engheads',e.heads):'—'],
-    ['Hash vocabulary',e.hash!=null?FA.a('enghash',e.hash,e.hash.toLocaleString('en-US')):'—'],['Table dimension',e.dim!=null?FA.a('engdim',e.dim):'—'],
-    ['Compressed vocabulary',e.cvocab!=null?FA.a('engcvocab',e.cvocab,e.cvocab.toLocaleString('en-US')):'—'],
-    ['Lookup-table parameters',e.tbl?FA.a('engparams',e.tbl,num(e.tbl)):'—'],
-    ['Share of total parameters',e.share!=null?FA.a('engshare',e.share,e.share.toFixed(e.share<10?1:0)+'%')+'<div class="ib" aria-hidden="true"><i style="width:'+Math.max(2,e.share).toFixed(1)+'%;background:var(--c1)"></i></div>':'—']];
-  return '<h3 class="h3">Memory: Engram (n-gram lookup)</h3><div class="note" style="margin:6px 0">Hash-addressed n-gram memory: looked up per token, not counted in active params.</div>'+tbl(['Property','Value'],r.map(function(x){return '<tr><td>'+x[0]+'</td><td style="text-align:left">'+x[1]+'</td></tr>'}));
+    ['Hash vocabulary',e.hash!=null?FA.a('enghash',e.hash,Z.bigHtml(e.hash),{html:true}):'—'],['Table dimension',e.dim!=null?FA.a('engdim',e.dim):'—'],
+    ['Compressed vocabulary',e.cvocab!=null?FA.a('engcvocab',e.cvocab,Z.group(e.cvocab)):'—'],
+    ['Lookup-table parameters',e.tbl?FA.a('engparams',e.tbl,Z.fmt.big(e.tbl)):'—'],
+    ['Share of total parameters',e.share!=null?FA.a('engshare',e.share,Z.fmt.pct(e.share,e.share<10?1:0))+'<div class="ib" aria-hidden="true"><i style="width:'+Math.max(2,e.share).toFixed(1)+'%;background:var(--c1)"></i></div>':'—']];
+  return '<h3 class="h3">Memory: Engram (n-gram lookup)</h3><div class="note" style="margin:6px 0">Hash-addressed n-gram memory: looked up per token, not counted in active params.</div>'+tbl(['Property','>Value'],r.map(function(x){return '<tr><td>'+x[0]+'</td><td class="num" style="font-family:inherit;font-size:inherit">'+x[1]+'</td></tr>'}));
 }
 function tabSpec(m){
   var h=engramHtml(m)+'<h3 class="h3">Architecture parameters <small>'+m.params.length+'</small></h3>';
@@ -102,7 +103,7 @@ function tabPrice(m){
   return h;
 }
 function tabComp(m){
-  var h='<h3 class="h3">Training compute <small>'+m.comp.length+'</small></h3>'+tbl(['Scope','Basis','Method','Tokens','FLOP','GPUs','GPU-hours','Days','MFU','Cost USD','Note'],m.comp.map(function(c){return '<tr><td>'+esc(c.scope)+'</td><td>'+pill(c.basis==='reported'?'open':'partial').replace(/open|partial/,c.basis)+'</td><td class="mono">'+dash(c.method)+'</td><td class="num">'+num(c.training_tokens)+'</td><td class="num">'+(c.compute_flop?Z.sci(c.compute_flop,1):'—')+'</td><td class="num">'+dash(c.hardware_count)+'</td><td class="num">'+(c.gpu_hours?num(c.gpu_hours):'—')+'</td><td class="num">'+dash(c.wallclock_days)+'</td><td class="num">'+dash(c.mfu)+'</td><td class="num">'+(c.cost_usd?'$'+num(c.cost_usd):'—')+'</td><td class="ev">'+(c.notes?Z.sciIn(c.notes):Z.na())+'</td></tr>'}),'No training-compute figure recorded: neither reported by the vendor nor estimable from published tokens and parameters.')+'<p style="color:var(--mute);font-size:12px">Estimated figures are model-based, not measured.</p>';
+  var h='<h3 class="h3">Training compute <small>'+m.comp.length+'</small></h3>'+tbl(['Scope','Basis','Method','Tokens','FLOP','GPUs','GPU-hours','Days','MFU','Cost USD','Note'],m.comp.map(function(c){return '<tr><td>'+esc(c.scope)+'</td><td>'+pill(c.basis==='reported'?'open':'partial').replace(/open|partial/,c.basis).replace('<span ','<span title="'+esc(BASIS_TIP[c.basis]||'')+'" ')+'</td><td class="mono">'+dash(c.method)+'</td><td class="num">'+num(c.training_tokens)+'</td><td class="num">'+(c.compute_flop?Z.sci(c.compute_flop,1):'—')+'</td><td class="num">'+dash(c.hardware_count)+'</td><td class="num">'+(c.gpu_hours?num(c.gpu_hours):'—')+'</td><td class="num">'+dash(c.wallclock_days)+'</td><td class="num">'+dash(c.mfu)+'</td><td class="num">'+(c.cost_usd?'$'+num(c.cost_usd):'—')+'</td><td class="ev">'+(c.notes?Z.sciIn(c.notes):Z.na())+'</td></tr>'}),'No training-compute figure recorded: neither reported by the vendor nor estimable from published tokens and parameters.')+'<p style="color:var(--mute);font-size:12px">Estimated figures are model-based, not measured.</p>';
   h+='<h3 class="h3">Roofline metrics <small>'+m.der.length+' theoretical upper bounds, per hardware scenario</small></h3>'+tbl(['Metric','Scenario','Value','Unit','Method'],m.der.map(function(d){return '<tr><td><span title="'+esc(d.metric)+'">'+esc(Z.lab(d.metric))+'</span></td><td style="color:var(--mute);overflow-wrap:anywhere" title="'+esc(d.scenario)+'">'+esc(scenario(d.scenario))+'</td><td class="num">'+(d.value!=null?(Math.abs(d.value)>=1000?num(d.value):d.value.toPrecision(4)):'—')+'</td><td>'+dash(d.unit)+'</td><td>'+dash(d.method)+'</td></tr>'}),'No roofline metrics: they need a known parameter count and KV-cache size. Use the GPU fit page for a chosen GPU.');
   return h;
 }

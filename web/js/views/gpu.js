@@ -90,16 +90,16 @@ function rowH(r,C){
   var kmax=m.ctx&&C.ctx>m.ctx?'<sup style="color:var(--na)" title="'+esc('The chosen context ('+C.ctx+') is longer than the model\'s recorded maximum ('+m.ctx+'); its KV size is extrapolated.')+'">*</sup>':'';
   return '<tr data-slug="'+esc(m.slug)+'" style="cursor:pointer'+(C.model===m.slug?';background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)':'')+'">'+
     '<td><a href="'+Z.link('model',m.slug+'/ov')+'">'+esc(m.slug)+'</a>'+(moe?' <span class="pill p-na" title="mixture of experts: only the active experts are read per token">MoE</span>':'')+'</td>'+
-    '<td><span class="pill '+cl.c+'" title="'+esc(cl.d)+'">'+esc(SHORT[m.cls]||cl.t)+'</span></td>'+
-    '<td class="num" style="text-align:left">'+num(m.ptot)+'<br><small style="color:var(--mute)">'+act+'</small></td>'+
-    '<td class="num" style="text-align:left" title="'+esc(ml.join('\n'))+'"><b>'+by(r.need)+'</b>'+kmax+' <small style="color:var(--mute)">/ '+by(r.cap)+'</small>'+
+    '<td><a class="fl" href="'+esc(Z.facet.href('cls',m.cls))+'" title="'+esc(cl.d+' (click: all models with this openness)')+'"><span class="pill '+cl.c+'">'+esc(SHORT[m.cls]||cl.t)+'</span></a></td>'+
+    '<td class="num">'+num(m.ptot)+'<br><small style="color:var(--mute)">'+act+'</small></td>'+
+    '<td class="num" title="'+esc(ml.join('\n'))+'"><b>'+by(r.need)+'</b>'+kmax+' <small style="color:var(--mute)">/ '+by(r.cap)+'</small>'+
       '<div class="share" style="margin-top:4px;background:var(--na-bg)" title="'+esc(r.fit==='unknown'?'known bytes only; KV cache unknown':'memory needed of memory available')+'"><i style="width:'+pct.toFixed(1)+'%;background:'+col+'"></i></div>'+
       '<small style="color:var(--mute)">'+(r.fit==='unknown'?'known only · '+Math.round(r.fill*100)+'%':'uses '+Math.round(r.fill*100)+'%')+'</small></td>'+
-    '<td class="num" style="text-align:left" title="'+esc(sl.join('\n'))+'"><b'+(r.bound?' style="color:var(--mute)"':'')+'>'+(r.fit==='unknown'?'≤ ':'')+tk(r.toks)+'</b></td>'+
+    '<td class="num" title="'+esc(sl.join('\n'))+'"><b'+(r.bound?' style="color:var(--mute)"':'')+'>'+(r.fit==='unknown'?'≤ ':'')+tk(r.toks)+'</b></td>'+
     '<td>'+fitPill(r)+'</td></tr>';
 }
 function table(el,rows,C){
-  el.innerHTML='<div class="tw"><table><thead><tr><th>Model</th><th>Openness</th><th>Params <small>total / active</small></th><th>Memory needed vs available</th><th>Est. decode tok/s</th><th>Fits</th></tr></thead><tbody>'+
+  el.innerHTML=(rows.length?'':'<div class="empty">Nothing to list: no sized model fits this GPU, precision and context. Tick "show models that do not fit", add GPUs, or use 4-bit weights.</div>')+'<div class="tw"><table><thead><tr><th>Model</th><th>Openness</th><th class="r" title="parameter count: total, and active per token for mixture-of-experts">Params <small>total / active</small></th><th class="r" title="weights + KV cache at the chosen context, batch 1, against the memory of the chosen GPUs; GB = 1e9 bytes">Memory needed / available (GB)</th><th class="r" title="roofline upper bound on single-stream decode, tokens per second">Est. decode (tok/s)</th><th title="fits = weights and KV cache fit in 90% of GPU memory">Fits</th></tr></thead><tbody>'+
     rows.map(function(r){return rowH(r,C)}).join('')+'</tbody></table></div>';
   el.querySelectorAll('tr[data-slug]').forEach(function(tr){
     tr.onclick=function(e){if(e.target.closest&&e.target.closest('a,button,input'))return;Z.setParams({model:tr.dataset.slug});Z.refresh()};
@@ -178,7 +178,7 @@ function draw(el,CAT,HW,P,F){
     '<p style="color:var(--mute);max-width:85ch;margin:4px 0 12px">What runs on a given GPU, at a chosen weight precision and context, and the decode speed the memory bus allows. Every figure comes from the same serving calculation as Compare (<span class="mono">zoo report fit</span>); a missing record is shown as missing.</p>'+
     controls(C,HW,{no:no.length})+
     '<p style="font-size:15px;max-width:95ch;margin:0 0 10px">'+sum+'</p>'+
-    '<div class="stats" style="margin:8px 0">'+[[fit.length,'fit'],[unk.length,'KV not recorded'],[no.length,'too big'],[rows.length,'sized models'],[CAT.models.length-rows.length,'not sized']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'+
+    '<div class="stats" style="margin:8px 0">'+[[fit.length,'fit (incl. KV unknown)'],[unk.length,'KV not recorded'],[no.length,'too big'],[rows.length,'sized models'],[CAT.models.length-rows.length,'not sized (no parameter count)']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'+
     '<p style="color:var(--mute);font-size:12px;margin:0 0 10px">'+miss+'</p>'+
     '<h3 class="h3">'+show.length+' models <small>largest first; '+(C.all?'including the ones that do not fit':'only what fits or might fit')+'. Click a row for its memory breakdown.</small></h3>'+
     '<div id="gputable"></div>'+

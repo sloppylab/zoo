@@ -88,7 +88,7 @@ function tipLabel(p){
 }
 
 function kindCell(pv){
-  return '<span class="pill '+(pv.indep?'p-open':'p-na')+'" title="'+esc(pv.indep?'at least one independent result exists; the independent one is used':'only self-reported results exist')+'">'+(pv.indep?'independent':'self-reported')+'</span> <small style="color:var(--mute)">'+esc(pv.src)+(pv.n>1?' · '+pv.n+' results, spread '+f1(pv.spread):'')+'</small>';
+  return '<span class="pill '+(pv.indep?'p-open':'p-na')+'" title="'+esc(pv.indep?'at least one independent result exists; the independent one is used':'only self-reported results exist')+'">'+(pv.indep?'independent':'self-reported')+'</span> <small style="color:var(--mute)">'+(pv.src.indexOf('median')===0?esc(pv.src):Z.srcHtml(pv.src))+(pv.n>1?' · '+pv.n+' results, spread '+f1(pv.spread)+' pts':'')+'</small>';
 }
 function sizeCell(m,x){
   var a=Z.fmt.params(m.ptot);
@@ -96,6 +96,7 @@ function sizeCell(m,x){
   return a;
 }
 function modelLink(m){return '<a href="'+Z.link('model',m.slug+'/ov')+'">'+esc(m.name||m.slug)+'</a>'}
+function openCell(c,link){var t=dot(c)+OPEN_NAME[c];return c==='open'?'<a href="'+link({open:'open'})+'" title="Plot only fully open and open-science models">'+t+'</a>':t}
 function dot(c){return '<i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--'+c+')"></i>'}
 
 function render(el,arg,Q){
@@ -158,22 +159,22 @@ function render(el,arg,Q){
       el.querySelector('#fempty').innerHTML='<div class="empty">Only '+pts.length+' point'+(pts.length===1?'':'s')+' after the filters (at least '+MIN_POINTS+' are needed for a frontier and a fit). Loosen a filter: '+
         [P.max?'<a href="'+link({max:''})+'">all sizes</a>':'',P.src==='independent'?'<a href="'+link({src:''})+'">all sources</a>':'',P.open==='open'?'<a href="'+link({open:''})+'">all models</a>':'',P.x!=='params'?'<a href="'+link({x:''})+'">total parameters</a>':'','or pick a benchmark with more models'].filter(Boolean).join(', ')+'.</div>';
     }
-    if(!pts.length){ch.innerHTML='<div class="empty">No models to plot.</div>';return}
+    if(!pts.length){ch.innerHTML='<div class="empty">No models to plot: no model has a numeric, non-copied result on '+esc(P.bench)+' that passes the filters above. Loosen the source, openness or size filter.</div>';return}
     Z.chart.scatter(ch,{points:pts.map(function(p){return {x:p.x,y:p.y,label:p.m.name||p.m.slug,title:tipLabel(p),color:p.cls,href:Z.link('model',p.m.slug+'/ov')}}),
       xLog:P.x!=='release',xLabel:xl,yLabel:P.bench+' (score)',frontier:true,height:420});
 
     /* tables */
     var F=pareto(pts),fr=thin?null:fit(pts),t='';
-    t+='<h3 class="h3">Frontier models <small>n='+F.length+' of '+pts.length+': nothing scores higher at a smaller '+(P.x==='release'?'release date':'size')+'</small></h3>';
-    t+=Z.tbl(['Model','Openness',XS.filter(function(o){return o[0]===P.x})[0][1],'Score','Source'],F.map(function(p){
-      return '<tr><td>'+modelLink(p.m)+'</td><td>'+dot(p.cls)+OPEN_NAME[p.cls]+'</td><td class="num">'+(P.x==='release'?esc(Z.fmt.date(p.m.rel)):sizeCell(p.m,P.x))+'</td><td class="num"><b>'+f1(p.y)+'</b></td><td>'+kindCell(p.pv)+'</td></tr>'}));
-    t+='<h3 class="h3">Above their size <small>observational: residual against a log-linear fit of score on log10('+(P.x==='active'?'active':'total')+' params)</small></h3>';
+    t+='<h3 class="h3">Frontier models <small>n='+F.length+' of '+pts.length+': nothing scores higher at a smaller '+(P.x==='release'?'release date':'size')+'</small></h3>'+Z.sx('The Pareto set: a model is listed only if every smaller (or earlier) model scores lower. Score is percent on '+esc(P.bench)+'; Source says whether the number is independent or self-reported.');
+    t+=Z.tbl(['Model','Openness','>'+XS.filter(function(o){return o[0]===P.x})[0][1]+(P.x==='release'?'':' (count)'),'>Score (%)','Source'],F.map(function(p){
+      return '<tr><td>'+modelLink(p.m)+'</td><td>'+openCell(p.cls,link)+'</td><td class="num">'+(P.x==='release'?esc(Z.fmt.date(p.m.rel)):sizeCell(p.m,P.x))+'</td><td class="num"><b>'+f1(p.y)+'</b></td><td>'+kindCell(p.pv)+'</td></tr>'}));
+    t+='<h3 class="h3">Above their size <small>observational: residual against a log-linear fit of score on log10('+(P.x==='active'?'active':'total')+' params)</small></h3>'+Z.sx('Models that beat what their size predicts on this benchmark. Fit predicts and Above fit are in score points; positive means better than the fit for that size.');
     if(!fr)t+='<div class="empty">Needs at least '+MIN_POINTS+' models with a parameter count; have '+pts.filter(function(p){return p.size>0}).length+'.</div>';
     else{
       var top=fr.rows.slice().sort(function(a,b){return b.res-a.res}).slice(0,10);
       t+='<p class="fnote">Fit on this benchmark: score = '+f1(fr.a)+' '+(fr.b<0?'−':'+')+' '+Math.abs(fr.b).toFixed(1)+' × log10(params). <b>n='+fr.n+'</b>, <b>R²='+fr.r2.toFixed(2)+'</b> ('+(fr.r2<0.3?'weak: size explains little, so residuals say little':fr.r2<0.6?'moderate':'strong')+'). This is an observational summary of the models in the registry, not a scaling law: it ignores training data, tokens, harness and reasoning effort, and the results are not all measured the same way.</p>';
-      t+=Z.tbl(['Model','Params','Score','Fit predicts','Above fit','Source'],top.map(function(r){
-        return '<tr><td>'+modelLink(r.p.m)+'</td><td class="num">'+sizeCell(r.p.m,P.x==='active'?'active':'params')+'</td><td class="num"><b>'+f1(r.p.y)+'</b></td><td class="num">'+f1(r.pred)+'</td><td class="num"><b>'+(r.res>0?'+':'')+f1(r.res)+'</b></td><td>'+kindCell(r.p.pv)+'</td></tr>'}));
+      t+=Z.tbl(['Model','>Params (count)','>Score (%)','>Fit predicts (%)','>Above fit (pts)','Source'],top.map(function(r){
+        return '<tr><td>'+modelLink(r.p.m)+'</td><td class="num">'+sizeCell(r.p.m,P.x==='active'?'active':'params')+'</td><td class="num"><b>'+f1(r.p.y)+'</b></td><td class="num">'+f1(r.pred)+'</td><td class="num"><b>'+Z.fs(r.res)+'</b></td><td>'+kindCell(r.p.pv)+'</td></tr>'}));
     }
     el.querySelector('#ftables').innerHTML=t;
   });
