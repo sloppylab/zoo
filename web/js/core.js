@@ -368,12 +368,20 @@ function drawNav(active){
   var items=order.map(function(n){return views[n]}).filter(function(v){return v.nav});
   PLANNED.forEach(function(p){if(views[p[0]]||views[ALIAS[p[0]]])return;if(!items.some(function(v){return v.name===p[0]||(ALIAS[p[0]]===v.name)}))items.push({name:p[0],title:p[1],group:p[0],soon:!views[ALIAS[p[0]]||p[0]]})});
   var TOP=['models','datasets','benches','gpu','oss'];items.sort(function(x,y){var i=TOP.indexOf(x.name),j=TOP.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});
-  nav.innerHTML=items.map(function(v){return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+'>'+esc(v.title||v.name)+'</a>'}).join('');
+  nav.innerHTML=items.map(function(v){var B=BADGE[v.name];return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+(B?' title="'+esc(B[1])+'"':'')+'>'+esc(v.title||v.name)+(B?' <small class="nbadge">'+esc(B[0])+'</small>':'')+'</a>'}).join('');
 }
+/* counts live in the nav tabs (badge + hover breakdown); one line instead of a separate stats row */
+var BADGE={};
+function kfmt(n){return n>=10000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':String(n)}
 function stats(){
   Z.data.catalog().then(function(CAT){
-    var M=CAT.models,A=M.filter(function(m){return m.audited&&m.access!=='api_only'}),c=CAT.counts;
-    $('#stats').innerHTML=[[M.filter(function(m){return m.cls==='fully_open'}).length,'fully open'],[M.filter(function(m){return m.cls==='open_science'}).length,'open science'],[M.filter(function(m){return (m.cls||'').indexOf('open_weights')===0}).length,'open weights only'],[M.filter(function(m){return m.cls==='proprietary'}).length,'proprietary'],[A.length,'audited'],[c.datasets,'datasets'],[c.training_stages,'training stages'],[c.pipeline_steps,'pipeline steps'],[c.eval_results,'benchmark results']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+    var M=CAT.models,c=CAT.counts,n=function(f){return M.filter(f).length};
+    var A=n(function(m){return m.audited&&m.access!=='api_only'});
+    BADGE={models:[String(M.length),M.length+' models: '+n(function(m){return m.cls==='fully_open'})+' fully open · '+n(function(m){return m.cls==='open_science'})+' open science · '+n(function(m){return (m.cls||'').indexOf('open_weights')===0})+' open weights only · '+n(function(m){return m.cls==='proprietary'})+' proprietary · '+A+' audited'],
+      datasets:[String(c.datasets),c.datasets+' datasets · '+c.training_stages+' training stages · '+c.pipeline_steps+' pipeline steps · '+c.dataset_components+' components'],
+      benches:[kfmt(c.eval_results),c.eval_results.toLocaleString('en-US')+' benchmark results'+(c.papers?' · '+c.papers+' papers':'')]};
+    var st=$('#stats');if(st){st.innerHTML='';st.hidden=true}
+    drawNav();
   }).catch(function(){});
 }
 

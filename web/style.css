@@ -144,3 +144,7 @@ details.cmp-more>summary small{font-weight:400;color:var(--mute);margin-left:6px
 .sx{color:var(--mute);font-size:12px;margin:2px 0 8px;max-width:95ch}
 .num-l{text-align:right!important}
 th.r{text-align:right}
+
+/* count badges in the top nav tabs (core.js stats) */
+.nav .nbadge{font-family:var(--font-mono);font-size:11px;color:var(--mute);margin-left:4px;font-weight:400}
+.nav a[aria-current=page] .nbadge{color:inherit}
