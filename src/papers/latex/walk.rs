@@ -3,8 +3,10 @@
 use std::collections::HashMap;
 
 use super::inline::{Inline, clean};
+use super::role;
+use super::table::{self, TabEnv};
 use super::tex::{cmd_at, env_end, find_cmd, group, opt, skip_opts, skip_ws};
-use super::{Chunk, ChunkKind, CiteRef, UrlRef};
+use super::{Chunk, ChunkKind, CiteRef, Table, UrlRef};
 
 #[derive(Default)]
 pub struct Walk {
@@ -23,6 +25,9 @@ pub struct Walk {
     ntab: u32,
     raw: String,
     note_counts: HashMap<String, u32>,
+    nuntab: u32,
+    /// Role named by the current section, subsection and subsubsection heading (`None`: no rule matched).
+    roles: [Option<&'static str>; 3],
 }
 
 fn letters(n: u32) -> String {
@@ -45,6 +50,7 @@ fn skipped_env(base: &str) -> bool {
         base,
         "tabular"
             | "tabularx"
+            | "tabulary"
             | "longtable"
             | "array"
             | "tikzpicture"
@@ -93,12 +99,7 @@ impl Walk {
             self.label.clone()
         };
         if !inl.text.is_empty() {
-            self.chunks.push(Chunk {
-                anchor: anchor.to_string(),
-                kind,
-                section: section.clone(),
-                text: inl.text,
-            });
+            self.push_chunk(Chunk::new(anchor, kind, section.clone(), inl.text));
         }
         self.record(anchor, &inl.cites, &inl.urls);
         for note in inl.notes {
@@ -106,15 +107,30 @@ impl Walk {
             *n += 1;
             let a = format!("{anchor}f{n}");
             if !note.text.is_empty() {
-                self.chunks.push(Chunk {
-                    anchor: a.clone(),
-                    kind: ChunkKind::Footnote,
-                    section: section.clone(),
-                    text: note.text,
-                });
+                self.push_chunk(Chunk::new(&a, ChunkKind::Footnote, section.clone(), note.text));
             }
             self.record(&a, &note.cites, &note.urls);
         }
+    }
+
+    /// Push a chunk with its role: abstract, else a caption's own keyword (captions and tables only), else the role
+    /// of the enclosing headings.
+    fn push_chunk(&mut self, mut c: Chunk) {
+        let own = match c.kind {
+            ChunkKind::Caption => role::classify_caption(&c.text),
+            ChunkKind::Table => c.caption.as_deref().and_then(role::classify_caption),
+            _ => None,
+        };
+        c.role = Some(if c.kind == ChunkKind::Abstract {
+            "abstract".to_string()
+        } else if let (Some(r), false) = (own, self.appendix) {
+            r.to_string()
+        } else if let Some(r) = own {
+            format!("appendix-{r}")
+        } else {
+            role::from_stack(&self.roles, self.appendix)
+        });
+        self.chunks.push(c);
     }
 
     fn record(&mut self, anchor: &str, cites: &[String], urls: &[String]) {
@@ -157,6 +173,11 @@ impl Walk {
         self.flush();
         let title = clean(title_raw).text;
         self.para = 0;
+        let depth = usize::from(level.clamp(1, 3));
+        self.roles[depth - 1] = role::classify(&title);
+        for r in &mut self.roles[depth..] {
+            *r = None;
+        }
         if starred {
             self.unnumbered += 1;
             self.prefix = format!("u{}", self.unnumbered);
@@ -196,7 +217,50 @@ impl Walk {
         self.emit(&anchor, ChunkKind::Caption, clean(raw));
     }
 
-    fn captions_in(&mut self, inner: &str, kind: char) {
+    /// Emit one table chunk: caption first, then the plain rendering; cites, URLs and notes of the cells are recorded.
+    fn emit_table(&mut self, anchor: &str, caption: Option<Inline>, mut t: Table, extras: Inline) {
+        let cap_text = caption.as_ref().map(|c| c.text.clone()).filter(|c| !c.is_empty());
+        let rendering = t.render();
+        let text = match &cap_text {
+            Some(c) if !rendering.is_empty() => format!("{c}\n{rendering}"),
+            Some(c) => c.clone(),
+            None => rendering,
+        };
+        if text.is_empty() {
+            return;
+        }
+        t.columns.shrink_to_fit();
+        let mut c = Chunk::new(anchor, ChunkKind::Table, self.label.clone(), text);
+        c.caption = cap_text;
+        c.table = Some(t);
+        self.push_chunk(c);
+        let mut cites = extras.cites;
+        let mut urls = extras.urls;
+        if let Some(cap) = caption {
+            cites.extend(cap.cites);
+            urls.extend(cap.urls);
+            self.record_notes(anchor, cap.notes);
+        }
+        self.record(anchor, &cites, &urls);
+        self.record_notes(anchor, extras.notes);
+    }
+
+    fn record_notes(&mut self, anchor: &str, notes: Vec<Inline>) {
+        for note in notes {
+            let n = self.note_counts.entry(anchor.to_string()).or_insert(0);
+            *n += 1;
+            let a = format!("{anchor}f{n}");
+            if !note.text.is_empty() {
+                self.push_chunk(Chunk::new(&a, ChunkKind::Footnote, self.label.clone(), note.text));
+            }
+            self.record(&a, &note.cites, &note.urls);
+        }
+    }
+
+    /// A float: its captions become chunks. In a table float each tabular goes with the nearest caption and the
+    /// caption chunk becomes a table chunk (`T3`, extra tabulars `T3.2`); tabulars without a caption are `U<n>`.
+    fn float(&mut self, inner: &str, kind: char) {
+        let mut caps: Vec<(usize, String)> = Vec::new();
         let mut i = 0;
         while let Some((at, after)) = find_cmd(inner, "caption", i) {
             let k = skip_ws(
@@ -205,12 +269,75 @@ impl Walk {
             );
             match group(inner, k) {
                 Some((s0, e0, a0)) => {
-                    self.caption(kind, &inner[s0..e0]);
+                    caps.push((at, inner[s0..e0].to_string()));
                     i = a0;
                 }
                 None => i = after.max(at + 1),
             }
         }
+        let tabs: Vec<TabEnv> = if kind == 'T' {
+            table::find_tabulars(inner)
+        } else {
+            Vec::new()
+        };
+        // Anchor of each caption, in caption order.
+        let anchors: Vec<String> = caps
+            .iter()
+            .map(|_| {
+                if kind == 'F' {
+                    self.nfig += 1;
+                    format!("F{}", self.nfig)
+                } else {
+                    self.ntab += 1;
+                    format!("T{}", self.ntab)
+                }
+            })
+            .collect();
+        // caption index -> tabulars (by position) paired with it
+        let mut groups: Vec<Vec<&TabEnv>> = vec![Vec::new(); caps.len()];
+        let mut loose: Vec<&TabEnv> = Vec::new();
+        for t in &tabs {
+            let near = caps
+                .iter()
+                .enumerate()
+                .min_by_key(|(_, (cp, _))| {
+                    if *cp >= t.end {
+                        *cp - t.end
+                    } else {
+                        t.start.saturating_sub(*cp)
+                    }
+                })
+                .map(|(ci, _)| ci);
+            match near {
+                Some(ci) => groups[ci].push(t),
+                None => loose.push(t),
+            }
+        }
+        for (ci, (_, raw)) in caps.iter().enumerate() {
+            let cap = clean(raw);
+            let mut it = groups[ci].iter();
+            match it.next() {
+                Some(first) => {
+                    let (t, extras) = table::parse(&inner[first.body.0..first.body.1], &first.name);
+                    self.emit_table(&anchors[ci], Some(cap), t, extras);
+                    for (k, more) in it.enumerate() {
+                        let (t, extras) = table::parse(&inner[more.body.0..more.body.1], &more.name);
+                        self.emit_table(&format!("{}.{}", anchors[ci], k + 2), None, t, extras);
+                    }
+                }
+                None => self.emit(&anchors[ci], ChunkKind::Caption, cap),
+            }
+        }
+        for t in loose {
+            self.uncaptioned(inner, t);
+        }
+    }
+
+    fn uncaptioned(&mut self, s: &str, t: &TabEnv) {
+        let (tab, extras) = table::parse(&s[t.body.0..t.body.1], &t.name);
+        self.nuntab += 1;
+        let anchor = format!("U{}", self.nuntab);
+        self.emit_table(&anchor, None, tab, extras);
     }
 
     pub fn run(&mut self, s: &str) {
@@ -300,6 +427,7 @@ impl Walk {
             "appendix" => {
                 self.flush();
                 self.appendix = true;
+                self.roles = [None; 3];
                 self.sec = 0;
                 self.sub = 0;
                 self.subsub = 0;
@@ -363,14 +491,23 @@ impl Walk {
         let en = &s[n0..n1];
         let base = en.trim_end_matches('*');
         let kind = float_kind(base);
-        let end = if kind.is_some() || skipped_env(base) {
+        let end = if kind.is_some() || skipped_env(base) || table::is_tabular(en) {
             env_end(s, a0, en)
         } else {
             None
         };
         if let Some((ie, ae)) = end {
             match kind {
-                Some(k) => self.captions_in(&s[a0..ie], k),
+                Some(k) => self.float(&s[a0..ie], k),
+                None if table::is_tabular(en) => {
+                    self.flush();
+                    let whole = &s[at..ae];
+                    if en.starts_with("longtable") {
+                        self.float(whole, 'T');
+                    } else if let Some(t) = table::find_tabulars(whole).first() {
+                        self.uncaptioned(whole, t);
+                    }
+                }
                 None => self.raw.push(' '),
             }
             return ae;
@@ -378,6 +515,7 @@ impl Walk {
         self.flush();
         if base == "appendices" {
             self.appendix = true;
+            self.roles = [None; 3];
             self.sec = 0;
             self.prefix = "a0".into();
             self.label = None;

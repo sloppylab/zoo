@@ -14,6 +14,7 @@ mod parse;
 mod priority;
 mod report;
 pub mod sources;
+mod specs_load;
 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -81,18 +82,28 @@ enum Cmd {
     },
     /// Parse LaTeX sources in the library into parsed/doc.json; skips papers already parsed by this parser version.
     Parse {
+        /// Parse again even when the input sha and parser version match (for parser development).
+        #[arg(long)]
+        force: bool,
         /// arXiv ids (default: every paper in the library).
         ids: Vec<String>,
     },
-    /// LLM idea/finding/entity extraction (OpenCode Go, deepseek-v4.1-flash) into extract/ideas.<ver>.json; one request
-    /// per paper, skipped when the file exists for the same parsed input sha. Does not touch the database.
+    /// Extraction passes (OpenCode Go, deepseek-v4.1-flash) into extract/<pass>.<ver>.json. Each pass reads the chunks
+    /// of its roles, sends them in requests under a size budget and is skipped when its file exists for the same input.
+    /// Rules run first and are free. Does not touch the database.
     Extract {
-        /// Handle at most this many papers (skipped ones do not count).
+        /// Handle at most this many (paper, pass) runs (skipped ones do not count).
         #[arg(long)]
         limit: Option<usize>,
-        /// What to send: the abstract and introduction, or every chunk.
-        #[arg(long, value_enum, default_value = "abstract")]
-        scope: extract::Scope,
+        /// Passes, comma separated: ideas, specs, data, evals, or all.
+        #[arg(long = "pass", value_delimiter = ',', default_value = "ideas")]
+        passes: Vec<String>,
+        /// Print the requests each pass would send (count, size) and stop; nothing is sent.
+        #[arg(long)]
+        dry_run: bool,
+        /// Run only the deterministic rules (no LLM, no key); a later full run still fills the file.
+        #[arg(long)]
+        rules_only: bool,
         /// arXiv ids (default: every parsed paper in the library).
         ids: Vec<String>,
     },
@@ -150,8 +161,35 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             };
             fetch::run(db_path, &lib, &opts)
         }
-        Cmd::Parse { ids } => parse::run(&lib, &ids),
-        Cmd::Extract { limit, scope, ids } => extract::run(db_path, &lib, &ids, limit, scope),
+        Cmd::Parse { force, ids } => parse::run(&lib, &ids, force),
+        Cmd::Extract {
+            limit,
+            passes,
+            dry_run,
+            rules_only,
+            ids,
+        } => {
+            let mut chosen = Vec::new();
+            for p in &passes {
+                if p == "all" {
+                    chosen.extend_from_slice(extract::ALL_PASSES);
+                } else {
+                    chosen.push(
+                        <extract::Pass as clap::ValueEnum>::from_str(p, true)
+                            .map_err(|e| anyhow::anyhow!("--pass {p}: {e}"))?,
+                    );
+                }
+            }
+            chosen.dedup();
+            extract::run(
+                db_path,
+                &lib,
+                &ids,
+                limit,
+                &chosen,
+                extract::Mode { dry_run, rules_only },
+            )
+        }
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
     }

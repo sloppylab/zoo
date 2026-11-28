@@ -321,6 +321,10 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     // OpenAlex rows (bib_key 'openalex') come from `paper discover`, not from library/: keep them.
     tx.execute("delete from citations where bib_key is not 'openalex'", [])?;
 
+    // Facts from papers are rebuilt from extract/*.json like the links above.
+    tx.execute("delete from field_provenance where method='paper'", [])?;
+    let paper_src = super::specs_load::paper_source(&tx)?;
+    let mut specs = super::specs_load::SpecStats::default();
     let mut st = Stats::default();
     for id in lib.ids()? {
         let Some(paper_id): Option<i64> = tx
@@ -336,6 +340,8 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
         };
         st.papers += 1;
         load_paper(&tx, &reg, lib, &id, paper_id, &mut st).with_context(|| format!("paper {id}"))?;
+        super::specs_load::load_paper(&tx, lib, &id, paper_id, paper_src, &mut specs)
+            .with_context(|| format!("extract files of {id}"))?;
     }
 
     mirror_links(&tx)?;
@@ -354,6 +360,10 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     eprintln!(
         "paper load: {} library papers ({} not in DB), {} with metadata, {} with HF, {} parsed, {} chunks, {links} links",
         st.papers, st.not_in_db, st.meta, st.hf, st.docs, st.chunks
+    );
+    eprintln!(
+        "paper load: {} extract files, {} spec facts ({} loaded to field_provenance, {} unverified, {} without a resolved model)",
+        specs.files, specs.facts, specs.loaded, specs.unverified, specs.unresolved
     );
     eprintln!(
         "paper load: {} ideas ({} with a parent), {} proposes links, {} seed source papers not in DB",

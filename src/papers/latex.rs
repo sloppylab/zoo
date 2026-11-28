@@ -3,10 +3,16 @@
 
 mod bib;
 mod inline;
+pub mod role;
+pub mod table;
+#[cfg(test)]
+mod table_tests;
 #[cfg(test)]
 mod tests;
 mod tex;
 mod walk;
+
+pub use table::Table;
 
 use std::io::Read;
 
@@ -16,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use tex::Files;
 
-pub const VERSION: &str = "latex-1";
+pub const VERSION: &str = "latex-4";
 const MAX_UNPACKED: u64 = 256 << 20;
 const MAX_FILE: u64 = 32 << 20;
 
@@ -27,6 +33,8 @@ pub enum ChunkKind {
     Para,
     Caption,
     Footnote,
+    /// A tabular environment: `text` is the caption plus the plain rendering, `table` the structure.
+    Table,
 }
 
 impl ChunkKind {
@@ -37,6 +45,7 @@ impl ChunkKind {
             ChunkKind::Para => "para",
             ChunkKind::Caption => "caption",
             ChunkKind::Footnote => "footnote",
+            ChunkKind::Table => "table",
         }
     }
 }
@@ -47,6 +56,28 @@ pub struct Chunk {
     pub kind: ChunkKind,
     pub section: Option<String>,
     pub text: String,
+    /// Only for `kind == table`: the caption (also the first line of `text`) and the parsed cells.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caption: Option<String>,
+    /// Section role (`latex/role.rs`): eval, data, appendix-training, ...; absent in docs parsed before `latex-3`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub table: Option<Table>,
+}
+
+impl Chunk {
+    pub fn new(anchor: &str, kind: ChunkKind, section: Option<String>, text: String) -> Chunk {
+        Chunk {
+            anchor: anchor.to_string(),
+            kind,
+            section,
+            text,
+            caption: None,
+            role: None,
+            table: None,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]

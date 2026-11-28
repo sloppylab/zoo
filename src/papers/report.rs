@@ -40,6 +40,8 @@ pub fn run(conn: &Connection, lib: &Library) -> Result<()> {
         count(conn, "select count(*) from papers where fetch_tier='linked'")?
     );
 
+    extraction_passes(lib)?;
+
     println!("links by target kind and role");
     let mut st = conn.prepare(
         "select target_kind, role, count(*), sum(target_id is null) from paper_links group by 1, 2 order by 1, 2",
@@ -90,4 +92,129 @@ pub fn run(conn: &Connection, lib: &Library) -> Result<()> {
         count(conn, "select count(*) from citations")?
     );
     Ok(())
+}
+
+/// Per-pass totals over the newest `extract/<pass>.*.json` of every paper.
+#[derive(Default, Debug, PartialEq)]
+struct PassTotals {
+    papers: usize,
+    incomplete: usize,
+    items: u64,
+    verified: u64,
+    rule_items: u64,
+    prompt_tokens: u64,
+    completion_tokens: u64,
+    cost: f64,
+}
+
+fn collect_passes(lib: &Library) -> Result<std::collections::BTreeMap<String, PassTotals>> {
+    let mut out: std::collections::BTreeMap<String, PassTotals> = std::collections::BTreeMap::new();
+    for id in lib.ids()? {
+        let Ok(rd) = std::fs::read_dir(lib.dir(&id).join("extract")) else {
+            continue;
+        };
+        // newest file per pass (files of older versions stay on disk)
+        let mut newest: std::collections::HashMap<String, (i64, serde_json::Value)> = std::collections::HashMap::new();
+        for e in rd.flatten() {
+            let Ok(text) = std::fs::read_to_string(e.path()) else {
+                continue;
+            };
+            let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+                continue;
+            };
+            let pass = v["pass"].as_str().unwrap_or("ideas").to_string();
+            let at = v["run_at_unix"].as_i64().unwrap_or(0);
+            if newest.get(&pass).is_none_or(|(t, _)| *t < at) {
+                newest.insert(pass, (at, v));
+            }
+        }
+        for (pass, (_, v)) in newest {
+            let t = out.entry(pass).or_default();
+            t.papers += 1;
+            t.incomplete += usize::from(v["complete"] == false);
+            t.items += v
+                .pointer("/stats/items")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            t.verified += v
+                .pointer("/stats/verified")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            t.rule_items += v
+                .pointer("/stats/rule_items")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            t.prompt_tokens += v
+                .pointer("/usage/prompt_tokens")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            t.completion_tokens += v
+                .pointer("/usage/completion_tokens")
+                .and_then(serde_json::Value::as_u64)
+                .unwrap_or(0);
+            t.cost += v
+                .pointer("/usage/list_cost")
+                .and_then(serde_json::Value::as_f64)
+                .unwrap_or(0.0);
+        }
+    }
+    Ok(out)
+}
+
+#[allow(clippy::print_stdout)]
+fn extraction_passes(lib: &Library) -> Result<()> {
+    let passes = collect_passes(lib)?;
+    println!("extraction passes (newest file per paper)");
+    if passes.is_empty() {
+        println!("  none yet: zoo paper extract --pass specs,data,evals,ideas");
+    }
+    for (name, t) in &passes {
+        println!(
+            "  {name:<6} {:>4} papers ({} incomplete)  {:>6} items, {} verified, {} from rules  tokens {} in / {} out  list cost ${:.4}",
+            t.papers, t.incomplete, t.items, t.verified, t.rule_items, t.prompt_tokens, t.completion_tokens, t.cost
+        );
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn totals_use_the_newest_file_of_each_pass() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let lib = Library::new(tmp.path().to_path_buf());
+        let dir = lib.dir("2611.20218").join("extract");
+        std::fs::create_dir_all(&dir)?;
+        let w = |n: &str, body: &str| std::fs::write(dir.join(n), body);
+        w(
+            "specs.a.json",
+            r#"{"pass":"specs","run_at_unix":1,"complete":true,"stats":{"items":9,"verified":9,"rule_items":2}}"#,
+        )?;
+        w(
+            "specs.b.json",
+            r#"{"pass":"specs","run_at_unix":5,"complete":false,"stats":{"items":4,"verified":3,"rule_items":4},"usage":{"prompt_tokens":10,"completion_tokens":20,"list_cost":0.5}}"#,
+        )?;
+        w(
+            "ideas.x.json",
+            r#"{"stats":{"items":7,"verified":6},"usage":{"prompt_tokens":1,"completion_tokens":2}}"#,
+        )?;
+        let t = collect_passes(&lib)?;
+        assert_eq!(
+            t["specs"],
+            PassTotals {
+                papers: 1,
+                incomplete: 1,
+                items: 4,
+                verified: 3,
+                rule_items: 4,
+                prompt_tokens: 10,
+                completion_tokens: 20,
+                cost: 0.5
+            }
+        );
+        assert_eq!(t["ideas"].items, 7);
+        Ok(())
+    }
 }
