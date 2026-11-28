@@ -343,3 +343,73 @@ fn report_prints_coverage() -> Result<()> {
     assert!(out.contains("models"), "{out}");
     Ok(())
 }
+
+#[test]
+fn load_turns_verified_spec_facts_into_unselected_paper_provenance() -> Result<()> {
+    let e = env()?;
+    paper_cmd(&e, &["discover"])?;
+    let conn = Connection::open(&e.db)?;
+    conn.execute("insert into models(id, slug, name) values (5, 'm-7b', 'M 7B')", [])?;
+    conn.execute(
+        "insert into paper_links(paper_id, target_kind, target_id, role, method) select id, 'model', 5, 'tech_report', 'manual' from papers where arxiv_id='2611.20218'",
+        [],
+    )?;
+    conn.execute(
+        "insert into field_provenance(entity, entity_id, field, value, method, confidence, is_selected) values ('model_params', 5, 'num_layers', '32', 'file_header', 0.95, 1)",
+        [],
+    )?;
+    drop(conn);
+    let facts = r#"{"pass":"specs","version":"deepseek-v4.1-flash.abcd","input_sha":"s","run_at_unix":1700000000,"complete":true,
+      "usage":{"prompt_tokens":10,"completion_tokens":5},
+      "facts":[
+       {"model":null,"key":"training_tokens","value":36000000000000,"unit":"tokens","stage":"pretrain","anchor":"s2p1","quote":"36T tokens","source":"rule","rule":"text_tokens","verified":true},
+       {"model":"M 7B","key":"num_layers","value":31,"unit":"count","stage":"","anchor":"T1","quote":"Layers | 31","source":"rule","rule":"table_params_by_row","verified":true},
+       {"model":"M 7B","key":"other:warmup","value":5,"unit":"","stage":"","anchor":"s2p1","quote":"invented","verified":false},
+       {"model":"Other 70B","key":"num_layers","value":80,"unit":"","stage":"","anchor":"T1","quote":"Layers | 80","verified":true}]}"#;
+    write(
+        &e.lib
+            .join("arxiv/2611/2611.20218/extract/specs.deepseek-v4.1-flash.abcd.json"),
+        facts,
+    )?;
+    paper_cmd(&e, &["load"])?;
+    paper_cmd(&e, &["load"])?;
+    let conn = Connection::open(&e.db)?;
+    assert_eq!(
+        q::<i64>(&conn, "select count(*) from field_provenance where method='paper'")?,
+        2,
+        "unverified and unresolved facts are not loaded; a reload does not duplicate"
+    );
+    assert_eq!(
+        q::<i64>(
+            &conn,
+            "select count(*) from field_provenance where method='paper' and is_selected=1"
+        )?,
+        0
+    );
+    let (v, raw, conf): (String, String, f64) = conn.query_row(
+        "select cast(value as text), raw_value, confidence from field_provenance where method='paper' and field='num_layers'",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+    )?;
+    assert_eq!(v, "31");
+    assert!(
+        raw.contains("Layers | 31") && raw.contains("\"anchor\":\"T1\""),
+        "{raw}"
+    );
+    assert!((conf - 0.9).abs() < 1e-9);
+    assert_eq!(
+        q::<i64>(
+            &conn,
+            "select count(*) from field_provenance where method='file_header' and is_selected=1"
+        )?,
+        1,
+        "other sources' rows are untouched"
+    );
+    assert_eq!(
+        q::<i64>(&conn, "select count(*) from extractions where step='specs'")?,
+        1
+    );
+    let out = paper_cmd(&e, &["report"])?;
+    assert!(out.contains("specs"), "{out}");
+    Ok(())
+}

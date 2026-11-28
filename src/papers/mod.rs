@@ -13,6 +13,7 @@ mod pace;
 mod parse;
 mod priority;
 mod report;
+mod specs_load;
 pub mod sources;
 
 use std::path::{Path, PathBuf};
