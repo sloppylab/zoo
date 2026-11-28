@@ -132,7 +132,16 @@ CREATE TABLE param_definitions (
   hf_keys JSON,                 -- ["num_local_experts","num_experts","n_routed_experts"]
   gguf_keys JSON,               -- ["{a}.expert_count"]
   st_rule TEXT,                 -- name of derivation function over safetensors header
-  calc_rule TEXT                -- name of formula for computed params
+  calc_rule TEXT,               -- name of formula for computed params
+  -- spec catalogue (seeds/spec_fields.csv, loaded by `zoo derive spec-fields`; docs/SPECS.md)
+  spec_group TEXT,              -- identity|architecture|attention|moe|tokenizer|context|weights|multimodal|training|release|usage|api
+  spec_order INTEGER,           -- position inside the group
+  label TEXT,                   -- human name
+  store TEXT,                   -- param | models:<column> | sql:<query with ?1 = model id>
+  sources TEXT,                 -- ordered methods that may fill it: file_header|config|calc|api|card|paper|manual (first wins)
+  derivable TEXT,               -- how it can be derived offline, or 'no'
+  spec_applies TEXT,            -- all|open|api|moe|multimodal
+  needs TEXT                    -- source classes that could still fill it: config,tensors,tree,small_files,tokenizer_json,api,card,paper
 );
 
 CREATE TABLE model_params (
