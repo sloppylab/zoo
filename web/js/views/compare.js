@@ -69,6 +69,10 @@ function injectCss(){
   '.cmp details.full{margin-top:14px}.cmp details.full summary{cursor:pointer;color:var(--mute);margin-bottom:8px}',
   '.cmp table.spec td{padding-top:6px;padding-bottom:6px;vertical-align:top}.cmp .stk{display:flex;height:12px;border-radius:2px 5px 5px 2px;overflow:hidden;gap:2px;min-width:110px}.cmp .stk .seg{display:block;height:100%;min-width:3px}.cmp .stk .seg:hover{filter:brightness(1.2);outline:1px solid var(--ink)}',
   '.cmp .lgd{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-size:10px;font-weight:400;white-space:normal}.cmp .lgd span{display:inline-flex;align-items:center;gap:3px}.cmp .lgd i{width:8px;height:8px;border-radius:2px;display:inline-block}',
+  '.cmp .ds-g{margin:10px 0 2px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}',
+  '.cmp table.hm td.hc{text-align:center;font-family:var(--font-mono);font-size:12px;min-width:80px}.cmp table.hm td.hb{font-weight:700;box-shadow:inset 0 0 0 1px var(--ink)}.cmp table.hm td.hd2{color:var(--accent-ink)}.cmp table.hm td.gr{background:transparent}',
+  '.cmp .hm-key{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mute);margin:6px 0 4px}.cmp .hm-key i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--accent))}',
+  '.cmp .pq2{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;font-size:14px}.cmp .pq2 b{font-family:var(--font-head)}',
   '.cmp .lg2{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mcol)}'
   ].join('\n');
   document.head.appendChild(s);
@@ -416,7 +420,9 @@ function stripsHtml(ms,R,axisLbl){
   if(!R.length)return '';
   var ticks='<div class="ds-ticks">'+[0,25,50,75,100].map(function(t){return '<span style="left:'+t+'%">'+t+'</span>'}).join('')+'</div>';
   var h='<div class="ds-row hd"><div></div>'+ticks+'<div class="nt">'+esc(axisLbl||'')+'</div></div>';
+  var lastG=null;
   R.forEach(function(r){
+    if(r.group!=null&&r.group!==lastG){lastG=r.group;h+='<div class="ds-g">'+esc(String(r.group).replace(/_/g,' '))+'</div>'}
     var lo=r.lo==null?0:r.lo,hi=r.hi==null?100:r.hi,pos=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))};
     var vs=r.pts.filter(function(p){return !p.ho}).map(function(p){return p.v});
     var rng=vs.length>1?'<div class="ds-rng" style="left:'+pos(Math.min.apply(null,vs))+'%;width:'+(pos(Math.max.apply(null,vs))-pos(Math.min.apply(null,vs)))+'%"></div>':'';
@@ -429,17 +435,34 @@ function median(a){var b=a.slice().sort(function(x,y){return x-y}),n=b.length;re
 function inPct(r){return r.cells.every(function(c){return !c||(c.ev.v>=0&&c.ev.v<=100)})}
 function protoOf(e){return kindTag(e)+(e.eff?' · effort '+e.eff:'')+(e.harness?' · '+e.harness:'')+(e.shot!=null&&e.shot!==''?' · '+e.shot+'-shot':'')}
 
+/* heatmap: rows = benchmarks (grouped by category), cols = models; colour = position inside the row among comparable cells (min..max) */
+function heatHtml(ms,rws){
+  if(!rws.length)return '';
+  var R=rws.slice().sort(function(a,b){return (a.cat||'~').localeCompare(b.cat||'~')||a.bench.localeCompare(b.bench)}),CAP=150;
+  var h='<h3 class="h3">Heatmap <small>colour = position within the row among models with a comparable result (darkest = best, lightest = worst); grey = other protocol, shown for reference; – = no result</small></h3><div class="tw"><table class="mt hm"><thead><tr><th>Benchmark</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+mlink(m)+'</th>'}).join('')+'</tr></thead><tbody>',last='\u0000';
+  R.slice(0,CAP).forEach(function(r){
+    var c=r.cat||'uncategorised';
+    if(c!==last){h+='<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(c.replace(/_/g,' '))+'</td></tr>';last=c}
+    var vs=[];r.cells.forEach(function(x){if(x&&x.cmp)vs.push(x.ev.v)});
+    var lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
+    h+='<tr><td class="sticky"><a href="'+Z.link('bench',r.bench)+'">'+esc(r.bench)+'</a>'+(r.subset?'<small>'+esc(r.subset)+'</small>':'')+'</td>'+r.cells.map(function(x,i){
+      if(!x)return '<td class="gr hc">–</td>';
+      var v=x.ev.v,txt=(Math.abs(v)>=100?v.toFixed(0):v.toFixed(1)),tip=nm(ms[i])+' · '+r.bench+': '+v+' · '+protoOf(x.ev);
+      if(!x.cmp)return '<td class="gr hc" title="'+esc(tip+' (not comparable: '+(x.why||'different protocol')+')')+'">'+txt+'</td>';
+      var t=hi>lo?(v-lo)/(hi-lo):.5;
+      return '<td class="hc'+(t>.62?' hd2':'')+(v===hi&&hi>lo?' hb':'')+'" style="background:color-mix(in srgb,var(--accent) '+Math.round(8+t*62)+'%,var(--panel))" title="'+esc(tip)+'">'+txt+'</td>'}).join('')+'</tr>';
+  });
+  return h+'</tbody></table></div>'+(R.length>CAP?'<p class="rs">First '+CAP+' of '+R.length+' rows.</p>':'')+'<div class="hm-key"><span>worst</span><i></i><span>best in row</span></div>';
+}
+
 function benchSection(ms,rows,all){
   var full=rows.filter(function(r){return r.have===ms.length}),shown=all?rows:full;
   var h='<div class="ctl"><label><input type="radio" name="cmp-bf" value="common"'+(all?'':' checked')+'> only benchmarks all '+ms.length+' models have <b>('+full.length+')</b></label><label><input type="radio" name="cmp-bf" value="all"'+(all?' checked':'')+'> all benchmarks with a result <b>('+rows.length+')</b></label></div>';
   if(!shown.length)return h+'<div class="empty">'+(all?'None of these models has a benchmark result.':'No benchmark has a result for all '+ms.length+' models. Switch to "all benchmarks" to see the partial overlap.')+'</div>';
   shown=shown.slice().sort(function(a,b){return (a.cat||'~').localeCompare(b.cat||'~')||b.ncmp-a.ncmp||b.have-a.have||a.bench.localeCompare(b.bench)});
   var CAP=500,cut=shown.length>CAP;if(cut)shown=shown.slice(0,CAP);
-  var w=ms.map(function(){return 0}),nc=0;
-  rows.forEach(function(r){if(r.ncmp>=2&&(all||r.have===ms.length)){nc++;r.win.forEach(function(i){w[i]++})}});
   var cmpRows=rows.filter(function(r){return r.ncmp>=2&&(all||r.have===ms.length)});
-  var w=ms.map(function(){return 0}),nc=cmpRows.length;
-  cmpRows.forEach(function(r){r.win.forEach(function(i){w[i]++})});
+  if(ms.length>2)h+=heatHtml(ms,cmpRows);
   /* dot strips */
   var sr=cmpRows.map(function(r){
     var vs=[];r.cells.forEach(function(c){if(c&&c.cmp)vs.push(c.ev.v)});
@@ -447,13 +470,13 @@ function benchSection(ms,rows,all){
     var hi=Math.max.apply(null,all2),lo=Math.min.apply(null,all2);
     var spread=Math.max.apply(null,vs)-Math.min.apply(null,vs),off=hi>100||lo<0;
     return {r:r,spread:spread,off:off,lo:off?Math.min(0,lo):0,hi:off?hi*1.05:100};
-  }).sort(function(a,b){return b.spread-a.spread||a.r.bench.localeCompare(b.r.bench)});
-  var CAPS=80,more=sr.length>CAPS;
-  h+='<h3 class="h3">Benchmark by benchmark <small>one dot per model, most separating first; filled = comparable protocol, hollow = other protocol (reference only); hover a dot for source and protocol</small></h3>'+legendHtml(ms);
+  }).sort(function(a,b){return (a.r.cat||'~').localeCompare(b.r.cat||'~')||b.spread-a.spread||a.r.bench.localeCompare(b.r.bench)});
+  var CAPS=120,more=sr.length>CAPS;
+  h+='<h3 class="h3">Benchmark by benchmark <small>one dot per model, grouped by category, most separating first; filled = comparable protocol, hollow = other protocol (reference only); hover a dot for source and protocol</small></h3>'+legendHtml(ms);
   h+=sr.length?stripsHtml(ms,sr.slice(0,CAPS).map(function(x){var r=x.r;
-    return {label:'<a href="'+Z.link('bench',r.bench)+'">'+esc(r.bench)+'</a>'+(r.subset?'<small>'+esc(r.subset)+'</small>':''),lo:x.lo,hi:x.hi,
+    return {group:r.cat||'uncategorised',label:'<a href="'+Z.link('bench',r.bench)+'">'+esc(r.bench)+'</a>'+(r.subset?'<small>'+esc(r.subset)+'</small>':''),lo:x.lo,hi:x.hi,
       note:'Δ '+x.spread.toFixed(1)+(x.off?' · 0–'+Math.round(x.hi):''),
-      pts:r.cells.map(function(cl,i){return cl?{i:i,v:cl.ev.v,ho:!cl.cmp,title:nm(ms[i])+' · '+r.bench+(r.subset?' ('+r.subset+')':'')+': '+cl.ev.v+(cl.cmp?'':' (NOT comparable: '+(cl.why||'different protocol')+')')+' · '+(cl.ev.src?cl.ev.src+' · ':'')+protoOf(cl.ev)}:null}).filter(Boolean)}}),'Δ pts')+(more?'<p class="rs">Showing the '+CAPS+' most separating of '+sr.length+' benchmarks; the full table below has all.</p>':''):'<div class="empty">No benchmark with 2+ comparable results to plot.</div>';
+      pts:r.cells.map(function(cl,i){return cl?{i:i,v:cl.ev.v,ho:!cl.cmp,title:nm(ms[i])+' · '+r.bench+(r.subset?' ('+r.subset+')':'')+': '+cl.ev.v+(cl.cmp?'':' (NOT comparable: '+(cl.why||'different protocol')+')')+' · '+(cl.ev.src?cl.ev.src+' · ':'')+protoOf(cl.ev)}:null}).filter(Boolean)}}),'Δ pts')+(more?'<p class="rs">Showing the first '+CAPS+' of '+sr.length+' benchmarks; the full table below has all.</p>':''):'<div class="empty">No benchmark with 2+ comparable results to plot.</div>';
   /* categories */
   var cats={};
   cmpRows.forEach(function(r){if(!inPct(r))return;var c=r.cat||'uncategorised';(cats[c]=cats[c]||[]).push(r)});
@@ -462,12 +485,13 @@ function benchSection(ms,rows,all){
     var pts=ms.map(function(m,i){var v=[];L.forEach(function(r){var cl=r.cells[i];if(cl&&cl.cmp)v.push(cl.ev.v)});return v.length?{i:i,v:median(v),n:v.length}:null}).filter(Boolean);
     return {label:esc(c.replace(/_/g,' ')),note:'n='+L.length,pts:pts.map(function(p){return {i:p.i,v:p.v,title:nm(ms[p.i])+' · '+c.replace(/_/g,' ')+': median '+p.v.toFixed(1)+' over '+p.n+' of '+L.length+' benchmarks'}}),cnt:pts.length};
   }).filter(function(x){return x.cnt>=2});
+  if(ms.length>2){
   h+='<h3 class="h3">By category <small>median score per model over the comparable benchmarks in the category (n = benchmarks with 2+ comparable models; each model’s own count is in its tooltip); 0–100 scores only</small></h3>'+legendHtml(ms);
   h+=cr.length?stripsHtml(ms,cr,'n'):'<div class="empty">No category has comparable results for 2+ of these models.</div>';
+  }
   /* full table */
   var shown2=shown,th='<th>Benchmark</th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+mlink(m)+'</th>'}).join('');
   var body=[],last='\u0000';
-  body.push('<tr class="sum"><td class="sticky" style="background:var(--soft)">Wins <span class="rs" style="display:inline;font-weight:400">of '+nc+' comparable rows; ties and non-comparable excluded</span></td>'+w.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>');
   shown2.forEach(function(r){
     var c=r.cat||'uncategorised';
     if(c!==last){body.push('<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(c.replace(/_/g,' '))+'</td></tr>');last=c}
@@ -501,8 +525,12 @@ function priceQuality(ms,rows){
   }else{
     var pts=idx.map(function(i){var sc=shared.reduce(function(a,r){return a+r.cells[i].ev.v},0)/shared.length;
       return {x:C[i].o,y:sc,label:nm(ms[i]),r:7,color:ms[i].cn,title:nm(ms[i])+': '+usd(C[i].o)+' per 1M output tokens ('+C[i].prov+'), mean score '+sc.toFixed(1)+' over '+shared.length+' shared benchmarks'}});
+    if(idx.length===2){var P2=idx.map(function(i,k){return pts[k]}),hiP=P2[0].x>=P2[1].x?0:1,loP=1-hiP;
+      h='<div class="pq2">'+P2.map(function(p,k){return '<span><span class="dd" style="--mcol:var(--'+p.color+')"></span>'+mlink(ms[idx[k]])+' <span class="mono">'+usd(p.x)+' / 1M out · mean score '+p.y.toFixed(1)+'</span></span>'}).join('')+'</div><p class="rs">'+(P2[hiP].x/P2[loP].x>=1.05?esc(nm(ms[idx[hiP]]))+' costs '+fx(P2[hiP].x/P2[loP].x)+' more per output token and scores '+(P2[hiP].y>=P2[loP].y?(P2[hiP].y-P2[loP].y).toFixed(1)+' points higher':(P2[loP].y-P2[hiP].y).toFixed(1)+' points lower')+' on the '+shared.length+' shared benchmark'+(shared.length===1?'':'s')+' ('+esc(shared.slice(0,6).map(function(r){return r.bench}).join(', '))+(shared.length>6?', …':'')+'). ':'Both cost about the same per output token. ')+'Cheapest listed output price each; a mean over shared 0–100 benchmarks, not the head-to-head verdict.</p>';
+    }else{
     h='<div id="cmp-pqc"></div><p class="rs">y = mean score over the <b>'+shared.length+'</b> benchmark'+(shared.length===1?'':'s')+' that all '+idx.length+' plotted models share under one protocol ('+esc(shared.slice(0,6).map(function(r){return r.bench}).join(', '))+(shared.length>6?', …':'')+'). x = cheapest listed output price, log scale. Up and to the left is better.</p>';
     setTimeout(function(){var el=document.getElementById('cmp-pqc');if(el)Z.chart.scatter(el,{points:pts,labelAll:true,legend:idx.map(function(i){return {label:nm(ms[i]),color:ms[i].cn}}),xLog:true,xLabel:'cheapest output $ / 1M tokens (log)',yLabel:'mean score, '+shared.length+' shared benchmarks'})},0);
+    }
   }
   if(none.length)h+='<p class="rs">Not plotted, no listed output price: '+esc(none.join(', '))+'.</p>';
   if(dropped.length)h+='<p class="rs">Not plotted, priced but with no benchmark in common (comparable protocol) with the others: '+esc(dropped.join(', '))+'.</p>';
@@ -678,7 +706,7 @@ function render(el,arg,params){
       sec('cmp-spec','Specs','',specHtml(ms,onlyDiff))+
       sec('cmp-arch','Architecture side by side','Layer groups by block type, scaled by layer count.',archHtml(ms))+
       sec('cmp-h2h','Head-to-head','Who is ahead on benchmarks, from the one comparison policy (docs/rules/compare.md): each family weighs 1, each category weighs 1, scores are z-normalised against all models.','<div id="h2-body"></div>')+
-      sec('cmp-bench','Benchmarks','Comparable results are paired; wins count only rows where 2+ models share a protocol. Higher is assumed better.',benchSection(ms,rows,all))+
+      sec('cmp-bench','Benchmarks','Raw results by benchmark, grouped by category. The verdict (who is ahead, by how much) is only in Head-to-head above, which applies the one comparison policy. Higher is assumed better.',benchSection(ms,rows,all))+
       sec('cmp-pq','Price vs quality','Does paying more buy a better score? Only benchmarks every plotted model has under the same protocol are averaged.',priceQuality(ms,rows))+
       sec('cmp-data','Training data','Datasets each model links to (evaluation sets excluded). A model that lists none has published nothing about its training data.',dataHtml(ms,DS))+
       sec('cmp-cost','Cost &amp; serving','Cheapest and median listed API price per model (batch tiers excluded), and what serving it yourself would need and cost, computed from the architecture for the GPU you pick.',costHtml(ms))+

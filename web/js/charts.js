@@ -412,5 +412,65 @@ window.Z = window.Z || {};
     });
   }
 
-  Z.chart = { scatter: scatter, heatmap: heatmap, dots: dots, bars: bars };
+  /* ---- HTML/CSS charts: diverging bars and a split bar. Generic: any signed per-row quantity. ----
+     Z.chart.diverging(el,{rows,pos:{name,color},neg:{name,color},max,axisLabel})
+       row: {label(html), v(signed; + goes right toward pos), lo,hi (whisker, same units), left,right (html printed at the ends),
+             note(html, right column), chip(html, after label), group(heading), title, flag(bool)}
+       color = CSS colour, e.g. 'var(--c1)'.   Z.chart.splitBar(el,{parts:[{n,color,label}],gap}) */
+  function esc2(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function injectDiv() {
+    if (document.getElementById('zd-style')) return;
+    var s = document.createElement('style'); s.id = 'zd-style';
+    s.textContent = [
+      '.zd{display:grid;grid-template-columns:minmax(120px,250px) 46px minmax(180px,1fr) 46px minmax(70px,auto);gap:0 8px;align-items:center;font-size:13px;min-width:560px}',
+      '.zd-wrap{overflow-x:auto}',
+      '.zd-hd{display:contents;color:var(--mute);font-size:11px}.zd-hd .l{grid-column:3;display:flex;justify-content:space-between;padding-bottom:3px}',
+      '.zd-hd b{font-weight:600;display:inline-flex;align-items:center;gap:5px}.zd-hd i{width:9px;height:9px;border-radius:50%;display:inline-block}',
+      '.zd-g{grid-column:1/-1;margin:12px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;display:flex;justify-content:space-between}',
+      '.zd-r{display:contents}.zd-r>*{padding:3px 0;border-bottom:1px solid var(--soft)}',
+      '.zd-lb{line-height:1.25;overflow-wrap:anywhere}.zd-lb small{color:var(--mute);font-size:11px;margin-left:4px}',
+      '.zd-v{font-family:var(--font-mono,ui-monospace,monospace);font-size:12px;color:var(--mute)}.zd-v.l{text-align:right}.zd-v.on{color:var(--ink);font-weight:700}',
+      '.zd-tr{position:relative;height:16px;background:var(--soft);border-radius:3px;padding:0!important;margin:3px 0}',
+      '.zd-tr:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--ink);opacity:.55;z-index:2}',
+      '.zd-tr i{position:absolute;top:2px;bottom:2px;min-width:2px}.zd-tr i.p{left:50%;border-radius:0 4px 4px 0}.zd-tr i.n{right:50%;border-radius:4px 0 0 4px}',
+      '.zd-tr u{position:absolute;top:50%;height:1px;background:var(--ink);opacity:.8;z-index:1}.zd-tr u:before,.zd-tr u:after{content:"";position:absolute;top:-3px;height:7px;border-left:1px solid var(--ink)}.zd-tr u:before{left:0}.zd-tr u:after{right:0}',
+      '.zd-nt{font-size:11px;color:var(--mute);font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap;text-align:right}',
+      '.zd-chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:0 6px;font-size:10px;color:var(--mute);margin-left:5px;white-space:nowrap;vertical-align:1px;cursor:help}',
+      '.zd-chip.warn{border-color:var(--part);color:var(--part)}',
+      '.zd-sp{display:flex;gap:2px;height:30px;font-size:13px;font-weight:700;font-family:var(--font-mono,ui-monospace,monospace)}',
+      '.zd-sp span{display:flex;align-items:center;justify-content:center;min-width:0;color:#fff;overflow:hidden}.zd-sp span:first-child{border-radius:6px 2px 2px 6px}.zd-sp span:last-child{border-radius:2px 6px 6px 2px}.zd-sp span.t{color:var(--ink)}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+  function diverging(el, o) {
+    injectDiv();
+    var rows = o.rows || [], pos = o.pos || {}, neg = o.neg || {};
+    var L = o.max || Math.max.apply(null, rows.map(function (r) {
+      return Math.max(Math.abs(r.v || 0), Math.abs(r.lo || 0), Math.abs(r.hi || 0));
+    }).concat([1e-9])) * 1.08;
+    function x(v) { return 50 + Math.max(-L, Math.min(L, v)) / L * 50; }
+    var h = '<div class="zd-wrap"><div class="zd"><div class="zd-hd"><span></span><span></span><span class="l"><b><i style="background:' + neg.color + '"></i>' + esc2(neg.name) + ' leads</b><b>' + esc2(pos.name) + ' leads<i style="background:' + pos.color + '"></i></b></span><span></span><span></span></div>';
+    var last = null;
+    rows.forEach(function (r) {
+      if (r.group != null && r.group !== last) { last = r.group; h += '<div class="zd-g"><span>' + r.group + '</span><span>' + (r.groupNote || '') + '</span></div>'; }
+      var v = r.v, bar = '';
+      if (v != null && isFinite(v) && v !== 0) {
+        bar = v > 0 ? '<i class="p" style="width:' + (x(v) - 50).toFixed(2) + '%;background:' + pos.color + '"></i>' : '<i class="n" style="width:' + (50 - x(v)).toFixed(2) + '%;background:' + neg.color + '"></i>';
+      }
+      var wh = (r.lo != null && r.hi != null) ? '<u style="left:' + x(r.lo).toFixed(2) + '%;width:' + (x(r.hi) - x(r.lo)).toFixed(2) + '%"></u>' : '';
+      h += '<div class="zd-r"' + (r.title ? ' title="' + esc2(r.title) + '"' : '') + '><div class="zd-lb">' + r.label + (r.chip || '') + '</div>' +
+        '<div class="zd-v l' + (v < 0 ? ' on' : '') + '">' + (r.left == null ? '' : r.left) + '</div><div class="zd-tr" role="img" aria-label="' + esc2(r.aria || r.title || '') + '">' + bar + wh + '</div>' +
+        '<div class="zd-v' + (v > 0 ? ' on' : '') + '">' + (r.right == null ? '' : r.right) + '</div><div class="zd-nt">' + (r.note || '') + '</div></div>';
+    });
+    el.innerHTML = h + '</div></div>';
+  }
+  function splitBar(el, o) {
+    injectDiv();
+    var parts = (o.parts || []).filter(function (p) { return p.n > 0; });
+    el.innerHTML = '<div class="zd-sp" role="img" aria-label="' + esc2(o.aria || '') + '">' + parts.map(function (p) {
+      return '<span class="' + (p.cls || '') + '" style="flex:' + p.n + ' 1 0;background:' + p.color + '" title="' + esc2(p.title || '') + '">' + esc2(p.label == null ? p.n : p.label) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  Z.chart = { scatter: scatter, heatmap: heatmap, dots: dots, bars: bars, diverging: diverging, splitBar: splitBar };
 })();
