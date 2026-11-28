@@ -81,6 +81,14 @@ class H(BaseHTTPRequestHandler):
                 cmd = [zoo_bin(), "--db", DB, "report", "compare", a, b, "--json"] + (["--include-self-reported"] if (q.get("self") or ["0"])[0] == "1" else [])
                 r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(500, json.dumps({"error": r.stderr.strip()[-300:]}))
+            if p in ("/api/report/data", "/api/dataset-compare"):  # dataset ranking / N-way dataset comparison: zoo report data --json / --compare
+                q = parse_qs(urlparse(self.path).query); cmd = [zoo_bin(), "--db", DB, "report", "data", "--json"]
+                if p == "/api/dataset-compare":
+                    ids = (q.get("ids") or [""])[0]
+                    if not ids: return self._send(400, '{"error":"need ids (comma-separated dataset ids, or l:<label>)"}')
+                    cmd += ["--compare", ids]
+                r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=120)
+                return self._send(200, r.stdout) if r.returncode == 0 else self._send(400, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
             if p == "/api/fit":
                 code, body = fit_api(self.path.partition("?")[2]); return self._send(code, body)
             if p == "/api/concepts":  # seeds/arch_concepts.csv: feature pages (#/feature/<facet>/<value>); the Rust serve must port this

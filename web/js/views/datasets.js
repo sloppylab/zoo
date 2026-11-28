@@ -21,7 +21,7 @@ function dsView(el,arg,P){
     if(state.dsuse==='quality'&&!x.quality.length)return false;
     if(state.dsuse==='pipe'&&!x.pipe.length)return false;
     if(!dsAgeOk(x,state.dsfresh))return false;
-    if(q&&[x.name,x.hf_id,x.org,x.description,(x.tags||[]).join(' '),x.languages].join(' ').toLowerCase().indexOf(q)<0)return false;
+    if(q&&[x.name,x.hf_id,x.org,x.description,(x.tags||[]).join(' '),x.languages,x.lic,x.license_raw,x.domain,x.modality,(x.pipe||[]).map(function(p){return (p.t||'')+' '+(p.tool||'')}).join(' ')].join(' ').toLowerCase().indexOf(q)<0)return false;
     return true});
   var S={use:function(x){return dsUsers(x).length},new:function(x){return x.modified||x.created||''},size:function(x){return x.size_tokens||0},dl:function(x){return x.downloads||0},q:function(x){return x.quality.length},c:function(x){return x.comps.length}}[state.dssort];
   L.sort(function(a,b){var A=S(a),B=S(b);return typeof A==='string'?B.localeCompare(A):B-A});
@@ -33,7 +33,7 @@ function dsView(el,arg,P){
    '<select id="dssort" style="flex:1" aria-label="Sort">'+[['use','Most used by models'],['new','Recently updated'],['size','Largest (tokens)'],['dl','Most downloaded'],['c','Most known contents'],['q','Most quality evidence']].map(function(k){return '<option value="'+k[0]+'"'+(state.dssort===k[0]?' selected':'')+'>Sort: '+k[1]+'</option>'}).join('')+'</select></div></div>'+
    '<div style="color:var(--mute);font-size:12px;padding:4px 12px">'+L.length+' datasets</div><div class="rows">'+
    L.map(function(x){var U=dsUsers(x),fo=U.filter(function(u){return u.cls==='fully_open'}).length;
-     return '<a class="row" tabindex="0" role="button" href="'+Z.link('dataset',x.id,keep())+'" aria-current="'+(x.id===sel)+'"><div class="t"><span class="n">'+esc(x.name)+'</span><span class="pill p-na">'+esc(x.kind||'?')+'</span></div><div class="m"><span>'+(x.size_tokens?num(x.size_tokens)+' tok':x.num_rows?num(x.num_rows)+' rows':'')+(U.length?' · '+U.length+' models'+(fo?' ('+fo+' fully open)':''):'')+'</span><span>'+(x.comps.length?'contents ✓ ':'')+(x.quality.length?'quality ✓ ':'')+(x.pipe.length?'pipeline ✓':'')+'</span></div></a>'}).join('')+'</div>';
+     return '<a class="row" tabindex="0" role="button" href="'+Z.link('dataset',x.id,keep())+'" aria-current="'+(x.id===sel)+'"><div class="t"><span class="n">'+esc(x.name)+'</span><span class="pill p-na">'+esc(x.kind||'?')+'</span>'+(x.quality.length?Z.dpickBtn(x.id):'')+'</div><div class="m"><span>'+(x.size_tokens?num(x.size_tokens)+' tok':x.num_rows?num(x.num_rows)+' rows':'')+(U.length?' · '+U.length+' models'+(fo?' ('+fo+' fully open)':''):'')+'</span><span>'+(x.comps.length?'contents ✓ ':'')+(x.quality.length?'quality ✓ ':'')+(x.pipe.length?'pipeline ✓':'')+'</span></div></a>'}).join('')+'</div>';
   el.innerHTML='<div class="layout"><aside class="panel list" id="list">'+f+'</aside><section class="panel detail" id="detail">'+dsDetail(DS[sel])+'</section></div>';
   var upd=function(){Z.setParams(keep());dsView(el,arg,Z.params().params)};
   $('#dsq',el).oninput=function(e){state.dsq=e.target.value;var p=e.target.selectionStart;upd();var i=$('#dsq',el);i.focus();i.setSelectionRange(p,p)};
@@ -44,7 +44,7 @@ var PAL=['#2f6fb0','#3c9a5f','#c58a1b','#b04a4a','#7a5bb0','#2a9aa0','#a0662a','
 function dsDetail(x){
   if(!x)return '<div class="empty">No dataset matches.</div>';
   var U=dsUsers(x);
-  var h='<div class="dh"><div><h2>'+esc(x.name)+'</h2><div class="sub">'+(x.hf_id?'<span>'+link('https://huggingface.co/datasets/'+x.hf_id,x.hf_id)+'</span>':'')+(x.org?'<span>'+esc(x.org)+'</span>':'')+'<span>'+esc(x.kind||'kind ?')+'</span>'+(x.url&&!x.hf_id?'<span>'+link(x.url,'homepage')+'</span>':'')+'</div></div>'+(x.gated?'<span class="pill p-na">gated</span>':'')+'</div>';
+  var h='<div class="dh"><div><h2>'+esc(x.name)+'</h2><div class="sub">'+(x.hf_id?'<span>'+link('https://huggingface.co/datasets/'+x.hf_id,x.hf_id)+'</span>':'')+(x.org?'<span>'+esc(x.org)+'</span>':'')+'<span>'+esc(x.kind||'kind ?')+'</span>'+(x.url&&!x.hf_id?'<span>'+link(x.url,'homepage')+'</span>':'')+'</div></div>'+(x.gated?'<span class="pill p-na">gated</span>':'')+(x.quality.length?Z.dpickBtn(x.id)+' <a href="'+Z.link('dcompare',x.id)+'">compare datasets</a>':'')+'</div>';
   h+='<div class="kv">'+[['License',x.lic||x.license_raw],['Tokens',x.size_tokens!=null?num(x.size_tokens):null],['Rows / examples',x.num_rows!=null?num(x.num_rows):x.size_samples!=null?num(x.size_samples):(x.splits&&x.splits.rows?num(x.splits.rows):null)],['Size on disk',x.num_bytes?num(x.num_bytes)+'B':(x.splits&&x.splits.bytes?num(x.splits.bytes)+'B':null)],
      ['Languages',x.languages?String(x.languages).slice(0,80):null],['Domain / modality',[x.domain,x.modality].filter(Boolean).join(' · ')||null],['Task categories',x.task_categories?String(x.task_categories).slice(0,80):null],['Size bucket',x.size_category],
      ['Created',x.created?x.created.slice(0,10)+' · '+ago(x.created.slice(0,10)):null],['Last updated',x.modified?x.modified.slice(0,10)+' · '+ago(x.modified.slice(0,10)):null],['Downloads',x.downloads!=null?num(x.downloads):null],['Likes',x.likes]].map(function(k){return '<div><small>'+k[0]+'</small>'+dash(k[1])+'</div>'}).join('')+'</div>';

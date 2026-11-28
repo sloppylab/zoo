@@ -50,7 +50,7 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 |---|---|
 | `zoo report fit` | Memory and decode-speed calculator for one model (`--all`: data-coverage summary) |
 | `zoo report bench` | Quality card per benchmark: is it still worth reading? |
-| `zoo report data` | Which pretraining dataset wins on which benchmark, from published ablations |
+| `zoo report data` | Which pretraining dataset wins on which benchmark, from published ablations. `--compare <id,id,..>` (2-6 dataset ids or `l:<label>`) is the N-way head-to-head within shared setups (`report/data_compare.rs`); `py/serve.py` shells out to it as `/api/report/data` (ranking, `--json`) and `/api/dataset-compare?ids=` |
 
 ## Serve endpoints not yet in Rust
 - `GET /api/concepts` (py/serve.py): returns `seeds/arch_concepts.csv` as a JSON array of row objects (header names as keys, all strings), read on every request. Feature pages (`web/js/views/feature.js`) need it; the Rust serve must port it.
