@@ -74,8 +74,8 @@ function init(){
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box.hidden?open():close()}
     else if(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&box.hidden){e.preventDefault();open()}
     else if(e.key==='Escape'&&!box.hidden)close()});
-  var nav=document.querySelector('header .nav'),add=document.getElementById('add');
-  if(nav){var b=document.createElement('button');b.id='pal-btn';b.type='button';b.title='Search (Ctrl/Cmd-K or /)';b.innerHTML='Search <kbd>/</kbd>';b.onclick=function(){open()};nav.insertBefore(b,add&&add.parentNode===nav?add:null)}
+  var slot=document.getElementById('srch-slot')||document.querySelector('header .nav');
+  if(slot){var b=document.createElement('button');b.id='pal-btn';b.type='button';b.title='Search models, datasets, benchmarks (/ or Ctrl/Cmd-K)';b.innerHTML='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search models, datasets…</span><kbd>/</kbd>';b.onclick=function(){open()};slot.appendChild(b)}
   var m=/[?&]palette=([^&]*)/.exec(location.hash);if(m)open(m[1]==='1'?'':decodeURIComponent(m[1]));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

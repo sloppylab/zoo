@@ -7,12 +7,10 @@
 (function(){try{var q=/[?&]theme=(light|dark|auto)/.exec(location.search+location.hash);if(q)localStorage.setItem("zoo.theme",q[1]);var t=localStorage.getItem("zoo.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 
 <div class="wrap">
-<header>
-  <div><h1>Open Model Registry</h1>
-  <p>Which open models are truly open, and everything we hold about them: openness evidence, training stages, datasets, data pipelines, benchmarks, code.</p></div>
-  <div class="nav" aria-label="View"><span id="nav" style="display:contents"></span>
-    <button id="add" title="Add a research JSON; it is loaded into the DB">Add data</button><input type="file" id="file" accept=".json" hidden><button id="theme" type="button" aria-label="Colour theme"></button><span class="mono" id="live" style="align-self:center;color:var(--mute);padding-left:8px">live</span>
-  </div>
+<header class="topbar">
+  <a class="brand" href="#/models" title="Which open models are truly open, and everything we hold about them: openness evidence, training stages, datasets, data pipelines, benchmarks, code."><b>Open Model Registry</b><small>by Sloppy Lab</small></a>
+  <nav class="nav" aria-label="Sections"><span id="nav" style="display:contents"></span></nav>
+  <div class="hdr-act"><span id="srch-slot"></span><span id="live" class="live-dot" role="status" title="Checking the database for changes…"></span><button id="theme" type="button" aria-label="Colour theme"></button><button id="add" title="Add a research JSON; it is loaded into the DB">Add data</button><input type="file" id="file" accept=".json" hidden></div>
 </header>
 <div class="stats" id="stats"></div>
 <main id="app"></main>

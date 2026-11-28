@@ -148,3 +148,27 @@ th.r{text-align:right}
 /* count badges in the top nav tabs (core.js stats) */
 .nav .nbadge{font-family:var(--font-mono);font-size:11px;color:var(--mute);margin-left:4px;font-weight:400}
 .nav a[aria-current=page] .nbadge{color:inherit}
+
+/* header actions, top right: status dot, theme, add data */
+header{position:relative}
+.hdr-act{position:absolute;top:14px;right:0;display:flex;gap:6px;align-items:center}
+.hdr-act button,.hdr-act #add,.hdr-act #theme{font:inherit;font-size:12.5px;background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:5px 11px;border-radius:6px;cursor:pointer;margin:0}
+.hdr-act button:hover,.hdr-act #add:hover{color:var(--ink)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:4px}
+.live-dot[data-state=ok]{background:#2e9e5b}.live-dot[data-state=off]{background:#d0453a}
+.toast{position:fixed;right:16px;bottom:16px;z-index:99;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);font-size:13px}
+.toast.bad{border-color:#d0453a}
+
+/* top bar: brand | section tabs | search + status + theme + add data (one row) */
+header.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;flex-wrap:nowrap;padding:10px 0;margin-bottom:4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15;flex:none}
+.brand b{font-family:'Space Grotesk',var(--font,inherit);font-size:17px;font-weight:600}
+.brand small{font-size:11px;color:var(--mute)}
+header.topbar .nav{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+header.topbar .hdr-act{position:static;flex:none;display:flex;gap:8px;align-items:center}
+#srch-slot{display:contents}
+.hdr-act #pal-btn{display:inline-flex;gap:8px;align-items:center;min-width:240px;justify-content:flex-start;background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:8px;font:inherit;font-size:13px;cursor:text;margin:0}
+.hdr-act #pal-btn span{flex:1;text-align:left}
+.hdr-act #pal-btn:hover{border-color:var(--mute)}
+@media (max-width:1100px){.hdr-act #pal-btn{min-width:0}.hdr-act #pal-btn span{display:none}}
+@media (max-width:820px){header.topbar{flex-wrap:wrap}header.topbar .nav{order:3;flex-basis:100%}}

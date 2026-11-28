@@ -404,15 +404,18 @@ window.addEventListener('storage',function(e){if(e.key==='zoo.pick')tray()});
 
 /* ---------- live poll + ingest ---------- */
 var lastV=null;
-function poll(){fetch('api/version').then(function(r){return r.json()}).then(function(j){var v=JSON.stringify(j.v),el=$('#live');
-  if(el)el.textContent='live · '+new Date().toLocaleTimeString();
-  if(lastV&&v!==lastV){Z.data.invalidate();route();if(el)el.textContent='updated '+new Date().toLocaleTimeString()}
-  lastV=v}).catch(function(){var el=$('#live');if(el)el.textContent='offline'})}
+/* status dot (no text): green = connected, the page reloads itself when the DB changes; red = server unreachable */
+function dot(state,tip){var el=$('#live');if(!el)return;el.dataset.state=state;el.title=tip}
+Z.toast=function(msg,bad){var t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},5000)};
+function poll(){fetch('api/version').then(function(r){return r.json()}).then(function(j){var v=JSON.stringify(j.v),now=new Date().toLocaleTimeString();
+  dot('ok','Connected: the page refreshes by itself when the database changes (last check '+now+')');
+  if(lastV&&v!==lastV){Z.data.invalidate();route();Z.toast('Database updated, page refreshed')}
+  lastV=v}).catch(function(){dot('off','Server not reachable: data shown may be stale')})}
 function boot(){
   booted=true;drawNav();tray();
   window.addEventListener('hashchange',route);
   $('#add').onclick=function(){$('#file').click()};
-  $('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){return fetch('api/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:t})}).then(function(r){return r.json()}).then(function(j){$('#live').textContent=j.ok?'loaded '+j.file:'error: '+(j.error||j.log)}).catch(function(err){$('#live').textContent='error: '+err.message});e.target.value=''};
+  $('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){return fetch('api/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:t})}).then(function(r){return r.json()}).then(function(j){Z.toast(j.ok?'Loaded '+j.file:'Error: '+(j.error||j.log),!j.ok)}).catch(function(err){Z.toast('Error: '+err.message,true)});e.target.value=''};
   setInterval(poll,5000);poll();
   route();
 }
