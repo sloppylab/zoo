@@ -4,5 +4,6 @@ pub mod bench;
 pub mod compare;
 pub mod data;
 pub mod data_compare;
+pub mod data_setups;
 pub mod fit;
 pub mod fit_query;

@@ -152,7 +152,7 @@ pub fn compare(rows: &[CRow], ents: &[Entity]) -> Value {
         }
         let idx = jsetups.len();
         jsetups.push(json!({
-            "idx": idx, "paper": k.0, "url": acc.url, "setup": k.1, "harness": k.2,
+            "idx": idx, "key": super::data_setups::setup_slug(k), "paper": k.0, "url": acc.url, "setup": k.1, "harness": k.2,
             "params": k.3.map(f64::from_bits), "tokens": k.4.map(f64::from_bits),
             "datadecide": k.0.contains("DataDecide"),
             "datasets": benches.iter().flat_map(|b| b.vals.keys().copied()).collect::<BTreeSet<_>>().into_iter().map(|i| &ents[i].key).collect::<Vec<_>>(),
