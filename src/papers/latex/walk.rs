@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use super::inline::{Inline, clean};
+use super::role;
 use super::table::{self, TabEnv};
 use super::tex::{cmd_at, env_end, find_cmd, group, opt, skip_opts, skip_ws};
 use super::{Chunk, ChunkKind, CiteRef, Table, UrlRef};
@@ -25,6 +26,8 @@ pub struct Walk {
     raw: String,
     note_counts: HashMap<String, u32>,
     nuntab: u32,
+    /// Role named by the current section, subsection and subsubsection heading (`None`: no rule matched).
+    roles: [Option<&'static str>; 3],
 }
 
 fn letters(n: u32) -> String {
@@ -96,7 +99,7 @@ impl Walk {
             self.label.clone()
         };
         if !inl.text.is_empty() {
-            self.chunks.push(Chunk::new(anchor, kind, section.clone(), inl.text));
+            self.push_chunk(Chunk::new(anchor, kind, section.clone(), inl.text));
         }
         self.record(anchor, &inl.cites, &inl.urls);
         for note in inl.notes {
@@ -104,11 +107,30 @@ impl Walk {
             *n += 1;
             let a = format!("{anchor}f{n}");
             if !note.text.is_empty() {
-                self.chunks
-                    .push(Chunk::new(&a, ChunkKind::Footnote, section.clone(), note.text));
+                self.push_chunk(Chunk::new(&a, ChunkKind::Footnote, section.clone(), note.text));
             }
             self.record(&a, &note.cites, &note.urls);
         }
+    }
+
+    /// Push a chunk with its role: abstract, else a caption's own keyword (captions and tables only), else the role
+    /// of the enclosing headings.
+    fn push_chunk(&mut self, mut c: Chunk) {
+        let own = match c.kind {
+            ChunkKind::Caption => role::classify_caption(&c.text),
+            ChunkKind::Table => c.caption.as_deref().and_then(role::classify_caption),
+            _ => None,
+        };
+        c.role = Some(if c.kind == ChunkKind::Abstract {
+            "abstract".to_string()
+        } else if let (Some(r), false) = (own, self.appendix) {
+            r.to_string()
+        } else if let Some(r) = own {
+            format!("appendix-{r}")
+        } else {
+            role::from_stack(&self.roles, self.appendix)
+        });
+        self.chunks.push(c);
     }
 
     fn record(&mut self, anchor: &str, cites: &[String], urls: &[String]) {
@@ -151,6 +173,11 @@ impl Walk {
         self.flush();
         let title = clean(title_raw).text;
         self.para = 0;
+        let depth = usize::from(level.clamp(1, 3));
+        self.roles[depth - 1] = role::classify(&title);
+        for r in &mut self.roles[depth..] {
+            *r = None;
+        }
         if starred {
             self.unnumbered += 1;
             self.prefix = format!("u{}", self.unnumbered);
@@ -206,7 +233,7 @@ impl Walk {
         let mut c = Chunk::new(anchor, ChunkKind::Table, self.label.clone(), text);
         c.caption = cap_text;
         c.table = Some(t);
-        self.chunks.push(c);
+        self.push_chunk(c);
         let mut cites = extras.cites;
         let mut urls = extras.urls;
         if let Some(cap) = caption {
@@ -224,8 +251,7 @@ impl Walk {
             *n += 1;
             let a = format!("{anchor}f{n}");
             if !note.text.is_empty() {
-                self.chunks
-                    .push(Chunk::new(&a, ChunkKind::Footnote, self.label.clone(), note.text));
+                self.push_chunk(Chunk::new(&a, ChunkKind::Footnote, self.label.clone(), note.text));
             }
             self.record(&a, &note.cites, &note.urls);
         }
@@ -401,6 +427,7 @@ impl Walk {
             "appendix" => {
                 self.flush();
                 self.appendix = true;
+                self.roles = [None; 3];
                 self.sec = 0;
                 self.sub = 0;
                 self.subsub = 0;
@@ -488,6 +515,7 @@ impl Walk {
         self.flush();
         if base == "appendices" {
             self.appendix = true;
+            self.roles = [None; 3];
             self.sec = 0;
             self.prefix = "a0".into();
             self.label = None;

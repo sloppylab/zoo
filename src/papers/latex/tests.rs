@@ -33,7 +33,7 @@ fn chunk<'a>(d: &'a Doc, anchor: &str) -> &'a Chunk {
 fn single_gzipped_tex() {
     let tex = "\\documentclass{article}\n\\title{A \\emph{Fine} Paper}\n\\begin{document}\n\\begin{abstract}\nWe study 50\\% of things~here \\cite{k1}.\n\\end{abstract}\n\\section{Intro}\nHello \\textbf{world}, see \\url{https://example.org/x_y}. % comment\n\nSecond para.\n\\end{document}\n";
     let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
-    assert_eq!(d.version, "latex-2");
+    assert_eq!(d.version, "latex-3");
     assert_eq!(d.input_sha.len(), 64);
     assert_eq!(d.title.as_deref(), Some("A Fine Paper"));
     assert_eq!(chunk(&d, "abstract").text, "We study 50% of things here.");

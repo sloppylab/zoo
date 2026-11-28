@@ -3,6 +3,7 @@
 
 mod bib;
 mod inline;
+mod role;
 mod table;
 #[cfg(test)]
 mod table_tests;
@@ -21,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use tex::Files;
 
-pub const VERSION: &str = "latex-2";
+pub const VERSION: &str = "latex-3";
 const MAX_UNPACKED: u64 = 256 << 20;
 const MAX_FILE: u64 = 32 << 20;
 
@@ -58,6 +59,9 @@ pub struct Chunk {
     /// Only for `kind == table`: the caption (also the first line of `text`) and the parsed cells.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
+    /// Section role (`latex/role.rs`): eval, data, appendix-training, ...; absent in docs parsed before `latex-3`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub table: Option<Table>,
 }
@@ -70,6 +74,7 @@ impl Chunk {
             section,
             text,
             caption: None,
+            role: None,
             table: None,
         }
     }
