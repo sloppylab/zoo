@@ -5,6 +5,7 @@
 
 mod discover;
 mod fetch;
+mod ideas;
 pub mod latex;
 mod load;
 mod pace;
