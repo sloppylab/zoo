@@ -3,6 +3,7 @@
 
 mod db;
 mod derive;
+mod hf;
 mod http;
 mod papers;
 mod report;
@@ -37,6 +38,8 @@ enum Cmd {
         #[arg(long, requires = "api")]
         list: Option<PathBuf>,
     },
+    /// Fetch the small files of known HF repos (tokenizer/generation/preprocessor config, chat template, safetensors index).
+    FetchFiles(hf::files::Args),
     /// Computations over the database.
     Derive {
         #[command(subcommand)]
@@ -55,6 +58,12 @@ enum Cmd {
 enum DeriveCmd {
     /// CSV of benchmark pairs that look like one benchmark (same normalised name or same scores); read-only, for review.
     BenchMergeCandidates,
+    /// Load seeds/spec_fields.csv (the spec catalogue) into param_definitions.
+    SpecFields,
+    /// Re-classify tensors.component from tensor names (fused experts, vision towers); run before physics.py.
+    TensorClasses,
+    /// Fill the spec catalogue from stored payloads and tensors, record provenance, select winners (run after physics.py).
+    Specs,
 }
 
 #[derive(Subcommand)]
@@ -63,6 +72,8 @@ enum ReportCmd {
     Fit(report::fit::Args),
     /// Quality card per benchmark: is it still worth reading? One row per benchmark, or the full card for one.
     Bench(report::bench::Args),
+    /// Spec sheet of one model (`--model`) or coverage of the spec catalogue over all models (`--coverage`).
+    Specs(report::specs::Args),
     /// Head-to-head of two models on benchmarks (docs/rules/compare.md): z-scores, wins, bootstrap CI.
     Compare(report::compare::Args),
     /// Which pretraining dataset wins on which benchmark, from published ablations.
@@ -97,12 +108,17 @@ fn main() -> Result<()> {
             }
             sources::openrouter_models::run(&cli.db, list.as_deref())
         }
+        Cmd::FetchFiles(args) => hf::files::run(&cli.db, &args),
         Cmd::Paper(args) => papers::run(&cli.db, args),
         Cmd::Derive { cmd } => match cmd {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
+            DeriveCmd::SpecFields => derive::spec_fields::run(&cli.db),
+            DeriveCmd::TensorClasses => derive::tensor_class::run(&cli.db),
+            DeriveCmd::Specs => derive::specs::run(&cli.db),
         },
         Cmd::Report { cmd } => match cmd {
             ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
+            ReportCmd::Specs(args) => report::specs::run(&cli.db, &args),
             ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
             ReportCmd::Compare(args) => report::compare::run(&cli.db, &args),
             ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&cli.db, &ids),

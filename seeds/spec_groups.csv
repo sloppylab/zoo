@@ -1,0 +1,13 @@
+group,ord,title,description
+identity,0,Identity & lineage,"Who made it, what it is called, what it was derived from."
+architecture,1,Architecture,"Size, depth, width, layer mix and the parameter budget."
+attention,2,Attention & positions,"Attention kind, heads, KV cache, rotary positions and other sequence mixing."
+moe,3,Mixture of experts,"Experts, routing and where the parameters sit."
+tokenizer,4,Tokenizer & vocabulary,"Tokenizer kind, vocabulary, special tokens and the chat template."
+context,5,Context & generation defaults,"Documented context length and the sampling defaults the repository ships."
+weights,6,Weights & formats,"Data types, quantization, file formats, shards and sizes."
+multimodal,7,Multimodal components,"Modalities in and out; vision and audio towers, projectors."
+training,8,Training,"Tokens, compute, hardware, optimizer and batch: what the registry knows about how it was trained."
+release,9,"Release, license & access","Dates, license, access and links."
+usage,10,Intended use & limitations,"What the authors say it is for, and where it fails."
+api,11,API facts,"What a hosted model exposes: limits, features and prices."

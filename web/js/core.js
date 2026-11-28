@@ -179,7 +179,10 @@ Z.KEYS={
   hash_routed_layers:['Hash-routed layers','Layers where experts are chosen by a fixed hash instead of a learned router']};
 Z.BOOLKEYS={attention_bias:1,tie_word_embeddings:1,norm_topk_prob:1,mrope_interleaved:1,attn_output_gate:1,mtp_dedicated_embeddings:1,is_moe:1,is_multimodal:1,gated:1};
 /* {t: readable name, tip, raw} for a config key */
-Z.keyLabel=function(k){var d=Z.KEYS[k];return {t:d?d[0]:Z.lab(k),tip:d?d[1]:'',raw:k}};
+/* the spec catalogue (seeds/spec_fields.csv via /api/spec-fields): Z.SPEC[key] = {label, group, ord, unit, type, description, ...}, Z.SPECG = groups in order */
+Z.SPEC={};Z.SPECG=[];
+Z.setSpec=function(s){if(!s)return;Z.SPECG=s.groups.slice().sort(function(a,b){return a.ord-b.ord});Z.SPEC={};s.fields.forEach(function(f){Z.SPEC[f.key]=f})};
+Z.keyLabel=function(k){var d=Z.KEYS[k],s=Z.SPEC[k];return {t:d?d[0]:s&&s.label?s.label:Z.lab(k),tip:d?d[1]:s?s.description||'':'',raw:k}};
 /* readable key (html) with the raw config key small beneath */
 Z.keyHtml=function(k){var d=Z.keyLabel(k);return '<span class="kn"'+(d.tip?' title="'+esc(d.tip)+'"':'')+'>'+esc(d.t)+'</span>'+(d.t!==k?' <code class="rk">'+esc(k)+'</code>':'')};
 
@@ -262,7 +265,7 @@ var cache={};
 function getJson(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(url+': HTTP '+r.status);return r.json()})}
 function once(k,fn){return cache[k]||(cache[k]=fn())}
 Z.data={
-  catalog:function(){return once('catalog',function(){return getJson('api/catalog').then(function(c){
+  catalog:function(){return once('catalog',function(){return Promise.all([getJson('api/catalog'),getJson('api/spec-fields').catch(function(){return null})]).then(function(a){var c=a[0];Z.setSpec(a[1]);
     /* Dense models activate every parameter: fill active from total, flagged, so views can plot them on the active axis. */
     c.models.forEach(function(m){var moe=(m.facts&&m.facts.is_moe)||(m.layers||[]).some(function(l){return l.experts>1});
       if(m.active==null&&m.ptot&&!moe&&m.facts&&m.facts.is_moe===0){m.active=m.ptot;m.active_inferred=true}});

@@ -102,6 +102,25 @@ class H(BaseHTTPRequestHandler):
                     hit = r.stdout
                     with _lock: _bench_cache.update(key=k, body=hit)
                 return self._send(200, hit)
+            if p == "/api/spec-fields":  # the spec catalogue: seeds/spec_fields.csv + spec_groups.csv (what Z.keyLabel and the sheet read)
+                import csv
+                rd = lambda n: list(csv.DictReader(open(os.path.join(ROOT, "seeds", n), newline="", encoding="utf-8")))
+                return self._send(200, json.dumps({"groups": rd("spec_groups.csv"), "fields": rd("spec_fields.csv")}, separators=(",", ":")))
+            if p == "/api/specs":  # spec sheet of one model with provenance: zoo report specs --model <slug>
+                slug = (parse_qs(urlparse(self.path).query).get("model") or [""])[0]
+                if not slug: return self._send(400, '{"error":"need model (slug)"}')
+                r = subprocess.run([zoo_bin(), "--db", DB, "report", "specs", "--model", slug], capture_output=True, text=True, cwd=ROOT, timeout=60)
+                return self._send(200, r.stdout) if r.returncode == 0 else self._send(404, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
+            if p == "/api/spec-coverage":  # coverage of the spec catalogue over all models: zoo report specs --coverage --json, cached until the DB changes
+                k = dbkey()
+                with _lock:
+                    hit = _bench_cache.get("speckey") == k and _bench_cache.get("specbody")
+                if not hit:
+                    r = subprocess.run([zoo_bin(), "--db", DB, "report", "specs", "--coverage", "--json"], capture_output=True, text=True, cwd=ROOT, timeout=120)
+                    if r.returncode != 0: return self._send(500, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
+                    hit = r.stdout
+                    with _lock: _bench_cache.update(speckey=k, specbody=hit)
+                return self._send(200, hit)
             if p == "/api/fit":
                 code, body = fit_api(self.path.partition("?")[2]); return self._send(code, body)
             if p == "/api/concepts":  # seeds/arch_concepts.csv: feature pages (#/feature/<facet>/<value>); the Rust serve must port this

@@ -1,0 +1,236 @@
+key,group,ord,label,unit,type,store,sources,derivable,applies,needs,hf_keys,description
+name,identity,0,Name,,text,models:name,manual,no,all,,,Display name
+slug,identity,1,Registry id,,text,models:slug,manual,no,all,,,Slug used in URLs and the compare tray
+org,identity,2,Developer,,text,"sql:select group_concat(o.name,', ') from model_orgs mo join organizations o on o.id=mo.org_id where mo.model_id=?1 and mo.role='developer'",manual,no,all,,,Organisation that trained and released the model
+family,identity,3,Family,,text,sql:select f.name from models m join model_families f on f.id=m.family_id where m.id=?1,manual,no,all,,,Model family the registry groups it under
+series,identity,4,Series,,text,models:series,manual,no,all,,,Series inside a family
+size_label,identity,5,Size label,,text,models:size_label,calc|manual,"calc: parsed from the name, else from params_total",all,,,"Size as the vendor names it (7B, 35B-A3B)"
+variant,identity,6,Variant,,text,models:variant,calc|manual,"calc: slug words (base, instruct, thinking)",all,,,"base, instruct, chat, reasoning, code, vision ..."
+revision,identity,7,Repository revision,,text,models:revision,api,api: HF commit sha,open,api,,Commit of the repository the numbers were read from
+status,identity,8,Registry status,,text,models:status,manual,no,all,,,active = tracked; deprecated = kept for history
+parent_models,identity,9,Derived from,,text,"sql:select group_concat(p.slug||' ('||r.relation||')',', ') from model_relations r join models p on p.id=r.parent_id where r.child_id=?1",manual,no,all,,,"Parent models and the relation (finetune, distill, quantized ...)"
+base_model,identity,10,Base model (card),,text,param,api,api: HF cardData.base_model,open,api,,Base model named in the model card metadata
+architectures,identity,11,Architecture class names,,json,param,config,config: architectures,open,config,architectures,Class names the config lists (LlamaForCausalLM ...)
+library_name,identity,12,Library,,text,param,api,api: HF library_name,open,api,,"Library the repository declares (transformers, vllm ...)"
+pipeline_tag,identity,13,Task tag (HF),,text,param,api,api: HF pipeline_tag,open,api,,"text-generation, image-text-to-text ..."
+description,identity,14,Description,,text,models:description,api|card|manual,api: OpenRouter description,all,"api,card",,Short description
+model_type,architecture,0,Model type,,text,models:model_type,config,config: model_type,open,config,,model_type in config.json
+architecture_class,architecture,1,Architecture class,,text,models:architecture_class,calc|manual,calc: layer types and tensor names,open,config,,"transformer, hybrid, ssm ..."
+paradigm,architecture,2,Paradigm,,text,models:paradigm,calc|manual,calc: architecture class names,open,config,,"decoder_only, encoder_only, encoder_decoder ..."
+is_moe,architecture,3,Mixture of experts,,bool,models:is_moe,file_header|config,file_header: expert tensors; config: expert count,all,"config,tensors",,Each token uses only a few of many expert sub-networks
+is_multimodal,architecture,4,Multimodal,,bool,models:is_multimodal,config|file_header|api,config: vision_config or audio_config; file_header: vision tensors; api: modalities,all,"config,api",,"Accepts images, audio or video as well as text"
+params_total,architecture,5,Total parameters,count,int,models:params_total,file_header|api|manual,file_header: sum of tensor sizes; api: HF safetensors dtype counts,all,"tensors,api",,"All weights, including every expert and the vision tower"
+params_active,architecture,6,Active parameters per token,count,int,models:params_active,calc|manual,"calc: dense part plus the routed share of experts, from tensor sizes",moe,tensors,,Weights actually used to produce one token
+params_embedding,architecture,7,Embedding parameters,count,int,param,file_header,file_header: embed_tokens and lm_head tensors,open,tensors,,Input embedding plus an untied output head
+params_non_embedding,architecture,8,Non-embedding parameters,count,int,param,calc,"calc: total minus embeddings, vision and audio",open,tensors,,Parameters of the transformer body
+hidden_size,architecture,9,Hidden size,count,int,param,config|file_header,file_header: embed_shape_1,open,"config,tensors",hidden_size|n_embd|d_model|dim,Model width d_model
+num_layers,architecture,10,Layers,count,int,param,config|file_header,file_header: max_layer_index_plus_1,open,"config,tensors",num_hidden_layers|n_layer|num_layers,Number of transformer blocks
+layer_pattern,architecture,11,Layer pattern,,text,param,config,config: layer_types or the hybrid pattern string,open,config,,"Compact layer mix, for example 48 linear attention + 16 full attention"
+intermediate_size,architecture,12,FFN width,count,int,param,file_header|config,file_header: mlp_up_shape_0,open,"config,tensors",intermediate_size|n_inner|d_ff|ffn_dim,Dense FFN width d_ff
+activation,architecture,13,Activation function,,text,param,config,"config: hidden_act,activation_function",open,config,hidden_act|activation_function|hidden_activation,FFN activation
+norm_type,architecture,14,Normalisation,,text,param,config,config: which epsilon key exists (rms_norm_eps or layer_norm_eps),open,config,,RMSNorm or LayerNorm
+norm_eps,architecture,15,Norm epsilon,,real,param,config,"config: rms_norm_eps,layer_norm_eps",open,config,rms_norm_eps|layer_norm_eps|layer_norm_epsilon,Norm epsilon
+tie_word_embeddings,architecture,16,Tied embeddings,,bool,param,config,config: tie_word_embeddings,open,config,tie_word_embeddings,Input embedding shared with lm_head
+use_parallel_residual,architecture,17,Parallel residual,,bool,param,config,config,open,config,use_parallel_residual,Attention and FFN read the same input and add into one residual
+mlp_bias,architecture,18,FFN bias,,bool,param,config,config,open,config,mlp_bias,Bias terms in the feed-forward layers
+embedding_multiplier,architecture,19,Embedding multiplier,,real,param,config,config,open,config,embedding_multiplier,Scale applied to the input embeddings
+draft_block_size,architecture,20,Draft block size,tokens,int,param,config,config: dspark_block_size,open,config,dspark_block_size,Tokens drafted per speculative step
+draft_markov_rank,architecture,21,Draft Markov rank,count,int,param,config,config: dspark_markov_rank,open,config,dspark_markov_rank,Rank of the draft module Markov head
+draft_target_layers,architecture,22,Draft target layers,,json,param,config,config: dspark_target_layer_ids,open,config,dspark_target_layer_ids,Main-model layers whose states feed the draft module
+encoder_layers,architecture,23,Encoder layers,count,int,param,manual,no,open,paper,,Layers in the causal encoder of a causal encoder-decoder (input tokens stop here)
+initializer_range,architecture,24,Init std-dev,,real,param,config,config: initializer_range,open,config,initializer_range,Init std
+layer_types,architecture,25,Layer types,,json,param,config,config: layer_types,open,config,layer_types,Per-layer block type list
+lookup_compressed_vocab,architecture,26,Engram compressed vocabulary,count,int,param,config,config: engram_compressed_vocab_size,open,config,engram_compressed_vocab_size,Compressed token vocabulary used for n-gram hashing
+lookup_hash_vocab,architecture,27,Engram hash vocabulary,count,int,param,config,config: engram_vocab_size,open,config,engram_vocab_size,Hash space of n-gram ids
+lookup_heads,architecture,28,Engram heads,count,int,param,config,config: engram_n_heads,open,config,engram_n_heads,Lookup heads per memory layer
+lookup_max_ngram,architecture,29,Engram max n-gram,count,int,param,config,config: engram_max_ngram_size,open,config,engram_max_ngram_size,Longest n-gram hashed into the memory tables
+lookup_table_dim,architecture,30,Engram table dimension,count,int,param,config,config: engram_head_dim,open,config,engram_head_dim,Width of one lookup-table row (engram head dim)
+lookup_table_layers,architecture,31,Engram layers,,json,param,config,config: engram_layer_ids,open,config,engram_layer_ids,Layers with n-gram/engram memory tables
+lookup_table_rows,architecture,32,Engram table rows,count,json,param,config,config: engram_num_embeddings,open,config,engram_num_embeddings,Rows per lookup table
+mtp_dedicated_embeddings,architecture,33,MTP dedicated embeddings,,bool,param,config,config: mtp_use_dedicated_embeddings,open,config,mtp_use_dedicated_embeddings,MTP module has its own embeddings
+num_nextn_predict_layers,architecture,34,MTP layers,count,int,param,config,"config: num_nextn_predict_layers,mtp_num_hidden_layers",open,config,num_nextn_predict_layers|mtp_num_hidden_layers,Multi-token prediction modules
+params_active_decode,architecture,35,"Active params, decode",count,int,param,manual,no,open,paper,,Active params per generated token
+params_active_draft,architecture,36,"Active params, draft",count,int,param,manual,no,open,paper,,Active params per drafted token (MTP / speculative module)
+params_active_prefill,architecture,37,"Active params, prefill",count,int,param,manual,no,open,paper,,Active params per input token (if different from decode)
+residual_mixing_sinkhorn_iters,architecture,38,Sinkhorn iterations,count,int,param,config,config: hc_sinkhorn_iters,open,config,hc_sinkhorn_iters,Sinkhorn iterations constraining stream-mixing matrix (manifold-constrained HC)
+residual_streams,architecture,39,Residual streams,count,int,param,config,config: hc_mult,open,config,hc_mult,Parallel residual streams (hyper-connections); 1 = standard residual
+swiglu_limit,architecture,40,SwiGLU clamp,,real,param,config,config: swiglu_limit,open,config,swiglu_limit,Clamp on SwiGLU activations
+attention_type,attention,0,Attention type,,text,param,calc,"calc: heads, KV heads, kv_lora_rank, layer types",open,config,,"MHA, GQA, MQA, MLA, or a hybrid with linear or SSM layers"
+num_attention_heads,attention,1,Attention heads,count,int,param,config,"config: num_attention_heads,n_head",open,config,num_attention_heads|n_head,Query heads
+num_key_value_heads,attention,2,KV heads,count,int,param,config|file_header,file_header: k_proj_shape_0_div_head_dim,open,"config,tensors",num_key_value_heads,KV heads (GQA/MQA)
+gqa_group_size,attention,3,Query heads per KV head,count,int,param,calc,calc: heads / KV heads,open,config,,
+head_dim,attention,4,Head dimension,count,int,param,config,calc: hidden_size/num_attention_heads,open,config,head_dim,Per-head dimension
+sliding_window,attention,5,Sliding-window size,tokens,int,param,config,config: sliding_window,open,config,sliding_window,Local attention window
+full_attention_layers,attention,6,Full-attention layers,count,int,param,calc,calc: layer types,open,config,,
+sliding_attention_layers,attention,7,Sliding-window layers,count,int,param,calc,calc: layer types,open,config,,
+linear_attention_layers,attention,8,Linear-attention layers,count,int,param,calc,"calc: layer types, tensor names",open,"config,tensors",,Gated DeltaNet or other linear-attention layers
+ssm_layers,attention,9,SSM (Mamba) layers,count,int,param,calc,"calc: hybrid pattern, tensor names",open,"config,tensors",,
+rope_theta,attention,10,RoPE base (theta),,real,param,config,"config: rope_theta,rope_parameters.rope_theta",open,config,rope_theta|rope_parameters.rope_theta,RoPE base frequency
+rope_type,attention,11,RoPE variant,,text,param,config,config: rope_scaling or rope_parameters type,open,config,rope_scaling.rope_type|rope_scaling.type|rope_parameters.rope_type,"default, yarn, linear, dynamic, llama3, longrope ..."
+rope_scaling,attention,12,RoPE scaling,,json,param,config,config: rope_scaling,open,config,rope_scaling,"RoPE scaling config (type, factor, ...)"
+rope_scaling_factor,attention,13,RoPE scaling factor,,real,param,config,config,open,config,rope_scaling.factor|rope_parameters.factor,Context extension factor
+rope_original_max_position,attention,14,RoPE original max position,tokens,int,param,config,config,open,config,rope_scaling.original_max_position_embeddings|rope_parameters.original_max_position_embeddings,Context length before extension
+partial_rotary_factor,attention,15,Rotary fraction,,real,param,config,"config: partial_rotary_factor,rope_parameters.partial_rotary_factor",open,config,partial_rotary_factor|rope_parameters.partial_rotary_factor,Fraction of head dim that is rotated
+kv_cache_bytes_per_token,attention,16,KV cache per token,bytes,int,param,calc,calc: 2 * num_layers * num_key_value_heads * head_dim * 2,open,,,KV cache per token at bf16
+state_bytes_per_sequence,attention,17,Recurrent state per sequence,bytes,int,param,calc,calc: linear_layers * v_heads * k_dim * v_dim * bytes,open,,,Fixed recurrent/linear-attention state per sequence
+attention_dropout,attention,18,Attention dropout,,real,param,config,config,open,config,attention_dropout,
+qk_norm,attention,19,QK normalisation,,bool,param,file_header|config,file_header: q_norm and k_norm tensors; config: qk_norm,open,"config,tensors",qk_norm,Queries and keys are normalised before the dot product
+qk_nope_head_dim,attention,20,Non-rotary QK head dim,count,int,param,config,config,open,config,qk_nope_head_dim,MLA: part of the query/key head without rotary embedding
+v_head_dim,attention,21,Value head dim,count,int,param,config,config,open,config,v_head_dim,
+mamba_num_heads,attention,22,Mamba heads,count,int,param,config,config,open,config,mamba_num_heads,
+mamba_head_dim,attention,23,Mamba head dim,count,int,param,config,config,open,config,mamba_head_dim,
+attn_logit_softcapping,attention,24,Attention logit soft-cap,,real,param,config,config,open,config,attn_logit_softcapping,
+final_logit_softcapping,attention,25,Final logit soft-cap,,real,param,config,config,open,config,final_logit_softcapping,
+use_sliding_window,attention,26,Uses sliding window,,bool,param,config,config,open,config,use_sliding_window,
+attention_bias,attention,27,Attention projection bias,,bool,param,config,config: attention_bias,open,config,attention_bias,Bias on QKV projections
+attn_output_gate,attention,28,Attention output gate,,bool,param,config,config: attn_output_gate,open,config,attn_output_gate,Gated attention: output multiplied by a learned gate
+attn_output_gate_type,attention,29,Attention gate type,,text,param,config,config: output_gate_type,open,config,output_gate_type,Gate nonlinearity
+compressed_kv_rope_theta,attention,30,"RoPE base, compressed KV",,real,param,config,config: compress_rope_theta,open,config,compress_rope_theta,RoPE base for compressed (global) KV
+full_attention_interval,attention,31,Full-attention interval,count,int,param,config,config: full_attention_interval,open,config,full_attention_interval,Full-attention layer every N layers (hybrid)
+kv_bytes_per_token_reported,attention,32,KV cache per token (reported),bytes,real,param,manual,no,open,paper,,KV cache per token as reported by authors
+kv_compress_ratios,attention,33,KV compression ratios,,json,param,config,config: compress_ratios,open,config,compress_ratios,Per-layer KV compression schedule
+kv_lora_rank,attention,34,KV latent rank (MLA),count,int,param,config,config: kv_lora_rank,open,config,kv_lora_rank,MLA latent KV rank
+kv_shared_source_layers,attention,35,KV-sharing source layers,,json,param,config,config: kv_source_layer_ids,open,config,kv_source_layer_ids,Layers whose KV is reused cross-layer
+linear_conv_kernel,attention,36,Linear-attention conv kernel,count,int,param,config,"config: linear_conv_kernel_dim,conv_kernel",open,config,linear_conv_kernel_dim|conv_kernel,Short conv kernel in linear-attention block
+linear_key_head_dim,attention,37,Linear-attn key head dim,count,int,param,config,config: linear_key_head_dim,open,config,linear_key_head_dim,Linear-attention key head dim
+linear_num_key_heads,attention,38,Linear-attn key heads,count,int,param,config,config: linear_num_key_heads,open,config,linear_num_key_heads,Linear-attention (DeltaNet) QK heads
+linear_num_value_heads,attention,39,Linear-attn value heads,count,int,param,config,config: linear_num_value_heads,open,config,linear_num_value_heads,Linear-attention V heads
+linear_value_head_dim,attention,40,Linear-attn value head dim,count,int,param,config,config: linear_value_head_dim,open,config,linear_value_head_dim,Linear-attention value head dim
+mrope_interleaved,attention,41,M-RoPE interleaved,,bool,param,config,config: rope_parameters.mrope_interleaved,open,config,rope_parameters.mrope_interleaved,Interleaved multimodal RoPE
+mrope_section,attention,42,M-RoPE sections,,json,param,config,"config: rope_parameters.mrope_section,rope_scaling.mrope_section",open,config,rope_parameters.mrope_section|rope_scaling.mrope_section,"Multimodal RoPE split (time,height,width)"
+o_groups,attention,43,Output projection groups,count,int,param,config,config: o_groups,open,config,o_groups,Groups in low-rank grouped output projection
+o_lora_rank,attention,44,Output latent rank,count,int,param,config,config: o_lora_rank,open,config,o_lora_rank,Low-rank output projection rank
+q_lora_rank,attention,45,Query latent rank,count,int,param,config,config: q_lora_rank,open,config,q_lora_rank,Low-rank query projection rank
+qk_rope_head_dim,attention,46,RoPE head dimension,count,int,param,config,config: qk_rope_head_dim,open,config,qk_rope_head_dim,Rotary part of head dim
+sparse_attn_block_size,attention,47,Sparse block size,tokens,int,param,config,config: candidate_block_size,open,config,candidate_block_size,Tokens per candidate block
+sparse_attn_candidate_blocks,attention,48,Sparse candidate blocks,count,int,param,config,config: candidate_topk_blocks,open,config,candidate_topk_blocks,Candidate KV blocks kept per query
+sparse_attn_candidate_layer,attention,49,Sparse candidate layer,,int,param,config,config: candidate_source_layer_id,open,config,candidate_source_layer_id,Layer producing the candidate block set
+sparse_attn_index_layers,attention,50,Sparse indexer layers,,json,param,config,config: index_source_layer_ids,open,config,index_source_layer_ids,Layers whose indexer selections are used
+sparse_attn_indexer_head_dim,attention,51,Sparse indexer head dim,count,int,param,config,config: index_head_dim,open,config,index_head_dim,Head dim of the sparse-attention indexer
+sparse_attn_indexer_heads,attention,52,Sparse indexer heads,count,int,param,config,config: index_n_heads,open,config,index_n_heads,Heads of the sparse-attention indexer
+sparse_attn_topk,attention,53,Sparse attention top-k,count,int,param,config,config: index_topk,open,config,index_topk,Tokens/blocks selected by sparse-attention indexer
+ssm_state_dtype,attention,54,Recurrent state dtype,,text,param,config,config: mamba_ssm_dtype,open,config,mamba_ssm_dtype,dtype of recurrent state
+ssm_state_size,attention,55,Ssm state size,count,int,param,config,config: state_size,open,config,state_size,SSM state dimension d_state
+num_experts,moe,0,Routed experts,count,int,param,file_header|config,file_header: count_expert_indices,moe,"config,tensors",num_local_experts|num_experts|n_routed_experts|moe_num_experts,Routed experts per MoE layer
+num_experts_per_tok,moe,1,Experts per token,count,int,param,config,"config: num_experts_per_tok,moe_top_k",moe,config,num_experts_per_tok|moe_top_k,Experts activated per token (top-k)
+num_shared_experts,moe,2,Shared experts,count,int,param,file_header|config,file_header: count_shared_expert_tensors,moe,"config,tensors",n_shared_experts|num_shared_experts,Always-active shared experts
+moe_intermediate_size,moe,3,Expert FFN width,count,int,param,file_header|config,file_header: expert_up_shape_0,moe,"config,tensors",moe_intermediate_size,d_ff of one expert
+moe_layers,moe,4,MoE layers,count,int,param,file_header|config,file_header: layers with expert tensors; config: first_k_dense and frequency,moe,"config,tensors",,
+dense_layers,moe,5,Dense FFN layers,count,int,param,calc,calc: layers minus MoE layers,moe,"config,tensors",,
+first_k_dense_layers,moe,6,Leading dense layers,count,int,param,file_header|config,file_header: first_layer_with_experts,moe,"config,tensors",first_k_dense_replace,Leading dense layers before MoE
+moe_latent_size,moe,7,MoE latent width,count,int,param,config,config,moe,config,moe_latent_size,Width experts work in after the latent projection
+params_routed_experts,moe,8,Routed expert parameters,count,int,param,file_header,file_header,moe,tensors,,All routed experts together
+params_shared_experts,moe,9,Shared expert parameters,count,int,param,file_header,file_header,moe,tensors,,
+params_per_expert,moe,10,Parameters per routed expert,count,int,param,calc,calc,moe,tensors,,
+expert_share_pct,moe,11,Share of parameters in routed experts,pct,real,param,calc,calc,moe,tensors,,
+draft_experts,moe,12,Draft experts,count,int,param,config,config: dspark_n_routed_experts,moe,config,dspark_n_routed_experts,Routed experts in the draft (MTP) module
+draft_experts_per_tok,moe,13,Draft experts per token,count,int,param,config,config: dspark_num_experts_per_tok,moe,config,dspark_num_experts_per_tok,Experts per token in the draft module
+hash_routed_layers,moe,14,Hash-routed layers,count,int,param,config,config: num_hash_layers,moe,config,num_hash_layers,First N MoE layers route by token-id hash instead of a learned router
+load_balancing,moe,15,Load balancing,,text,param,file_header|config,file_header: has_e_score_correction_bias,moe,"config,tensors",topk_method,aux_loss | noaux bias (aux-loss-free) | none
+moe_layer_frequency,moe,16,MoE layer frequency,count,int,param,config,"config: moe_layer_freq,decoder_sparse_step",moe,config,moe_layer_freq|decoder_sparse_step|interleave_moe_layer_step,MoE every N layers
+n_expert_groups,moe,17,Expert groups,count,int,param,config,config: n_group,moe,config,n_group,Expert groups for group-limited routing
+norm_topk_prob,moe,18,Normalise top-k weights,,bool,param,config,config: norm_topk_prob,moe,config,norm_topk_prob,Renormalize top-k router weights
+routed_scaling_factor,moe,19,Routed scaling factor,,real,param,config,config: routed_scaling_factor,moe,config,routed_scaling_factor,Scale on routed expert output
+router_aux_loss_coef,moe,20,Router aux-loss weight,,real,param,config,"config: router_aux_loss_coef,aux_loss_alpha",moe,config,router_aux_loss_coef|aux_loss_alpha,Load-balancing aux loss weight
+router_scoring,moe,21,Router scoring,,text,param,config,config: scoring_func,moe,config,scoring_func,softmax|sigmoid|...
+topk_groups,moe,22,Groups selected,count,int,param,config,config: topk_group,moe,config,topk_group,Groups selected per token
+tokenizer_type,tokenizer,0,Tokenizer type,,text,param,file_header|config,"tree: tokenizer.model = SentencePiece, merges.txt = BPE, *.tiktoken = tiktoken; tokenizer.json model.type (big file)",open,"tree,tokenizer_json",,"BPE, SentencePiece, tiktoken, WordPiece, Unigram"
+tokenizer_class,tokenizer,1,Tokenizer class,,text,param,config,tokenizer_config.json,open,small_files,tokenizer_class,Hugging Face tokenizer class
+vocab_size,tokenizer,2,Vocabulary size,count,int,param,config|file_header,file_header: embed_shape_0,open,"config,tensors",vocab_size,Vocabulary size
+embedding_rows,tokenizer,3,Embedding rows,count,int,param,file_header,file_header: embed_tokens shape,open,tensors,,Rows of the input embedding matrix; can exceed the vocabulary
+added_tokens_count,tokenizer,4,Added tokens,count,int,param,config,tokenizer_config.json added_tokens_decoder,open,small_files,,Tokens added on top of the base vocabulary
+special_tokens_count,tokenizer,5,Special tokens,count,int,param,config,tokenizer_config.json: added tokens marked special,open,small_files,,
+bos_token,tokenizer,6,BOS token,,text,param,config,tokenizer_config.json,open,small_files,bos_token,Beginning-of-sequence token
+eos_token,tokenizer,7,EOS token,,text,param,config,tokenizer_config.json,open,small_files,eos_token,End-of-sequence token
+pad_token,tokenizer,8,PAD token,,text,param,config,tokenizer_config.json,open,small_files,pad_token,
+unk_token,tokenizer,9,UNK token,,text,param,config,tokenizer_config.json,open,small_files,unk_token,
+bos_token_id,tokenizer,10,BOS token id,count,int,param,config,config,open,config,bos_token_id,
+eos_token_id,tokenizer,11,EOS token id,,json,param,config,config,open,config,eos_token_id,Id or list of ids that end generation
+pad_token_id,tokenizer,12,PAD token id,count,int,param,config,config,open,config,pad_token_id,
+has_chat_template,tokenizer,13,Chat template,,bool,param,config,"tokenizer_config.chat_template, or chat_template.jinja in the file tree",open,"tree,small_files",,Ships a Jinja chat template
+chat_template_chars,tokenizer,14,Chat template length,count,int,param,config,chat template text,open,small_files,,Characters in the template
+chat_template_style,tokenizer,15,Chat template style,,text,param,config,"template markers: chatml, llama3, gemma, mistral",open,small_files,,Which turn markers the template uses
+add_bos_token,tokenizer,16,Adds BOS automatically,,bool,param,config,tokenizer_config.json,open,small_files,add_bos_token,
+model_max_length,tokenizer,17,Tokenizer max length,tokens,int,param,config,tokenizer_config.json,open,small_files,,Declared by the tokenizer config; often a placeholder
+padding_side,tokenizer,18,Padding side,,text,param,config,tokenizer_config.json,open,small_files,padding_side,
+byte_fallback,tokenizer,19,Byte fallback,,bool,param,file_header,tokenizer.json model.byte_fallback,open,tokenizer_json,,Unknown characters fall back to raw bytes
+tokenizer_files_bytes,tokenizer,20,Tokenizer files size,bytes,int,param,file_header,file tree sizes,open,tree,,"tokenizer.json, tokenizer.model, vocab and merges together"
+context_length,context,0,Context window,tokens,int,models:context_length,api|legacy|config|card|manual,"curated or provider value first; config max_position_embeddings only fills a gap (it is its own field)",all,"config,api",,Longest input the model is documented to accept
+max_position_embeddings,context,1,Max positions (config),tokens,int,param,config,"config: max_position_embeddings,n_positions",open,config,max_position_embeddings|n_positions|n_ctx,Max context in config
+context_extension,context,2,Context extension method,,text,param,config,config: rope scaling type,open,config,,"yarn, longrope, dynamic ..."
+gen_temperature,context,3,Default temperature,,real,param,config,generation_config.json,open,small_files,temperature,
+gen_top_p,context,4,Default top-p,,real,param,config,generation_config.json,open,small_files,top_p,
+gen_top_k,context,5,Default top-k,count,int,param,config,generation_config.json,open,small_files,top_k,
+gen_min_p,context,6,Default min-p,,real,param,config,generation_config.json,open,small_files,min_p,
+gen_repetition_penalty,context,7,Default repetition penalty,,real,param,config,generation_config.json,open,small_files,repetition_penalty,
+gen_do_sample,context,8,Samples by default,,bool,param,config,generation_config.json,open,small_files,do_sample,
+gen_max_new_tokens,context,9,Default max new tokens,tokens,int,param,config,generation_config.json,open,small_files,max_new_tokens,
+gen_eos_token_ids,context,10,Generation stop ids,,json,param,config,generation_config.json,open,small_files,eos_token_id,
+weights_dtype,weights,0,Weights dtype,,text,param,file_header|config,file_header: dominant_dtype,open,"config,tensors",dtype|torch_dtype,Released weight dtype
+quant_method,weights,1,Quantization method,,text,param,config,config: quantization_config.quant_method,open,config,quantization_config.quant_method,Quantization of released checkpoint
+weights_total_bytes,weights,2,Weights size,bytes,int,param,file_header,file tree sizes,open,tree,,Size of all weight files
+shard_count,weights,3,Weight shards,count,int,param,file_header,file tree,open,tree,,
+tensor_count,weights,4,Tensors,count,int,param,file_header,tensor headers,open,tensors,,
+weight_formats,weights,5,File formats,,json,param,config,file tree extensions,open,tree,,"safetensors, gguf, pt, onnx ..."
+bits_per_param,weights,6,Bits per parameter,,real,param,calc,calc: weight bytes * 8 / params,open,"tree,api",,Average storage cost; below 16 means quantized
+param_dtype_breakdown,weights,7,Parameters per dtype,,json,param,api,api: HF safetensors parameters,open,api,,
+quant_bits,weights,8,Quantization bits,,real,param,config,config,open,config,quantization_config.bits,
+quant_group_size,weights,9,Quantization group size,count,int,param,config,config,open,config,quantization_config.group_size,
+has_gguf,weights,10,GGUF files,,bool,param,api,"api: HF gguf field, file tree",open,"tree,api",,
+expert_dtype,weights,11,Expert weight dtype,,text,param,config,"config: quantization_config.expert_dtype,expert_dtype",open,config,quantization_config.expert_dtype|expert_dtype,Expert weight dtype if different
+quant_activation_scheme,weights,12,Activation quantization,,text,param,config,config: quantization_config.activation_scheme,open,config,quantization_config.activation_scheme,static|dynamic activation quantization
+quant_block_size,weights,13,Quantization block size,,json,param,config,config: quantization_config.weight_block_size,open,config,quantization_config.weight_block_size,Quantization block shape
+quant_format,weights,14,Quantization format,,text,param,config,config: quantization_config.fmt,open,config,quantization_config.fmt,FP8 element format
+quant_scale_format,weights,15,Quantization scale format,,text,param,config,config: quantization_config.scale_fmt,open,config,quantization_config.scale_fmt,Scale dtype (ue8m0 = power-of-two scales)
+input_modalities,multimodal,0,Input modalities,,json,param,config|api,config: vision_config and audio_config; api: OpenRouter architecture,all,"config,api",,"text, image, audio, video"
+output_modalities,multimodal,1,Output modalities,,json,param,api,api: OpenRouter architecture,all,api,,
+vision_encoder,multimodal,2,Vision encoder,,text,param,config,config: vision_config.model_type,multimodal,config,vision_config.model_type,
+vision_hidden_size,multimodal,3,Vision hidden size,count,int,param,config,config,multimodal,config,vision_config.hidden_size,
+vision_layers,multimodal,4,Vision layers,count,int,param,config,config,multimodal,config,vision_config.num_hidden_layers|vision_config.depth|vision_config.num_layers,
+vision_heads,multimodal,5,Vision heads,count,int,param,config,config,multimodal,config,vision_config.num_attention_heads|vision_config.num_heads,
+vision_patch_size,multimodal,6,Patch size,count,int,param,config,config,multimodal,config,vision_config.patch_size,
+vision_image_size,multimodal,7,Image size,count,int,param,config,config,multimodal,config,vision_config.image_size,
+vision_params,multimodal,8,Vision tower parameters,count,int,param,file_header,file_header,multimodal,tensors,,
+audio_encoder,multimodal,9,Audio encoder,,text,param,config,config: audio_config.model_type,multimodal,config,audio_config.model_type,
+audio_params,multimodal,10,Audio tower parameters,count,int,param,file_header,file_header,multimodal,tensors,,
+projector_params,multimodal,11,Projector parameters,count,int,param,file_header,file_header: projector and merger tensors,multimodal,tensors,,
+image_processor,multimodal,12,Image processor,,text,param,config,preprocessor_config.json,multimodal,small_files,image_processor_type,
+train_tokens,training,0,Pretraining tokens,tokens,int,"sql:select sum(tokens) from training_stages where model_id=?1 and name in ('pretrain','long_context','anneal')",paper|card|manual,"paper, model card",open,"paper,card",,Tokens seen in pretraining
+train_stages,training,1,Training stages,count,int,sql:select count(*) from training_stages where model_id=?1,paper|card|manual,"paper, model card",all,"paper,card",,
+train_flop,training,2,Training compute,flop,real,sql:select max(compute_flop) from training_compute where model_id=?1,calc|paper,calc: 6 x active params x tokens; paper,all,paper,,
+train_gpu_hours,training,3,Training GPU-hours,count,real,sql:select max(gpu_hours) from training_compute where model_id=?1,paper,paper,all,paper,,
+train_hardware,training,4,Training hardware,,text,sql:select group_concat(distinct h.name) from training_compute c join hardware h on h.id=c.hardware_id where c.model_id=?1,paper,paper,all,paper,,
+train_optimizer,training,5,Optimizer,,text,sql:select group_concat(distinct optimizer) from training_stages where model_id=?1 and optimizer is not null,paper,paper,all,paper,,
+train_lr_peak,training,6,Peak learning rate,,real,sql:select max(lr_peak) from training_stages where model_id=?1,paper,paper,all,paper,,
+train_batch_tokens,training,7,Global batch,tokens,int,sql:select max(global_batch_tokens) from training_stages where model_id=?1,paper,paper,all,paper,,
+train_seq_len,training,8,Training sequence length,tokens,int,sql:select max(seq_len) from training_stages where model_id=?1,paper,paper,all,paper,,
+train_datasets,training,9,Linked datasets,count,int,sql:select count(*) from model_datasets where model_id=?1,paper|card,"paper, model card",all,"paper,card",,Datasets the registry links to this model
+training_compute_flop,training,10,Training compute flop,flop,real,param,calc,calc: 6 * params_active * training_tokens,open,,,Training compute
+release_date,release,0,Released,date,text,models:release_date,api|manual,"api: HF createdAt (approximate), OpenRouter created",all,api,,Date the model was first published
+weights_release_date,release,1,Weights released,date,text,models:weights_release_date,api|paper,"api, paper",open,api,,
+api_release_date,release,2,API release,date,text,models:api_release_date,api|paper,api,api,api,,
+knowledge_cutoff,release,3,Knowledge cutoff,date,text,models:knowledge_cutoff,api|card|paper,api: OpenRouter; card; paper,all,"api,card",,Latest date of training data
+access_type,release,4,Access,,text,models:access_type,manual,no,all,,,open weights = downloadable; API only = hosted only
+gated,release,5,Gated download,,bool,models:gated,api,api: HF gated,open,api,,
+license,release,6,License,,text,"sql:select coalesce(l.spdx_id,l.name) from models m join licenses l on l.id=m.license_id where m.id=?1",api|card,api: card license field; LICENSE file,all,"api,card",,
+license_kind,release,7,License kind,,text,models:license_kind,calc,calc: license text,all,,,"osi, restricted, noncommercial"
+openness_class,release,8,Openness class,,text,models:openness_class,calc,calc: openness audit,all,,,
+hf_last_modified,release,9,HF last updated,date,text,models:hf_last_modified,api,api,open,api,,
+model_card_url,release,10,Model card,url,text,models:model_card_url,api|manual,api,all,,,
+repo_url,release,11,Repository,url,text,models:repo_url,api|manual,api,all,,,
+system_card_url,release,12,System card,url,text,models:system_card_url,manual,paper,all,"paper,card",,
+demo_url,release,13,Demo,url,text,models:demo_url,manual,no,all,,,
+intended_use,usage,0,Intended use,,text,models:intended_use,card|manual,card,all,card,,
+out_of_scope_use,usage,1,Out-of-scope use,,text,models:out_of_scope_use,card|manual,card,all,card,,
+limitations,usage,2,Limitations,,text,models:limitations,card|manual,card,all,card,,
+tasks,usage,3,Tasks,,text,"sql:select group_concat(t.name,', ') from model_tasks mt join tasks t on t.id=mt.task_id where mt.model_id=?1",card|manual,card,all,card,,
+api_context_length,api,0,Context window (API),tokens,int,param,api,api: OpenRouter top_provider.context_length,api,api,,Largest context a provider offers
+api_max_output_tokens,api,1,Max output tokens,tokens,int,param,api,api: OpenRouter top_provider.max_completion_tokens,api,api,,
+api_providers,api,2,Providers,count,int,sql:select count(distinct provider) from api_offerings where model_id=?1,api,api,api,api,,
+api_supports_tools,api,3,Tool calling,,bool,param,api,api: OpenRouter supported_parameters,api,api,,
+api_supports_structured_outputs,api,4,Structured outputs,,bool,param,api,api: OpenRouter supported_parameters,api,api,,
+api_supports_reasoning,api,5,Reasoning mode,,bool,param,api,api: OpenRouter supported_parameters and reasoning,api,api,,
+api_supported_parameters,api,6,Supported request parameters,,json,param,api,api: OpenRouter,api,api,,
+api_tokenizer_family,api,7,Tokenizer (provider-stated),,text,param,api,api: OpenRouter architecture.tokenizer,api,api,,
+api_input_price_usd_mtok,api,8,Input price,usd,real,sql:select min(p.usd_per_mtok) from api_prices p join api_offerings o on o.id=p.offering_id where o.model_id=?1 and p.token_kind='input',api,api,api,api,,"USD per million tokens, cheapest provider"
+api_output_price_usd_mtok,api,9,Output price,usd,real,sql:select min(p.usd_per_mtok) from api_prices p join api_offerings o on o.id=p.offering_id where o.model_id=?1 and p.token_kind='output',api,api,api,api,,"USD per million tokens, cheapest provider"

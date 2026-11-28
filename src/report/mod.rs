@@ -7,3 +7,4 @@ pub mod data_compare;
 pub mod data_setups;
 pub mod fit;
 pub mod fit_query;
+pub mod specs;
