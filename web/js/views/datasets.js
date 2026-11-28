@@ -40,7 +40,7 @@ function dsView(el,arg,P){
   [['dskind','dskind'],['dsuse','dsuse'],['dssort','dssort'],['dsfresh','dsfresh']].forEach(function(k){$('#'+k[0],el).onchange=function(e){state[k[1]]=k[1]==='dsfresh'?+e.target.value:e.target.value;if(arg)Z.go('datasets','',keep());else upd()}});
   el.querySelectorAll('#detail [data-ds]').forEach(function(b){b.onclick=function(){Z.go('dataset',b.dataset.ds,keep())}});
 }
-var PAL=['#2f6fb0','#3c9a5f','#c58a1b','#b04a4a','#7a5bb0','#2a9aa0','#a0662a','#5b7a2a','#b05b8f','#4a5a7a'];
+var PAL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--c1)','var(--c2)'];
 function dsDetail(x){
   if(!x)return '<div class="empty">No dataset matches.</div>';
   var U=dsUsers(x);

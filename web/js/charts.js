@@ -280,6 +280,13 @@ window.Z = window.Z || {};
     return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')';
   }
   function heatColor(v) { return v >= 0 ? mix(P.mid, P.pos, Math.min(1, v)) : mix(P.mid, P.neg, Math.min(1, -v)); }
+  /* readable text on a heat cell: pick the ink with the higher contrast against the cell's rgb */
+  function inkOn(rgb) {
+    var m = /(\d+),(\d+),(\d+)/.exec(rgb); if (!m) return 'fg';
+    var L = [1, 2, 3].map(function (i) { var c = m[i] / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    var lum = 0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2];
+    return lum > 0.18 ? '#101319' : '#ffffff';
+  }
   var gid = 0;
   function lab(x) { return x && typeof x === 'object' ? String(x.label || x.name || x.id || '') : String(x); }
   function heatmap(el, opts) {
@@ -306,7 +313,7 @@ window.Z = window.Z || {};
           }
           var href = o.href ? o.href(r, c) : null, col = heatColor(v);
           var m = h('g', null, [h('rect', { 'class': 'zc-vis', x: x + 1, y: y + 1, width: cell - 2, height: cell - 2, rx: 3, fill: col })]);
-          if (showNum) m.appendChild(T(x + cell / 2, y + cell / 2, v.toFixed(2), { anchor: 'middle', base: 'central', size: 10, fill: Math.abs(v) > 0.55 ? '#ffffff' : 'fg' }));
+          if (showNum) m.appendChild(T(x + cell / 2, y + cell / 2, v.toFixed(2), { anchor: 'middle', base: 'central', size: 10, fill: inkOn(col) }));
           svg.appendChild(mark(m, { title: rl[i] + ' × ' + cl[j], color: col, rows: [['r', v.toFixed(2)]] }, href, rl[i] + ' by ' + cl[j] + ': ' + v.toFixed(2)));
         });
       });
