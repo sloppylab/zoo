@@ -9,7 +9,7 @@ function concepts(){return CON||(CON=fetch('api/concepts').then(function(r){retu
 /* values that are the same feature under two facets */
 var ALIAS={'attn/Engram':['engram','yes']};
 /* features that have no detector yet: the page says so instead of listing every model */
-var UNDETECTED={'qknorm/yes':1,'norm/RMSNorm':1,'norm/LayerNorm':1,'pos/NoPE':1,'pos/ALiBi':1,'attn/Gated DeltaNet':1};
+var UNDETECTED={};
 var SPECIAL={'mtp/yes':function(f){return f.mtp>0},'shared/yes':function(f){return f.shared>0},'topk/yes':function(f){return f.topk>0}};
 function norm(facet,value){
   if(facet==='p.attn_output_gate'&&/^(1|true|yes)$/i.test(String(value)))value='true';
@@ -72,7 +72,7 @@ function render(el,facet0,params,rest){
     if(hit.length){
       var cmp=hit.slice(0,6).map(function(m){return m.slug});
       h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Models <small>'+hit.length+', newest first</small></h3><p style="margin:0 0 8px"><a href="'+esc(Z.link('compare',cmp.join(',')))+'">Compare the '+cmp.length+' newest</a> · <a href="'+esc(FA.href(facet,value,{merge:false}))+'">Filter models list</a>'+(hit.length>40?' · <small>showing 40</small>':'')+'</p>'+
-      Z.tbl(['Model','Organization','Released','Total','Active','Openness'],hit.slice(0,40).map(function(m){return '<tr><td><a href="'+esc(Z.link('model',m.slug))+'">'+esc(m.slug)+'</a></td><td>'+Z.dash(m.org&&m.org.split(/[(\/,]/)[0].trim())+'</td><td class="mono">'+Z.dash(m.rel)+'</td><td class="num">'+Z.fmt.params(m.ptot)+'</td><td class="num">'+Z.fmt.params(m.active)+'</td><td>'+esc(Z.cls(m).t)+'</td></tr>'}))+'</section>'}
+      Z.tbl(['Model','Evidence','Organization','Released','Total','Active','Openness'],hit.slice(0,40).map(function(m){var ev=(FA.feat(m).ev||{})[facet+'/'+value];return '<tr><td><a href="'+esc(Z.link('model',m.slug))+'">'+esc(m.slug)+'</a></td><td'+(ev?' title="'+esc(ev)+'"':'')+'><small>'+(ev?(/^inferred/.test(ev)?'inferred from model type':'config'):'')+'</small></td><td>'+Z.dash(m.org&&m.org.split(/[(\/,]/)[0].trim())+'</td><td class="mono">'+Z.dash(m.rel)+'</td><td class="num">'+Z.fmt.params(m.ptot)+'</td><td class="num">'+Z.fmt.params(m.active)+'</td><td>'+esc(Z.cls(m).t)+'</td></tr>'}))+'</section>'}
     if(row&&row.related){var rc=row.related.split('|').map(function(r){return featChip(rows,r)}).filter(Boolean).join('');if(rc)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Related features</h3><div class="chips">'+rc+'</div></section>'}
     var d=FA.fields[facet];
     if(d&&d.kind==='cat'){var cnt={};withCfg.forEach(function(m){d.get(m).forEach(function(v){cnt[v]=(cnt[v]||0)+1})});

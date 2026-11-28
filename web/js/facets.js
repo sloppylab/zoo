@@ -48,7 +48,14 @@ function feat(m){
   if(m.layers.some(function(l){return l.block_type==='linear_attn'})||P(m,'linear_key_head_dim')!=null||/linear_attention/.test(lt))at.push('linear hybrid');
   if(P(m,'sparse_attn_topk')!=null||/sparse_attention/.test(lt))at.push('sparse attention');
   if(P(m,'kv_compress_ratios')!=null)at.push('KV compression');
-  if(m.layers.some(function(l){return l.block_type==='ssm'||l.block_type==='mamba'})||/mamba|ssm/.test(lt))at.push('SSM');
+  var cf=m.cfg||{},mty=String((m.facts||{}).model_type||''),ev={};
+  function has(k){return cf[k]!=null&&cf[k]!==''}
+  function tru(k){var v=cf[k];return v===true||v===1||(typeof v==='string'&&/^(true|1|yes)$/i.test(v))}
+  var ssmCfg=has('hybrid_override_pattern')?/M/.test(String(cf.hybrid_override_pattern)):has('layers_block_type')?/mamba/.test(JSON.stringify(cf.layers_block_type)):(has('mamba_d_state')||has('mamba_n_heads')||has('mamba_num_heads')||has('ssm_state_size'))&&!(lt&&!/mamba|ssm/.test(lt));
+  if(m.layers.some(function(l){return l.block_type==='ssm'||l.block_type==='mamba'})||/mamba|ssm/.test(lt)||ssmCfg){at.push('SSM');ev['attn/SSM']=ssmCfg&&!/mamba|ssm/.test(lt)?'config: mamba/ssm keys or layer pattern':'config: layer types'}
+  /* Gated DeltaNet: the Qwen3-Next linear-attention schema (linear_key_head_dim + linear_num_value_heads, layer_types with linear_attention) or a known GDN model type */
+  if((P(m,'linear_key_head_dim')!=null&&P(m,'linear_num_value_heads')!=null)){at.push('Gated DeltaNet');ev['attn/Gated DeltaNet']='config: linear_key_head_dim + linear_num_value_heads (Qwen3-Next schema)'}
+  else if(/^olmo_hybrid/.test(mty)){at.push('Gated DeltaNet');ev['attn/Gated DeltaNet']='inferred from model type '+mty}
   if(eng(m).has)at.push('Engram');
   f.attn=at;
   f.block=uniq(m.layers.map(function(l){return l.block_type==='attention'&&l.attention_scope==='sliding'?'sliding attention':l.block_type}));
@@ -57,7 +64,36 @@ function feat(m){
   if(P(m,'mrope_section')!=null)pos.push('M-RoPE');
   if(/yarn|beta_fast/i.test(rs))pos.push('YaRN');else if(/high_freq_factor|llama3/i.test(rs))pos.push('Llama3 scaling');else if(/longrope|su\b|short_factor/i.test(rs))pos.push('LongRoPE');else if(/dynamic|linear/i.test(rs))pos.push('RoPE scaling');
   var prf=num(P(m,'partial_rotary_factor'));if(prf!=null&&prf<1)pos.push('partial RoPE');
+  /* NoPE (layers without a position signal): explicit no_rope_layers with a 0, a no_rope/nope layer interval, position_embedding_type=nope, MLA with mla_use_nope; else known model types */
+  var nrl=cf.no_rope_layers,nopeWhy=null;
+  if(Array.isArray(nrl)&&nrl.some(function(x){return x===0||x===false}))nopeWhy='config: no_rope_layers';
+  else if(num(cf.no_rope_layer_interval)>0||num(cf.nope_layer_interval)>0)nopeWhy='config: no_rope_layer_interval';
+  else if(/^nope$/i.test(String(cf.position_embedding_type||cf.positional_embedding_type||'')))nopeWhy='config: position_embedding_type=nope';
+  else if(tru('mla_use_nope')||tru('full_nope'))nopeWhy='config: mla_use_nope / full_nope';
+  else if(/^(llama4|cohere2|nemotron_h)/.test(mty))nopeWhy='inferred from model type '+mty;
+  if(nopeWhy){pos.push('NoPE');ev['pos/NoPE']=nopeWhy}
+  var abw=null;
+  if(tru('alibi')||/^alibi$/i.test(String(cf.position_embedding_type||cf.positional_embedding_type||'')))abw='config: alibi / position_embedding_type';
+  else if(/^(bloom|mpt)/.test(mty))abw='inferred from model type '+mty;
+  if(abw){pos.push('ALiBi');ev['pos/ALiBi']=abw}
   f.pos=pos;
+  /* QK-norm: explicit config switch, else known model types whose modelling code always normalises q and k */
+  var qkWhy=null,qkKeys=['use_qk_norm','qk_norm','qk_layernorm','apply_qk_norm','normalize_qk_projections'];
+  qkKeys.forEach(function(k){if(!qkWhy&&tru(k))qkWhy='config: '+k});
+  if(!qkWhy&&has('qk_norm_type')&&!/^(none|false)$/i.test(String(cf.qk_norm_type)))qkWhy='config: qk_norm_type='+cf.qk_norm_type;
+  if(!qkWhy&&/^(qwen[3-9]|olmo2|olmo3|olmoe|olmo_hybrid|gemma3|gemma4)/.test(mty))qkWhy='inferred from model type '+mty;
+  f.qknorm=qkWhy?['yes']:[];if(qkWhy)ev['qknorm/yes']=qkWhy;
+  /* normalisation kind: explicit rms_norm_eps / layer_norm_eps, else known model types */
+  var nk=null,nw=null;
+  if(has('rms_norm_eps')){nk='RMSNorm';nw='config: rms_norm_eps'}
+  else if(/rms/i.test(String(cf.normalization_layer_name||cf.norm_type||''))){nk='RMSNorm';nw='config: normalization_layer_name / norm_type'}
+  else if(/^(nemotron_h|lfm2|olmoe|olmo2|olmo3)/.test(mty)){nk='RMSNorm';nw='inferred from model type '+mty}
+  else if(has('layer_norm_eps')||has('layer_norm_epsilon')){nk='LayerNorm';nw='config: layer_norm_eps'}
+  else if(/layer_?norm/i.test(String(cf.norm_type||''))){nk='LayerNorm';nw='config: norm_type='+cf.norm_type}
+  else if(has('layer_norm_type')||has('do_layer_norm_before')){nk='LayerNorm';nw='config: '+(has('layer_norm_type')?'layer_norm_type':'do_layer_norm_before')}
+  else if(/^(olmo|opt|gpt2|gpt_neox)/.test(mty)){nk='LayerNorm';nw='inferred from model type '+mty}
+  f.norm=nk?[nk]:[];if(nk)ev['norm/'+nk]=nw;
+  f.ev=ev;
   var prec=[];['weights_dtype'].forEach(function(k){var v=P(m,k);if(v)prec.push(String(v))});
   m.arts.forEach(function(a){if(a.dtype)prec.push(a.dtype);if(a.quant_method)prec.push(a.quant_method)});
   if(P(m,'quant_method'))prec.push(String(P(m,'quant_method')));if(P(m,'expert_dtype'))prec.push(String(P(m,'expert_dtype')));
@@ -125,6 +161,8 @@ cat('ffn','FFN type',function(m){return feat(m).ffn});
 cat('act','Activation',function(m){return feat(m).act},{vlabel:Z.lab});
 /* context, position, memory */
 numf('ctx','Context',function(m){return m.ctx},fmtCtx,{plain:'ge',bucket:function(v){var T=[4000,8000,16000,32000,64000,128000,200000,256000,512000,1000000,2000000,10000000],lo=null;T.forEach(function(t){if(t<=v*1.0001)lo=t});return lo==null?[v,null]:[lo,null]}});
+cat('qknorm','QK-norm',function(m){return feat(m).qknorm},{vlabel:function(v){return v==='yes'?'QK-norm':v}});
+cat('norm','Normalisation',function(m){return feat(m).norm});
 cat('pos','Position encoding',function(m){return feat(m).pos});
 numf('kvbytes','KV cache / token',function(m){return feat(m).kvbytes},fmtB,{bucket:function(v){return v===0?null:[v/1.5,v*1.5]}});
 numf('mtp','MTP layers',function(m){return feat(m).mtp});
@@ -258,7 +296,8 @@ F.a=function(k,v,text,opts){
   var d=dget(k),ht=!(opts&&opts.html)&&d&&d.html&&text==null&&typeof v==='number',t=text!=null?text:(d&&d.kind==='num'&&typeof v==='number'?(ht?d.html(v):d.fmt(v)):d&&d.vlabel?d.vlabel(String(v)):String(v)),raw_=(opts&&opts.html)||ht;
   if(F.featOk&&F.featOk(k,v)&&(typeof v!=='number'||k.indexOf('p.')===0))return '<a class="fl" href="'+esc(Z.featLink(k,v))+'" title="About this feature">'+(raw_?t:esc(t))+'</a>'+F.featSide(k,v,opts);
   var tip=(opts&&opts.title)||'Show models with '+F.label(k).toLowerCase()+': '+F.valueLabel(k,F.raw(k,v));
-  return '<a class="fl" href="'+esc(F.href(k,v,opts))+'" title="'+esc(tip)+'">'+(raw_?t:esc(t))+'</a>'};
+  var nf=F.numFeat&&F.numFeat[k]&&typeof v==='number'&&v>0?' <a class="fl ff" href="'+esc(Z.featLink(k,'yes'))+'" title="About '+esc(F.numFeat[k])+' (paper, code, adoption)">'+esc(F.numFeat[k])+'</a>':'';
+  return '<a class="fl" href="'+esc(F.href(k,v,opts))+'" title="'+esc(tip)+'">'+(raw_?t:esc(t))+'</a>'+nf};
 /* category chip(s): a link styled as a small pill */
 F.chip=function(k,v,text,opts){
   if(v==null||v==='')return '';var d=dget(k),t=text!=null?text:(d&&d.vlabel?d.vlabel(String(v)):String(v));
@@ -275,8 +314,10 @@ F.fromParams=function(P){var o={};Object.keys(P).forEach(function(k){if(k.indexO
 /* Z.featLink(facet,value): route link of the feature page. Chips and values of these facets open it; a small second link keeps "filter the models list". */
 (function(){
 var Z=window.Z,F=Z.facet,esc=Z.esc;
-F.featKeys={attn:1,pos:1,router:1,act:1,prec:1,tie:1,ffn:1,block:1,engram:1,moe:1,arch:1,class:1,paradigm:1,wfmt:1,'p.load_balancing':1,'p.attn_output_gate':1};
+F.featKeys={attn:1,pos:1,qknorm:1,norm:1,router:1,act:1,prec:1,tie:1,ffn:1,block:1,engram:1,moe:1,arch:1,class:1,paradigm:1,wfmt:1,'p.load_balancing':1,'p.attn_output_gate':1};
 Z.featLink=function(facet,value){if(facet==='p.attn_output_gate'&&/^(1|true|yes)$/i.test(String(value)))value='true';return Z.link('feature',[facet,String(value)])};
+/* numeric facets whose value links to the filtered list; the small label after it opens the feature page <facet>/yes */
+F.numFeat={mtp:'MTP',shared:'shared experts'};
 F.featOk=function(k,v){return !!F.featKeys[k]&&v!=null&&v!==''&&String(v).indexOf(',')<0&&typeof v!=='object'};
 F.featSide=function(k,v,opts){return ' <a class="fl ff" href="'+esc(F.href(k,v,opts))+'" title="Filter the models list by this value">≡</a>'};
 var st=document.createElement('style');st.textContent='a.ff{font-size:10px;color:var(--mute);margin-left:2px;text-decoration:none}a.ff:hover{text-decoration:underline}';document.head.appendChild(st);
