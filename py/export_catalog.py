@@ -1,5 +1,19 @@
 """Build catalogue JSON from registry.db (used live by serve.py; CLI dumps static files). Usage: python3 -I py/export_catalog.py registry.db outdir"""
 import sqlite3, sys, json, os
+# Raw config.json keys that facets.js needs for architecture detection (QK-norm, norm kind, NoPE, ALiBi, SSM) but that have no
+# param_definitions row. Additive: exported as model["cfg"] = {key: value}; text_config wins over a top-level key of the same name.
+CFG_KEYS = ("use_qk_norm", "qk_norm", "qk_layernorm", "apply_qk_norm", "normalize_qk_projections", "qk_norm_type",
+            "rms_norm_eps", "layer_norm_eps", "layer_norm_epsilon", "norm_type", "layer_norm_type", "normalization_layer_name", "do_layer_norm_before",
+            "alibi", "position_embedding_type", "positional_embedding_type", "no_rope_layers", "no_rope_layer_interval", "nope_layer_interval",
+            "mla_use_nope", "full_nope", "hybrid_override_pattern", "layers_block_type", "mamba_d_state", "mamba_n_heads", "mamba_num_heads", "ssm_state_size")
+def raw_cfg(db, mid):
+    r = db.execute("select r.payload from raw_imports r join external_ids e on e.external_id||'#config.json'=r.external_id where e.model_id=? order by r.id desc limit 1", (mid,)).fetchone()
+    if not r: return {}
+    try: c = json.loads(r[0])
+    except Exception: return {}
+    if not isinstance(c, dict): return {}
+    t = c.get("text_config") if isinstance(c.get("text_config"), dict) else {}
+    return {k: (t[k] if k in t else c[k]) for k in CFG_KEYS if k in t or k in c}
 def build(path):
     db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
     def q(s, a=()): return [dict(r) for r in db.execute(s, a)]
@@ -41,7 +55,7 @@ def build(path):
         pap = q("select p.title,p.url,p.arxiv_id from model_papers mp join papers p on p.id=mp.paper_id where mp.model_id=?", (mid,))
         ck = q("select url,kind,hf_revision how from model_checkpoints where model_id=?", (mid,))
         models.append({"id": mid, "slug": m["slug"], "name": m["name"], "org": org[0]["name"] if org else None, "cls": m.get("openness_class"), "cls_why": m.get("openness_reason"), "gated": m.get("gated"), "lic_kind": m.get("license_kind"), "lic_tag": m.get("license_tag"), "rel": m["release_date"], "rel_approx": bool(db.execute("select 1 from field_provenance where entity='models' and entity_id=? and field='release_date' and method='hf_created_at'", (mid,)).fetchone()), "upd": m.get("hf_last_modified"), "ev_last": db.execute("select max(eval_date) from eval_results where model_id=? and dup_of is null", (mid,)).fetchone()[0], "access": m["access_type"], "variant": m["variant"], "ptot": m["params_total"], "active": m["params_active"], "ctx": m["context_length"], "lic": lic[0]["spdx_id"] if lic else None, "card": m["model_card_url"],
-            "verdict": v["true_oss"], "n_open": v["n_open"], "n_req": v["n_required"], "blockers": v["blockers"], "unchecked": v["unchecked"], "items": items, "stages": stages, "ds": mds, "evals": ev, "code": code, "papers": pap, "ckpt": ck, "facts": facts, "params": params, "layers": layers, "brk": brk, "arts": arts, "api": api, "orep": orep, "comp": comp, "der": der, "alias": alias, "extid": extid, "relations": rel, "tags": tags, "audited": any(i for i in q("select 1 from model_openness_items where model_id=? and source_id=(select id from sources where name='oss_research') limit 1", (mid,)))})
+            "verdict": v["true_oss"], "n_open": v["n_open"], "n_req": v["n_required"], "blockers": v["blockers"], "unchecked": v["unchecked"], "items": items, "stages": stages, "ds": mds, "evals": ev, "code": code, "papers": pap, "ckpt": ck, "facts": facts, "params": params, "cfg": raw_cfg(db, mid), "layers": layers, "brk": brk, "arts": arts, "api": api, "orep": orep, "comp": comp, "der": der, "alias": alias, "extid": extid, "relations": rel, "tags": tags, "audited": any(i for i in q("select 1 from model_openness_items where model_id=? and source_id=(select id from sources where name='oss_research') limit 1", (mid,)))})
     # datasets: ALL of them (Datasets view), with every characteristic we hold
     has_q = bool(db.execute("select 1 from sqlite_master where name='dataset_quality_evals'").fetchone())
     users = {}
