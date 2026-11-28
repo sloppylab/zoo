@@ -38,6 +38,14 @@ def ensure_model(m, fam):
     o = org(fam.get("org"), fam.get("homepage"))
     if o: db.execute("insert or ignore into model_orgs(model_id,org_id) values(?,?)", (mid, o))
     return mid
+def alnum(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+# Titles that do not start with the series name.
+TITLE_KEYS = {"2501.00656": ["olmo2"]}
+def title_keys(arxiv_id, title):
+    """Series name of a paper: the title up to the first ':' or '(', without 'technical report'; at least 4 alphanumerics."""
+    if arxiv_id in TITLE_KEYS: return TITLE_KEYS[arxiv_id]
+    k = alnum(re.sub(r"\b(technical|training|tech)?\s*report\b", "", re.split(r"[:(]| - | / ", title)[0], flags=re.I))
+    return [k] if len(k) >= 4 else []
 def load_family(f):
     fam = f.get("family")
     ds_ids = {}
@@ -56,16 +64,21 @@ def load_family(f):
         db.execute("insert into code_repos(url,name,org_id,kind,license_id,language,framework,last_commit,notes) values(?,?,?,?,?,?,?,?,?) on conflict(url) do update set kind=excluded.kind,license_id=excluded.license_id,last_commit=excluded.last_commit,framework=excluded.framework,notes=excluded.notes",
                    (r["url"], r.get("name"), org(f.get("org")), r.get("kind"), lic(r.get("license")), r.get("language"), r.get("framework"), r.get("last_commit"), r.get("notes")))
         repos[r["url"]] = one("select id from code_repos where url=?", (r["url"],))
-    paper_ids = []
+    fam_papers = []   # (paper_id, arxiv_id, name keys)
     for p in f.get("papers", []):
         if p.get("arxiv_id"):
             db.execute("insert or ignore into papers(title,arxiv_id,url) values(?,?,?)", (p["title"], p["arxiv_id"], p["url"]))
             db.execute("update papers set title=? where arxiv_id=? and title like 'arXiv:%'", (p["title"], p["arxiv_id"]))
-            paper_ids.append(one("select id from papers where arxiv_id=?", (p["arxiv_id"],)))
+            fam_papers.append((one("select id from papers where arxiv_id=?", (p["arxiv_id"],)), p["arxiv_id"], title_keys(p["arxiv_id"], p["title"])))
     for m in f.get("models", []):
         mid = ensure_model(m, f)
-        # The research files list papers per family, not per model: every model of the family references them all.
-        for pid in paper_ids: db.execute("insert or ignore into model_papers(model_id,paper_id,role) values(?,?,'references')", (mid, pid))
+        # Papers are listed per family, so link only with evidence: the paper's name key is in the model's slug/hf_id
+        # (tech_report), or the paper's arXiv id appears in the model's own record (references).
+        blob, names = json.dumps(m), alnum(m["slug"]) + "|" + alnum(m.get("hf_id"))
+        for pid, ax, keys in fam_papers:
+            db.execute("delete from model_papers where model_id=? and paper_id=? and role in ('references','tech_report')", (mid, pid))
+            role = "tech_report" if any(k in names for k in keys) else "references" if ax in blob else None
+            if role: db.execute("insert or ignore into model_papers(model_id,paper_id,role) values(?,?,?)", (mid, pid, role))
         db.execute("delete from model_openness_items where model_id=? and source_id=?", (mid, SRC))
         for comp, it in m.get("openness", {}).items():
             if not one("select 1 from openness_components where name=?", (comp,)): print("unknown component", comp); continue

@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS paper_links (id INTEGER PRIMARY KEY, paper_id INTEGER
   target_kind TEXT NOT NULL,   -- model|dataset|benchmark|code_repo|hf_repo|org|url
   target_id INTEGER, target_raw TEXT,
   role TEXT NOT NULL,          -- introduces|evaluates|trains_on|uses|uses_as_judge|uses_as_simulator|baseline|code_for|data_for|mentions|references
-  method TEXT NOT NULL,        -- hf_tag|hf_repos|hf_paper|latex_url|dictionary|llm|manual|oss_research
+  method TEXT NOT NULL,        -- hf_tag|hf_repos|hf_paper|latex_url|dictionary|benchmark_info|llm|manual|oss_research
   chunk_id INTEGER REFERENCES paper_chunks, quote TEXT, verified INTEGER,
   extraction_id INTEGER REFERENCES extractions, confidence REAL);
 CREATE UNIQUE INDEX IF NOT EXISTS ux_plinks ON paper_links(paper_id, target_kind, coalesce(target_id, target_raw), role);

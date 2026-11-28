@@ -140,14 +140,13 @@ fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
     paper_cmd(&e, &["discover"])?;
     let conn = Connection::open(&e.db)?;
     conn.execute(
-        "insert into datasets(id, name, hf_id) values (7, 'swe-cowork', 'tokenwave-ai/SWE-CoWork')",
-        [],
-    )?;
-    conn.execute(
         "insert into code_repos(id, url) values (9, 'https://github.com/TokenWave-AI/swe-cowork-bench/')",
         [],
     )?;
-    conn.execute("insert into benchmarks(id, name) values (1, 'SWE-CoWork')", [])?;
+    conn.execute(
+        "insert into benchmarks(id, name, hf_dataset_id) values (1, 'SWE-CoWork', 'tokenwave-ai/SWE-CoWork')",
+        [],
+    )?;
     conn.execute(
         "insert into benchmark_info(benchmark_id, arxiv_id) values (1, '2611.20218')",
         [],
@@ -212,8 +211,8 @@ fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?)
     };
-    // HF repos: the dataset matches the registry case-insensitively
-    assert_eq!(link("dataset", "references", "hf_repos")?.0, Some(7));
+    // HF repos: a dataset id that is a registered benchmark links to it (case-insensitively) as its data
+    assert_eq!(link("benchmark", "data_for", "hf_repos")?.0, Some(1));
     // HF githubRepo matches code_repos.url despite the trailing slash and case
     assert_eq!(link("code_repo", "code_for", "hf_paper")?.0, Some(9));
     // LaTeX urls: github matches, an unknown HF repo stays raw, huggingface.co/papers is no link
@@ -227,7 +226,7 @@ fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
         2
     );
     // benchmark_info.arxiv_id
-    assert_eq!(link("benchmark", "introduces", "dictionary")?.0, Some(1));
+    assert_eq!(link("benchmark", "introduces", "benchmark_info")?.0, Some(1));
     // model_papers mirror keeps the role
     assert_eq!(
         q::<String>(

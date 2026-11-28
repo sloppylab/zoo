@@ -211,6 +211,8 @@ pub fn github_repo_url(url: &str) -> Option<String> {
 struct Registry {
     models: HashMap<String, i64>,
     datasets: HashMap<String, i64>,
+    /// HF dataset ids that are registered as benchmarks (`benchmarks.hf_dataset_id`, or a `org/name` benchmark name).
+    benchmarks: HashMap<String, i64>,
     repos: HashMap<String, i64>,
 }
 
@@ -231,6 +233,16 @@ impl Registry {
             let (k, v) = r?;
             datasets.insert(k, v);
         }
+        // Benchmarks that live on HF as datasets. The lowest id wins a tie.
+        let mut benchmarks = HashMap::new();
+        let mut st = tx.prepare(
+            "select lower(coalesce(hf_dataset_id, name)), id from benchmarks
+             where (hf_dataset_id is not null or name like '%/%') order by id desc",
+        )?;
+        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+            let (k, v) = r?;
+            benchmarks.insert(k, v);
+        }
         let mut repos = HashMap::new();
         let mut st = tx.prepare("select url, id from code_repos order by id desc")?;
         for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
@@ -240,6 +252,7 @@ impl Registry {
         Ok(Self {
             models,
             datasets,
+            benchmarks,
             repos,
         })
     }
@@ -254,7 +267,10 @@ impl Registry {
             },
             HfKind::Dataset => match self.datasets.get(&key) {
                 Some(d) => ("dataset", Some(*d), id.to_string()),
-                None => ("hf_repo", None, format!("dataset:{id}")),
+                None => match self.benchmarks.get(&key) {
+                    Some(b) => ("benchmark", Some(*b), id.to_string()),
+                    None => ("hf_repo", None, format!("dataset:{id}")),
+                },
             },
             HfKind::Space => ("hf_repo", None, format!("space:{id}")),
         }
@@ -286,7 +302,7 @@ fn insert_link(tx: &Transaction, l: &Link) -> Result<()> {
 }
 
 /// Methods this command owns: its rows are rebuilt on every run. `llm` and `manual` rows are never touched.
-const OWN_METHODS: &str = "'hf_tag','hf_repos','hf_paper','latex_url','dictionary','oss_research'";
+const OWN_METHODS: &str = "'hf_tag','hf_repos','hf_paper','latex_url','dictionary','oss_research','benchmark_info'";
 
 #[derive(Default)]
 struct Stats {
@@ -429,12 +445,19 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
             (HfKind::Space, &r.spaces),
         ] {
             for repo in list {
+                let target = reg.hf_target(&kind, &repo.id);
+                // The paper supplies the benchmark's data; ordinary models and datasets are only referenced.
+                let role = if target.0 == "benchmark" {
+                    "data_for"
+                } else {
+                    "references"
+                };
                 insert_link(
                     tx,
                     &Link {
                         paper_id,
-                        target: reg.hf_target(&kind, &repo.id),
-                        role: "references",
+                        target,
+                        role,
                         method: "hf_repos",
                         chunk_id: None,
                     },
@@ -642,7 +665,7 @@ fn benchmark_links(tx: &Transaction) -> Result<()> {
             .optional()?;
         if let Some(p) = paper {
             tx.execute(
-                "insert or ignore into paper_links(paper_id, target_kind, target_id, role, method) values (?1, 'benchmark', ?2, 'introduces', 'dictionary')",
+                "insert or ignore into paper_links(paper_id, target_kind, target_id, role, method) values (?1, 'benchmark', ?2, 'introduces', 'benchmark_info')",
                 params![p, bench],
             )?;
         }
