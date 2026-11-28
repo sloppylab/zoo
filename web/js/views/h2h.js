@@ -151,8 +151,10 @@ function sentence(js,ms){
   var parts=js.map(function(j,i){
     var A=ms[0],B=ms[i+1],o=j.overall,w=o.wins;
     if(!o.n_comparable)return 'no comparable benchmark between '+dotb(A)+' and '+dotb(B);
-    var v=o.winner===A.slug?dotb(A)+' leads overall':o.winner===B.slug?dotb(B)+' leads overall':'no clear overall winner';
-    return dotb(A)+' vs '+dotb(B)+': '+v+' (score '+sg(o.score)+', 95% CI '+sg(o.ci95[0])+' to '+sg(o.ci95[1])+'), wins '+w.a+'–'+w.b+(w.tie?' with '+w.tie+' tied':'')+' over '+o.n_comparable+' benchmark families'+(j.preview?' [preview data]':'');
+    var lo=Math.min(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2),hi=Math.max(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2);
+    var aw=o.winner===A.slug,bw=o.winner===B.slug,W=aw?A:B,L=aw?B:A,ww=aw?w.a:w.b,lw=aw?w.b:w.a;
+    if(!aw&&!bw)return dotb(A)+' vs '+dotb(B)+': no clear leader (95% CI includes 0), wins '+w.a+'–'+w.b+(w.tie?' with '+w.tie+' tied':'')+' over '+o.n_comparable+' benchmark families'+(j.preview?' [preview data]':'');
+    return dotb(W)+' leads '+dotb(L)+' by '+Math.abs(o.score).toFixed(2)+' SD (95% CI '+lo+'–'+hi+'), winning '+ww+' of '+o.n_comparable+' benchmark families'+(lw?' and losing '+lw:'')+(w.tie?' ('+w.tie+' tied)':'')+(j.preview?' [preview data]':'');
   });
   return 'On benchmarks (<a href="#cmp-h2h">head-to-head</a>): '+parts.join('; ');
 }
