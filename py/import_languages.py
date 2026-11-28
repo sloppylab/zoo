@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Natural languages per model, three kinds of evidence kept apart (docs/LANGUAGES.md). Offline, idempotent, rebuilds its own tables.
   python3 -I py/import_languages.py registry.db [--report]
-claimed   HF model card `language` (raw_imports '<repo>#model_info'), plus field_provenance rows (entity models, field languages,
+claimed   HF model card `language` (raw_imports '<repo>#model_info'), plus field_provenance rows (entity models or model_params, field languages,
           method paper|prose) once the paper extraction writes them
 trained   datasets.languages (parsed, seeds/dataset_languages.csv overrides) of the model's training datasets
 measured  multilingual benchmark results (v_eval_pick) via seeds/bench_languages.csv
@@ -129,12 +129,16 @@ def main():
 
     # ---- claimed: model card prose / paper (written by paper extraction into field_provenance: method paper|prose, field languages)
     # value: JSON list of codes or names | {"langs": [...], "n": 119, "quote": "..."} | string. Sources are not trusted to be clean.
-    for r in db.execute("""select id,entity_id,value,raw_value,method from field_provenance where entity='models' and field='languages'
+    for r in db.execute("""select id,entity_id,value,raw_value,method from field_provenance where entity in ('models','model_params') and field='languages'
                            and method in ('paper','prose','model_card') and value is not null"""):
         try: v = json.loads(r["value"])
         except Exception: v = r["value"]
         quote = None; n = None
         if isinstance(v, dict): quote, n, v = v.get("quote"), v.get("n"), v.get("langs") or v.get("languages") or []
+        elif isinstance(v, (int, float)) and not isinstance(v, bool): n, v = int(v), []   # paper rule: "supports 119 languages"
+        if quote is None and r["raw_value"]:   # paper loader: raw_value = {"anchor","quote",...}
+            try: quote = (json.loads(r["raw_value"]) or {}).get("quote")
+            except Exception: pass
         items = [v] if isinstance(v, str) else v if isinstance(v, list) else []
         src = "paper" if r["method"] == "paper" else "prose"
         for x in items:
