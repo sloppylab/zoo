@@ -429,7 +429,7 @@ window.Z = window.Z || {};
     if (document.getElementById('zd-style')) return;
     var s = document.createElement('style'); s.id = 'zd-style';
     s.textContent = [
-      '.zd{display:grid;grid-template-columns:minmax(120px,250px) 46px minmax(180px,1fr) 46px minmax(70px,auto);gap:0 8px;align-items:center;font-size:13px;min-width:560px}',
+      '.zd{display:grid;grid-template-columns:250px 46px minmax(180px,1fr) 46px 150px;gap:0 8px;align-items:center;font-size:13px;min-width:710px}',
       '.zd-wrap{overflow-x:auto}',
       '.zd-hd{display:contents;color:var(--mute);font-size:11px}.zd-hd .l{grid-column:3;display:flex;justify-content:space-between;padding-bottom:3px}',
       '.zd-hd b{font-weight:600;display:inline-flex;align-items:center;gap:5px}.zd-hd i{width:9px;height:9px;border-radius:50%;display:inline-block}',
@@ -441,6 +441,7 @@ window.Z = window.Z || {};
       '.zd-tr:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--ink);opacity:.55;z-index:2}',
       '.zd-tr i{position:absolute;top:2px;bottom:2px;min-width:2px}.zd-tr i.p{left:50%;border-radius:0 4px 4px 0}.zd-tr i.n{right:50%;border-radius:4px 0 0 4px}',
       '.zd-tr u{position:absolute;top:50%;height:1px;background:var(--ink);opacity:.8;z-index:1}.zd-tr u:before,.zd-tr u:after{content:"";position:absolute;top:-3px;height:7px;border-left:1px solid var(--ink)}.zd-tr u:before{left:0}.zd-tr u:after{right:0}',
+      '.zd-r.off>*{opacity:.65}.zd-r.off .zd-tr{background:repeating-linear-gradient(135deg,var(--soft) 0 5px,var(--line) 5px 7px)}.zd-r.off .zd-lb,.zd-r.off .zd-lb a{color:var(--mute)}',
       '.zd-nt{font-size:11px;color:var(--mute);font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap;text-align:right}',
       '.zd-chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:0 6px;font-size:10px;color:var(--mute);margin-left:5px;white-space:nowrap;vertical-align:1px;cursor:help}',
       '.zd-chip.warn{border-color:var(--part);color:var(--part)}',
@@ -460,12 +461,12 @@ window.Z = window.Z || {};
     var last = null;
     rows.forEach(function (r) {
       if (r.group != null && r.group !== last) { last = r.group; h += '<div class="zd-g"><span>' + r.group + '</span><span>' + (r.groupNote || '') + '</span></div>'; }
-      var v = r.v, bar = '';
+      var v = r.off ? null : r.v, bar = '';
       if (v != null && isFinite(v) && v !== 0) {
         bar = v > 0 ? '<i class="p" style="width:' + (x(v) - 50).toFixed(2) + '%;background:' + pos.color + '"></i>' : '<i class="n" style="width:' + (50 - x(v)).toFixed(2) + '%;background:' + neg.color + '"></i>';
       }
       var wh = (r.lo != null && r.hi != null) ? '<u style="left:' + x(r.lo).toFixed(2) + '%;width:' + (x(r.hi) - x(r.lo)).toFixed(2) + '%"></u>' : '';
-      h += '<div class="zd-r"' + (r.title ? ' title="' + esc2(r.title) + '"' : '') + '><div class="zd-lb">' + r.label + (r.chip || '') + '</div>' +
+      h += '<div class="zd-r' + (r.off ? ' off' : '') + '"' + (r.title ? ' title="' + esc2(r.title) + '"' : '') + '><div class="zd-lb">' + r.label + (r.chip || '') + '</div>' +
         '<div class="zd-v l' + (v < 0 ? ' on' : '') + '">' + (r.left == null ? '' : r.left) + '</div><div class="zd-tr" role="img" aria-label="' + esc2(r.aria || r.title || '') + '">' + bar + wh + '</div>' +
         '<div class="zd-v' + (v > 0 ? ' on' : '') + '">' + (r.right == null ? '' : r.right) + '</div><div class="zd-nt">' + (r.note || '') + '</div></div>';
     });
