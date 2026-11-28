@@ -235,10 +235,18 @@ fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
         )?,
         "tech_report"
     );
-    // tier
+    // tier: every paper has one after load, linked or count_only
     assert_eq!(
         q::<i64>(&conn, "select count(*) from papers where fetch_tier='linked'")?,
         2
+    );
+    assert_eq!(
+        q::<i64>(&conn, "select count(*) from papers where fetch_tier is null")?,
+        0
+    );
+    assert_eq!(
+        q::<i64>(&conn, "select count(*) from papers where fetch_tier='count_only'")?,
+        q::<i64>(&conn, "select count(*) from papers")? - 2
     );
     // citations: the known arXiv id resolves to a paper, the other stays raw
     assert_eq!(

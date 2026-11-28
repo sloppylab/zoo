@@ -9,6 +9,7 @@ moonshotai/Kimi-K2.6
 MiniMaxAI/MiniMax-M3
 MiniMaxAI/MiniMax-M2.7
 deepseek-ai/DeepSeek-V4-Pro
+deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
 nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
 google/gemma-4-12B
 google/gemma-4-E4B
