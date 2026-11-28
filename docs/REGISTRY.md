@@ -56,6 +56,7 @@ runs/           separate Python eval harness (inspect-ai); secrets/, backups/ ar
 | `py/benchtable.py`, `py/evolution.py`, `py/valuerank.py`, `py/memctx.py` | ad-hoc reports |
 | `data/oss_research/` | raw agent research JSON (the source of truth for audits) + `BRIEF.md` |
 | `data/catalogs/` | snapshots of external openness catalogues (`zips/` = harness repos downloaded by build.sh, git-ignored) |
+| `seeds/spec_fields.csv`, `seeds/spec_groups.csv`, `src/derive/specs/`, `src/hf/files.rs`, `src/report/specs.rs`, `web/js/views/specs.js` | spec catalogue, derivation from files with provenance + selection rule, small-file fetch, spec sheet and coverage (see PORT_STATUS "New commands") |
 | `py/import_languages.py`, `sql/schema_lang.sql`, `seeds/{languages,dataset_languages,bench_languages}.csv` | claimed / trained / measured languages per model: `docs/LANGUAGES.md` |
 | `docs/HANDOFF.md` | state + next steps; `docs/RUST_PORT.md` = Rust rewrite brief |
 

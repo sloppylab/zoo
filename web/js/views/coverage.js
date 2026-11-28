@@ -11,5 +11,25 @@ function coverage(el,CAT,DS){
   '<h3 class="h3">Is the family alive? <small>last public activity</small></h3>'+Z.sx('Dates of the most recent model release, code commit and data release for each family; a long gap means the family is probably dormant.')+'<div class="tw"><table><thead><tr><th>Family</th><th>Status</th><th>Last model</th><th>Last code</th><th>Last data</th></tr></thead><tbody>'+fam+'</tbody></table></div>'+
   '<h3 class="h3">External catalogues <small>'+CAT.ext+' entries cross-checked</small></h3><p style="color:var(--mute);max-width:80ch">Model Openness Tool (isitopen.ai, 88 models, 9 Class I), Opening up ChatGPT (46 models, 2022 to 2024) and the OSAI Index (13 families). They are thin and partly stale, so this audit goes further than any of them.</p></section>';
 }
-Z.view('coverage',{title:'Coverage',nav:false,group:'models',render:function(el){return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(a){coverage(el,a[0],a[1])})}});
+/* spec catalogue coverage (zoo report specs --coverage): per group and field, how many models have a value, from which method, and what is still to fetch */
+var PEND={config:'config.json',tensors:'tensor headers (wifi)',tree:'file tree',small_files:'small files (KB)',tokenizer_json:'tokenizer.json (wifi)',api:'API payload',card:'model card',paper:'paper'};
+var MLAB={file_header:'tensor headers',config:'config files',calc:'calculated',api:'hub/provider API',legacy:'recorded earlier',card:'model card',paper:'paper',manual:'manual',recorded:'recorded'};
+function pct(a,b){return b?Math.round(a*100/b):0}
+function specCoverage(el){
+  return fetch('api/spec-coverage').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(C){
+    var sec=document.createElement('section');sec.className='panel detail';
+    var tot=C.groups.reduce(function(a,g){return [a[0]+g.applicable,a[1]+g.value]},[0,0]);
+    var h='<h2>Spec catalogue coverage</h2><p style="color:var(--mute);max-width:80ch">'+C.fields+' specs in '+C.groups.length+' groups over '+C.models+' models (seeds/spec_fields.csv). A cell is a (model, spec) pair that makes sense for that model; <b>'+pct(tot[1],tot[0])+'%</b> of '+Z.group(tot[0])+' cells have a value. "Still to fetch" counts models that lack a value and have an unread source of that kind. Text report: reports/spec_coverage.txt.</p>';
+    h+='<div class="tw"><table><thead><tr><th>Group</th><th class="r">Specs</th><th class="r">Cells</th><th class="r">Filled</th><th></th></tr></thead><tbody>'+C.groups.map(function(g){
+      return '<tr><td><a href="#spec-cov-'+esc(g.group)+'" data-g="'+esc(g.group)+'">'+esc(g.title)+'</a></td><td class="num">'+g.fields.length+'</td><td class="num">'+Z.group(g.applicable)+'</td><td class="num">'+pct(g.value,g.applicable)+'%</td><td><span class="covbar"><i style="width:'+pct(g.value,g.applicable)+'%"></i></span></td></tr>'}).join('')+'</tbody></table></div>';
+    C.groups.forEach(function(g){
+      h+='<details class="cmp-more" id="spec-cov-'+esc(g.group)+'"><summary>'+esc(g.title)+' <small>'+pct(g.value,g.applicable)+'% filled</small></summary><div class="tw"><table><thead><tr><th>Spec</th><th class="r">Applies to</th><th class="r">Have</th><th>Selected from</th><th>Still to fetch (models)</th><th class="r">Conflicts</th></tr></thead><tbody>'+g.fields.map(function(f){
+        var m=Object.keys(f.by_method).map(function(k){return esc(MLAB[k]||k)+' '+f.by_method[k]}).join(', ');
+        var p=Object.keys(PEND).filter(function(k){return f.pending[k]}).map(function(k){return esc(PEND[k])+' '+f.pending[k]}).join(', ');
+        return '<tr><td>'+esc(f.label)+' <code class="rk">'+esc(f.key)+'</code></td><td class="num">'+f.applicable+'</td><td class="num '+(f.value?'y':'zero')+'">'+f.value+'</td><td>'+(m||Z.na())+'</td><td>'+(p||(f.value===f.applicable?'':'<span class="mute">nothing to fetch: not stated or unknown</span>'))+'</td><td class="num">'+(f.conflicts||'')+'</td></tr>'}).join('')+'</tbody></table></div></details>'});
+    if(C.conflicts.length)h+='<h3 class="h3">Conflicts <small>'+C.conflicts.length+' fields where sources disagree; the shown value follows the selection rule</small></h3><div class="tw"><table><thead><tr><th>Model</th><th>Spec</th><th>Values (selected first)</th></tr></thead><tbody>'+C.conflicts.map(function(x){return '<tr><td><a href="'+Z.link('model',x.model)+'">'+esc(x.model)+'</a></td><td class="mono">'+esc(x.field)+'</td><td class="mono">'+esc(x.values)+'</td></tr>'}).join('')+'</tbody></table></div>';
+    sec.innerHTML=h;el.appendChild(sec);
+    sec.querySelectorAll('a[data-g]').forEach(function(a){a.onclick=function(e){e.preventDefault();var d=sec.querySelector('#spec-cov-'+a.dataset.g);d.open=true;d.scrollIntoView({block:'start'})}})
+  }).catch(function(e){var d=document.createElement('div');d.className='empty';d.textContent='Spec coverage unavailable: '+e.message;el.appendChild(d)})}
+Z.view('coverage',{title:'Coverage',nav:false,group:'models',render:function(el){return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(a){coverage(el,a[0],a[1]);return specCoverage(el)})}});
 })();

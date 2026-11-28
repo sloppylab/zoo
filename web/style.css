@@ -172,3 +172,23 @@ header.topbar .hdr-act{position:static;flex:none;display:flex;gap:8px;align-item
 .hdr-act #pal-btn:hover{border-color:var(--mute)}
 @media (max-width:1100px){.hdr-act #pal-btn{min-width:0}.hdr-act #pal-btn span{display:none}}
 @media (max-width:820px){header.topbar{flex-wrap:wrap}header.topbar .nav{order:3;flex-basis:100%}}
+
+/* ---------- spec sheet (web/js/views/specs.js) and spec coverage ---------- */
+.sheet-h{color:var(--mute);margin:4px 0 10px;max-width:90ch}.sheet-h .ctl{margin-left:10px;white-space:nowrap}
+table.sheet{table-layout:fixed;width:100%}table.sheet td{vertical-align:top}
+table.sheet td.k{width:34%;color:var(--ink)}table.sheet td.sc{width:150px;text-align:right}
+table.sheet td.pv{overflow-wrap:anywhere}
+table.sheet .kn{border-bottom:1px dotted var(--line);cursor:help}
+.srcb{font:inherit;font-size:11px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:99px;padding:1px 9px;cursor:pointer;white-space:nowrap}
+.srcb:hover{border-color:var(--mute);color:var(--ink)}
+.srcb.m-file_header{border-color:var(--c2)}.srcb.m-config{border-color:var(--c1)}.srcb.m-calc{border-color:var(--c5)}.srcb.m-api{border-color:var(--c6)}
+.srcb.m-card,.srcb.m-paper{border-color:var(--c3)}.srcb.m-manual,.srcb.m-legacy{border-style:dashed}.srcb.m-none{color:var(--na)}
+.srcb .cf{color:var(--closed);margin-left:3px}
+tr.pv-row>td{background:var(--soft);padding:10px 12px}
+.pv-box .pv-h{margin-bottom:6px}.kvl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;padding:2px 0}.kvl>span:first-child{color:var(--mute);font-size:12px}
+.pv-t{width:100%;margin:6px 0;border-collapse:collapse;font-size:12px}.pv-t th,.pv-t td{padding:3px 8px;text-align:left;border-bottom:1px solid var(--line)}.pv-t tr.sel td{font-weight:600}
+.note.warn{border-left-color:var(--closed)}
+table.miss-t td.k,table.miss-t td.pv{color:var(--mute)}
+.sheet-g .spec-slot:empty{display:none}
+.covbar{display:inline-block;height:8px;border-radius:4px;background:var(--soft);width:120px;vertical-align:middle;overflow:hidden}.covbar i{display:block;height:8px;background:var(--c2)}
+@media (max-width:700px){table.sheet td.k{width:40%}table.sheet td.sc{width:auto}}

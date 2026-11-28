@@ -73,8 +73,12 @@ step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql
 step languages            python3 -I py/import_languages.py registry.db   # claimed / trained / measured languages; reads seeds/languages.csv, dataset_languages.csv, bench_languages.csv
 step bench-merge-candidates sh -c "\"$ZOO\" --db registry.db derive bench-merge-candidates > reports/bench_merge_candidates.csv"   # review report: accept pairs into seeds/bench_merges.csv
 step check-evals          python3 -I py/check_evals.py registry.db
+step fetch-files          "$ZOO" --db registry.db fetch-files --limit 60   # small files only (KBs); tokenizer.json (--big) is run by hand on wifi
+step tensor-classes       "$ZOO" --db registry.db derive tensor-classes   # before physics: fused experts, vision towers, scales, duplicate checkpoints
 step physics              sh -c 'python3 -I py/physics.py registry.db > reports/physics_report.txt'   # params_active, param_breakdown, training estimates (decode/fit/cost are on demand: zoo report fit)
 step divergence         sh -c 'python3 -I py/divergence.py registry.db > reports/divergence_report.txt'
+step specs                "$ZOO" --db registry.db derive specs            # spec catalogue values, provenance, selection (after physics)
+step spec-coverage        sh -c "\"$ZOO\" --db registry.db report specs --coverage > reports/spec_coverage.txt"
 
 sqlite3 registry.db "select 'models: '||count(*)||' (api_only '||sum(access_type='api_only')||')' from models;
                      select 'eval_results: '||count(*)||', models with results: '||count(distinct model_id) from eval_results;"

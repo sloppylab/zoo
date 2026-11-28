@@ -3,7 +3,6 @@
 (function(){
 var Z=window.Z,esc=Z.esc,$=Z.$,num=Z.fmt.params,link=Z.ext,dash=Z.dash,pill=Z.pill,tbl=Z.tbl,cls=Z.cls,verdict=Z.verdict,pipeHtml=Z.pipeHtml,divRow=Z.divRow;
 var CAT=null,DS={},DIV=null,FA=Z.facet;
-var FACTF={architecture_class:'class',paradigm:'paradigm',model_type:'mtype',is_moe:'moe',is_multimodal:'mm',params_total:'params',params_active:'active',context_length:'ctx',release_date:'rel',access_type:'access',openness_class:'cls',license_kind:'lick',license_tag:'lic'};
 function reqComps(){return CAT.components.filter(function(c){return c.req})}
 var TABS=[['ov','Overview'],['spec','Specs'],['price','Pricing & serving'],['comp','Compute'],['open','Openness'],['train','Training'],['data','Datasets'],['lang','Languages'],['pipe','Pipelines'],['bench','Benchmarks'],['code','Code & papers']];
 Z.MODEL_TABS=TABS;
@@ -31,37 +30,12 @@ function draw(el,m,tab){
   if(tab==='ov')T.innerHTML=tabOv(m);else if(tab==='spec')T.innerHTML=tabSpec(m);else if(tab==='price')T.innerHTML=tabPrice(m);else if(tab==='comp')T.innerHTML=tabComp(m);else if(tab==='open')T.innerHTML=tabOpen(m);else if(tab==='train')T.innerHTML=tabTrain(m);else if(tab==='data')T.innerHTML=tabData(m);
   else if(tab==='lang'){T.innerHTML='<div></div>';Z.langModel(T.firstChild,m)}
   else if(tab==='pipe')T.innerHTML=tabPipe(m);else if(tab==='bench')T.innerHTML=tabBench(m);else T.innerHTML=tabCode(m);
+  if(tab==='ov'&&Z.renderSpecSheet)Z.renderSpecSheet($('#sheet-box',T),m);
   T.querySelectorAll('[data-ds]').forEach(function(b){b.onclick=function(){Z.go('dataset',b.dataset.ds)}});
 }
-var FL={name:['Name','Display name'],slug:['Registry id','Slug used in URLs and the compare tray'],series:['Series',''],variant:['Variant',''],status:['Registry status','active = tracked; deprecated = kept for history'],description:['Description',''],
-  params_total:['Total parameters','All weights, including every expert'],params_active:['Active parameters per token','Weights actually used to produce one token (MoE: only the selected experts)'],context_length:['Context window','Longest input the model is documented to accept, in tokens'],
-  architecture_class:['Architecture class','dense, moe or hybrid (attention mixed with linear / SSM layers)'],paradigm:['Paradigm','decoder-only, encoder-decoder, …'],model_type:['Hugging Face model type','model_type in config.json'],
-  is_moe:['Mixture of experts','Each token uses only a few of many expert sub-networks'],is_multimodal:['Multimodal','Accepts images (or audio / video) as well as text'],
-  release_date:['Released','Date the weights were first published'],api_release_date:['API release','Date it became available through an API'],knowledge_cutoff:['Knowledge cutoff','Latest date of training data'],hf_last_modified:['Hugging Face last updated','When the HF repo was last changed'],
-  access_type:['Access','open weights = downloadable; API only = hosted only'],openness_class:['Openness class','Registry grade, from weights-only up to fully open'],openness_reason:['Why this class',''],license_kind:['License kind','OSI = open-source licence; restricted / non-commercial = custom terms'],license_tag:['License','License identifier from the model card'],gated:['Gated download','Hugging Face asks you to accept terms or get approval before download'],
-  model_card_url:['Model card',''],repo_url:['Repository','']};
-var FG=[['Identity',['name','slug','series','variant','status','description']],['Size and shape',['params_total','params_active','context_length','architecture_class','paradigm','model_type','is_moe','is_multimodal']],['Release',['release_date','api_release_date','knowledge_cutoff','hf_last_modified']],['Access and license',['access_type','openness_class','license_kind','license_tag','gated','openness_reason']],['Links',['model_card_url','repo_url']]];
-function factVal(k,raw,m){
-  if(/^https?:/.test(String(raw)))return link(raw);
-  if(k==='params_total'||k==='params_active')return FA.a(FACTF[k],raw,Z.fmt.big(raw),{title:Z.group(raw)+' parameters. Show models of a similar size'});
-  if(k==='context_length')return FA.a('ctx',raw,Z.group(raw)+' tokens',{title:'Show models with at least this context'});
-  if(k==='is_moe'||k==='is_multimodal')return FA.a(FACTF[k],raw?'yes':'no',raw?'yes':'no');
-  if(k==='gated')return raw?'yes':'no';
-  if(k==='access_type')return FA.a('access',raw,Z.lab(raw),{title:'Show models with this access'});
-  if(k==='openness_class')return FA.a('cls',raw,Z.lab(raw),{title:Z.cls({cls:raw}).d});
-  if(k==='release_date')return FA.a('rel',raw,Z.fmt.date(raw))+' <small class="mute">'+esc(Z.fmt.ago(raw))+'</small>';
-  if(k==='hf_last_modified'||k==='api_release_date'||k==='knowledge_cutoff')return esc(Z.fmt.date(raw))+(k==='hf_last_modified'?' <small class="mute">'+esc(Z.fmt.ago(raw))+'</small>':'');
-  if(FACTF[k])return FA.a(FACTF[k],raw,/^[a-z0-9_]+$/.test(String(raw))?Z.lab(raw):String(raw));
-  return esc(String(raw));
-}
 function tabOv(m){
-  var f=m.facts,h='<h3 class="h3">Facts <small>every populated field of the model record; hover a label for the raw field name</small></h3>',seen={};
-  FG.forEach(function(g){var ks=g[1].filter(function(k){return f[k]!=null&&f[k]!==''});ks.forEach(function(k){seen[k]=1});if(!ks.length)return;
-    h+='<div class="kvh">'+g[0]+'</div><div class="kv">'+ks.map(function(k){var d=FL[k]||[Z.lab(k),''];
-      return '<div'+(k==='description'||k==='openness_reason'||/_url$/.test(k)?' class="wide"':'')+'><small title="'+esc(k+(d[1]?': '+d[1]:''))+'">'+esc(d[0])+'</small><span>'+factVal(k,f[k],m)+'</span></div>'}).join('')+'</div>'});
-  var rest=Object.keys(f).filter(function(k){return !seen[k]&&f[k]!=null});
-  if(rest.length)h+='<div class="kvh">Other</div><div class="kv">'+rest.map(function(k){var v=Z.val(f[k],k);return '<div><small title="'+esc(k)+'">'+esc(Z.lab(k))+'</small><span>'+(v?v.html:Z.na())+'</span></div>'}).join('')+'</div>';
-  h+='</div>';
+  /* the spec sheet (specs.js) replaces the old "Facts" list: one place for every recorded value, with its provenance */
+  var h='<h3 class="h3">Spec sheet <small>every spec of the catalogue (seeds/spec_fields.csv), grouped; values link to similar models, sources to the provenance</small></h3><div id="sheet-box"></div>';
   if(m.tags.length)h+='<p>'+m.tags.map(function(t){return '<span class="pill p-na">'+esc(t)+'</span>'}).join(' ')+'</p>';
   h+='<h3 class="h3">Relations <small>'+m.relations.length+'</small></h3>'+tbl(['Direction','Model','Relation'],m.relations.map(function(r){return '<tr><td>'+esc(r.dir)+'</td><td>'+esc(r.slug)+'</td><td>'+esc(r.relation)+'</td></tr>'}),'No parent or child models recorded: the registry does not list this model as a fine-tune, distillation or merge of another model, nor as a base of one.');
   h+='<h3 class="h3">Identifiers <small>'+m.extid.length+'</small></h3>'+tbl(['Source','Id','Link'],m.extid.map(function(e){return '<tr><td>'+esc(e.src)+'</td><td class="mono">'+esc(e.external_id)+'</td><td>'+link(e.url)+'</td></tr>'}),'No external ids recorded (Hugging Face, OpenRouter, ...). The model may be known only through its registry name.');
@@ -88,10 +62,7 @@ function engramHtml(m){
   return '<h3 class="h3">Memory: Engram (n-gram lookup)</h3><div class="note" style="margin:6px 0">Hash-addressed n-gram memory: looked up per token, not counted in active params.</div>'+tbl(['Property','>Value'],r.map(function(x){return '<tr><td>'+x[0]+'</td><td class="num" style="font-family:inherit;font-size:inherit">'+x[1]+'</td></tr>'}));
 }
 function tabSpec(m){
-  var h=engramHtml(m)+'<h3 class="h3">Architecture parameters <small>'+m.params.length+'</small></h3>';
-  var G={};m.params.forEach(function(p){(G[p.section||'other']=G[p.section||'other']||[]).push(p)});
-  if(!m.params.length)h+='<div class="empty">No architecture parameters recorded (closed model, or config not published).</div>';
-  Object.keys(G).forEach(function(s){h+='<h3 class="h3 sec">'+esc(Z.title(s))+' <small>'+G[s].length+'</small></h3>'+tbl(['Parameter','Value','Stage',''],G[s].map(function(p){return '<tr><td>'+Z.keyHtml(p.key)+'</td><td class="pv">'+pvalCell(p)+'</td><td>'+(p.stage?esc(Z.lab(p.stage)):'')+'</td><td>'+(p.comp?'<span class="pill p-na" title="computed by the registry from other fields, not read from the config">computed</span>':'')+'</td></tr>'})).replace('<table>','<table class="pt">')});
+  var h=engramHtml(m)+'<div class="note" style="margin:6px 0">Architecture parameters, tokenizer and the other specs are on the <a href="'+Z.link('model',m.slug)+'">Overview</a> spec sheet. This tab shows the structure: layers, where the parameters live, files.</div>';
   h+='<h3 class="h3">Layer layout <small>'+m.layers.reduce(function(a,l){return a+l.n},0)+' layers</small></h3>'+tbl(['Stack','Block','Attention scope','FFN','Layers','Experts','Top-k','Window'],m.layers.map(function(l){return '<tr><td>'+dash(l.stack)+'</td><td>'+(l.block_type?FA.a('block',l.block_type==='attention'&&l.attention_scope==='sliding'?'sliding attention':l.block_type,l.block_type):'—')+'</td><td>'+Z.labHtml(l.attention_scope)+'</td><td>'+(l.ffn_type?FA.a('ffn',l.ffn_type):'—')+'</td><td class="num">'+l.n+'</td><td class="num">'+(l.experts!=null?FA.a('experts',l.experts):'—')+'</td><td class="num">'+(l.topk!=null?FA.a('topk',l.topk):'—')+'</td><td class="num">'+(l.win!=null?FA.a('window',l.win,String(l.win)):'—')+'</td></tr>'}),'No layer layout recorded.');
   h+='<h3 class="h3">Where the parameters live</h3>'+tbl(['Component','Params','Dtype','Size','Used per token'],m.brk.map(function(b){return '<tr><td>'+FA.a('comp',b.component,FA.compLabel(b.component))+'</td><td class="num">'+Z.bigHtml(b.params_logical)+'</td><td>'+dash(b.dtype)+'</td><td class="num">'+(b.bytes!=null?'<span title="'+Z.group(b.bytes)+' bytes">'+Z.fmt.bytes(b.bytes)+'</span>':Z.na())+'</td><td>'+Z.labHtml(b.used_per_token)+'</td></tr>'}),'No breakdown.');
   h+='<h3 class="h3">Files <small>'+m.arts.length+'</small></h3>'+tbl(['Format','Dtype','Quantization','Size','Shards','Tensors','Source'],m.arts.map(function(a){return '<tr><td>'+FA.a('wfmt',a.format,a.format)+'</td><td>'+(a.dtype?FA.a('prec',a.dtype):'—')+'</td><td>'+(a.quant_method?FA.a('prec',a.quant_method):'—')+'</td><td class="num">'+(a.total_size_bytes?(a.total_size_bytes/1e9).toFixed(1)+' GB':'—')+'</td><td class="num">'+dash(a.shard_count)+'</td><td class="num">'+a.tensors.toLocaleString('en-US')+'</td><td>'+link(a.url)+'</td></tr>'}),'No weight files recorded: closed model, or the Hugging Face repository has not been scanned.');

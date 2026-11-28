@@ -72,7 +72,11 @@ sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench id
 python3 -I py/import_languages.py registry.db   # claimed / trained / measured languages (seeds/languages.csv, dataset_languages.csv, bench_languages.csv); needs datasets fixed + v_eval_pick
 python3 -I py/check_evals.py registry.db
 python3 -I py/divergence.py registry.db > reports/divergence_report.txt
+$ZOO --db registry.db fetch-files               # tokenizer/generation/preprocessor config, chat template, safetensors index: KBs (tokenizer.json only with --big, on wifi)
+$ZOO --db registry.db derive tensor-classes     # fused experts, vision towers, scales, duplicate checkpoints: before physics
 python3 -I py/physics.py registry.db > reports/physics_report.txt   # params_active, param_breakdown, training estimates; decode/fit/cost are on demand (zoo report fit)
+$ZOO --db registry.db derive specs              # spec catalogue (seeds/spec_fields.csv): derive from files/config/API, provenance, selection rule
+$ZOO --db registry.db report specs --coverage > reports/spec_coverage.txt
 sqlite3 -box registry.db < sql/reports/cost_report.sql > reports/cost_report.txt
 sqlite3 -box registry.db < sql/reports/bench_report.sql > reports/bench_report.txt
 python3 -I py/compare.py deepseek-v4.1-flash qwen3.8-27b > reports/compare_report.txt

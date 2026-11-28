@@ -17,7 +17,7 @@ INSERT OR REPLACE INTO hardware_prices(hardware_id,provider,usd_per_hour,as_of,k
 SELECT id,'assumed-market',4.50,'2026-11','assumption' FROM hardware WHERE name='B200';
 
 -- ───── reported model facts
-UPDATE models SET name='DeepSeek-V4.1-Flash', paradigm='encoder_decoder', release_date='2026-09-10',
+UPDATE models SET name='DeepSeek-V4.1-Flash', release_date='2026-09-10',
   knowledge_cutoff=NULL, params_active=16000000000,
   description='552B "backbone" MoE; causal encoder-decoder; CSA2 compressed sparse attention with cross-layer KV reuse'
   WHERE slug='deepseek-v4.1-flash';
@@ -67,7 +67,7 @@ UPDATE training_compute SET compute_flop=6*params_active_used*training_tokens,
 
 -- ───── latest checkpoints (separate HF repos)
 -- DeepSeek-V4.1-Flash-1017: config identical to V4.1-Flash (checked), post-training update of the same base
-UPDATE models SET paradigm='encoder_decoder', name='DeepSeek-V4.1-Flash-1017' WHERE slug='deepseek-v4.1-flash-1017';
+UPDATE models SET name='DeepSeek-V4.1-Flash-1017' WHERE slug='deepseek-v4.1-flash-1017';
 INSERT OR REPLACE INTO model_params(model_id,key,stage,value_int,value_real,source_id)
 SELECT id,'encoder_layers','',20,NULL,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017' UNION ALL
 SELECT id,'kv_bytes_per_token_reported','',NULL,890,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017';

@@ -321,9 +321,12 @@ function specRows(ms){
   var shown={};R.forEach(function(r){shown[r.k]=1});
   var USED={vocab_size:1,num_experts:1,num_experts_per_tok:1,sliding_window:1,hidden_size:1,num_attention_heads:1,num_key_value_heads:1,head_dim:1,kv_lora_rank:1,q_lora_rank:1,full_attention_interval:1,sparse_attn_topk:1,linear_num_key_heads:1,linear_num_value_heads:1,attn_output_gate:1,first_k_dense_layers:1,num_nextn_predict_layers:1,num_shared_experts:1,moe_intermediate_size:1,n_expert_groups:1,router_scoring:1,load_balancing:1,rope_theta:1,kv_cache_bytes_per_token:1,state_bytes_per_sequence:1,rope_scaling:1,mrope_section:1,partial_rotary_factor:1,activation:1,weights_dtype:1,quant_method:1,expert_dtype:1,layer_types:1,kv_compress_ratios:1,sparse_attn_index_layers:1,kv_shared_source_layers:1,intermediate_size:0,lookup_max_ngram:1,lookup_heads:1,lookup_hash_vocab:1,lookup_table_dim:1,lookup_compressed_vocab:1,lookup_table_layers:1};
   G=MORE_KEYS;
-  Object.keys(cnt).sort().forEach(function(k){
+  /* the long tail follows the spec catalogue (seeds/spec_fields.csv): group order, then field order, with the group title as a sub-heading */
+  var SG={},STITLE={};(Z.SPECG||[]).forEach(function(g,i){SG[g.group]=i;STITLE[g.group]=g.title});
+  function spos(k){var x=Z.SPEC&&Z.SPEC[k];return x&&SG[x.group]!=null?[SG[x.group],+x.ord]:[99,0]}
+  Object.keys(cnt).sort(function(a,b){var x=spos(a),y=spos(b);return x[0]-y[0]||x[1]-y[1]||(a<b?-1:1)}).forEach(function(k){
     if(DIFFSKIP[k]===1||USED[k]===1)return;
-    add(Z.keyLabel(k).t,function(m){var v=P(m,k);return v===undefined||v===null?null:v},{kind:'text',pkey:k,rawkey:k,fmt:function(x){var f=Z.val(x,k);return f?f.text:String(x)}});
+    add(Z.keyLabel(k).t,function(m){var v=P(m,k);return v===undefined||v===null?null:v},{cg:Z.SPEC&&Z.SPEC[k]&&STITLE[Z.SPEC[k].group]||'Other configuration',kind:'text',pkey:k,rawkey:k,fmt:function(x){var f=Z.val(x,k);return f?f.text:String(x)}});
   });
   R.forEach(function(r){
     r.sig=r.vals.map(function(v){return v==null||v===''?null:r.kind==='ds'?v.map(function(d){return d.dataset_id}).sort().join(','):JSON.stringify(v)});
@@ -354,11 +357,12 @@ var MORE_KEYS='More configuration keys (present for at least one of these models
 function specHtml(ms,onlyDiff){
   var R=specRows(ms),hidden=R.filter(function(r){return !r.differs}).length;
   var th='<th></th>'+ms.map(function(m){return '<th class="mh" style="--mcol:var(--'+m.cn+')">'+mlink(m)+'</th>'}).join('');
-  var main=[],more=[],lastGrp=null;
+  var main=[],more=[],lastGrp=null,lastCg=null;
   R.forEach(function(r){
     if(onlyDiff&&!r.differs)return;
     var rows=r.grp===MORE_KEYS?more:main;
     if(r.grp&&r.grp!==lastGrp&&r.grp!==MORE_KEYS){rows.push('<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(r.grp)+'</td></tr>');lastGrp=r.grp}
+    else if(r.grp===MORE_KEYS&&r.cg&&r.cg!==lastCg){rows.push('<tr class="gh"><td colspan="'+(ms.length+1)+'">'+esc(r.cg)+'</td></tr>');lastCg=r.cg}
     var bi=-1;
     if(r.differs&&r.best){
       var idx=[];r.vals.forEach(function(v,i){if(v!=null)idx.push(i)});
