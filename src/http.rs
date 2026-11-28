@@ -50,6 +50,32 @@ impl Client {
         )
     }
 
+    /// POST a JSON body and return the response text. Retries 429, 5xx and transport errors like `get_text`; any other
+    /// status is an error whose message carries the status code. `timeout` bounds the whole request (LLM calls are slow).
+    pub fn post_json(&self, url: &str, headers: &[(&str, &str)], body: &str, timeout: Duration) -> Result<String> {
+        let mut attempt = 0;
+        loop {
+            let mut req = self
+                .agent
+                .post(url)
+                .config()
+                .timeout_global(Some(timeout))
+                .build()
+                .content_type("application/json");
+            for (k, v) in headers {
+                req = req.header(*k, *v);
+            }
+            match req.send(body).and_then(|mut r| r.body_mut().read_to_string()) {
+                Ok(text) => return Ok(text),
+                Err(e) if attempt < RETRIES && retryable(&e) => {
+                    std::thread::sleep(Duration::from_secs(1 << attempt));
+                    attempt += 1;
+                }
+                Err(e) => return Err(e).with_context(|| format!("POST {url}")),
+            }
+        }
+    }
+
     fn fetch<T>(
         &self,
         url: &str,
