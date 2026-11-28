@@ -5,7 +5,9 @@
 
 mod discover;
 mod fetch;
+pub mod latex;
 mod load;
+mod parse;
 mod report;
 
 use std::path::{Path, PathBuf};
@@ -47,6 +49,11 @@ enum Cmd {
         /// arXiv ids or URLs (default: every id in the database).
         ids: Vec<String>,
     },
+    /// Parse LaTeX sources in the library into parsed/doc.json; skips papers already parsed by this parser version.
+    Parse {
+        /// arXiv ids (default: every paper in the library).
+        ids: Vec<String>,
+    },
     /// Load library/ and the existing link tables into the DB, idempotently (no network).
     Load,
     /// Coverage counts: papers, links, entities without papers, unresolved links (stdout).
@@ -62,6 +69,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             discover::run(&mut db::open(db_path)?, &root)
         }
         Cmd::Fetch { bulk, limit, ids } => fetch::run(db_path, &lib, bulk, limit, &ids),
+        Cmd::Parse { ids } => parse::run(&lib, &ids),
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
     }
