@@ -14,6 +14,44 @@ def raw_cfg(db, mid):
     if not isinstance(c, dict): return {}
     t = c.get("text_config") if isinstance(c.get("text_config"), dict) else {}
     return {k: (t[k] if k in t else c[k]) for k in CFG_KEYS if k in t or k in c}
+def model_lang(db, mid):
+    """languages of one model, three kinds of evidence apart (py/import_languages.py): c claimed, t trained, m measured; None when nothing is known"""
+    rows = db.execute("select lang,evidence,source,ref,role,value,n,raw,url,eval_id from model_languages where model_id=? order by evidence,lang", (mid,)).fetchall()
+    dt = db.execute("select count(distinct dataset_id) from model_datasets where model_id=? and role in ('pretrain','midtrain','anneal','sft','preference','rl')", (mid,)).fetchone()[0]
+    du = db.execute("""select count(distinct md.dataset_id) from model_datasets md where md.model_id=? and md.role in ('pretrain','midtrain','anneal','sft','preference','rl')
+                       and not exists (select 1 from dataset_languages dl where dl.dataset_id=md.dataset_id)""", (mid,)).fetchone()[0]
+    if not rows and not dt: return None
+    c, t, m = [], {}, []
+    for r in rows:
+        if r[1] == "claimed": c.append({"l": r[0], "s": r[2], "r": r[3], "raw": r[7], "u": r[8], "n": r[6]})
+        elif r[1] == "trained": t.setdefault(r[0], []).append(int(r[3]))
+        else: m.append({"l": r[0], "b": r[3], "v": r[5], "e": r[9], "u": r[8], "raw": r[7], "n": r[6]})
+    return {"c": c, "t": [[k, v] for k, v in t.items()], "m": m, "dt": dt, "du": du}
+def build_lang(path):
+    """GET /api/languages: per language the models that claim / were trained on / were measured in it, best scores, and the datasets"""
+    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
+    if not db.execute("select 1 from sqlite_master where name='model_languages'").fetchone(): return {"languages": [], "benches": []}
+    q = lambda s, a=(): [dict(r) for r in db.execute(s, a)]
+    langs = {r["code"]: dict(r, claimed=[], trained=[], measured=[], datasets=[], benches=[]) for r in db.execute("select code,name,iso3,family,script from languages")}
+    for r in db.execute("select model_id,lang,evidence from model_languages group by model_id,lang,evidence"):
+        l = langs.get(r[1])
+        if l: l[{"claimed": "claimed", "trained": "trained", "measured": "measured"}[r[2]]].append(r[0])
+    for r in db.execute("""select m.model_id,m.lang,m.value v,m.ref b,m.eval_id e from model_languages m where m.evidence='measured' order by m.value desc"""):
+        l = langs.get(r[1])
+        if l and r[1] != "mul": l.setdefault("scores", []).append({"m": r[0], "b": r[3], "v": r[2], "e": r[4]})
+    for r in db.execute("select dataset_id,lang,share,n from dataset_languages"):
+        l = langs.get(r[1])
+        if l: l["datasets"].append([r[0], r[2], r[3]])
+    for r in db.execute("select b.id,b.name,bl.lang,bl.n from benchmark_languages bl join benchmarks b on b.id=bl.benchmark_id"):
+        l = langs.get(r[2])
+        if l: l["benches"].append({"id": r[0], "name": r[1]})
+    out = []
+    for l in langs.values():
+        for k in ("claimed", "trained", "measured"): l[k] = sorted(set(l[k]))
+        l["scores"] = l.get("scores", [])
+        if l["claimed"] or l["trained"] or l["measured"] or l["datasets"] or l["benches"]: out.append(l)
+    out.sort(key=lambda l: (-len(l["claimed"]) - len(l["measured"]) - len(l["trained"]), l["code"]))
+    return {"languages": out}
 def build(path):
     db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
     def q(s, a=()): return [dict(r) for r in db.execute(s, a)]
@@ -21,6 +59,7 @@ def build(path):
     comps = q("select name,required_for_true_oss req,license_gate gate,description from openness_components order by required_for_true_oss desc, rowid")
     res = {r["model_id"] for r in db.execute("select distinct model_id from model_openness_items")}
     models, dsused = [], set()
+    has_lang = bool(db.execute("select 1 from sqlite_master where name='model_languages'").fetchone())
     for m in q("select * from models order by release_date desc"):
         mid = m["id"]; v = q("select * from v_model_openness where model_id=?", (mid,))[0]
         org = q("select o.name from model_orgs mo join organizations o on o.id=mo.org_id where mo.model_id=? limit 1", (mid,))
@@ -55,7 +94,7 @@ def build(path):
         pap = q("select p.title,p.url,p.arxiv_id from model_papers mp join papers p on p.id=mp.paper_id where mp.model_id=?", (mid,))
         ck = q("select url,kind,hf_revision how from model_checkpoints where model_id=?", (mid,))
         models.append({"id": mid, "slug": m["slug"], "name": m["name"], "org": org[0]["name"] if org else None, "cls": m.get("openness_class"), "cls_why": m.get("openness_reason"), "gated": m.get("gated"), "lic_kind": m.get("license_kind"), "lic_tag": m.get("license_tag"), "rel": m["release_date"], "rel_approx": bool(db.execute("select 1 from field_provenance where entity='models' and entity_id=? and field='release_date' and method='hf_created_at'", (mid,)).fetchone()), "upd": m.get("hf_last_modified"), "ev_last": db.execute("select max(eval_date) from eval_results where model_id=? and dup_of is null", (mid,)).fetchone()[0], "access": m["access_type"], "variant": m["variant"], "ptot": m["params_total"], "active": m["params_active"], "ctx": m["context_length"], "lic": lic[0]["spdx_id"] if lic else None, "card": m["model_card_url"],
-            "verdict": v["true_oss"], "n_open": v["n_open"], "n_req": v["n_required"], "blockers": v["blockers"], "unchecked": v["unchecked"], "items": items, "stages": stages, "ds": mds, "evals": ev, "code": code, "papers": pap, "ckpt": ck, "facts": facts, "params": params, "cfg": raw_cfg(db, mid), "layers": layers, "brk": brk, "arts": arts, "api": api, "orep": orep, "comp": comp, "der": der, "alias": alias, "extid": extid, "relations": rel, "tags": tags, "audited": any(i for i in q("select 1 from model_openness_items where model_id=? and source_id=(select id from sources where name='oss_research') limit 1", (mid,)))})
+            "verdict": v["true_oss"], "n_open": v["n_open"], "n_req": v["n_required"], "blockers": v["blockers"], "unchecked": v["unchecked"], "items": items, "stages": stages, "ds": mds, "evals": ev, "code": code, "papers": pap, "ckpt": ck, "lang": model_lang(db, mid) if has_lang else None, "facts": facts, "params": params, "cfg": raw_cfg(db, mid), "layers": layers, "brk": brk, "arts": arts, "api": api, "orep": orep, "comp": comp, "der": der, "alias": alias, "extid": extid, "relations": rel, "tags": tags, "audited": any(i for i in q("select 1 from model_openness_items where model_id=? and source_id=(select id from sources where name='oss_research') limit 1", (mid,)))})
     # datasets: ALL of them (Datasets view), with every characteristic we hold
     has_q = bool(db.execute("select 1 from sqlite_master where name='dataset_quality_evals'").fetchone())
     users = {}
@@ -75,6 +114,7 @@ def build(path):
         d["papers"] = q("select p.title,p.url,p.arxiv_id from dataset_papers dp join papers p on p.id=dp.paper_id where dp.dataset_id=?", (did,))
         d["bench"] = q("select b.id,b.name from benchmark_datasets bd join benchmarks b on b.id=bd.benchmark_id where bd.dataset_id=?", (did,))
         d["users"] = users.get(did, [])
+        d["langs"] = q("select lang l,share s,n,source src from dataset_languages where dataset_id=? order by coalesce(share,0) desc, lang", (did,)) if has_lang else []
         d["quality"] = q("""select dataset_label lbl,variant,paper,url,setup_ref ref,model_params mp,train_tokens tt,benchmark,n_shot,value,metric,rank_in_setup rk,n_in_setup n
                             from dataset_quality_evals where dataset_id=? order by paper,setup_ref,benchmark""", (did,)) if has_q else []
         ds[did] = d

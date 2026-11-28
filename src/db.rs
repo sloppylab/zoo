@@ -6,10 +6,11 @@ use anyhow::{Context, Result};
 use rusqlite::Connection;
 
 /// Schema files, applied in this order. Embedded so the binary works from any cwd.
-const SCHEMA: [(&str, &str); 3] = [
+const SCHEMA: [(&str, &str); 4] = [
     ("sql/schema.sql", include_str!("../sql/schema.sql")),
     ("sql/schema_ext.sql", include_str!("../sql/schema_ext.sql")),
     ("sql/schema_papers.sql", include_str!("../sql/schema_papers.sql")),
+    ("sql/schema_lang.sql", include_str!("../sql/schema_lang.sql")),
 ];
 
 /// Opens an existing database with the settings every command relies on.
