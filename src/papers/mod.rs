@@ -4,6 +4,7 @@
 //! `discover` (DB + checked-in files -> papers) -> `fetch` (network -> library/) -> `load` (library/ -> DB) -> `report`.
 
 mod discover;
+mod extract;
 mod fetch;
 pub mod latex;
 mod load;
@@ -68,6 +69,18 @@ enum Cmd {
         /// arXiv ids (default: every paper in the library).
         ids: Vec<String>,
     },
+    /// LLM idea/finding/entity extraction (OpenCode Go, deepseek-v4.1-flash) into extract/ideas.<ver>.json; one request
+    /// per paper, skipped when the file exists for the same parsed input sha. Does not touch the database.
+    Extract {
+        /// Handle at most this many papers (skipped ones do not count).
+        #[arg(long)]
+        limit: Option<usize>,
+        /// What to send: the abstract and introduction, or every chunk.
+        #[arg(long, value_enum, default_value = "abstract")]
+        scope: extract::Scope,
+        /// arXiv ids (default: every parsed paper in the library).
+        ids: Vec<String>,
+    },
     /// Load library/ and the existing link tables into the DB, idempotently (no network).
     Load,
     /// Coverage counts: papers, links, entities without papers, unresolved links (stdout).
@@ -103,6 +116,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
         }
         Cmd::Fetch { bulk, limit, ids } => fetch::run(db_path, &lib, bulk, limit, &ids),
         Cmd::Parse { ids } => parse::run(&lib, &ids),
+        Cmd::Extract { limit, scope, ids } => extract::run(db_path, &lib, &ids, limit, scope),
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
     }

@@ -282,7 +282,6 @@ fn norm_quote(s: &str) -> String {
     mapped.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-#[allow(dead_code)] // used by idea extraction (docs/PAPERS.md phase 2)
 /// Does `quote` occur in `chunk_text`, ignoring whitespace, quote and dash styles and LaTeX markup in the quote?
 pub fn verify_quote(chunk_text: &str, quote: &str) -> bool {
     let q = norm_quote(&inline::clean(quote).text);
