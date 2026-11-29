@@ -73,7 +73,7 @@ function page(el,ax){
     var au=p.authors||[],auh=au.length?esc(au.slice(0,8).join(', '))+(au.length>8?' and '+(au.length-8)+' more':''):'';
     var h='<div class="dh"><div><p style="margin:0 0 6px"><a href="'+Z.link('papers')+'">← All papers</a></p><h2>'+esc(p.t)+'</h2>'+
       '<div class="sub">'+(p.y?'<span>'+p.y+'</span>':'')+(auh?'<span>'+auh+'</span>':'')+'</div>'+
-      '<div class="sub"><a href="https://arxiv.org/abs/'+esc(p.ax)+'" target="_blank" rel="noopener">arXiv '+esc(p.ax)+'</a><a href="api/paper-pdf?id='+encodeURIComponent(p.ax)+'" target="_blank" rel="noopener">PDF (library)</a></div></div></div>';
+      '<div class="sub"><a href="https://arxiv.org/abs/'+esc(p.ax)+'" target="_blank" rel="noopener">arXiv '+esc(p.ax)+'</a><a href="api/paper-pdf?id='+encodeURIComponent(p.ax)+'" target="_blank" rel="noopener">PDF (library)</a><a href="'+esc(Z.link('read',p.ax))+'">Read paragraph by paragraph</a></div></div></div>';
     var tiles=[['Citations',n(p.c)||'not fetched'],[CY+' so far',n((p.by||{})[CY]||0)],['FWCI',p.fw!=null?(+p.fw).toFixed(1):'–'],['Percentile',p.pct!=null?Math.round(p.pct*100)+'%':'–'],
       ['Cited by model reports',String((p.citedby||[]).filter(function(x){return x.tr}).length)],['Cited by (in registry)',String((p.citedby||[]).length)]];
     h+='<section class="panel" style="margin-top:10px;display:flex;gap:24px;flex-wrap:wrap">'+tiles.map(function(t){return '<div><div style="font-size:12px;color:var(--mute)">'+t[0]+'</div><div style="font-size:20px;font-weight:600">'+t[1]+'</div></div>'}).join('')+'</section>';

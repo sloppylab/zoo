@@ -21,6 +21,19 @@ def _years(db):
     return out
 
 
+REPORT = re.compile(r"technical report|tech(nical)? report|herd of models|model card|: (open|efficient)[^:]*(foundation|language) models|^(gpt|llama|qwen|gemma|mistral|mixtral|phi|olmo|deepseek|glm|kimi|falcon|yi|baichuan|internlm|minicpm|smollm)[\w.\- ]*[:\s]", re.I)
+BENCHY = re.compile(r"bench|eval|benchmark|leaderboard|exam|test|questions|\bqa\b|dataset|challenge|arena|tasks?\b", re.I)
+
+
+def kind(linked_report, bench_link, dataset_link, title):
+    """Paper kind for filters. A benchmark link alone is not enough (benchmarks often cite the model paper they come from)."""
+    if linked_report or REPORT.search(title): return "model report"
+    if bench_link and BENCHY.search(title): return "benchmark"
+    if dataset_link: return "dataset"
+    if re.search(r"\bsurvey\b|\breview of\b", title, re.I): return "survey"
+    return "research"
+
+
 def build_list(path):
     db = _db(path); pc = _cols(db, "papers")
     opt = lambda c: c if c in pc else "null"
@@ -36,8 +49,7 @@ def build_list(path):
     yrs = _years(db)
     out = []
     for pid, ax, t, y, c, fw, pct, up, tier, pub in rows:
-        k = "model report" if pid in tech or models.get(pid) else "benchmark" if ax and ax.lower() in bench_ax else "dataset" if dsets.get(pid) \
-            else "survey" if t and re.search(r"\bsurvey\b|\breview of\b", t, re.I) else "research"
+        k = kind(pid in tech or bool(models.get(pid)), bool(ax and ax.lower() in bench_ax), bool(dsets.get(pid)), t or "")
         out.append({"id": pid, "ax": ax, "t": t, "y": y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c, "fw": fw, "pct": pct,
                     "up": up, "tier": tier, "b": builder.get(pid, 0), "m": models.get(pid, 0), "d": dsets.get(pid, 0), "k": k,
                     "by": yrs.get(pid) or {}})
@@ -78,3 +90,10 @@ def pdf_path(root, ax):
         f = os.path.join(d, v, "paper.pdf")
         if os.path.isfile(f): return f
     return None
+
+
+def labels(root, ax):
+    """Paragraph labels of one paper (pilot: library/arxiv/<yymm>/<id>/extract/paragraphs.pilot.json, written by scripts/pilot/label_paragraphs.py)."""
+    if not ax or not ARXIV.match(ax) or "/" in ax: return None
+    f = os.path.join(root, "library", "arxiv", ax.split(".")[0], ax, "extract", "paragraphs.pilot.json")
+    return open(f, "rb").read() if os.path.isfile(f) else None

@@ -134,6 +134,9 @@ class H(BaseHTTPRequestHandler):
                     hit = json.dumps(papers_api.build_list(DB), separators=(",", ":"))
                     with _lock: _bench_cache.update(paperskey=k, papers=hit)
                 return self._send(200, hit)
+            if p == "/api/paper-labels":  # paragraph labels (pilot) for the reading view #/read/<arxiv>
+                body = papers_api.labels(ROOT, (parse_qs(urlparse(self.path).query).get("id") or [""])[0])
+                return self._send(200, body) if body else self._send(404, '{"error":"no paragraph labels for this paper yet"}')
             if p in ("/api/paper", "/api/paper-pdf"):  # one paper (refs, cited by, links) / its library PDF
                 ax = (parse_qs(urlparse(self.path).query).get("id") or [""])[0]
                 if p == "/api/paper":
