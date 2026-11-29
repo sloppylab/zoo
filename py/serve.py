@@ -75,6 +75,17 @@ class H(BaseHTTPRequestHandler):
                 f = os.path.realpath(os.path.join(WEB, p.lstrip("/")))
                 ct = {".js": "text/javascript", ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json"}.get(os.path.splitext(f)[1])
                 if ct and f.startswith(os.path.realpath(WEB) + os.sep) and os.path.isfile(f): return self._send(200, open(f, "rb").read(), ct + "; charset=utf-8")
+            if p == "/api/export":  # CSV / JSON of a table view, every row with source_url (py/export_api.py): ?t=models|datasets|benchmarks|results|papers|ideas|idea-results&fmt=csv|json
+                qs = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+                try: body, ct, fn = export_api.export(ROOT, DB, qs.get("t", ""), qs.get("fmt", "csv"), dict(qs, _key=dbkey()))
+                except KeyError: return self._send(400, '{"error":"unknown table"}')
+                b = body.encode(); self.send_response(200); self.send_header("Content-Type", ct); self.send_header("Content-Disposition", 'attachment; filename="%s"' % fn); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
+            if p == "/api/bibtex":  # BibTeX of one or many papers: ?id=<arxiv>[,<arxiv>...]
+                ids = [x for x in (parse_qs(urlparse(self.path).query).get("id") or [""])[0].split(",") if x]
+                b = export_api.bibtex(DB, ids).encode(); self.send_response(200); self.send_header("Content-Type", "application/x-bibtex; charset=utf-8"); self.send_header("Content-Disposition", 'attachment; filename="%s.bib"' % (ids[0] if len(ids) == 1 else "zoo-papers")); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
+            if p == "/api/changes":  # what changed between builds (py/changes_api.py): ?days=7&kind=&change=&q=
+                qs = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+                return self._send(200, json.dumps(changes_api.feed(os.environ["ZOO_DB_URL"].split("?")[0], qs.get("days", 7), qs.get("kind", ""), qs.get("q", ""), qs.get("change", "")), separators=(",", ":")))
             if p == "/api/version": return self._send(200, json.dumps({"v": list(dbkey()), "log": _log[-5:]}))
             if p == "/api/catalog": return self._send(200, json.dumps(data()[0], separators=(",", ":")))
             if p == "/api/datasets": return self._send(200, json.dumps(data()[1], separators=(",", ":")))
@@ -137,7 +148,7 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/papers":  # one server-side ranked page of papers (py/papers_api.py list_page): ?k=&w=&sort=&have=&ax=&n=; the Rust serve must port it
                 qs = parse_qs(urlparse(self.path).query); g = lambda x, d="": (qs.get(x) or [d])[0]
                 return self._send(200, papers_api.list_page(DB, ROOT, dbkey(), g("k"), g("w", "24"), g("sort", "now"), g("have"), g("ax"), g("n", "100")))
-            if p == "/api/paper-search":  # paper search: meaning (py/search_worker.py, e5 vectors) fused with words (papers_fts); ?mode=word forces words only; falls back to words when the index is absent; the Rust serve must port it
+            if p == "/api/paper-search":  # paper search: meaning (py/search_worker.py, bge-small vectors + cached query expansion) fused with words (papers_fts); ?mode=word forces words only; falls back to words when the index is absent; the Rust serve must port it
                 qs = parse_qs(urlparse(self.path).query)
                 return self._send(200, json.dumps(papers_api.search(DB, ROOT, (qs.get("q") or [""])[0], sem=search_client.sem, mode=(qs.get("mode") or ["hybrid"])[0]), separators=(",", ":")))
             if p == "/api/paper-library":  # what is downloaded / parsed / labelled + parse quality, read from library/ (not cached: 0.2 s)
@@ -162,6 +173,9 @@ class H(BaseHTTPRequestHandler):
                 if not st: return self._send(404, '{"error":"no such stage"}')
                 o = stage_metrics.compute(ROOT, sid); o.update(name=st["name"], what=st["what"], looks=pipeline_stages.LOOKS.get(sid, ""), tool=st["tool"])
                 return self._send(200, json.dumps(o, separators=(",", ":"), default=str))
+            if p == "/api/new":  # what's new: this week's papers ranked without citations (py/new_feed.py; reports/new_feed.json, built by scripts/daily_new.sh)
+                import new_feed
+                return self._send(200, json.dumps(new_feed.load(ROOT), separators=(",", ":")))
             if p == "/api/obs": return self._send(200, json.dumps(obs_api.summary(ROOT, DB), separators=(",", ":")))  # pipeline observability (py/obs.py, data/obs.db)
             if p == "/api/obs/run":
                 one = obs_api.one_run(ROOT, int((qs.get("id") or ["0"])[0] or 0)); return self._send(200 if one else 404, json.dumps(one or {"error": "no such run"}))
@@ -171,6 +185,14 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/idea":  # one idea in full (claims, quotes, papers); ?slug=
                 r = ideas_api.detail(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0])
                 return self._send(200, json.dumps(r, separators=(",", ":"))) if r else self._send(404, '{"error":"no such idea"}')
+            if p == "/api/graph":  # idea graph (py/graph_api.py): overview, or ?slug= one idea's papers + their models/datasets/benchmarks; the Rust serve must port it
+                qs = parse_qs(urlparse(self.path).query); sl = (qs.get("slug") or [""])[0]
+                r = graph_api.neighbours(ROOT, DB, sl) if sl else graph_api.overview(ROOT, DB, (qs.get("n") or ["2000"])[0])
+                return self._send(200, json.dumps(r, separators=(",", ":"))) if r else self._send(404, '{"error":"no such idea"}')
+            if p == "/api/idea-results":  # structured results (numbers) of one idea (py/results_api.py); ?slug=
+                return self._send(200, json.dumps(results_api.for_idea(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0]), separators=(",", ":")))
+            if p == "/api/idea-evidence":  # per idea: results count, median gain, % better (py/results_api.py)
+                return self._send(200, json.dumps(results_api.all_summary(ROOT, DB), separators=(",", ":")))
             if p == "/api/paper-ideas":  # ideas and claims one paper contributes (from its paragraph labels); ?id=<arxiv>
                 return self._send(200, json.dumps(ideas_api.paper_ideas(ROOT, DB, (parse_qs(urlparse(self.path).query).get("id") or [""])[0]), separators=(",", ":")))
             if p == "/api/recipe":  # recipe compare (#/recipe): ?models=a,b (slugs; default smollm3-3b,olmo-3-1025-7b) -> stages, mixes, dedup/filter steps per model (py/recipe_api.py)
@@ -186,6 +208,14 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps(r, separators=(",", ":"), default=str)) if r is not None else self._send(404, '{"error":"not found"}')
             if p == "/api/idea-queue":  # duplicate-review queue, gold set first
                 return self._send(200, json.dumps(ideas_api.queue(ROOT, DB), separators=(",", ":")))
+            if p == "/api/open": return self._send(200, open_api.open_cached(ROOT, DB, dbkey()))  # open questions (#/open): ideas x adoption x evidence, untested pairs, divergent benchmarks (py/open_api.py); the Rust serve must port it
+            if p == "/api/learn":  # reading path (#/learn): next unread significant papers, prerequisites first; read status in seeds/paper_read.csv
+                if "read=1" in self.path: return self._send(200, json.dumps({"read_list": sorted(open_api.read_set(ROOT))}))
+                papers_api.list_page(DB, ROOT, dbkey()); return self._send(200, json.dumps(open_api.learn(ROOT, DB, dbkey()), separators=(",", ":")))
+            if p == "/api/topics": return self._send(200, json.dumps(topics_api.index(ROOT), separators=(",", ":")))  # saved topics (#/topics): py/topics_api.py; the Rust serve must port it
+            if p == "/api/topic":  # one topic's papers with why-chips and read status (#/topic/<slug>); ?slug=
+                r = topics_api.build(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0], sem=search_client.sem)
+                return self._send(200 if r else 404, json.dumps(r or {"error": "no such topic"}, separators=(",", ":")))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
@@ -193,15 +223,19 @@ class H(BaseHTTPRequestHandler):
         if self.path == "/api/idea-decision":  # {a, b, decision: same|child_of|different} -> seeds/idea_decisions.csv
             try:
                 j = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 10_000)))
-            if p == "/api/graph":  # idea graph (py/graph_api.py): overview, or ?slug= one idea's papers + their models/datasets/benchmarks; the Rust serve must port it
-                qs = parse_qs(urlparse(self.path).query); sl = (qs.get("slug") or [""])[0]
-                r = graph_api.neighbours(ROOT, DB, sl) if sl else graph_api.overview(ROOT, DB, (qs.get("n") or ["2000"])[0])
-                return self._send(200, json.dumps(r, separators=(",", ":"))) if r else self._send(404, '{"error":"no such idea"}')
-            if p == "/api/idea-results":  # structured results (numbers) of one idea (py/results_api.py); ?slug=
-                return self._send(200, json.dumps(results_api.for_idea(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0]), separators=(",", ":")))
-            if p == "/api/idea-evidence":  # per idea: results count, median gain, % better (py/results_api.py)
-                return self._send(200, json.dumps(results_api.all_summary(ROOT, DB), separators=(",", ":")))
                 ok, err = ideas_api.save_decision(ROOT, j.get("a"), j.get("b"), j.get("decision"))
+                return self._send(200 if ok else 400, json.dumps({"ok": ok, "error": err}))
+            except Exception as e: return self._send(400, json.dumps({"error": str(e)}))
+        if self.path in ("/api/topic", "/api/topic-delete"):  # {slug, name, focus?, queries?, seeds?, include?, exclude?} -> seeds/topics.csv
+            try:
+                j = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 50_000)))
+                ok, err = topics_api.save(ROOT, j) if self.path == "/api/topic" else topics_api.delete(ROOT, j.get("slug"))
+                return self._send(200 if ok else 400, json.dumps({"ok": ok, "error": err}))
+            except Exception as e: return self._send(400, json.dumps({"error": str(e)}))
+        if self.path == "/api/paper-read":  # {id: arxiv, read: bool} -> seeds/paper_read.csv
+            try:
+                j = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 10_000)))
+                ok, err = open_api.set_read(ROOT, j.get("id"), j.get("read", True) is not False)
                 return self._send(200 if ok else 400, json.dumps({"ok": ok, "error": err}))
             except Exception as e: return self._send(400, json.dumps({"error": str(e)}))
         if self.path != "/api/ingest": return self._send(404, '{"error":"not found"}')
