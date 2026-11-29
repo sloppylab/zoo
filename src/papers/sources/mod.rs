@@ -21,8 +21,9 @@ use clap::ValueEnum;
 
 use super::{Library, Throttle};
 use crate::{db, http};
+pub use openalex::url as openalex_url;
 pub use store::{Store, Work};
-pub use util::{days_from_ymd, today, ymd};
+pub use util::{days_from_ymd, file_safe, today, ymd};
 
 #[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum Source {

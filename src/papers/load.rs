@@ -356,6 +356,7 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     tx.execute("update papers set fetch_tier='count_only' where fetch_tier is null", [])?;
     tx.execute("insert into chunks_fts(chunks_fts) values('rebuild')", [])?;
     let links: i64 = tx.query_row("select count(*) from paper_links", [], |r| r.get(0))?;
+    super::counts::load(&tx, lib)?;
     tx.commit()?;
     eprintln!(
         "paper load: {} library papers ({} not in DB), {} with metadata, {} with HF, {} parsed, {} chunks, {links} links",

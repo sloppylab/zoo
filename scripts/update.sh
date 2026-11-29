@@ -68,6 +68,8 @@ step paper-arxiv-new      sh -c "\"$ZOO\" --db registry.db paper discover --sour
 # Keyless OpenAlex shares a $0.10/day budget per IP; set OPENALEX_API_KEY to raise it.
 step paper-openalex-refs  "$ZOO" --db registry.db paper discover --source openalex-refs --limit 50
 step paper-fetch          "$ZOO" --db registry.db paper fetch --limit 300
+# OpenAlex citation counts (100 papers per request; papers asked within 7 days are skipped, so a normal run is cheap).
+step paper-counts         "$ZOO" --db registry.db paper counts
 step paper-load           "$ZOO" --db registry.db paper load
 step eval-pick            sh -c 'sqlite3 registry.db < sql/views/v_eval_pick.sql'
 step languages            python3 -I py/import_languages.py registry.db   # claimed / trained / measured languages; reads seeds/languages.csv, dataset_languages.csv, bench_languages.csv

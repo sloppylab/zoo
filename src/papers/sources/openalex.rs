@@ -112,7 +112,7 @@ pub fn parse_one(body: &str) -> Result<Option<OaWork>> {
     Ok(to_work(&v, false))
 }
 
-fn url(path_query: &str) -> String {
+pub fn url(path_query: &str) -> String {
     let mut u = format!("https://api.openalex.org/{path_query}");
     if let Ok(m) = std::env::var("OPENALEX_MAILTO")
         && !m.trim().is_empty()
