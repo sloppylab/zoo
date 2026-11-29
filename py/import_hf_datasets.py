@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(os.environ.get("ZOO_LIBRARY", os.path.join(ROOT, "library")), "datasets")
 REFRESH, NOFETCH = "--refresh" in sys.argv, "--no-fetch" in sys.argv
 LIMIT = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
+ONLY = sys.argv[sys.argv.index("--only") + 1].lower() if "--only" in sys.argv else None   # one hf_id
 TREE_CAP = 20000
 
 def token():
@@ -164,6 +165,7 @@ def main():
     db = sqlite3.connect(sys.argv[1], timeout=120)
     db.execute("PRAGMA busy_timeout=120000")
     rows = db.execute("SELECT id, hf_id FROM datasets WHERE hf_id LIKE '%/%' AND hf_id NOT LIKE '% %' ORDER BY id").fetchall()
+    if ONLY: rows = [r for r in rows if r[1].lower() == ONLY]
     if LIMIT: rows = rows[:LIMIT]
     if not NOFETCH:
         with ThreadPoolExecutor(4) as ex: list(ex.map(fetch, [h for _, h in rows]))
