@@ -11,11 +11,21 @@ function list(){return LIST||(LIST=fetch('api/papers').then(function(r){if(!r.ok
 window.addEventListener('zoo:dbchange',function(){LIST=null});
 var NOW=new Date(),CY=NOW.getFullYear(),FRAC=Math.max(0.05,(NOW-new Date(CY,0,1))/(365.25*864e5));   /* share of the current year elapsed */
 var KINDS=[['research','Research'],['model report','Model reports'],['benchmark','Benchmarks'],['dataset','Datasets'],['survey','Surveys']];
-var SORTS=[['now','Cited this year'],['rising','Rising'],['builder','Cited by model reports'],['total','Total citations'],['fwci','Field-normalised (FWCI)'],['new','Newest']];
+var SORTS=[['now','Cited in window'],['rising','Rising'],['young','Young and fast'],['builder','Cited by model reports'],['total','Total citations'],['fwci','Field-normalised (FWCI)'],['new','Newest']];
 function n(x){return x==null?'':Z.fmt&&Z.fmt.int?Z.fmt.int(x):Number(x).toLocaleString('en-US')}
 function cy(p){return (p.by&&p.by[CY])||0}
 function prev(p){return (p.by&&p.by[CY-1])||0}
-function growth(p){var a=prev(p),b=cy(p)/FRAC;return a>=20?b/a:(b>=50?9:0)}   /* projected this year / last year */
+/* OpenAlex counts are per calendar year; a rolling window spreads each year evenly over its months (the current year over the months elapsed). */
+var CM=FRAC*12;
+function win(p,from,to){   /* citations received between `from` and `to` months ago (0 = now) */
+  var s=0,by=p.by||{};
+  for(var y=CY;y>=CY-4;y--){var len=y===CY?CM:12,end=y===CY?0:CM+(CY-1-y)*12,start=end+len;
+    var lo=Math.max(from,end),hi=Math.min(to,start);if(hi>lo)s+=(by[y]||0)*(hi-lo)/len}
+  return s}
+function last(p,m){return win(p,0,m)}
+function growth(p){var a=win(p,12,24),b=win(p,0,12);return a>=20?b/a:(b>=50?9:0)}   /* last 12 months / the 12 before */
+function age(p){return p.y?Math.max(3,(CY-p.y)*12+CM-6):null}   /* months since publication, assuming mid-year */
+function rate(p){var a=age(p);return a&&p.c!=null?p.c/a:0}
 function spark(by,y0){
   var ys=[];for(var y=Math.max(y0||2015,CY-9);y<=CY;y++)ys.push(y);
   var v=ys.map(function(y){var x=(by&&by[y])||0;return y===CY?x/FRAC:x}),mx=Math.max.apply(null,v);if(!mx)return '';
@@ -25,31 +35,33 @@ function kindLab(k){var r=KINDS.filter(function(x){return x[0]===k})[0];return r
 function plink(p){return p.ax?'<a href="'+esc(Z.link('paper',p.ax))+'">'+esc(p.t||p.ax)+'</a>':esc(p.t||'')}
 
 function index(el,P){
-  P=P||{};var kind=P.k||'',sort=P.sort||'now',q=(P.q||'').toLowerCase(),lim=+P.n||100;
+  P=P||{};var kind=P.k||'',sort=P.sort||'now',W=P.w==='12'?12:24,q=(P.q||'').toLowerCase(),lim=+P.n||100;
   el.innerHTML='<section class="panel detail"><div class="empty">Loading papers…</div></section>';
   return list().then(function(D){
     var A=D.papers;
     var R=A.filter(function(p){return (!kind||p.k===kind)&&(!q||(p.t||'').toLowerCase().indexOf(q)>=0||(p.ax||'')===q)});
     if(sort!=='new')R=R.filter(function(p){return p.c!=null||p.b});
-    var key={now:function(p){return cy(p)},rising:function(p){return cy(p)>=30?growth(p):0},builder:function(p){return p.b*1e7+(p.c||0)},
-      total:function(p){return p.c||0},fwci:function(p){return (p.c||0)>=20?(p.fw||0):0},new:function(p){return (p.y||0)*1e7+(p.c||0)}}[sort]||function(p){return cy(p)};
+    var key={now:function(p){return last(p,W)},rising:function(p){return last(p,12)>=30?growth(p):0},young:function(p){return p.y&&p.y>=CY-1?rate(p):0},builder:function(p){return p.b*1e7+(p.c||0)},
+      total:function(p){return p.c||0},fwci:function(p){return (p.c||0)>=20?(p.fw||0):0},new:function(p){return (p.y||0)*1e7+(p.c||0)}}[sort]||function(p){return last(p,W)};
     R.sort(function(a,b){return key(b)-key(a)});
-    function link(o){var p={k:kind,sort:sort,q:P.q||''};for(var k in o)p[k]=o[k];for(var k2 in p)if(!p[k2]||(k2==='sort'&&p[k2]==='now'))delete p[k2];return Z.link('papers','',p)}
+    function link(o){var p={k:kind,sort:sort,w:W===12?'12':'',q:P.q||''};for(var k in o)p[k]=o[k];for(var k2 in p)if(!p[k2]||(k2==='sort'&&p[k2]==='now'))delete p[k2];return Z.link('papers','',p)}
     function chip(on,href,t){return '<a class="chip" href="'+esc(href)+'" aria-pressed="'+on+'" style="text-decoration:none">'+t+'</a>'}
     var cnt={};A.forEach(function(p){cnt[p.k]=(cnt[p.k]||0)+1});
     var h='<div class="dh"><div><h2>Papers <small style="font-weight:400;color:var(--mute)">which papers the field builds on, and when</small></h2><div class="sub"><span>'+n(A.length)+' papers</span><span>'+n(D.with_counts)+' with citation counts</span><span>'+D.tech_reports+' model tech reports as "builders"</span></div></div></div>';
     h+='<section class="panel" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Kind</b>'+chip(!kind,link({k:'',n:''}),'All')+KINDS.map(function(k){return chip(kind===k[0],link({k:k[0],n:''}),k[1]+' <small>'+n(cnt[k[0]]||0)+'</small>')}).join('')+'</div>'+
+      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Window</b>'+chip(W===24,link({w:'',n:''}),'Last 24 months')+chip(W===12,link({w:'12',n:''}),'Last 12 months')+'</div>'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+SORTS.map(function(s){return chip(sort===s[0],link({sort:s[0],n:''}),s[1])}).join('')+'</div>'+
       '<form class="chips" id="pq"><b style="font-size:12px;align-self:center;width:60px">Find</b><input name="q" value="'+esc(P.q||'')+'" placeholder="title words or arXiv id" style="font:inherit;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:280px"></form></section>';
     var rows=R.slice(0,lim).map(function(p,i){
       var g=growth(p);
       return '<tr><td class="num" style="color:var(--mute)">'+(i+1)+'</td><td style="max-width:520px">'+plink(p)+'</td><td class="mono">'+(p.y||'')+'</td><td><small>'+esc(kindLab(p.k))+'</small></td>'+
-        '<td class="num">'+n(p.c)+'</td><td class="num" title="'+CY+' so far ('+Math.round(FRAC*100)+'% of the year); '+(CY-1)+': '+n(prev(p))+'">'+n(cy(p))+(g>=1.5&&cy(p)>=30?' <small style="color:var(--c2)">↑</small>':g&&g<0.6&&prev(p)>=100?' <small style="color:var(--c4)">↓</small>':'')+'</td>'+
+        '<td class="num">'+n(p.c)+'</td><td class="num" title="last 12 months ≈ '+n(Math.round(last(p,12)))+', the 12 before ≈ '+n(Math.round(win(p,12,24)))+(age(p)&&age(p)<30?'; '+n(Math.round(rate(p)))+' per month since published':'')+'">'+n(Math.round(last(p,W)))+(g>=1.5&&last(p,12)>=30?' <small style="color:var(--c2)">↑</small>':g&&g<0.67&&win(p,12,24)>=100?' <small style="color:var(--c4)">↓</small>':'')+'</td>'+
         '<td>'+spark(p.by,p.y)+'</td><td class="num" title="cited by '+p.b+' model tech reports in the registry">'+(p.b||'')+'</td><td class="num">'+(p.fw!=null?(+p.fw).toFixed(p.fw>=10?0:1):'')+'</td></tr>'});
-    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['>#','Paper','Year','Kind','>Total','>'+CY,'Per year','>By model reports','>FWCI'],rows,'No papers match.')+
+    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['>#','Paper','Year','Kind','>Total','>Last '+W+' mo','Per year','>By model reports','>FWCI'],rows,'No papers match.')+
       (R.length>lim?'<p><a href="'+esc(link({n:String(lim+200)}))+'">Show more ('+n(R.length-lim)+' left)</a></p>':'')+
-      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Counts from OpenAlex. '+CY+' is partial; the bars show it scaled to a full year (lighter bar), and ↑/↓ compare that projection with '+(CY-1)+'. '+
+      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Counts from OpenAlex, which gives them per calendar year: rolling windows spread each year evenly over its months (estimate). ↑/↓ = last 12 months vs the 12 before (×1.5 / ×0.67). '+
+      '"Young and fast" = papers from '+(CY-1)+'–'+CY+' by citations per month since publication. Bars: per year, '+CY+' scaled to a full year (lighter). '+
       '"By model reports" = how many model tech reports in the registry cite the paper: the builders\' vote. FWCI 1.0 = average for the field and year. '+
       'Only papers the registry knows are listed (models, datasets, benchmarks and their references), not all of arXiv.</p></section>';
     el.innerHTML=h;
