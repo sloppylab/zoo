@@ -117,3 +117,13 @@ Judged from the chunk text alone. Agreement with Sonnet: 7 of 8 on the verdict. 
 
 Corrected rates (n=40): **wrong 1 = 3% (0-13); wrong+partly 8 = 20% (10-35)**; fully correct 32 = 80% (65-90). No unsure left.
 Main remaining error type: concept or claim subject not grounded in the chunk (4 of 8: v31-02, 05, 25, 28; detail imported from elsewhere in the paper, or a model's result attached to the evaluation-method concept). Next: basis `asserted` for measured statements (v31-01, 02).
+
+## Prompt v3.2 re-label, same seed-2027 sample (2026-11-30)
+v3.2 (`SYS` in `scripts/pilot/label_v3.py`): GROUNDING rule (concept/about/vs only from the chunk's own words; a model's result is not about the evaluation method), measured for qualitative rankings/comparisons from the paper's own runs, `uses` never when the chunk says "we propose/design". Same 40 chunks, Haiku via `claude -p`, harness `relabel_audited.py` (`tests/audit/relabel_v32_haiku.json`, $0.16). Graded strictly by me; 10 disputed items (`disputed_v32.jsonl`) went to one Opus agent (`verdicts_opus_v32.jsonl`), which changed 2 (v31-10 ok -> partly, v31-15 partly -> wrong).
+
+| | v3.1 | v3.2 |
+|---|---|---|
+| wrong | 1 (3%, CI 0-13) | 5 (12%, CI 5-26) |
+| wrong + partly | 8 (20%, CI 10-35) | 13 (32%, CI 20-48) |
+
+**v3.2 is not better; the point estimate is worse (CIs overlap).** Fixed: basis `asserted` on measured rankings (v31-01 ok), `proposes` for "we propose" (v31-32 concept). Not fixed: ungrounded subjects (v31-02, 05, 15, 33 still attach to an imported or evaluation-method concept). New regressions: the "no claim" rules now drop measured results (v31-17, 18, 28: missed result = wrong) and a corpus-statistics table gets 3 invented concepts (v31-39). Next: restrict the no-claim rule to non-result chunks, and require a claim when the quote has a number plus a named system; keep v3.1 as the default until a v3.3 beats 20%.

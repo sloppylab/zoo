@@ -1,0 +1,10 @@
+{"id":"v31-01","verdict":"ok","sonnet_right":true,"note":"Concepts named in chunk; both claims measured and correctly split naturalness agreement vs coherence disagreement."}
+{"id":"v31-10","verdict":"partly","sonnet_right":false,"note":"Format-only template is described, but 'proposes' unsupported: chunk never says new. Misses RL-on-base-model concept."}
+{"id":"v31-17","verdict":"wrong","sonnet_right":true,"note":"Measured results table with no claim; concept invented from the Human Participants row."}
+{"id":"v31-18","verdict":"wrong","sonnet_right":true,"note":"Reports measured AIME 2025 75% vs o1 80% and AMC 143.7 but has no claims: missed result."}
+{"id":"v31-28","verdict":"wrong","sonnet_right":true,"note":"Arena-Hard >86% win rate, first open model over 85%: measured results with no claim."}
+{"id":"v31-29","verdict":"partly","sonnet_right":true,"note":"Concept described by chunk, no result to miss; but τ^τ-bench (ours) omitted from entities."}
+{"id":"v31-33","verdict":"partly","sonnet_right":true,"note":"Claim 1 subject should be DeepSeek-R1, not the evaluation method; risk-control claim is also from the safety analyses, so measured, not asserted."}
+{"id":"v31-38","verdict":"partly","sonnet_right":true,"note":"Measured basis right, but the subject deepseek-v3 is not in concepts, and 'most benchmarks' understates 'comprehensively outperforms' for V2/Qwen."}
+{"id":"v31-39","verdict":"wrong","sonnet_right":true,"note":"Statistics table; deduplication and atomic-fact-complexity concepts invented, no reusable technique."}
+{"id":"v31-15","verdict":"wrong","sonnet_right":false,"note":"Chunk names neither MagentLess nor issue resolving; the concept and entity are invented, and there is no reusable technique."}
