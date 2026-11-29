@@ -1,0 +1,80 @@
+"""Papers for the catalogue (GET /api/papers, /api/paper?id=<arxiv>, /api/paper-pdf?id=<arxiv>). Read-only; the Rust serve must port it.
+Signals per paper: total citations and per year (OpenAlex, `zoo paper counts`), FWCI, builder citations (cited by a model tech report
+in the registry: model_papers.role = tech_report), models / datasets / benchmarks it belongs to, a derived kind."""
+import os, re, sqlite3
+
+ARXIV = re.compile(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})$")
+
+
+def _db(path):
+    return sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+
+
+def _cols(db, t):
+    return {r[1] for r in db.execute(f"pragma table_info({t})")}
+
+
+def _years(db):
+    if not db.execute("select 1 from sqlite_master where name='paper_citation_years'").fetchone(): return {}
+    out = {}
+    for pid, y, n in db.execute("select paper_id, year, n from paper_citation_years"): out.setdefault(pid, {})[y] = n
+    return out
+
+
+def build_list(path):
+    db = _db(path); pc = _cols(db, "papers")
+    opt = lambda c: c if c in pc else "null"
+    rows = db.execute(f"select id, arxiv_id, title, year, citations, {opt('fwci')}, {opt('cite_pct')}, hf_upvotes, fetch_tier, published from papers").fetchall()
+    tech = {r[0] for r in db.execute("select distinct paper_id from model_papers where role='tech_report'")}
+    builder = {}
+    if tech:
+        q = "select cited_id, count(distinct citing_id) from citations where cited_id is not null and citing_id in (%s) group by 1" % ",".join(map(str, tech))
+        builder = dict(db.execute(q).fetchall())
+    models = dict(db.execute("select paper_id, count(*) from model_papers where role in ('tech_report','introduces') group by 1").fetchall())
+    dsets = dict(db.execute("select paper_id, count(*) from dataset_papers group by 1").fetchall())
+    bench_ax = {r[0].lower() for r in db.execute("select arxiv_id from benchmark_info where arxiv_id is not null and arxiv_id<>''")}
+    yrs = _years(db)
+    out = []
+    for pid, ax, t, y, c, fw, pct, up, tier, pub in rows:
+        k = "model report" if pid in tech or models.get(pid) else "benchmark" if ax and ax.lower() in bench_ax else "dataset" if dsets.get(pid) \
+            else "survey" if t and re.search(r"\bsurvey\b|\breview of\b", t, re.I) else "research"
+        out.append({"id": pid, "ax": ax, "t": t, "y": y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c, "fw": fw, "pct": pct,
+                    "up": up, "tier": tier, "b": builder.get(pid, 0), "m": models.get(pid, 0), "d": dsets.get(pid, 0), "k": k,
+                    "by": yrs.get(pid) or {}})
+    return {"papers": out, "tech_reports": len(tech), "with_counts": sum(1 for p in out if p["c"] is not None)}
+
+
+def build_one(path, ax):
+    if not ax or not ARXIV.match(ax): return None
+    db = _db(path); pc = _cols(db, "papers")
+    opt = lambda c: c if c in pc else "null"
+    r = db.execute(f"select id, arxiv_id, title, year, citations, {opt('fwci')}, {opt('cite_pct')}, abstract, hf_summary, hf_upvotes, url, published, primary_category, {opt('citations_at')} from papers where lower(arxiv_id)=lower(?)", (ax,)).fetchone()
+    if not r: return None
+    pid = r[0]
+    p = dict(zip(["id", "ax", "t", "y", "c", "fw", "pct", "abs", "hfsum", "up", "url", "pub", "cat", "cat_at"], r))
+    p["authors"] = [a for (a,) in db.execute("select a.name from paper_authors pa join authors a on a.id=pa.author_id where pa.paper_id=? order by pa.pos", (pid,))]
+    p["by"] = _years(db).get(pid) or {}
+    tech = {x for (x,) in db.execute("select distinct paper_id from model_papers where role='tech_report'")}
+
+    def plist(q, args):
+        return [{"id": i, "ax": a, "t": t, "y": y, "c": c, "tr": i in tech} for i, a, t, y, c in db.execute(q, args)]
+    p["refs"] = plist("select distinct q.id, q.arxiv_id, q.title, q.year, q.citations from citations c join papers q on q.id=c.cited_id where c.citing_id=? order by q.citations desc nulls last", (pid,))
+    p["refs_raw"] = db.execute("select count(*) from citations where citing_id=? and cited_id is null", (pid,)).fetchone()[0]
+    p["citedby"] = plist("select distinct q.id, q.arxiv_id, q.title, q.year, q.citations from citations c join papers q on q.id=c.citing_id where c.cited_id=? order by q.year desc, q.citations desc nulls last", (pid,))
+    p["models"] = [{"slug": s, "role": ro} for s, ro in db.execute("select m.slug, mp.role from model_papers mp join models m on m.id=mp.model_id where mp.paper_id=? order by m.slug", (pid,))]
+    p["datasets"] = [{"id": i, "name": n} for i, n in db.execute("select d.id, d.name from dataset_papers dp join datasets d on d.id=dp.dataset_id where dp.paper_id=?", (pid,))]
+    p["benches"] = [n for (n,) in db.execute("select b.name from benchmark_info bi join benchmarks b on b.id=bi.benchmark_id where lower(bi.arxiv_id)=lower(?)", (r[1],))]
+    p["ideas"] = [{"slug": s, "name": n, "role": ro} for s, n, ro in db.execute("select i.slug, i.name, l.role from idea_links l join ideas i on i.id=l.idea_id where l.from_kind='paper' and l.from_id=?", (pid,))]
+    return p
+
+
+def pdf_path(root, ax):
+    """Newest library PDF of an arXiv id, or None. Ids are validated: no path traversal."""
+    if not ax or not ARXIV.match(ax): return None
+    d = os.path.join(root, "library", "arxiv", ax.split(".")[0] if "." in ax and "/" not in ax else ax.split("/")[0], ax.replace("/", "_"))
+    if not os.path.isdir(d): return None
+    vs = sorted((v for v in os.listdir(d) if re.fullmatch(r"v\d+", v)), key=lambda v: int(v[1:]), reverse=True)
+    for v in vs:
+        f = os.path.join(d, v, "paper.pdf")
+        if os.path.isfile(f): return f
+    return None

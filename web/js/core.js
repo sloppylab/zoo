@@ -370,7 +370,7 @@ function drawNav(active){
   if(active===undefined)active=nav.dataset.active;nav.dataset.active=active||'';
   var items=order.map(function(n){return views[n]}).filter(function(v){return v.nav});
   PLANNED.forEach(function(p){if(views[p[0]]||views[ALIAS[p[0]]])return;if(!items.some(function(v){return v.name===p[0]||(ALIAS[p[0]]===v.name)}))items.push({name:p[0],title:p[1],group:p[0],soon:!views[ALIAS[p[0]]||p[0]]})});
-  var TOP=['models','datasets','benches','gpu','oss'];items.sort(function(x,y){var i=TOP.indexOf(x.name),j=TOP.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});
+  var TOP=['models','datasets','benches','papers','gpu','oss'];items.sort(function(x,y){var i=TOP.indexOf(x.name),j=TOP.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});
   nav.innerHTML=items.map(function(v){var B=BADGE[v.name];return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+(B?' title="'+esc(B[1])+'"':'')+'>'+esc(v.title||v.name)+(B?' <small class="nbadge">'+esc(B[0])+'</small>':'')+'</a>'}).join('');
 }
 /* counts live in the nav tabs (badge + hover breakdown); one line instead of a separate stats row */

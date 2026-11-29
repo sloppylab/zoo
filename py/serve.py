@@ -8,7 +8,7 @@ import os, sys, json, time, threading, subprocess, sqlite3
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_catalog
+sys.path.insert(0, HERE); import export_catalog, papers_api
 _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 def dbkey():
     return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
@@ -127,6 +127,20 @@ class H(BaseHTTPRequestHandler):
                 import csv
                 with open(os.path.join(ROOT, "seeds", "arch_concepts.csv"), newline="", encoding="utf-8") as fh: return self._send(200, json.dumps(list(csv.DictReader(fh)), separators=(",", ":")))
             if p == "/api/languages": return self._send(200, json.dumps(export_catalog.build_lang(DB), separators=(",", ":")))  # per language: models claiming / trained / measured, scores; the Rust serve must port it
+            if p == "/api/papers":  # paper list with citation signals (py/papers_api.py), cached until the DB changes; the Rust serve must port it
+                k = dbkey()
+                with _lock: hit = _bench_cache.get("papers") if _bench_cache.get("paperskey") == k else None
+                if hit is None:
+                    hit = json.dumps(papers_api.build_list(DB), separators=(",", ":"))
+                    with _lock: _bench_cache.update(paperskey=k, papers=hit)
+                return self._send(200, hit)
+            if p in ("/api/paper", "/api/paper-pdf"):  # one paper (refs, cited by, links) / its library PDF
+                ax = (parse_qs(urlparse(self.path).query).get("id") or [""])[0]
+                if p == "/api/paper":
+                    one = papers_api.build_one(DB, ax)
+                    return self._send(200, json.dumps(one, separators=(",", ":"))) if one else self._send(404, '{"error":"paper not found"}')
+                f = papers_api.pdf_path(ROOT, ax)
+                return self._send(200, open(f, "rb").read(), "application/pdf") if f else self._send(404, '{"error":"no PDF in the library"}')
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
