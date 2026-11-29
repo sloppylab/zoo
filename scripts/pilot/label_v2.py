@@ -261,7 +261,10 @@ def node_slug(n):
     r = find(n); return r[1] if r[0] == "reg" else root_slug.get(r)
 for c, p in plinks:
     cs, ps = node_slug(c), node_slug(p)
-    if cs and ps and cs != ps and slugs[cs].get("status") == "candidate" and not slugs[cs].get("parent"): slugs[cs]["parent"] = ps
+    if cs and ps and cs != ps and slugs[cs].get("status") == "candidate" and not slugs[cs].get("parent"):
+        x, seen = ps, set()          # refuse a link that would make a cycle (ps already descends from cs)
+        while x and x not in seen and x != cs: seen.add(x); x = slugs.get(x, {}).get("parent")
+        if x != cs: slugs[cs]["parent"] = ps
 for c in CH:
     for i in (labels.get(c["anchor"]) or {}).get("ideas", []):
         i.setdefault("slug", "?"); x = slugs.get(i["slug"]); i["canon"] = x["name"] if x else i.get("name")
