@@ -172,7 +172,7 @@ function draw(el,CAT,HW,P,F){
     var small=rows[rows.length-1];
     sum='On <b>'+C.n+'× '+esc(C.hw.name)+'</b> ('+by(cap)+') with weights <b>'+esc(QUANT[C.q].name)+'</b> and <b>'+ctxLabel(C.ctx)+'</b> context <b>nothing sized fits</b>'+(small?'; the smallest sized model, <a href="'+Z.link('model',small.m.slug+'/ov')+'">'+esc(small.m.slug)+'</a> ('+num(small.m.ptot)+' params), needs '+by(small.need):'')+'.';
   }
-  var miss='Sized <b>'+rows.length+'</b> of '+CAT.models.length+' models: '+noP+' have no parameter count recorded'+(apiOnly?' ('+apiOnly+' API-only)':'')+', '+broken.length+' has a broken total ('+broken.map(function(m){return esc(m.slug)}).join(', ')+'), '+unk.length+' sized models have no attention geometry'+(errs.length?', '+errs.length+' could not be computed':'')+'. Not-sized models cannot be placed on a GPU; they are left out, not guessed.';
+  var miss='Sized <b>'+rows.length+'</b> of '+CAT.models.length+' models: '+noP+' have no parameter count recorded'+(apiOnly?' ('+apiOnly+' API-only)':'')+', '+(broken.length?broken.length+' with an implausible total ('+broken.map(function(m){return esc(m.slug)}).join(', ')+'), ':'')+unk.length+' sized models have no attention geometry'+(errs.length?', '+errs.length+' could not be computed':'')+'. Not-sized models cannot be placed on a GPU; they are left out, not guessed.';
 
   el.innerHTML='<section class="panel detail"><h2>GPU fit</h2>'+
     '<p style="color:var(--mute);max-width:85ch;margin:4px 0 12px">What runs on a given GPU, at a chosen weight precision and context, and the decode speed the memory bus allows. Every figure comes from the same serving calculation as Compare (<span class="mono">zoo report fit</span>); a missing record is shown as missing.</p>'+

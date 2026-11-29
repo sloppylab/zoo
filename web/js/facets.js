@@ -132,6 +132,8 @@ var ARCHL={moe:'MoE',dense:'Dense',hybrid:'Hybrid'};
 numf('params','Total params',function(m){return m.ptot},fmtN,{bucket:function(v){return [v/1.6,v*1.6]}});
 numf('active','Active params',function(m){return m.active},fmtN,{plain:'le',unit:1e9,bucket:function(v){return [v/1.6,v*1.6]}});
 cat('size','Size class',function(m){var p=m.ptot;if(p==null)return [];var z=SIZES.filter(function(x){return p>=x[2]&&p<x[3]})[0];return z?[z[0]]:[]},{vlabel:function(v){var z=SIZES.filter(function(x){return x[0]===v})[0];return z?z[1]:v}});
+/* openness component status: f.comp=weights:open  (component:status, status = open|partial|closed|unknown|na) */
+cat('comp','Openness component',function(m){return Object.keys(m.items||{}).map(function(k){return k+':'+m.items[k].s})},{vlabel:function(v){return String(v).replace(/_/g,' ').replace(':',' = ')}});
 cat('arch','Architecture',function(m){return feat(m).arch},{vlabel:function(v){return ARCHL[v]||v}});
 cat('moe','MoE',function(m){return feat(m).moe},{vlabel:function(v){return v==='yes'?'MoE':'dense (not MoE)'}});
 numf('layers','Layers',function(m){return feat(m).layers});

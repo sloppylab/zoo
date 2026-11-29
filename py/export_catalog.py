@@ -52,6 +52,19 @@ def build_lang(path):
         if l["claimed"] or l["trained"] or l["measured"] or l["datasets"] or l["benches"]: out.append(l)
     out.sort(key=lambda l: (-len(l["claimed"]) - len(l["measured"]) - len(l["trained"]), l["code"]))
     return {"languages": out}
+def release_date_of(db, mid, m):
+    """(date, approx). The stored date is a first-seen date when its provenance is 'legacy' (ingest day); then a YYMM stamp
+    in the model name (pixtral-large-2502) is the better release date. approx=True for HF created_at and name-derived dates."""
+    import re
+    rel = m["release_date"]
+    meth = {r[0] for r in db.execute("select method from field_provenance where entity='models' and entity_id=? and field='release_date'", (mid,))}
+    if "legacy" in meth and not (meth - {"legacy"}):
+        t = re.search(r"(?<![0-9])(2[3-6])(0[1-9]|1[0-2])(?![0-9])", m["slug"])
+        if t:
+            d = "20%s-%s-01" % (t.group(1), t.group(2))
+            if rel is None or rel[:7] != d[:7]: return d, True
+    return rel, "hf_created_at" in meth
+
 def build(path):
     db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
     def q(s, a=()): return [dict(r) for r in db.execute(s, a)]
@@ -93,7 +106,8 @@ def build(path):
         code = q("select distinct r.url,r.name,r.kind,(select spdx_id from licenses where id=r.license_id) lic,r.last_commit from code_usage u join code_repos r on r.id=u.repo_id where u.model_id=?", (mid,))
         pap = q("select p.title,p.url,p.arxiv_id from model_papers mp join papers p on p.id=mp.paper_id where mp.model_id=?", (mid,))
         ck = q("select url,kind,hf_revision how from model_checkpoints where model_id=?", (mid,))
-        models.append({"id": mid, "slug": m["slug"], "name": m["name"], "org": org[0]["name"] if org else None, "cls": m.get("openness_class"), "cls_why": m.get("openness_reason"), "gated": m.get("gated"), "lic_kind": m.get("license_kind"), "lic_tag": m.get("license_tag"), "rel": m["release_date"], "rel_approx": bool(db.execute("select 1 from field_provenance where entity='models' and entity_id=? and field='release_date' and method='hf_created_at'", (mid,)).fetchone()), "upd": m.get("hf_last_modified"), "ev_last": db.execute("select max(eval_date) from eval_results where model_id=? and dup_of is null", (mid,)).fetchone()[0], "access": m["access_type"], "variant": m["variant"], "ptot": m["params_total"], "active": m["params_active"], "ctx": m["context_length"], "lic": lic[0]["spdx_id"] if lic else None, "card": m["model_card_url"],
+        _rel = release_date_of(db, mid, m)
+        models.append({"id": mid, "slug": m["slug"], "name": m["name"], "org": org[0]["name"] if org else None, "cls": m.get("openness_class"), "cls_why": m.get("openness_reason"), "gated": m.get("gated"), "lic_kind": m.get("license_kind"), "lic_tag": m.get("license_tag"), "rel": _rel[0], "rel_approx": _rel[1], "seen": (m.get("created_at") or "")[:10] or None, "upd": m.get("hf_last_modified"), "ev_last": db.execute("select max(eval_date) from eval_results where model_id=? and dup_of is null", (mid,)).fetchone()[0], "access": m["access_type"], "variant": m["variant"], "ptot": m["params_total"], "active": m["params_active"], "ctx": m["context_length"], "lic": lic[0]["spdx_id"] if lic else None, "card": m["model_card_url"],
             "verdict": v["true_oss"], "n_open": v["n_open"], "n_req": v["n_required"], "blockers": v["blockers"], "unchecked": v["unchecked"], "items": items, "stages": stages, "ds": mds, "evals": ev, "code": code, "papers": pap, "ckpt": ck, "lang": model_lang(db, mid) if has_lang else None, "facts": facts, "params": params, "cfg": raw_cfg(db, mid), "layers": layers, "brk": brk, "arts": arts, "api": api, "orep": orep, "comp": comp, "der": der, "alias": alias, "extid": extid, "relations": rel, "tags": tags, "audited": any(i for i in q("select 1 from model_openness_items where model_id=? and source_id=(select id from sources where name='oss_research') limit 1", (mid,)))})
     # datasets: ALL of them (Datasets view), with every characteristic we hold
     has_q = bool(db.execute("select 1 from sqlite_master where name='dataset_quality_evals'").fetchone())

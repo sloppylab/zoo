@@ -192,3 +192,20 @@ table.miss-t td.k,table.miss-t td.pv{color:var(--mute)}
 .sheet-g .spec-slot:empty{display:none}
 .covbar{display:inline-block;height:8px;border-radius:4px;background:var(--soft);width:120px;vertical-align:middle;overflow:hidden}.covbar i{display:block;height:8px;background:var(--c2)}
 @media (max-width:700px){table.sheet td.k{width:40%}table.sheet td.sc{width:auto}}
+
+/* layout fixes: nav tabs never shrink (scroll instead), narrow screens scroll tables inside their container */
+header.topbar .nav a{flex:none}
+.stat{min-width:0;flex:1 1 110px}
+main#app,.wrap{min-width:0;max-width:100%}
+main#app table{max-width:none}
+main#app .panel,main#app .detail{overflow-x:auto}
+@media (max-width:600px){
+  html,body{overflow-x:hidden}
+  .wrap{width:100%}
+  .brand small{display:none}
+  .hdr-act #pal-btn{min-width:0}
+  .stat{flex:1 1 90px;padding:6px 8px}.stat b{font-size:16px}
+  .sx,.sheet-h{max-width:100%}
+  main#app pre,main#app code{overflow-wrap:anywhere}
+}
+@media (max-width:1560px){header.topbar{gap:12px}header.topbar .nav a{padding:6px 8px}.nav .nbadge{display:none}.hdr-act #pal-btn{min-width:150px}}

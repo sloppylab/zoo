@@ -270,7 +270,7 @@ pub fn load_spec(conn: &Connection, slug: &str) -> Result<Spec> {
 
     let mut p = Params::default();
     let mut st = conn.prepare_cached(
-        "select key, coalesce(value_real, value_int), coalesce(value_text, value_json) from model_params where model_id=?1 and stage=''",
+        "select key, coalesce(value_real, value_int), cast(coalesce(value_text, value_json) as text) from model_params where model_id=?1 and stage=''",
     )?;
     for r in st.query_map(params![id], |r| {
         Ok((

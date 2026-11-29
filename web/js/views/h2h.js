@@ -39,12 +39,14 @@ function overallHtml(j,A,B){
   var o=j.overall,w=o.wins,win=o.winner===A.slug?A:o.winner===B.slug?B:null;
   var L=win===B?[w.b,w.a]:[w.a,w.b],n=o.n_comparable;
   var ex=o.n_excluded?', +'+o.n_excluded+' effort-mismatched, not counted':'';
-  var big=win?'<span class="h2-big">'+dot(win)+mlink(win)+' leads</span> <span class="h2-bigs">'+L[0]+'–'+L[1]+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+ex+'</span>'
+  var MINN=3,few=n<MINN;
+  var big=few?'<span class="h2-big">Not enough overlap (n='+n+')</span> <span class="h2-bigs">'+w.a+'–'+w.b+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+ex+'; at least '+MINN+' comparable families are needed for a verdict</span>'
+    :win?'<span class="h2-big">'+dot(win)+mlink(win)+' leads</span> <span class="h2-bigs">'+L[0]+'–'+L[1]+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+ex+'</span>'
     :'<span class="h2-big">No clear winner</span> <span class="h2-bigs">'+w.a+'–'+w.b+'–'+w.tie+' over '+n+' benchmark famil'+(n===1?'y':'ies')+ex+', the 95% interval includes 0</span>';
   return '<div class="h2-over"><div class="h2-verdict">'+big+'</div>'+
     '<div class="h2-split"><div class="h2-sn"><span>'+dot(A)+esc(nm(A))+' wins</span><span>'+esc(nm(B))+' wins'+dot(B)+'</span></div><div id="h2-sp"></div>'+
     '</div>'+
-    '<div class="h2-sc">'+(win?'<b>'+esc(nm(win))+' ahead by '+Math.abs(o.score).toFixed(2)+' SD</b> <small>(95% CI '+Math.min(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+'–'+Math.max(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+')</small>':'<b>No clear leader</b> <small>(score '+sg(o.score)+' SD, 95% CI '+sg(o.ci95[0])+' to '+sg(o.ci95[1])+' includes 0)</small>')+'</div>'+
+    '<div class="h2-sc">'+(few?'<b>No verdict</b> <small>(too few comparable families; raw scores are in the table below)</small>':win?'<b>'+esc(nm(win))+' ahead by '+Math.abs(o.score).toFixed(2)+' SD</b> <small>(95% CI '+Math.min(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+'–'+Math.max(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2)+')</small>':'<b>No clear leader</b> <small>(score '+sg(o.score)+' SD, 95% CI '+sg(o.ci95[0])+' to '+sg(o.ci95[1])+' includes 0)</small>')+'</div>'+
     ciBar(o,A,B)+
     '<p class="rs">Score = mean over categories of the mean z-score of the benchmark families (each category counts once; z = point lead / spread of all models on that benchmark).</p></div>';
 }
@@ -155,6 +157,7 @@ function sentence(js,ms){
   var parts=js.map(function(j,i){
     var A=ms[0],B=ms[i+1],o=j.overall,w=o.wins;
     if(!o.n_comparable)return 'no comparable benchmark between '+dotb(A)+' and '+dotb(B);
+    if(o.n_comparable<3)return dotb(A)+' vs '+dotb(B)+': not enough overlap (n='+o.n_comparable+' benchmark famil'+(o.n_comparable===1?'y':'ies')+', at least 3 needed for a verdict)';
     var lo=Math.min(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2),hi=Math.max(Math.abs(o.ci95[0]),Math.abs(o.ci95[1])).toFixed(2);
     var aw=o.winner===A.slug,bw=o.winner===B.slug,W=aw?A:B,L=aw?B:A,ww=aw?w.a:w.b,lw=aw?w.b:w.a;
     if(!aw&&!bw)return dotb(A)+' vs '+dotb(B)+': no clear leader (95% CI includes 0), wins '+w.a+'–'+w.b+(w.tie?' with '+w.tie+' tied':'')+' over '+o.n_comparable+' benchmark families'+(o.n_excluded?' (+'+o.n_excluded+' effort-mismatched, not counted)':'')+(j.preview?' [preview data]':'');

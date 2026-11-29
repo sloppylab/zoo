@@ -41,7 +41,7 @@ function render(el,arg,P,rest){
   return Promise.all([Z.data.catalog(),Z.data.datasets()]).then(function(r){
     CAT=r[0];FA.setDatasets(r[1]);st.F=filt(P);st.el=el;
     var slug=arg;
-    if(!slug){var L=filtered(st.F),d=L[0]||CAT.models[0];slug=d&&d.slug}   // the top of the list as shown, so the detail always belongs to the filtered set
+    if(!slug){var L=filtered(st.F),d=L.filter(function(m){return m.audited&&m.evals.length})[0]||L.filter(function(m){return m.evals.length})[0]||L[0]||CAT.models[0];slug=d&&d.slug}   // the top of the list as shown, so the detail always belongs to the filtered set
     st.slug=slug;st.tab=rest||'ov';
     var first=!el.querySelector('#list');
     if(first)el.innerHTML='<div class="layout"><aside class="panel list" id="list"></aside><section class="panel detail" id="detail"></section></div>';
@@ -131,7 +131,7 @@ function rows(){
   var cnt=ks.length?'<div style="color:var(--mute);font-size:11px;padding:4px 12px" title="Models missing a field are excluded when a filter needs that field">Models missing a filtered field are excluded.</div>':'';
   var P=keep(F);
   $('#rows',el).innerHTML=cnt+(L.length?L.map(function(m){var v=Z.cls(m);
-    return '<a class="row" href="'+Z.link('model',m.slug,P)+'" data-slug="'+esc(m.slug)+'" aria-current="'+(m.slug===st.slug)+'"><div class="t"><span class="n">'+esc(m.slug)+'</span><span class="pill '+v.c+'">'+v.t+'</span></div><div class="m"><span>'+esc((m.org||'').split(/[(\/,]/)[0])+'</span><span title="'+(m.rel_approx?'approximate: HF repo creation date':'release date')+(m.upd?' · weights/card last changed '+m.upd:'')+'">'+(m.rel?(m.rel_approx?'~':'')+esc(m.rel)+' · '+Z.fmt.ago(m.rel):'date ?')+'</span>'+sv(m,F.sort)+'</div><div style="margin-top:3px">'+Z.pickBtn(m.slug)+'</div>'+(m.audited&&Z.verdict(m).k!=='api'?bar(m):'')+'</a>'}).join(''):'<div class="empty" style="margin:12px">No models match.</div>');
+    return '<a class="row" href="'+Z.link('model',m.slug,P)+'" data-slug="'+esc(m.slug)+'" aria-current="'+(m.slug===st.slug)+'"><div class="t"><span class="n">'+esc(m.slug)+'</span><span class="pill '+v.c+'">'+v.t+'</span></div><div class="m"><span>'+esc((m.org||'').split(/[(\/,]/)[0])+'</span><span title="'+(m.rel_approx?'approximate: HF repo creation date or the YYMM stamp in the name':'release date')+(m.seen?' · first seen in the registry '+m.seen:'')+(m.upd?' · weights/card last changed '+m.upd:'')+'">'+(m.rel?(m.rel_approx?'~':'')+esc(m.rel)+' · '+Z.fmt.ago(m.rel):'date ?')+'</span>'+sv(m,F.sort)+'</div><div style="margin-top:3px">'+Z.pickBtn(m.slug)+'</div>'+(m.audited&&Z.verdict(m).k!=='api'?bar(m):'')+'</a>'}).join(''):'<div class="empty" style="margin:12px">No models match.</div>');
 }
 Z.view('models',{title:'Models',nav:true,keep:true,render:render});
 Z.view('model',{title:'Model',nav:false,group:'models',keep:true,render:render});
