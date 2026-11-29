@@ -2,8 +2,8 @@
 
 use std::collections::BTreeSet;
 
+use crate::db::{OptionalExt, Transaction, params};
 use anyhow::{Context, Result};
-use rusqlite::{OptionalExtension, Transaction, params};
 
 use super::util::{arxiv_from_doi, norm_doi};
 
@@ -175,7 +175,8 @@ impl<'a> Store<'a> {
                 .map(|a| format!("https://arxiv.org/abs/{a}"))
                 .or_else(|| doi.map(|d| format!("https://doi.org/{d}")))
                 .or_else(|| w.id("openalex").map(|o| format!("https://openalex.org/{o}")));
-            tx.execute(
+            let new_pid = tx
+                .insert(
                 "insert into papers(title, arxiv_id, doi, venue, year, url, citations, abstract, published, updated,
                    latest_version, primary_category, categories, hf_upvotes, fetch_tier)
                  values (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'count_only')",
@@ -196,12 +197,12 @@ impl<'a> Store<'a> {
                     w.upvotes
                 ],
             )
-            .with_context(|| format!("insert paper {:?}", w.ids))?;
+                .with_context(|| format!("insert paper {:?}", w.ids))?;
             self.tally.created += 1;
             if arxiv.is_none() {
                 self.tally.created_non_arxiv += 1;
             }
-            tx.last_insert_rowid()
+            new_pid
         } else {
             let (winner, losers) = pick_winner(tx, &found)?;
             for l in losers {
@@ -225,7 +226,7 @@ impl<'a> Store<'a> {
             });
             tx.execute(
                 "update papers set
-                   title = case when ?2 is not null and (title like 'arXiv:%' or title like 'openalex:%' or title = '') then ?2 else title end,
+                   title = case when ?2 is not null and (title ilike 'arXiv:%' or title ilike 'openalex:%' or title = '') then ?2 else title end,
                    arxiv_id = coalesce(arxiv_id, ?3), doi = coalesce(doi, ?4), venue = coalesce(venue, ?5),
                    year = coalesce(year, ?6), citations = coalesce(?7, citations), abstract = coalesce(abstract, ?8),
                    published = coalesce(published, ?9), updated = coalesce(?10, updated),
@@ -255,12 +256,12 @@ impl<'a> Store<'a> {
 
         for (scheme, value) in &w.ids {
             tx.execute(
-                "insert or ignore into paper_ids(paper_id, scheme, value) values (?1,?2,?3)",
+                "INSERT INTO paper_ids(paper_id, scheme, value) values (?1,?2,?3) ON CONFLICT DO NOTHING",
                 params![pid, scheme, value],
             )?;
         }
         tx.execute(
-            "insert or ignore into paper_sources(paper_id, source, first_seen, detail) values (?1,?2,?3,?4)",
+            "INSERT INTO paper_sources(paper_id, source, first_seen, detail) values (?1,?2,?3,?4) ON CONFLICT DO NOTHING",
             params![pid, self.source, self.today, w.detail],
         )?;
         if found.is_empty() {
@@ -300,24 +301,18 @@ fn pick_winner(tx: &Transaction, found: &BTreeSet<i64>) -> Result<(i64, Vec<i64>
 /// Folds paper `loser` into `winner`: its ids, sources, links and results move over, then the row goes.
 fn merge(tx: &Transaction, winner: i64, loser: i64) -> Result<()> {
     for (table, col) in MOVE {
-        tx.execute(
-            &format!("update or ignore {table} set {col}=?1 where {col}=?2"),
-            [winner, loser],
-        )
-        .with_context(|| format!("merge {table}"))?;
+        tx.update_or_ignore(table, &format!("{col}=?1"), &format!("{col}=?1"), winner, loser)
+            .with_context(|| format!("merge {table}"))?;
     }
-    tx.execute(
-        "update or ignore citations set citing_id=?1 where citing_id=?2",
-        [winner, loser],
-    )?;
-    tx.execute(
-        "update or ignore citations set cited_id=?1 where cited_id=?2",
-        [winner, loser],
-    )?;
+    tx.update_or_ignore("citations", "citing_id=?1", "citing_id=?1", winner, loser)?;
+    tx.update_or_ignore("citations", "cited_id=?1", "cited_id=?1", winner, loser)?;
     tx.execute("delete from citations where cited_id=?1", [loser])?;
-    tx.execute(
-        "update or ignore idea_links set from_id=?1 where from_kind='paper' and from_id=?2",
-        [winner, loser],
+    tx.update_or_ignore(
+        "idea_links",
+        "from_id=?1",
+        "from_kind='paper' and from_id=?1",
+        winner,
+        loser,
     )?;
     // Fill the winner's empty fields from the loser before it goes.
     tx.execute(

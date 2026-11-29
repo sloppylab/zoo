@@ -2,8 +2,8 @@
 //! The only serving calculation: the catalogue (Compare, GPU fit) asks `zoo report fit --model .. --gpu ..` for it.
 //! New (no Python predecessor).
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::{Value, json};
 
 use super::fit::{Spec, flops_per_token, kv_elems, kv_slope, load_spec};
@@ -75,7 +75,7 @@ pub fn load_weights(conn: &Connection, spec: &Spec) -> Result<Weights> {
                 r.get::<_, String>(3)?,
             ))
         })?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
+        .collect::<crate::db::Result<Vec<_>>>()?;
     Ok(weights_from(&rows, spec.params_total))
 }
 
@@ -146,7 +146,7 @@ fn parse_topk(s: &str) -> Option<(f64, f64)> {
 
 /// Match a GPU by exact name, id, or unique substring (case-insensitive).
 pub fn find_gpu(conn: &Connection, q: &str) -> Result<Gpu> {
-    let map = |r: &rusqlite::Row| {
+    let map = |r: &crate::db::Row| {
         Ok(Gpu {
             id: r.get(0)?,
             name: r.get(1)?,
@@ -167,8 +167,8 @@ pub fn find_gpu(conn: &Connection, q: &str) -> Result<Gpu> {
     {
         return Ok(g);
     }
-    let mut st = conn.prepare(&format!("{SEL} and lower(name) like '%'||lower(?1)||'%'"))?;
-    let hits = st.query_map(params![q], map)?.collect::<rusqlite::Result<Vec<_>>>()?;
+    let mut st = conn.prepare(&format!("{SEL} and lower(name) ilike '%'||lower(?1)||'%'"))?;
+    let hits = st.query_map(params![q], map)?.collect::<crate::db::Result<Vec<_>>>()?;
     match hits.len() {
         1 => Ok(hits.into_iter().next().context("one hit")?),
         0 => bail!("no hardware matches {q:?}"),

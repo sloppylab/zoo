@@ -1,14 +1,14 @@
 key,group,ord,label,unit,type,store,sources,derivable,applies,needs,hf_keys,description
 name,identity,0,Name,,text,models:name,manual,no,all,,,Display name
 slug,identity,1,Registry id,,text,models:slug,manual,no,all,,,Slug used in URLs and the compare tray
-org,identity,2,Developer,,text,"sql:select group_concat(o.name,', ') from model_orgs mo join organizations o on o.id=mo.org_id where mo.model_id=?1 and mo.role='developer'",manual,no,all,,,Organisation that trained and released the model
+org,identity,2,Developer,,text,"sql:select string_agg(o.name,', ') from model_orgs mo join organizations o on o.id=mo.org_id where mo.model_id=?1 and mo.role='developer'",manual,no,all,,,Organisation that trained and released the model
 family,identity,3,Family,,text,sql:select f.name from models m join model_families f on f.id=m.family_id where m.id=?1,manual,no,all,,,Model family the registry groups it under
 series,identity,4,Series,,text,models:series,manual,no,all,,,Series inside a family
 size_label,identity,5,Size label,,text,models:size_label,calc|manual,"calc: parsed from the name, else from params_total",all,,,"Size as the vendor names it (7B, 35B-A3B)"
 variant,identity,6,Variant,,text,models:variant,calc|manual,"calc: slug words (base, instruct, thinking)",all,,,"base, instruct, chat, reasoning, code, vision ..."
 revision,identity,7,Repository revision,,text,models:revision,api,api: HF commit sha,open,api,,Commit of the repository the numbers were read from
 status,identity,8,Registry status,,text,models:status,manual,no,all,,,active = tracked; deprecated = kept for history
-parent_models,identity,9,Derived from,,text,"sql:select group_concat(p.slug||' ('||r.relation||')',', ') from model_relations r join models p on p.id=r.parent_id where r.child_id=?1",manual,no,all,,,"Parent models and the relation (finetune, distill, quantized ...)"
+parent_models,identity,9,Derived from,,text,"sql:select string_agg(p.slug||' ('||r.relation||')',', ') from model_relations r join models p on p.id=r.parent_id where r.child_id=?1",manual,no,all,,,"Parent models and the relation (finetune, distill, quantized ...)"
 base_model,identity,10,Base model (card),,text,param,api,api: HF cardData.base_model,open,api,,Base model named in the model card metadata
 architectures,identity,11,Architecture class names,,json,param,config,config: architectures,open,config,architectures,Class names the config lists (LlamaForCausalLM ...)
 library_name,identity,12,Library,,text,param,api,api: HF library_name,open,api,,"Library the repository declares (transformers, vllm ...)"
@@ -199,8 +199,8 @@ train_tokens,training,0,Pretraining tokens,tokens,int,"sql:select sum(tokens) fr
 train_stages,training,1,Training stages,count,int,sql:select count(*) from training_stages where model_id=?1,paper|card|manual,"paper, model card",all,"paper,card",,
 train_flop,training,2,Training compute,flop,real,sql:select max(compute_flop) from training_compute where model_id=?1,calc|paper,calc: 6 x active params x tokens; paper,all,paper,,
 train_gpu_hours,training,3,Training GPU-hours,count,real,sql:select max(gpu_hours) from training_compute where model_id=?1,paper,paper,all,paper,,
-train_hardware,training,4,Training hardware,,text,sql:select group_concat(distinct h.name) from training_compute c join hardware h on h.id=c.hardware_id where c.model_id=?1,paper,paper,all,paper,,
-train_optimizer,training,5,Optimizer,,text,sql:select group_concat(distinct optimizer) from training_stages where model_id=?1 and optimizer is not null,paper,paper,all,paper,,
+train_hardware,training,4,Training hardware,,text,"sql:select string_agg(distinct h.name, ',') from training_compute c join hardware h on h.id=c.hardware_id where c.model_id=?1",paper,paper,all,paper,,
+train_optimizer,training,5,Optimizer,,text,"sql:select string_agg(distinct optimizer, ',') from training_stages where model_id=?1 and optimizer is not null",paper,paper,all,paper,,
 train_lr_peak,training,6,Peak learning rate,,real,sql:select max(lr_peak) from training_stages where model_id=?1,paper,paper,all,paper,,
 train_batch_tokens,training,7,Global batch,tokens,int,sql:select max(global_batch_tokens) from training_stages where model_id=?1,paper,paper,all,paper,,
 train_seq_len,training,8,Training sequence length,tokens,int,sql:select max(seq_len) from training_stages where model_id=?1,paper,paper,all,paper,,
@@ -223,7 +223,7 @@ demo_url,release,13,Demo,url,text,models:demo_url,manual,no,all,,,
 intended_use,usage,0,Intended use,,text,models:intended_use,card|manual,card,all,card,,
 out_of_scope_use,usage,1,Out-of-scope use,,text,models:out_of_scope_use,card|manual,card,all,card,,
 limitations,usage,2,Limitations,,text,models:limitations,card|manual,card,all,card,,
-tasks,usage,3,Tasks,,text,"sql:select group_concat(t.name,', ') from model_tasks mt join tasks t on t.id=mt.task_id where mt.model_id=?1",card|manual,card,all,card,,
+tasks,usage,3,Tasks,,text,"sql:select string_agg(t.name,', ') from model_tasks mt join tasks t on t.id=mt.task_id where mt.model_id=?1",card|manual,card,all,card,,
 api_context_length,api,0,Context window (API),tokens,int,param,api,api: OpenRouter top_provider.context_length,api,api,,Largest context a provider offers
 api_max_output_tokens,api,1,Max output tokens,tokens,int,param,api,api: OpenRouter top_provider.max_completion_tokens,api,api,,
 api_providers,api,2,Providers,count,int,sql:select count(distinct provider) from api_offerings where model_id=?1,api,api,api,api,,

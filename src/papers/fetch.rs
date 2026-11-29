@@ -233,8 +233,8 @@ const CHUNK: usize = 100;
 
 /// Papers to fetch, best first: explicit ids in the order given, else the whole DB by priority score. Only papers
 /// with something missing on disk are returned.
-fn plan(db_path: &Path, lib: &Library, o: &Opts) -> Result<Vec<Scored>> {
-    let conn = db::open_ro(db_path)?;
+fn plan(lib: &Library, o: &Opts) -> Result<Vec<Scored>> {
+    let conn = db::open_ro()?;
     let mut all = priority::score_all(&conn, o.root.as_deref())?;
     if !o.ids.is_empty() {
         let want: Vec<String> = o
@@ -270,8 +270,8 @@ fn plan(db_path: &Path, lib: &Library, o: &Opts) -> Result<Vec<Scored>> {
     Ok(all)
 }
 
-pub fn run(db_path: &Path, lib: &Library, o: &Opts) -> Result<()> {
-    let todo = plan(db_path, lib, o)?;
+pub fn run(lib: &Library, o: &Opts) -> Result<()> {
+    let todo = plan(lib, o)?;
     if o.dry_run {
         dry_run(&todo);
         return Ok(());

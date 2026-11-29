@@ -1,20 +1,44 @@
 //! Golden facts of docs/rules/compare.md section 7, on a slice of the live data (tests/fixtures/compare/slice.sql, rebuilt
 //! by scripts/compare_slice.sh). The slice keeps every benchmark identity both models of a pair score, so sd matches live.
 
-use std::path::{Path, PathBuf};
+use std::collections::HashMap;
 
 use anyhow::{Context, Result};
-use rusqlite::Connection;
 use serde_json::Value;
 
-fn slice_db(dir: &Path) -> Result<PathBuf> {
-    let db = dir.join("slice.db");
-    let c = Connection::open(&db)?;
-    c.execute_batch(&std::fs::read_to_string("tests/fixtures/compare/slice.sql")?)?;
+/// The slice is a SQLite dump with untyped tables: its rows go into the real tables, columns named from its CREATE lines.
+fn slice_db() -> Result<crate::Scratch> {
+    let db = crate::Scratch::new()?;
+    let c = db.conn()?;
+    let mut cols: HashMap<String, String> = HashMap::new();
+    let mut sql = String::new();
+    for line in std::fs::read_to_string("tests/fixtures/compare/slice.sql")?.lines() {
+        if let Some(rest) = line.strip_prefix("CREATE TABLE ") {
+            let (name, cs) = rest.split_once('(').context("create table")?;
+            let names: Vec<&str> = cs
+                .trim_end_matches(");")
+                .split(',')
+                .filter_map(|c| c.split_whitespace().next())
+                .collect();
+            cols.insert(name.to_string(), names.join(","));
+            if name == "slice_synth" {
+                // Scratch rows the dump turns into synthetic results with `rowid` ids.
+                sql.push_str("CREATE TEMP TABLE slice_synth(rowid bigserial, m bigint, b bigint, v double precision, c bigint);\n");
+            }
+        } else if let Some(rest) = line.strip_prefix("INSERT INTO ") {
+            match rest.split_once(" VALUES") {
+                Some((name, values)) => sql.push_str(&format!("INSERT INTO {name}({}) VALUES{values}\n", cols[name])),
+                None => sql.push_str(&format!("{line}\n")),
+            }
+        }
+    }
+    // The dump comes from a database that did not enforce foreign keys.
+    c.execute_batch("SET session_replication_role = replica")?;
+    c.execute_batch(&sql)?;
     Ok(db)
 }
 
-fn compare(db: &Path, a: &str, b: &str) -> Result<Value> {
+fn compare(db: &crate::Scratch, a: &str, b: &str) -> Result<Value> {
     let out = crate::zoo(db, &["report", "compare", a, b, "--json"])?;
     serde_json::from_str(&out).context("compare json")
 }
@@ -25,8 +49,7 @@ fn category_score(v: &Value, cat: &str) -> Option<f64> {
 
 #[test]
 fn deepseek_flash_beats_qwen_27b_overall_and_in_reasoning_agentic_math() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = slice_db(dir.path())?;
+    let db = slice_db()?;
     let v = compare(&db, "qwen3.8-27b", "deepseek-v4.1-flash")?;
     let o = &v["overall"];
     // a = qwen, so DeepSeek ahead means a negative score with a CI entirely below 0 and DeepSeek named winner
@@ -53,8 +76,7 @@ fn deepseek_flash_beats_qwen_27b_overall_and_in_reasoning_agentic_math() -> Resu
 
 #[test]
 fn parsebench_is_one_family_with_its_subsets_rolled_up() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = slice_db(dir.path())?;
+    let db = slice_db()?;
     let v = compare(&db, "qwen3.8-27b", "deepseek-v4.1-flash")?;
     let n = v["families"]
         .as_array()
@@ -64,10 +86,10 @@ fn parsebench_is_one_family_with_its_subsets_rolled_up() -> Result<()> {
         .count();
     assert_eq!(n, 1);
     // ...although the benchmark has many subsets in the data
-    let c = Connection::open(&db)?;
+    let c = db.conn()?;
     let subsets: i64 = c.query_row(
-        "SELECT COUNT(DISTINCT subset) FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id WHERE b.name='llamaindex/ParseBench'",
-        [],
+        "SELECT COUNT(DISTINCT e.subset) FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id WHERE b.name='llamaindex/ParseBench'",
+        (),
         |r| r.get(0),
     )?;
     assert!(
@@ -79,19 +101,18 @@ fn parsebench_is_one_family_with_its_subsets_rolled_up() -> Result<()> {
 
 #[test]
 fn gpt_6_2_astra_gpqa_diamond_resolves_to_one_identity() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = slice_db(dir.path())?;
-    let c = Connection::open(&db)?;
+    let db = slice_db()?;
+    let c = db.conn()?;
     let raw: i64 = c.query_row(
         "SELECT COUNT(DISTINCT e.benchmark_id) FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id
          WHERE e.model_id=(SELECT id FROM models WHERE slug='gpt-6.2-astra') AND lower(b.name) LIKE 'gpqa%diamond%'",
-        [],
+        (),
         |r| r.get(0),
     )?;
     let identities: i64 = c.query_row(
         "SELECT COUNT(DISTINCT COALESCE(b.merged_into,b.id)) FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id
          WHERE e.model_id=(SELECT id FROM models WHERE slug='gpt-6.2-astra') AND lower(b.name) LIKE 'gpqa%diamond%'",
-        [],
+        (),
         |r| r.get(0),
     )?;
     assert!(raw >= 1);
@@ -115,8 +136,7 @@ fn gpt_6_2_astra_gpqa_diamond_resolves_to_one_identity() -> Result<()> {
 #[test]
 #[allow(clippy::print_stdout)]
 fn compare_pairs_printed_for_eyeballing() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = slice_db(dir.path())?;
+    let db = slice_db()?;
     for (a, b, why) in [
         ("claude-opus-5", "kimi-k3", "closed vs open"),
         ("gpt-6.2-astra", "glm-5.3", "closed vs open"),

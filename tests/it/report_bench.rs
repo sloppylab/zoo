@@ -1,13 +1,12 @@
+use crate::db::params;
 use anyhow::Result;
-use rusqlite::{Connection, params};
 
 /// `zoo init` has no dup_of/mirror_of/qa_flag/merged_into (later steps of build.sh add them): add them like build does.
-fn tiny_db(path: &std::path::Path) -> Result<()> {
-    crate::zoo(path, &["init"])?;
-    let c = Connection::open(path)?;
+fn tiny_db(path: &crate::Scratch) -> Result<()> {
+    let c = path.conn()?;
     c.execute_batch(
-        "ALTER TABLE eval_results ADD COLUMN dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN mirror_of INTEGER;
-         ALTER TABLE eval_results ADD COLUMN qa_flag TEXT; ALTER TABLE benchmarks ADD COLUMN merged_into INTEGER;
+        "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS mirror_of INTEGER;
+         ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS qa_flag TEXT; ALTER TABLE benchmarks ADD COLUMN IF NOT EXISTS merged_into INTEGER;
          INSERT INTO sources(id,name,priority) VALUES (9001,'a',1),(9002,'b',1);
          INSERT INTO benchmarks(id,name) VALUES (1,'Alpha'),(2,'Beta');",
     )?;
@@ -42,8 +41,7 @@ fn tiny_db(path: &std::path::Path) -> Result<()> {
 
 #[test]
 fn bench_card_uses_clean_rows_and_reports_noise_and_redundancy() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
+    let db = crate::Scratch::new()?;
     tiny_db(&db)?;
     let card = crate::zoo(&db, &["report", "bench", "alpha"])?;
     assert!(card.contains("10 models, 2 sources"), "{card}");

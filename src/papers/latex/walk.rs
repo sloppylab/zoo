@@ -519,10 +519,10 @@ impl Walk {
                 if let Some((s0, e0, a0)) = group(s, skip_ws(s, j1)) {
                     if let Some(r) = self.pending_cap.take() {
                         self.labels.insert(s[s0..e0].trim().to_string(), r);
-                    } else if self.raw.trim().is_empty() {
-                        if let Some(r) = self.secref.clone() {
-                            self.labels.insert(s[s0..e0].trim().to_string(), r);
-                        }
+                    } else if self.raw.trim().is_empty()
+                        && let Some(r) = self.secref.clone()
+                    {
+                        self.labels.insert(s[s0..e0].trim().to_string(), r);
                     }
                     return a0;
                 }

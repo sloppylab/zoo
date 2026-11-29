@@ -3,11 +3,10 @@
 //! missing value says why: not applicable, not fetched yet (with what to fetch), not stated by what was read, unknown.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-use std::path::Path;
 
+use crate::db::{Connection, Value as Sql};
 use anyhow::{Result, bail};
 use clap::Args as ClapArgs;
-use rusqlite::{Connection, types::Value as Sql};
 use serde_json::{Map, Value, json};
 
 use crate::db;
@@ -77,13 +76,13 @@ fn entity_field(f: &Field) -> Option<(&'static str, String)> {
 fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
     let fields = spec_fields::fields()?;
     let hf: i64 = conn
-        .query_row("select id from sources where name='hf_config'", [], |r| r.get(0))
+        .query_row("select id from sources where name='hf_config'", (), |r| r.get(0))
         .unwrap_or(-1);
     // model -> repo and openrouter id
     let mut ext: HashMap<i64, (Option<String>, bool)> = HashMap::new();
     for r in conn
         .prepare(
-            "select e.model_id, e.external_id, e.source_id=?1 from external_ids e where e.external_id not like '%#%'",
+            "select e.model_id, e.external_id, e.source_id=?1 from external_ids e where e.external_id not ilike '%#%'",
         )?
         .query_map([hf], |r| {
             Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, bool>(2)?))
@@ -99,8 +98,8 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
     }
     let mut kinds: HashMap<String, HashSet<String>> = HashMap::new();
     for r in conn
-        .prepare("select external_id from raw_imports where external_id like '%#%'")?
-        .query_map([], |r| r.get::<_, String>(0))?
+        .prepare("select external_id from raw_imports where external_id ilike '%#%'")?
+        .query_map((), |r| r.get::<_, String>(0))?
     {
         if let Some((repo, k)) = r?.split_once('#') {
             kinds.entry(repo.to_string()).or_default().insert(k.to_string());
@@ -110,12 +109,12 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         .prepare(
             "select distinct model_id from artifacts a where exists (select 1 from tensors t where t.artifact_id=a.id)",
         )?
-        .query_map([], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+        .query_map((), |r| r.get(0))?
+        .collect::<crate::db::Result<_>>()?;
     let papers: HashMap<i64, i64> = conn
         .prepare("select model_id, count(*) from model_papers group by 1")?
-        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
+        .query_map((), |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<crate::db::Result<_>>()?;
     let mut models = Vec::new();
     let sel = "select id, slug, coalesce(access_type,''), is_moe, is_multimodal from models";
     let mut st = conn.prepare(&format!(
@@ -123,12 +122,12 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         if only.is_some() { "where slug=?1" } else { "" }
     ))?;
     type ModelRow = (i64, String, String, Option<i64>, Option<i64>);
-    let map = |r: &rusqlite::Row| -> rusqlite::Result<ModelRow> {
+    let map = |r: &crate::db::Row| -> crate::db::Result<ModelRow> {
         Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
     };
     let rows: Vec<_> = match only {
-        Some(s) => st.query_map([s], map)?.collect::<rusqlite::Result<_>>()?,
-        None => st.query_map([], map)?.collect::<rusqlite::Result<_>>()?,
+        Some(s) => st.query_map([s], map)?.collect::<crate::db::Result<_>>()?,
+        None => st.query_map((), map)?.collect::<crate::db::Result<_>>()?,
     };
     for (id, slug, access, moe, mm) in rows {
         let (repo, or) = ext.get(&id).cloned().unwrap_or_default();
@@ -180,7 +179,7 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         "select f.entity_id, f.entity, f.field, f.id, f.method, s.name, f.value, coalesce(f.confidence,0), f.is_override, coalesce(f.fetched_at,''), f.is_selected
          from field_provenance f left join sources s on s.id=f.source_id where f.entity in ('models','model_params')",
     )?;
-    let mut rows = st.query([])?;
+    let mut rows = st.query(())?;
     while let Some(r) = rows.next()? {
         let id: i64 = r.get(0)?;
         if !ids.contains(&id) {
@@ -208,7 +207,7 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
     let mut st = conn.prepare(
         "select model_id, key, value_int, value_real, value_text, value_json from model_params where stage=''",
     )?;
-    let mut rows = st.query([])?;
+    let mut rows = st.query(())?;
     while let Some(r) = rows.next()? {
         let id: i64 = r.get(0)?;
         if !ids.contains(&id) {
@@ -228,9 +227,9 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         }
     }
     let have: Vec<String> = conn
-        .prepare("select name from pragma_table_info('models')")?
-        .query_map([], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+        .prepare("select column_name::text from information_schema.columns where table_schema = current_schema() and table_name = 'models'")?
+        .query_map((), |r| r.get(0))?
+        .collect::<crate::db::Result<_>>()?;
     let cols: BTreeSet<String> = fields
         .iter()
         .filter_map(|f| f.store.strip_prefix("models:").map(str::to_string))
@@ -238,7 +237,7 @@ fn load(conn: &Connection, only: Option<&str>) -> Result<Data> {
         .collect();
     for c in cols {
         let mut st = conn.prepare(&format!("select id, {c} from models"))?;
-        let mut rows = st.query([])?;
+        let mut rows = st.query(())?;
         while let Some(r) = rows.next()? {
             let id: i64 = r.get(0)?;
             if let Some(v) = sql_json(r.get::<_, Sql>(1)?).filter(|_| ids.contains(&id)) {
@@ -461,8 +460,8 @@ fn cell_json(f: &Field, c: &Cell) -> Value {
     Value::Object(o)
 }
 
-pub fn run(db_path: &Path, a: &Args) -> Result<()> {
-    let conn = db::open_ro(db_path)?;
+pub fn run(a: &Args) -> Result<()> {
+    let conn = db::open_ro()?;
     if a.coverage {
         return coverage(&conn, a.json);
     }

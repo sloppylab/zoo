@@ -1,7 +1,7 @@
 //! Discovery sources on recorded responses (tests/fixtures/papers/). No network: a mock `Fetcher` answers by URL.
 
+use crate::db::Connection;
 use anyhow::{Context, Result};
-use rusqlite::Connection;
 
 use super::util::add_days;
 use super::*;
@@ -41,16 +41,19 @@ impl Fetcher for Mock {
 
 struct Env {
     _dir: tempfile::TempDir,
-    db: std::path::PathBuf,
+    scratch: crate::dbtest::Scratch,
     lib: Library,
 }
 
 fn env() -> Result<Env> {
     let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
-    db::init(&db)?;
+    let scratch = crate::dbtest::Scratch::new()?;
     let lib = Library::new(dir.path().join("library"));
-    Ok(Env { _dir: dir, db, lib })
+    Ok(Env {
+        _dir: dir,
+        scratch,
+        lib,
+    })
 }
 
 fn opts(since: &str, today: &str, root: &Path) -> Opts {
@@ -64,7 +67,7 @@ fn opts(since: &str, today: &str, root: &Path) -> Opts {
 }
 
 fn count(conn: &Connection, sql: &str) -> Result<i64> {
-    Ok(conn.query_row(sql, [], |r| r.get(0))?)
+    Ok(conn.query_row(sql, (), |r| r.get(0))?)
 }
 
 #[test]
@@ -165,19 +168,19 @@ fn reads_venues_and_skips_rows_without_a_source_id() -> Result<()> {
 #[test]
 fn merges_rows_that_share_any_id() -> Result<()> {
     let e = env()?;
-    let mut conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     // Two rows for one work: a DOI-only paper (non-arXiv) and an arXiv placeholder.
     conn.execute(
         "insert into papers(id, title, doi) values (1, 'Same work', 'https://doi.org/10.1/abc')",
-        [],
+        (),
     )?;
-    conn.execute("insert into paper_ids values (1, 'doi', '10.1/abc')", [])?;
+    conn.execute("insert into paper_ids values (1, 'doi', '10.1/abc')", ())?;
     conn.execute(
         "insert into papers(id, title, arxiv_id) values (2, 'arXiv:2401.00001', '2401.00001')",
-        [],
+        (),
     )?;
-    conn.execute("insert into paper_ids values (2, 'arxiv', '2401.00001')", [])?;
-    conn.execute("insert into paper_sources values (1, 'x', '2026-01-01', null)", [])?;
+    conn.execute("insert into paper_ids values (2, 'arxiv', '2401.00001')", ())?;
+    conn.execute("insert into paper_sources values (1, 'x', '2026-01-01', null)", ())?;
     let tx = conn.transaction()?;
     let mut s = Store::new(&tx, "openalex-venues", "2026-11-28");
     // OpenAlex knows both ids for the work.
@@ -191,7 +194,7 @@ fn merges_rows_that_share_any_id() -> Result<()> {
     tx.commit()?;
     assert_eq!(count(&conn, "select count(*) from papers")?, 1);
     let (title, arxiv, doi, year): (String, String, String, i64) =
-        conn.query_row("select title, arxiv_id, doi, year from papers", [], |r| {
+        conn.query_row("select title, arxiv_id, doi, year from papers", (), |r| {
             Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))
         })?;
     assert_eq!(
@@ -206,7 +209,7 @@ fn merges_rows_that_share_any_id() -> Result<()> {
 #[test]
 fn does_not_merge_two_different_arxiv_papers() -> Result<()> {
     let e = env()?;
-    let mut conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     let tx = conn.transaction()?;
     let mut s = Store::new(&tx, "t", "2026-11-28");
     let mut a = Work::with_id("arxiv", "2401.00001");
@@ -226,13 +229,13 @@ fn hf_daily_skips_cached_days_but_asks_today_again() -> Result<()> {
     let root = e._dir.path().to_path_buf();
     let o = opts("2026-11-24", "2026-11-26", &root);
     let mut net = Mock::new(&[("date=2026-11-25", DAILY), ("date=", "[]")]);
-    run_with(&e.db, &e.lib, Source::HfDaily, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::HfDaily, &o, &mut net)?;
     assert_eq!(net.calls.len(), 3);
     let mut net = Mock::new(&[("date=", "[]")]);
-    run_with(&e.db, &e.lib, Source::HfDaily, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::HfDaily, &o, &mut net)?;
     assert_eq!(net.calls.len(), 1, "only today: {:?}", net.calls);
     assert!(net.calls[0].contains("date=2026-11-26"));
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     assert_eq!(
         count(&conn, "select count(*) from papers where fetch_tier='count_only'")?,
         3
@@ -254,19 +257,19 @@ fn arxiv_listing_fills_the_library_and_is_not_fetched_twice() -> Result<()> {
     let root = e._dir.path().to_path_buf();
     let o = opts("2026-11-25", "2026-11-30", &root);
     let mut net = Mock::new(&[("submittedDate", LISTING)]);
-    run_with(&e.db, &e.lib, Source::Arxiv, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::Arxiv, &o, &mut net)?;
     // 11-25 and 11-26 are closed; 11-27..11-30 are still inside the API's indexing lag. One page each.
     assert_eq!(net.calls.len(), 6, "{:?}", net.calls);
     assert!(e.lib.dir("2611.33555").join("meta/arxiv.xml").exists());
-    run_with(&e.db, &e.lib, Source::Arxiv, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::Arxiv, &o, &mut net)?;
     assert_eq!(net.calls.len(), 10, "second run asks only for the open days");
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     assert_eq!(
         count(&conn, "select count(*) from papers where primary_category is not null")?,
         2
     );
     assert_eq!(
-        count(&conn, "select count(*) from papers where title like 'PeerReveal%'")?,
+        count(&conn, "select count(*) from papers where title ilike 'PeerReveal%'")?,
         1
     );
     Ok(())
@@ -276,16 +279,17 @@ fn arxiv_listing_fills_the_library_and_is_not_fetched_twice() -> Result<()> {
 fn openalex_refs_inserts_references_and_citations_and_reuses_the_cache() -> Result<()> {
     let e = env()?;
     let root = e._dir.path().to_path_buf();
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     conn.execute(
         "insert into papers(id, title, arxiv_id, fetch_tier) values (1, 'arXiv:2402.14905', '2402.14905', 'linked')",
-        [],
+        (),
     )?;
     // The cited-by paper is already known by its arXiv id (a placeholder from another source).
     conn.execute(
         "insert into papers(id, title, arxiv_id) values (2, 'arXiv:2307.06435', '2307.06435')",
-        [],
+        (),
     )?;
+    crate::dbtest::resync(&conn)?;
     drop(conn);
     let o = opts("2026-11-01", "2026-11-28", &root);
     let routes = [
@@ -294,14 +298,14 @@ fn openalex_refs_inserts_references_and_citations_and_reuses_the_cache() -> Resu
         ("works/doi:10.48550", OA_WORK),
     ];
     let mut net = Mock::new(&routes);
-    run_with(&e.db, &e.lib, Source::OpenalexRefs, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::OpenalexRefs, &o, &mut net)?;
     assert_eq!(net.calls.len(), 3);
-    let again = |n: &mut Mock| run_with(&e.db, &e.lib, Source::OpenalexRefs, &o, n);
+    let again = |n: &mut Mock| run_with(&e.scratch.conn()?, &e.lib, Source::OpenalexRefs, &o, n);
     let mut net2 = Mock::new(&routes);
     again(&mut net2)?;
     assert!(net2.calls.is_empty(), "everything cached: {:?}", net2.calls);
 
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     // 1 seed + 3 refs + 3 cites, minus the known placeholder 2307.06435.
     assert_eq!(count(&conn, "select count(*) from papers")?, 7);
     assert_eq!(count(&conn, "select count(*) from papers where arxiv_id is null")?, 2);
@@ -328,23 +332,23 @@ fn openalex_venues_creates_non_arxiv_papers_and_merges_arxiv_ones() -> Result<()
         root.join("seeds/paper_venues.csv"),
         "name,openalex_source_id\nNAACL,S4363608774\n",
     )?;
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     conn.execute(
         "insert into papers(title, arxiv_id) values ('arXiv:2404.07738', '2404.07738')",
-        [],
+        (),
     )?;
     drop(conn);
     let mut o = opts("2025-01-01", "2025-06-01", &root);
     o.limit = Some(3);
     let mut net = Mock::new(&[("cursor=", OA_VENUE)]);
-    run_with(&e.db, &e.lib, Source::OpenalexVenues, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::OpenalexVenues, &o, &mut net)?;
     assert_eq!(net.calls.len(), 1, "limit reached after one page");
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     assert_eq!(count(&conn, "select count(*) from papers")?, 3);
     assert_eq!(
         count(
             &conn,
-            "select count(*) from papers where title like 'ResearchAgent:%' and doi is not null"
+            "select count(*) from papers where title ilike 'ResearchAgent:%' and doi is not null"
         )?,
         1
     );
@@ -362,18 +366,18 @@ fn openalex_venues_creates_non_arxiv_papers_and_merges_arxiv_ones() -> Result<()
 fn hf_cards_finds_ids_in_db_text_once() -> Result<()> {
     let e = env()?;
     let root = e._dir.path().to_path_buf();
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     conn.execute(
         "insert into datasets(name, description) values ('d', 'See arXiv:2402.14905v2 and https://arxiv.org/abs/2402.14905.')",
-        [],
+        (),
     )?;
     drop(conn);
     let o = opts("2026-11-01", "2026-11-28", &root);
     let mut net = Mock::new(&[]);
-    run_with(&e.db, &e.lib, Source::HfCards, &o, &mut net)?;
-    run_with(&e.db, &e.lib, Source::HfCards, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::HfCards, &o, &mut net)?;
+    run_with(&e.scratch.conn()?, &e.lib, Source::HfCards, &o, &mut net)?;
     assert!(net.calls.is_empty());
-    let conn = db::open(&e.db)?;
+    let conn = e.scratch.conn()?;
     assert_eq!(count(&conn, "select count(*) from papers")?, 1);
     assert_eq!(
         count(

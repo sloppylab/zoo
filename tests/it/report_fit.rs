@@ -1,19 +1,13 @@
-use std::process::Command;
-
 use anyhow::Result;
 
-fn sql(db: &std::path::Path, q: &str) -> Result<()> {
-    let st = Command::new("sqlite3").arg(db).arg(q).status()?;
-    anyhow::ensure!(st.success(), "sqlite3 {q}");
-    Ok(())
+fn sql(db: &crate::Scratch, q: &str) -> Result<()> {
+    Ok(db.conn()?.execute_batch(q)?)
 }
 
 /// A tiny GQA model (32 layers, 8 kv heads x 128) on one 80 GB device: hand-checked numbers.
 #[test]
 fn fit_reports_kv_and_fit_for_a_tiny_db() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
-    crate::zoo(&db, &["init"])?;
+    let db = crate::Scratch::new()?;
     sql(
         &db,
         "insert into models(id,slug,name,is_moe,params_total,params_active,context_length) values (1,'tiny','Tiny',0,8000000000,8000000000,131072);

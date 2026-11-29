@@ -1,13 +1,12 @@
+use crate::db::params;
 use anyhow::Result;
-use rusqlite::{Connection, params};
 
 /// Six models; Alpha spelled three ways, Beta a harder sibling (same ranking, 20 pts lower), Gamma unrelated, Old already merged.
-fn tiny_db(path: &std::path::Path) -> Result<()> {
-    crate::zoo(path, &["init"])?;
-    let c = Connection::open(path)?;
+fn tiny_db(path: &crate::Scratch) -> Result<()> {
+    let c = path.conn()?;
     c.execute_batch(
-        "ALTER TABLE eval_results ADD COLUMN dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN mirror_of INTEGER;
-         ALTER TABLE eval_results ADD COLUMN qa_flag TEXT; ALTER TABLE benchmarks ADD COLUMN merged_into INTEGER;
+        "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS mirror_of INTEGER;
+         ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS qa_flag TEXT; ALTER TABLE benchmarks ADD COLUMN IF NOT EXISTS merged_into INTEGER;
          INSERT INTO sources(id,name,priority) VALUES (9001,'a',1);
          INSERT INTO benchmarks(id,name,merged_into) VALUES (1,'org/Alpha_Verified',NULL),(2,'alpha verified',NULL),
            (3,'Alpha-Verified',NULL),(4,'Beta',NULL),(5,'Gamma',NULL),(6,'Old Alpha',1);",
@@ -41,8 +40,7 @@ fn tiny_db(path: &std::path::Path) -> Result<()> {
 
 #[test]
 fn lists_name_and_score_twins_but_not_harder_siblings_or_merged_rows() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
+    let db = crate::Scratch::new()?;
     tiny_db(&db)?;
     let out = crate::zoo(&db, &["derive", "bench-merge-candidates"])?;
     let lines: Vec<&str> = out.lines().collect();

@@ -4,28 +4,20 @@
 
 use super::zoo;
 
-fn ins(c: &rusqlite::Connection, label: &str, tokens: f64, bench: &str, v: f64) -> rusqlite::Result<()> {
+fn ins(c: &crate::db::Connection, label: &str, tokens: f64, bench: &str, v: f64) -> crate::db::Result<()> {
     c.execute(
         "insert into dataset_quality_evals(dataset_label, paper, setup_ref, model_params, train_tokens, benchmark, metric, value)
          values (?1, 'Paper X', 'Table 1', 1e9, ?2, ?3, 'acc', ?4)",
-        rusqlite::params![label, tokens, bench, v],
+        crate::db::params![label, tokens, bench, v],
     )
     .map(|_| ())
 }
 
 #[test]
 fn ranks_inside_groups_and_never_across_budgets() -> anyhow::Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
-    zoo(&db, &["init"])?;
+    let db = crate::Scratch::new()?;
     {
-        let c = rusqlite::Connection::open(&db)?;
-        // Created by py/import_dataset_quality.py, not by the schema files; same DDL.
-        c.execute_batch(
-            "CREATE TABLE dataset_quality_evals(id INTEGER PRIMARY KEY, dataset_id INTEGER REFERENCES datasets, dataset_label TEXT, variant TEXT,
-              paper TEXT, url TEXT, setup_ref TEXT, model_params REAL, train_tokens REAL, arch TEXT, harness TEXT,
-              benchmark TEXT, n_shot INTEGER, value REAL, metric TEXT, rank_in_setup INTEGER, n_in_setup INTEGER, notes TEXT, file TEXT);",
-        )?;
+        let c = db.conn()?;
         // Budget 1e9: A > B. Budget 2e9: B > A, but with huge absolute scores that must not leak into the 1e9 group.
         ins(&c, "A", 1e9, "MMLU", 30.0)?;
         ins(&c, "B", 1e9, "MMLU", 25.0)?;

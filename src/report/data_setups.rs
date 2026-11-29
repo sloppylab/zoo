@@ -6,10 +6,9 @@
 //! about 24 DataDecide variants. Family weights encode relevance to the lab goal (beat Dolma 3 / SmolLM3 data).
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::{Context, Result};
-use rusqlite::{Connection, OpenFlags};
 use serde_json::{Value, json};
 
 use super::data::{is_aggregate, norm_bench};
@@ -785,9 +784,9 @@ fn load(conn: &Connection) -> Result<Vec<SRow>> {
         "select dataset_id, dataset_label, coalesce(variant,''), coalesce(paper,''), coalesce(url,''), coalesce(setup_ref,''),
                 coalesce(harness,''), coalesce(arch,''), model_params, train_tokens, benchmark, coalesce(metric,''), n_shot, value
          from dataset_quality_evals where value is not null and benchmark is not null and dataset_label is not null
-           and coalesce(paper,'') not like 'Tulu%' and coalesce(harness,'') not like '%post-training%'",
+           and coalesce(paper,'') not ilike 'Tulu%' and coalesce(harness,'') not ilike '%post-training%'",
     )?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok(SRow {
             dataset_id: r.get(0)?,
             label: r.get(1)?,
@@ -805,27 +804,25 @@ fn load(conn: &Connection) -> Result<Vec<SRow>> {
             value: r.get(13)?,
         })
     })?;
-    rows.collect::<rusqlite::Result<_>>()
+    rows.collect::<crate::db::Result<_>>()
         .context("read dataset_quality_evals")
 }
 
 fn registry(conn: &Connection) -> Result<Vec<RegDs>> {
     let mut st = conn.prepare("select id, name, coalesce(kind,'') from datasets")?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok(RegDs {
             id: r.get(0)?,
             name: r.get(1)?,
             kind: r.get(2)?,
         })
     })?;
-    rows.collect::<rusqlite::Result<_>>().context("read datasets")
+    rows.collect::<crate::db::Result<_>>().context("read datasets")
 }
 
 #[allow(clippy::print_stdout)]
-pub fn run(db: &Path, gaps: bool) -> Result<()> {
-    let conn = Connection::open_with_flags(db, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .with_context(|| format!("open {} read-only", db.display()))?;
-    conn.busy_timeout(std::time::Duration::from_secs(30))?;
+pub fn run(gaps: bool) -> Result<()> {
+    let conn = crate::db::open_ro()?;
     let setups = build_setups(&load(&conn)?);
     let j = if gaps {
         gaps_json(&setups, &registry(&conn)?)

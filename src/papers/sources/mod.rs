@@ -21,6 +21,7 @@ use anyhow::{Context, Result};
 use clap::ValueEnum;
 
 use super::{Library, Throttle};
+use crate::db::Connection;
 use crate::{db, http};
 pub use openalex::url as openalex_url;
 pub use store::{Store, Work};
@@ -155,15 +156,14 @@ impl<'a> Ctx<'a> {
     }
 }
 
-pub fn run(db_path: &Path, lib: &Library, source: Source, opts: &Opts) -> Result<()> {
-    run_with(db_path, lib, source, opts, &mut Net::new())
+pub fn run(lib: &Library, source: Source, opts: &Opts) -> Result<()> {
+    run_with(&db::open()?, lib, source, opts, &mut Net::new())
 }
 
-pub fn run_with(db_path: &Path, lib: &Library, source: Source, opts: &Opts, net: &mut dyn Fetcher) -> Result<()> {
+pub fn run_with(conn: &Connection, lib: &Library, source: Source, opts: &Opts, net: &mut dyn Fetcher) -> Result<()> {
     if source == Source::KaggleArxiv {
-        return kaggle::run(db_path, lib, opts);
+        return kaggle::run(lib, opts);
     }
-    let mut conn = db::open(db_path)?;
     let tx = conn.transaction()?;
     let mut ctx = Ctx::new(lib.root(), net);
     let mut store = Store::new(&tx, source.name(), &opts.today);

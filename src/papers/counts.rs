@@ -6,11 +6,11 @@
 //! DOI: a returned work is matched to a requested id through any arXiv DOI, `ids` entry or arXiv URL it carries.
 
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::time::Duration;
 
+use crate::db::{Connection, Transaction};
 use anyhow::{Context, Result, bail};
-use rusqlite::Transaction;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -209,12 +209,12 @@ impl Fetcher for Paced {
     }
 }
 
-pub fn run(db_path: &Path, lib: &Library, limit: Option<usize>, force: bool, dry_run: bool) -> Result<()> {
-    run_with(db_path, lib, limit, force, dry_run, &today(), &mut Paced::new())
+pub fn run(lib: &Library, limit: Option<usize>, force: bool, dry_run: bool) -> Result<()> {
+    run_with(&db::open_ro()?, lib, limit, force, dry_run, &today(), &mut Paced::new())
 }
 
 fn run_with(
-    db_path: &Path,
+    conn: &Connection,
     lib: &Library,
     limit: Option<usize>,
     force: bool,
@@ -223,9 +223,8 @@ fn run_with(
     net: &mut dyn Fetcher,
 ) -> Result<()> {
     let ids: Vec<String> = {
-        let conn = db::open_ro(db_path)?;
         let mut st = conn.prepare("select distinct value from paper_ids where scheme='arxiv'")?;
-        st.query_map([], |r| r.get(0))?.collect::<std::result::Result<_, _>>()?
+        st.query_map((), |r| r.get(0))?.collect::<std::result::Result<_, _>>()?
     };
     let total = ids.len();
     let todo = plan(ids, &last_asked(&read_entries(lib)?), today, force, limit);
@@ -288,13 +287,13 @@ pub fn load(tx: &Transaction, lib: &Library) -> Result<()> {
         let Some(pid) = pid else { continue };
         tx.execute(
             "update papers set citations=?2, fwci=?3, cite_pct=?4, citations_at=?5 where id=?1",
-            rusqlite::params![pid, c.cited, c.fwci, c.pct, at],
+            crate::db::params![pid, c.cited, c.fwci, c.pct, at],
         )?;
         tx.execute("delete from paper_citation_years where paper_id=?1", [pid])?;
         for (y, n) in &c.by_year {
             tx.execute(
-                "insert or replace into paper_citation_years(paper_id, year, n) values (?1, ?2, ?3)",
-                rusqlite::params![pid, y, n],
+                "insert into paper_citation_years(paper_id, year, n) values (?1, ?2, ?3) on conflict (paper_id, year) do update set n = excluded.n",
+                crate::db::params![pid, y, n],
             )?;
             years += 1;
         }
@@ -385,41 +384,40 @@ mod tests {
         }
     }
 
-    fn setup() -> Result<(tempfile::TempDir, PathBuf, Library)> {
+    fn setup() -> Result<(tempfile::TempDir, crate::dbtest::Scratch, Library)> {
         let dir = tempfile::tempdir()?;
-        let db_path = dir.path().join("r.db");
-        db::init(&db_path)?;
-        let conn = db::open(&db_path)?;
+        let scratch = crate::dbtest::Scratch::new()?;
+        let conn = scratch.conn()?;
         for (id, aid) in [(1, "1706.03762"), (2, "2402.14905"), (3, "9999.00001")] {
             conn.execute(
                 "insert into papers(id, title) values (?1, ?2)",
-                rusqlite::params![id, aid],
+                crate::db::params![id, aid],
             )?;
             conn.execute(
                 "insert into paper_ids(paper_id, scheme, value) values (?1, 'arxiv', ?2)",
-                rusqlite::params![id, aid],
+                crate::db::params![id, aid],
             )?;
         }
         let lib = Library::new(dir.path().join("library"));
-        Ok((dir, db_path, lib))
+        Ok((dir, scratch, lib))
     }
 
     #[test]
     fn fetch_caches_then_loads_idempotently_and_skips_fresh() -> Result<()> {
-        let (_d, db_path, lib) = setup()?;
+        let (_d, scratch, lib) = setup()?;
+        let conn = scratch.conn()?;
         let mut net = Mock(Vec::new(), BATCH_JSON.to_string());
-        run_with(&db_path, &lib, None, false, false, "2026-11-29", &mut net)?;
+        run_with(&conn, &lib, None, false, false, "2026-11-29", &mut net)?;
         assert_eq!(net.0.len(), 1);
         assert!(
             net.0[0]
                 .contains("filter=doi:10.48550/arXiv.1706.03762|10.48550/arXiv.2402.14905|10.48550/arXiv.9999.00001")
         );
         // within 7 days: nothing to ask
-        run_with(&db_path, &lib, None, false, false, "2026-12-01", &mut net)?;
+        run_with(&conn, &lib, None, false, false, "2026-12-01", &mut net)?;
         assert_eq!(net.0.len(), 1);
         // the file of the old quick script is ignored
         std::fs::write(cache_dir(&lib).join("counts-old.jsonl"), "not json\n")?;
-        let mut conn = db::open(&db_path)?;
         for _ in 0..2 {
             let tx = conn.transaction()?;
             load(&tx, &lib)?;
@@ -427,25 +425,25 @@ mod tests {
         }
         let (c, f, p, at): (i64, Option<f64>, Option<f64>, Option<String>) = conn.query_row(
             "select citations, fwci, cite_pct, citations_at from papers where id=1",
-            [],
+            (),
             |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
         )?;
         assert!(c > 0 && f.is_some() && p.is_some());
         assert_eq!(at.as_deref(), Some("2026-11-29"));
-        let years: i64 = conn.query_row("select count(*) from paper_citation_years where paper_id=1", [], |r| {
+        let years: i64 = conn.query_row("select count(*) from paper_citation_years where paper_id=1", (), |r| {
             r.get(0)
         })?;
         assert!(years > 0);
         // the journal-DOI work of paper 2 matched through its arXiv location
-        let c2: Option<String> = conn.query_row("select citations_at from papers where id=2", [], |r| r.get(0))?;
+        let c2: Option<String> = conn.query_row("select citations_at from papers where id=2", (), |r| r.get(0))?;
         assert!(c2.is_some());
         // paper 3 had no work: untouched
-        let c3: Option<String> = conn.query_row("select citations_at from papers where id=3", [], |r| r.get(0))?;
+        let c3: Option<String> = conn.query_row("select citations_at from papers where id=3", (), |r| r.get(0))?;
         assert_eq!(c3, None);
         // dry run sends nothing; after 8 days the papers are asked again
-        run_with(&db_path, &lib, None, false, true, "2026-12-07", &mut net)?;
+        run_with(&conn, &lib, None, false, true, "2026-12-07", &mut net)?;
         assert_eq!(net.0.len(), 1);
-        run_with(&db_path, &lib, None, false, false, "2026-12-07", &mut net)?;
+        run_with(&conn, &lib, None, false, false, "2026-12-07", &mut net)?;
         assert_eq!(net.0.len(), 2);
         Ok(())
     }

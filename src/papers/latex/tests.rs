@@ -172,5 +172,9 @@ fn refs_resolve_to_numbers_including_forward_refs() {
         chunk(&d, "s1p1").text,
         "See Table 1, Fig. 1, Sections 2 and 1 and Section 2; Eq. 2 and Eq. 1. Unknown: Table, the figure."
     );
-    assert!(chunk(&d, "sAp1").text.contains("See Appendix A and Appendix A."), "{}", chunk(&d, "sAp1").text);
+    assert!(
+        chunk(&d, "sAp1").text.contains("See Appendix A and Appendix A."),
+        "{}",
+        chunk(&d, "sAp1").text
+    );
 }

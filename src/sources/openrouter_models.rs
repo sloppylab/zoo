@@ -7,8 +7,8 @@ use std::path::Path;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::{Context, Result};
-use rusqlite::{Connection, OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -356,10 +356,10 @@ pub struct Stats {
 pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
     let tx = conn.transaction()?;
     tx.execute(
-        "INSERT OR IGNORE INTO sources(name, base_url, priority, default_trust_tier) VALUES ('openrouter', ?, 27, 'B')",
+        "INSERT INTO sources(name, base_url, priority, default_trust_tier) VALUES ('openrouter', ?, 27, 'B') ON CONFLICT DO NOTHING",
         [LIST_URL],
     )?;
-    let source_id: i64 = tx.query_row("SELECT id FROM sources WHERE name='openrouter'", [], |r| r.get(0))?;
+    let source_id: i64 = tx.query_row("SELECT id FROM sources WHERE name='openrouter'", (), |r| r.get(0))?;
     let mut st = Stats::default();
     for m in models {
         let existing: Option<(i64, Option<String>)> = tx
@@ -404,24 +404,22 @@ pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
                        is_multimodal,description,knowledge_cutoff,extra)
                      VALUES (?,?,'active','api_only',0,?,?,?,?,?,?,?)",
                 )?
-                .execute(params![m.slug, m.name, m.context_length, m.release_date, m.release_date, m.is_multimodal, m.description, m.knowledge_cutoff, extra])?;
-                st.added += 1;
-                tx.last_insert_rowid()
+                .insert(params![m.slug, m.name, m.context_length, m.release_date, m.release_date, m.is_multimodal, m.description, m.knowledge_cutoff, extra])?
             }
         };
         *st.per_vendor.entry(m.vendor.clone()).or_default() += 1;
 
         tx.execute(
-            "INSERT OR IGNORE INTO organizations(name, org_type, website) VALUES (?, 'company', ?)",
+            "INSERT INTO organizations(name, org_type, website) VALUES (?, 'company', ?) ON CONFLICT DO NOTHING",
             [&m.org_name, &m.website],
         )?;
         let org_id: i64 = tx.query_row("SELECT id FROM organizations WHERE name=?", [&m.org_name], |r| r.get(0))?;
         tx.execute(
-            "INSERT OR IGNORE INTO model_orgs(model_id, org_id, role) VALUES (?, ?, 'developer')",
+            "INSERT INTO model_orgs(model_id, org_id, role) VALUES (?, ?, 'developer') ON CONFLICT DO NOTHING",
             params![model_id, org_id],
         )?;
         tx.execute(
-            "INSERT OR IGNORE INTO external_ids(model_id, source_id, external_id, url) VALUES (?,?,?,?)",
+            "INSERT INTO external_ids(model_id, source_id, external_id, url) VALUES (?,?,?,?) ON CONFLICT DO NOTHING",
             params![
                 model_id,
                 source_id,
@@ -432,11 +430,12 @@ pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
 
         tx.execute("DELETE FROM api_offerings WHERE model_id=?", [model_id])?; // api_prices cascade
         for o in &m.offerings {
-            tx.prepare_cached(
+            let ins_oid = tx
+                .prepare_cached(
                 "INSERT INTO api_offerings(model_id,provider,api_model_id,is_first_party,context_length,max_output_tokens,quantization,features,as_of,source_url)
-                 VALUES (?,?,?,?,?,?,?,?,date('now'),?)",
+                 VALUES (?,?,?,?,?,?,?,?,current_date::text,?)",
             )?
-            .execute(params![
+            .insert(params![
                 model_id,
                 o.provider,
                 o.api_model_id,
@@ -447,9 +446,9 @@ pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
                 json!({"mode": o.mode}).to_string(),
                 format!("https://openrouter.ai/{}", m.openrouter_id)
             ])?;
-            let oid = tx.last_insert_rowid();
+            let oid = ins_oid;
             for p in &o.prices {
-                tx.prepare_cached("INSERT OR REPLACE INTO api_prices VALUES (?,?,?,?,?,?)")?
+                tx.prepare_cached("INSERT INTO api_prices VALUES (?,?,?,?,?,?) ON CONFLICT (offering_id, token_kind, time_window, context_min) DO UPDATE SET context_max=excluded.context_max, usd_per_mtok=excluded.usd_per_mtok")?
                     .execute(params![oid, p.kind, "any", p.context_min, None::<i64>, p.usd_per_mtok])?;
             }
         }
@@ -461,7 +460,7 @@ pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
 // ───────────── command ─────────────
 
 /// `zoo add --api`. `list` reads the model list from a file and skips the endpoint calls (offline runs, tests).
-pub fn run(db_path: &Path, list: Option<&Path>) -> Result<()> {
+pub fn run(list: Option<&Path>) -> Result<()> {
     let client = http::Client::new();
     let body = match list {
         Some(p) => std::fs::read_to_string(p).with_context(|| format!("read {}", p.display()))?,
@@ -502,7 +501,7 @@ pub fn run(db_path: &Path, list: Option<&Path>) -> Result<()> {
         })
         .collect();
 
-    let mut conn = db::open(db_path)?;
+    let mut conn = db::open()?;
     let st = write(&mut conn, &models)?;
     let vendors: Vec<String> = st.per_vendor.iter().map(|(v, n)| format!("{v}={n}")).collect();
     eprintln!(

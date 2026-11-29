@@ -7,12 +7,12 @@
 
 use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, BufReader};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
+use crate::db::{Connection, params};
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, ErrorCode, TransactionBehavior, params};
 use serde::Deserialize;
 
 use super::Opts;
@@ -113,15 +113,6 @@ fn zip_path(lib: &Library) -> Result<PathBuf> {
     zips.pop().with_context(|| format!("no .zip in {}", dir.display()))
 }
 
-fn busy(e: &anyhow::Error) -> bool {
-    e.downcast_ref::<rusqlite::Error>().is_some_and(|e| {
-        matches!(
-            e.sqlite_error_code(),
-            Some(ErrorCode::DatabaseBusy | ErrorCode::DatabaseLocked)
-        )
-    })
-}
-
 /// Writes one batch in a short immediate transaction; returns the new arxiv id -> paper id pairs and counts.
 fn write_batch(
     conn: &mut Connection,
@@ -129,7 +120,7 @@ fn write_batch(
     known: &HashMap<String, i64>,
     today: &str,
 ) -> Result<(Vec<(String, i64)>, usize)> {
-    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let tx = conn.transaction()?;
     let mut added = Vec::new();
     let mut updated = 0;
     {
@@ -139,7 +130,7 @@ fn write_batch(
         )?;
         let mut upd = tx.prepare_cached(
             "update papers set
-               title = case when title like 'arXiv:%' or title = '' then ?2 else title end,
+               title = case when title ilike 'arXiv:%' or title = '' then ?2 else title end,
                abstract = coalesce(abstract, ?3), doi = coalesce(doi, ?4), year = coalesce(year, ?5),
                published = coalesce(published, ?6),
                updated = case when updated is null or updated < ?7 then ?7 else updated end,
@@ -148,20 +139,16 @@ fn write_batch(
                url = coalesce(url, ?11), fetch_tier = coalesce(fetch_tier, 'count_only')
              where id = ?1",
         )?;
-        let mut fts = tx.prepare_cached("insert into papers_fts(rowid, title, abstract) values (?1,?2,?3)")?;
-        let mut fts_del =
-            tx.prepare_cached("insert into papers_fts(papers_fts, rowid, title, abstract) values ('delete',?1,?2,?3)")?;
-        let mut old = tx.prepare_cached("select title, abstract from papers where id=?1")?;
-        let mut pid_ins =
-            tx.prepare_cached("insert or ignore into paper_ids(paper_id, scheme, value) values (?1,?2,?3)")?;
+        let mut pid_ins = tx.prepare_cached(
+            "INSERT INTO paper_ids(paper_id, scheme, value) values (?1,?2,?3) ON CONFLICT DO NOTHING",
+        )?;
         let mut src = tx.prepare_cached(
-            "insert or ignore into paper_sources(paper_id, source, first_seen, detail) values (?1,?2,?3,?4)",
+            "INSERT INTO paper_sources(paper_id, source, first_seen, detail) values (?1,?2,?3,?4) ON CONFLICT DO NOTHING",
         )?;
         for r in rows {
             let year = r.published.as_deref().and_then(|p| p[..4].parse::<i64>().ok());
             let url = format!("https://arxiv.org/abs/{}", r.id);
             let pid = if let Some(&pid) = known.get(&r.id) {
-                let (t0, a0): (String, Option<String>) = old.query_row([pid], |x| Ok((x.get(0)?, x.get(1)?)))?;
                 upd.execute(params![
                     pid,
                     r.title,
@@ -175,15 +162,10 @@ fn write_batch(
                     r.categories,
                     url
                 ])?;
-                let (t1, a1): (String, Option<String>) = old.query_row([pid], |x| Ok((x.get(0)?, x.get(1)?)))?;
-                if (t0.as_str(), &a0) != (t1.as_str(), &a1) {
-                    fts_del.execute(params![pid, t0, a0])?;
-                    fts.execute(params![pid, t1, a1])?;
-                }
                 updated += 1;
                 pid
             } else {
-                ins.execute(params![
+                let pid = ins.insert(params![
                     r.title,
                     r.id,
                     r.doi,
@@ -196,8 +178,6 @@ fn write_batch(
                     r.primary,
                     r.categories
                 ])?;
-                let pid = tx.last_insert_rowid();
-                fts.execute(params![pid, r.title, r.abstract_text])?;
                 added.push((r.id.clone(), pid));
                 pid
             };
@@ -212,17 +192,10 @@ fn write_batch(
     Ok((added, updated))
 }
 
-pub fn run(db_path: &Path, lib: &Library, opts: &Opts) -> Result<()> {
-    let mut conn = crate::db::open(db_path)?;
-    crate::papers::migrate(&conn)?; // papers_fts, index
+pub fn run(lib: &Library, opts: &Opts) -> Result<()> {
+    let mut conn = crate::db::open()?;
     let zip = zip_path(lib)?;
     let t0 = Instant::now();
-
-    // An index that never saw the old rows is filled once from `papers` (small before the first import).
-    let indexed: i64 = conn.query_row("select count(*) from papers_fts_docsize", [], |r| r.get(0))?;
-    if indexed == 0 {
-        conn.execute("insert into papers_fts(papers_fts) values ('rebuild')", [])?;
-    }
 
     let mut known: HashMap<String, i64> = HashMap::new();
     for sql in [
@@ -230,7 +203,7 @@ pub fn run(db_path: &Path, lib: &Library, opts: &Opts) -> Result<()> {
         "select value, paper_id from paper_ids where scheme='arxiv'",
     ] {
         let mut st = conn.prepare(sql)?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (a, id) = r?;
             known.entry(a).or_insert(id);
         }
@@ -262,16 +235,7 @@ pub fn run(db_path: &Path, lib: &Library, opts: &Opts) -> Result<()> {
             if batch.is_empty() {
                 return Ok((0, 0));
             }
-            let mut tries = 0;
-            let (new, upd) = loop {
-                match write_batch(conn, batch, known, &opts.today) {
-                    Err(e) if busy(&e) && tries < 20 => {
-                        tries += 1;
-                        std::thread::sleep(Duration::from_secs(2));
-                    }
-                    r => break r?,
-                }
-            };
+            let (new, upd) = write_batch(conn, batch, known, &opts.today)?;
             let n = new.len();
             known.extend(new);
             batch.clear();

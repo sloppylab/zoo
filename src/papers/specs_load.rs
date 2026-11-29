@@ -10,8 +10,8 @@
 
 use std::collections::HashSet;
 
+use crate::db::{Transaction, params};
 use anyhow::{Context, Result};
-use rusqlite::{Transaction, params};
 use serde_json::{Value, json};
 
 use super::Library;
@@ -27,15 +27,14 @@ pub struct SpecStats {
 
 /// Source row of the facts (created on first use).
 pub fn paper_source(tx: &Transaction) -> Result<i64> {
-    if let Ok(id) = tx.query_row("select id from sources where name='paper'", [], |r| r.get(0)) {
+    if let Ok(id) = tx.query_row("select id from sources where name='paper'", (), |r| r.get(0)) {
         return Ok(id);
     }
-    tx.execute(
+    Ok(tx.insert(
         "insert into sources(name, priority, default_trust_tier, notes) values ('paper', 45, 'C',
          'Facts extracted from a paper by zoo paper extract (rules and deepseek-v4.1-flash); quote and anchor in raw_value; never selected by the loader')",
-        [],
-    )?;
-    Ok(tx.last_insert_rowid())
+        (),
+    )?)
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -105,7 +104,7 @@ fn candidates(tx: &Transaction, paper_id: i64) -> Result<Vec<Cand>> {
                 r.get::<_, String>(3)?,
             ))
         })?
-        .collect::<rusqlite::Result<_>>()?;
+        .collect::<crate::db::Result<_>>()?;
     // Models the paper merely references do not count when it has a model of its own.
     let own: Vec<Cand> = rows
         .iter()
@@ -163,8 +162,8 @@ pub fn load_paper(
                 .and_then(Value::as_i64)
                 .unwrap_or(0);
         tx.execute(
-            "insert or ignore into extractions(paper_id, step, input_sha, version, file, run_at, tokens)
-             values (?1, ?2, ?3, ?4, ?5, datetime(?6, 'unixepoch'), ?7)",
+            "INSERT INTO extractions(paper_id, step, input_sha, version, file, run_at, tokens)
+             values (?1, ?2, ?3, ?4, ?5, to_char(to_timestamp(?6) at time zone 'utc', 'YYYY-MM-DD HH24:MI:SS'), ?7) ON CONFLICT DO NOTHING",
             params![
                 paper_id,
                 pass,
@@ -211,7 +210,7 @@ pub fn load_paper(
         tx.execute(
             "insert into field_provenance(entity, entity_id, field, value, raw_value, source_id, method, confidence,
                                           is_override, is_selected, fetched_at)
-             values ('model_params', ?1, ?2, ?3, ?4, ?5, 'paper', ?6, 0, 0, datetime(?7, 'unixepoch'))",
+             values ('model_params', ?1, ?2, ?3, ?4, ?5, 'paper', ?6, 0, 0, to_char(to_timestamp(?7) at time zone 'utc', 'YYYY-MM-DD HH24:MI:SS'))",
             params![
                 model_id,
                 key,

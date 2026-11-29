@@ -8,10 +8,9 @@
 
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::{Context, Result};
-use rusqlite::Connection;
 
 use crate::db;
 use crate::report::bench::{median, spearman};
@@ -95,7 +94,7 @@ fn load(conn: &Connection) -> Result<Vec<Bench>> {
          where e.dup_of is null and e.mirror_of is null and e.qa_flag is null and e.value_pct between 0 and 100
            and s.name<>'lmarena' and b.merged_into is null and (e.subset is null or e.subset in ('','overall'))",
     )?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, f64>(2)?))
     })? {
         let (b, m, v) = r?;
@@ -108,7 +107,7 @@ fn load(conn: &Connection) -> Result<Vec<Bench>> {
     let mut out = Vec::new();
     let mut st = conn
         .prepare("select id, name, version from benchmarks where merged_into is null and subset is null order by id")?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, String>(1)?,
@@ -236,8 +235,8 @@ fn to_csv(b: &[Bench], cands: &[Candidate]) -> Result<String> {
 }
 
 #[allow(clippy::print_stdout)]
-pub fn run(db_path: &Path) -> Result<()> {
-    let conn = db::open_ro(db_path)?;
+pub fn run() -> Result<()> {
+    let conn = db::open_ro()?;
     let benches = load(&conn)?;
     let cands = candidates(&benches);
     eprintln!(

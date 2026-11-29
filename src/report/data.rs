@@ -8,10 +8,9 @@
 //! Bradley-Terry). Raw scores from different groups are never compared; only deltas to the group mean are.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::Path;
 
+use crate::db::{Connection, params};
 use anyhow::{Context, Result};
-use rusqlite::{Connection, OpenFlags, params};
 use serde_json::{Value, json};
 
 /// One published ablation score.
@@ -253,9 +252,9 @@ fn load_rows(conn: &Connection) -> Result<Vec<Row>> {
         "select dataset_id, dataset_label, coalesce(paper,''), coalesce(setup_ref,''), model_params, train_tokens,
                 benchmark, coalesce(metric,''), n_shot, value
          from dataset_quality_evals where value is not null and benchmark is not null and dataset_label is not null
-           and coalesce(paper,'') not like 'Tulu%' and coalesce(harness,'') not like '%post-training%'",
+           and coalesce(paper,'') not ilike 'Tulu%' and coalesce(harness,'') not ilike '%post-training%'",
     )?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok(Row {
             dataset_id: r.get(0)?,
             label: r.get(1)?,
@@ -269,14 +268,14 @@ fn load_rows(conn: &Connection) -> Result<Vec<Row>> {
             value: r.get(9)?,
         })
     })?;
-    rows.collect::<rusqlite::Result<_>>()
+    rows.collect::<crate::db::Result<_>>()
         .context("read dataset_quality_evals")
 }
 
 fn bench_categories(conn: &Connection) -> Result<HashMap<String, String>> {
     let mut st = conn.prepare("select name, category from benchmarks where category is not null order by id desc")?;
     let mut m = HashMap::new();
-    for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))? {
+    for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))? {
         let (n, c) = r?;
         m.insert(norm_bench(&n), c);
     }
@@ -492,7 +491,7 @@ fn dataset_report(conn: &Connection, rows: &[Row], needle: &str, bench: Option<&
     let mut ids: Vec<i64> = vec![];
     {
         let mut st = conn.prepare(
-            "select id from datasets where lower(name) like ?1 or lower(coalesce(hf_id,'')) like ?1 order by id",
+            "select id from datasets where lower(name) ilike ?1 or lower(coalesce(hf_id,'')) ilike ?1 order by id",
         )?;
         for r in st.query_map(params![like], |r| r.get(0))? {
             ids.push(r?);
@@ -641,9 +640,9 @@ fn model_view(conn: &Connection, dataset_id: i64) -> Result<(String, Value)> {
     )?;
     let ms: Vec<(i64, String)> = st
         .query_map(params![dataset_id], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
+        .collect::<crate::db::Result<_>>()?;
     if ms.is_empty() {
-        return Ok((String::new(), json!([])));
+        return Ok((String::new(), json!(())));
     }
     let mut t = format!(
         "    models (pretrain): {}\n",
@@ -655,11 +654,11 @@ fn model_view(conn: &Connection, dataset_id: i64) -> Result<(String, Value)> {
          join benchmarks b on b.id=e.benchmark_id join models m on m.id=e.model_id
          where e.value_pct is not null and e.qa_flag is null and e.dup_of is null and e.subset is null
            and coalesce(m.params_active, m.params_total) > 0 and coalesce(m.variant,'base')='base'
-           and m.slug not like '%instruct%' and m.slug not like '%think%' and m.slug not like '%chat%' and m.slug not like '%-it' and m.slug not like '%reason%' and m.slug not like '%sft%' and m.slug not like '%dpo%'",
+           and m.slug not ilike '%instruct%' and m.slug not ilike '%think%' and m.slug not ilike '%chat%' and m.slug not ilike '%-it' and m.slug not ilike '%reason%' and m.slug not ilike '%sft%' and m.slug not ilike '%dpo%'",
     )?;
     type Pt = (f64, Vec<f64>);
     let mut by: BTreeMap<String, BTreeMap<i64, Pt>> = BTreeMap::new();
-    for r in ev.query_map([], |r| {
+    for r in ev.query_map((), |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, String>(1)?,
@@ -716,10 +715,8 @@ fn model_view(conn: &Connection, dataset_id: i64) -> Result<(String, Value)> {
 // ---------------------------------------------------------------- entry point
 
 #[allow(clippy::print_stdout)]
-pub fn run(db: &Path, bench: Option<&str>, dataset: Option<&str>, as_json: bool) -> Result<()> {
-    let conn = Connection::open_with_flags(db, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .with_context(|| format!("open {} read-only", db.display()))?;
-    conn.busy_timeout(std::time::Duration::from_secs(30))?;
+pub fn run(bench: Option<&str>, dataset: Option<&str>, as_json: bool) -> Result<()> {
+    let conn = crate::db::open_ro()?;
     let nb = bench.map(norm_bench);
     let rows: Vec<Row> = load_rows(&conn)?
         .into_iter()

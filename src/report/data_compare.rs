@@ -9,10 +9,9 @@
 //! An entity is a registry dataset id (`118`) or an unlinked ablation label (`l:RefinedWeb`).
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, OpenFlags};
 use serde_json::{Value, json};
 
 use super::data::{is_aggregate, median, norm_bench};
@@ -391,9 +390,9 @@ fn load(conn: &Connection) -> Result<Vec<CRow>> {
         "select dataset_id, dataset_label, coalesce(paper,''), coalesce(url,''), coalesce(setup_ref,''), coalesce(harness,''),
                 model_params, train_tokens, benchmark, coalesce(metric,''), n_shot, value
          from dataset_quality_evals where value is not null and benchmark is not null and dataset_label is not null
-           and coalesce(paper,'') not like 'Tulu%' and coalesce(harness,'') not like '%post-training%'",
+           and coalesce(paper,'') not ilike 'Tulu%' and coalesce(harness,'') not ilike '%post-training%'",
     )?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok(CRow {
             dataset_id: r.get(0)?,
             label: r.get(1)?,
@@ -409,7 +408,7 @@ fn load(conn: &Connection) -> Result<Vec<CRow>> {
             value: r.get(11)?,
         })
     })?;
-    rows.collect::<rusqlite::Result<_>>()
+    rows.collect::<crate::db::Result<_>>()
         .context("read dataset_quality_evals")
 }
 
@@ -449,10 +448,8 @@ pub fn parse_entities(conn: &Connection, spec: &str) -> Result<Vec<Entity>> {
 }
 
 #[allow(clippy::print_stdout)]
-pub fn run(db: &Path, spec: &str) -> Result<()> {
-    let conn = Connection::open_with_flags(db, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .with_context(|| format!("open {} read-only", db.display()))?;
-    conn.busy_timeout(std::time::Duration::from_secs(30))?;
+pub fn run(spec: &str) -> Result<()> {
+    let conn = crate::db::open_ro()?;
     let ents = parse_entities(&conn, spec)?;
     let rows = load(&conn)?;
     println!("{}", serde_json::to_string(&compare(&rows, &ents))?);

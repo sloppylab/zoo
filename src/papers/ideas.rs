@@ -4,8 +4,8 @@
 
 use std::collections::HashSet;
 
+use crate::db::{OptionalExt, Transaction, params};
 use anyhow::{Context, Result, bail};
-use rusqlite::{OptionalExtension, Transaction, params};
 use serde::Deserialize;
 
 use super::normalize_id;
@@ -133,8 +133,8 @@ fn load_rows(tx: &Transaction, rows: &[Row]) -> Result<SeedStats> {
             continue;
         };
         tx.execute(
-            "insert or ignore into idea_links(idea_id, from_kind, from_id, role)
-             select id, 'paper', ?1, 'proposes' from ideas where slug=?2",
+            "INSERT INTO idea_links(idea_id, from_kind, from_id, role)
+             select id, 'paper', ?1, 'proposes' from ideas where slug=?2 ON CONFLICT DO NOTHING",
             params![paper, r.slug],
         )?;
         let id: i64 = tx.query_row(
@@ -149,14 +149,14 @@ fn load_rows(tx: &Transaction, rows: &[Row]) -> Result<SeedStats> {
         let mut st = tx.prepare(
             "select id from idea_links where extraction_id is null and from_kind='paper' and role='proposes'",
         )?;
-        st.query_map([], |x| x.get(0))?.collect::<std::result::Result<_, _>>()?
+        st.query_map((), |x| x.get(0))?.collect::<std::result::Result<_, _>>()?
     };
     for id in stale.into_iter().filter(|id| !wanted.contains(id)) {
         tx.execute("delete from idea_links where id=?1", [id])?;
     }
     let proposes: i64 = tx.query_row(
         "select count(*) from idea_links where extraction_id is null and from_kind='paper' and role='proposes'",
-        [],
+        (),
         |x| x.get(0),
     )?;
 
@@ -178,30 +178,28 @@ grouped-query-attention,Grouped-query attention,arch,method,attention,GQA|num_ke
 no-paper,No paper,arch,design,,,,accepted,2401.00001
 ";
 
-    fn db_with_papers(dir: &std::path::Path) -> Result<std::path::PathBuf> {
-        let path = dir.join("r.db");
-        crate::db::init(&path)?;
-        let conn = crate::db::open(&path)?;
-        conn.execute("insert into papers(id, title) values (1, 'GQA')", [])?;
+    fn db_with_papers() -> Result<(crate::dbtest::Scratch, crate::db::Connection)> {
+        let scratch = crate::dbtest::Scratch::new()?;
+        let conn = scratch.conn()?;
+        conn.execute("insert into papers(id, title) values (1, 'GQA')", ())?;
         conn.execute(
             "insert into paper_ids(paper_id, scheme, value) values (1, 'arxiv', '2305.13245')",
-            [],
+            (),
         )?;
-        Ok(path)
+        Ok((scratch, conn))
     }
 
-    fn dump(conn: &rusqlite::Connection) -> Result<String> {
+    fn dump(conn: &crate::db::Connection) -> Result<String> {
         let mut out = String::new();
         for sql in [
             "select id, slug, name, area, kind, parent_id, aliases, summary, status from ideas order by id",
             "select id, idea_id, from_kind, from_id, role, extraction_id from idea_links order by id",
         ] {
             let mut st = conn.prepare(sql)?;
-            let n = st.column_count();
-            let mut rows = st.query([])?;
+            let mut rows = st.query(())?;
             while let Some(r) = rows.next()? {
-                for i in 0..n {
-                    out.push_str(&format!("{:?}|", r.get::<_, rusqlite::types::Value>(i)?));
+                for i in 0..r.column_count() {
+                    out.push_str(&format!("{:?}|", r.get::<_, crate::db::Value>(i)?));
                 }
                 out.push('\n');
             }
@@ -211,9 +209,7 @@ no-paper,No paper,arch,design,,,,accepted,2401.00001
 
     #[test]
     fn fixture_loads_parents_and_proposes_links() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let path = db_with_papers(dir.path())?;
-        let mut conn = crate::db::open(&path)?;
+        let (_scratch, conn) = db_with_papers()?;
         let tx = conn.transaction()?;
         let st = load_rows(&tx, &parse(FIXTURE)?)?;
         tx.commit()?;
@@ -228,13 +224,13 @@ no-paper,No paper,arch,design,,,,accepted,2401.00001
         );
         let parent: Option<String> = conn.query_row(
             "select p.slug from ideas c join ideas p on p.id=c.parent_id where c.slug='grouped-query-attention'",
-            [],
+            (),
             |r| r.get(0),
         )?;
         assert_eq!(parent.as_deref(), Some("attention"));
         let (role, from_kind): (String, String) = conn.query_row(
             "select l.role, l.from_kind from idea_links l join ideas i on i.id=l.idea_id where i.slug='grouped-query-attention'",
-            [],
+            (),
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?;
         assert_eq!((role.as_str(), from_kind.as_str()), ("proposes", "paper"));
@@ -243,9 +239,7 @@ no-paper,No paper,arch,design,,,,accepted,2401.00001
 
     #[test]
     fn loading_twice_gives_identical_rows_and_ids() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let path = db_with_papers(dir.path())?;
-        let mut conn = crate::db::open(&path)?;
+        let (_scratch, conn) = db_with_papers()?;
         let mut seen = Vec::new();
         for _ in 0..2 {
             let tx = conn.transaction()?;
@@ -259,22 +253,20 @@ no-paper,No paper,arch,design,,,,accepted,2401.00001
 
     #[test]
     fn dropped_seed_link_is_removed_and_extraction_links_survive() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let path = db_with_papers(dir.path())?;
-        let mut conn = crate::db::open(&path)?;
+        let (_scratch, conn) = db_with_papers()?;
         let tx = conn.transaction()?;
         load_rows(&tx, &parse(FIXTURE)?)?;
         tx.commit()?;
         conn.execute(
             "insert into idea_links(idea_id, from_kind, from_id, role, quote) select id, 'paper', 1, 'improves', 'q' from ideas where slug='attention'",
-            [],
+            (),
         )?;
         let no_source = FIXTURE.replace("2305.13245", "");
         let tx = conn.transaction()?;
         let st = load_rows(&tx, &parse(&no_source)?)?;
         tx.commit()?;
         assert_eq!(st.proposes, 0);
-        let n: i64 = conn.query_row("select count(*) from idea_links", [], |r| r.get(0))?;
+        let n: i64 = conn.query_row("select count(*) from idea_links", (), |r| r.get(0))?;
         assert_eq!(n, 1, "the non-seed link stays");
         Ok(())
     }

@@ -2,8 +2,8 @@
 
 use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::Result;
-use rusqlite::Connection;
 
 const ARXIV: &str = include_str!("../fixtures/papers/arxiv_2611.20218.xml");
 const HF: &str = include_str!("../fixtures/papers/hf_2611.20218.json");
@@ -33,19 +33,15 @@ fn entry() -> &'static str {
 
 struct Env {
     _dir: tempfile::TempDir,
-    db: std::path::PathBuf,
+    db: crate::Scratch,
     root: std::path::PathBuf,
     lib: std::path::PathBuf,
 }
 
 fn env() -> Result<Env> {
     let dir = tempfile::tempdir()?;
-    let (db, root, lib) = (
-        dir.path().join("r.db"),
-        dir.path().join("repo"),
-        dir.path().join("library"),
-    );
-    crate::zoo(&db, &["init"])?;
+    let db = crate::Scratch::new()?;
+    let (root, lib) = (dir.path().join("repo"), dir.path().join("library"));
     write(
         &root.join("data/oss_research/x.json"),
         r#"{"papers":[{"title":"T","arxiv_id":"2611.20218","url":"https://arxiv.org/abs/2611.20218v2"}],"note":"see arXiv:2402.14905v2"}"#,
@@ -83,47 +79,43 @@ fn paper_cmd<'a>(e: &'a Env, sub: &'a [&'a str]) -> Result<String> {
 
 fn counts(conn: &Connection) -> Result<Vec<(String, i64)>> {
     let names: Vec<String> = conn
-        .prepare("select name from sqlite_master where type='table' and name not like 'chunks_fts_%' order by name")?
-        .query_map([], |r| r.get(0))?
+        .prepare("select table_name::text from information_schema.tables where table_schema = current_schema() and table_type = 'BASE TABLE' order by 1")?
+        .query_map((), |r| r.get(0))?
         .collect::<std::result::Result<_, _>>()?;
     names
         .into_iter()
         .map(|n| {
             Ok((
                 n.clone(),
-                conn.query_row(&format!("select count(*) from \"{n}\""), [], |r| r.get(0))?,
+                conn.query_row(&format!("select count(*) from \"{n}\""), (), |r| r.get(0))?,
             ))
         })
         .collect()
 }
 
-fn q<T: rusqlite::types::FromSql>(conn: &Connection, sql: &str) -> Result<T> {
-    Ok(conn.query_row(sql, [], |r| r.get(0))?)
+fn q<T: crate::db::FromSql>(conn: &Connection, sql: &str) -> Result<T> {
+    Ok(conn.query_row(sql, (), |r| r.get(0))?)
 }
 
 #[test]
 fn discover_collects_ids_from_every_source_once() -> Result<()> {
     let e = env()?;
-    let conn = Connection::open(&e.db)?;
-    conn.execute("insert into papers(title, arxiv_id) values ('Known', '2402.14905')", [])?;
-    conn.execute("insert into benchmarks(id, name) values (1, 'B')", [])?;
+    let conn = e.db.conn()?;
+    conn.execute("insert into papers(title, arxiv_id) values ('Known', '2402.14905')", ())?;
+    conn.execute("insert into benchmarks(id, name) values (1, 'B')", ())?;
     conn.execute(
         "insert into benchmark_info(benchmark_id, arxiv_id) values (1, 'arXiv:2310.06770v1')",
-        [],
+        (),
     )?;
     drop(conn);
     paper_cmd(&e, &["discover"])?;
-    let first = counts(&Connection::open(&e.db)?)?;
+    let first = counts(&e.db.conn()?)?;
     paper_cmd(&e, &["discover"])?;
-    assert_eq!(
-        first,
-        counts(&Connection::open(&e.db)?)?,
-        "second discover changes nothing"
-    );
-    let conn = Connection::open(&e.db)?;
+    assert_eq!(first, counts(&e.db.conn()?)?, "second discover changes nothing");
+    let conn = e.db.conn()?;
     let ids: Vec<String> = conn
         .prepare("select value from paper_ids where scheme='arxiv' order by value")?
-        .query_map([], |r| r.get(0))?
+        .query_map((), |r| r.get(0))?
         .collect::<std::result::Result<_, _>>()?;
     assert_eq!(ids, ["2310.06770", "2402.14905", "2611.20218", "hep-th/9901001"]);
     assert_eq!(
@@ -138,27 +130,27 @@ fn discover_collects_ids_from_every_source_once() -> Result<()> {
 fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
     let e = env()?;
     paper_cmd(&e, &["discover"])?;
-    let conn = Connection::open(&e.db)?;
+    let conn = e.db.conn()?;
     conn.execute(
         "insert into code_repos(id, url) values (9, 'https://github.com/TokenWave-AI/swe-cowork-bench/')",
-        [],
+        (),
     )?;
     conn.execute(
         "insert into benchmarks(id, name, hf_dataset_id) values (1, 'SWE-CoWork', 'tokenwave-ai/SWE-CoWork')",
-        [],
+        (),
     )?;
     conn.execute(
         "insert into benchmark_info(benchmark_id, arxiv_id) values (1, '2611.20218')",
-        [],
+        (),
     )?;
-    conn.execute("insert into models(id, slug, name) values (5, 'm', 'M')", [])?;
-    conn.execute("insert into model_papers(model_id, paper_id, role) select 5, id, 'tech_report' from papers where arxiv_id='2402.14905'", [])?;
+    conn.execute("insert into models(id, slug, name) values (5, 'm', 'M')", ())?;
+    conn.execute("insert into model_papers(model_id, paper_id, role) select 5, id, 'tech_report' from papers where arxiv_id='2402.14905'", ())?;
     drop(conn);
 
     paper_cmd(&e, &["load"])?;
-    let first = counts(&Connection::open(&e.db)?)?;
+    let first = counts(&e.db.conn()?)?;
     paper_cmd(&e, &["load"])?;
-    let conn = Connection::open(&e.db)?;
+    let conn = e.db.conn()?;
     assert_eq!(first, counts(&conn)?, "second load changes no row count");
 
     // metadata replaces the placeholder
@@ -193,7 +185,7 @@ fn load_is_idempotent_and_links_by_registry_ids() -> Result<()> {
     assert_eq!(
         q::<i64>(
             &conn,
-            "select count(*) from chunks_fts where chunks_fts match 'closest'"
+            "select count(*) from paper_chunks where tsv @@ websearch_to_tsquery('english', 'closest')"
         )?,
         1
     );
@@ -268,11 +260,11 @@ fn load_keeps_manual_links_and_reparse_keeps_chunk_ids() -> Result<()> {
     let e = env()?;
     paper_cmd(&e, &["discover"])?;
     paper_cmd(&e, &["load"])?;
-    let conn = Connection::open(&e.db)?;
+    let conn = e.db.conn()?;
     let chunk: i64 = q(&conn, "select id from paper_chunks where anchor='s2p1'")?;
     conn.execute(
         "insert into paper_links(paper_id, target_kind, target_raw, role, method) select id, 'url', 'x', 'mentions', 'manual' from papers where arxiv_id='2611.20218'",
-        [],
+        (),
     )?;
     drop(conn);
     // a new parse drops the abstract chunk
@@ -284,7 +276,7 @@ fn load_keeps_manual_links_and_reparse_keeps_chunk_ids() -> Result<()> {
         ),
     )?;
     paper_cmd(&e, &["load"])?;
-    let conn = Connection::open(&e.db)?;
+    let conn = e.db.conn()?;
     assert_eq!(
         q::<i64>(&conn, "select count(*) from paper_links where method='manual'")?,
         1
@@ -293,41 +285,6 @@ fn load_keeps_manual_links_and_reparse_keeps_chunk_ids() -> Result<()> {
     assert_eq!(
         q::<i64>(&conn, "select id from paper_chunks where anchor='s2p1'")?,
         chunk
-    );
-    Ok(())
-}
-
-#[test]
-fn migrate_upgrades_an_old_database_and_is_idempotent() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("old.db");
-    // the schema as the live database had it before the papers subsystem
-    let conn = Connection::open(&db)?;
-    conn.execute_batch(include_str!("../../sql/schema.sql"))?;
-    conn.execute_batch(include_str!("../../sql/schema_ext.sql"))?;
-    drop(conn);
-    crate::zoo(&db, &["paper", "migrate"])?;
-    let first = counts(&Connection::open(&db)?)?;
-    crate::zoo(&db, &["paper", "migrate"])?;
-    assert_eq!(first, counts(&Connection::open(&db)?)?);
-    let conn = Connection::open(&db)?;
-    assert_eq!(
-        q::<i64>(
-            &conn,
-            "select count(*) from pragma_table_info('papers') where name='abstract'"
-        )?,
-        1
-    );
-    assert_eq!(
-        q::<i64>(
-            &conn,
-            "select count(*) from pragma_table_info('eval_results') where name='scaffold'"
-        )?,
-        1
-    );
-    assert_eq!(
-        q::<i64>(&conn, "select count(*) from sqlite_master where name='chunks_fts'")?,
-        1
     );
     Ok(())
 }
@@ -348,15 +305,15 @@ fn report_prints_coverage() -> Result<()> {
 fn load_turns_verified_spec_facts_into_unselected_paper_provenance() -> Result<()> {
     let e = env()?;
     paper_cmd(&e, &["discover"])?;
-    let conn = Connection::open(&e.db)?;
-    conn.execute("insert into models(id, slug, name) values (5, 'm-7b', 'M 7B')", [])?;
+    let conn = e.db.conn()?;
+    conn.execute("insert into models(id, slug, name) values (5, 'm-7b', 'M 7B')", ())?;
     conn.execute(
         "insert into paper_links(paper_id, target_kind, target_id, role, method) select id, 'model', 5, 'tech_report', 'manual' from papers where arxiv_id='2611.20218'",
-        [],
+        (),
     )?;
     conn.execute(
         "insert into field_provenance(entity, entity_id, field, value, method, confidence, is_selected) values ('model_params', 5, 'num_layers', '32', 'file_header', 0.95, 1)",
-        [],
+        (),
     )?;
     drop(conn);
     let facts = r#"{"pass":"specs","version":"deepseek-v4.1-flash.abcd","input_sha":"s","run_at_unix":1700000000,"complete":true,
@@ -373,7 +330,7 @@ fn load_turns_verified_spec_facts_into_unselected_paper_provenance() -> Result<(
     )?;
     paper_cmd(&e, &["load"])?;
     paper_cmd(&e, &["load"])?;
-    let conn = Connection::open(&e.db)?;
+    let conn = e.db.conn()?;
     assert_eq!(
         q::<i64>(&conn, "select count(*) from field_provenance where method='paper'")?,
         2,
@@ -388,12 +345,12 @@ fn load_turns_verified_spec_facts_into_unselected_paper_provenance() -> Result<(
     );
     let (v, raw, conf): (String, String, f64) = conn.query_row(
         "select cast(value as text), raw_value, confidence from field_provenance where method='paper' and field='num_layers'",
-        [],
+        (),
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
     assert_eq!(v, "31");
     assert!(
-        raw.contains("Layers | 31") && raw.contains("\"anchor\":\"T1\""),
+        raw.contains("Layers | 31") && raw.contains("\"anchor\": \"T1\""),
         "{raw}"
     );
     assert!((conf - 0.9).abs() < 1e-9);

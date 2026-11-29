@@ -15,10 +15,9 @@ pub mod tensors;
 mod write;
 
 use std::collections::BTreeMap;
-use std::path::Path;
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::Result;
-use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::Value;
 
 use super::spec_fields;
@@ -266,7 +265,7 @@ pub struct RawCache {
 
 fn defs(conn: &Connection) -> Result<Vec<Def>> {
     let mut st = conn.prepare("select key, value_type, hf_keys from param_definitions where hf_keys is not null")?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?))
     })?;
     let mut out = Vec::new();
@@ -300,8 +299,8 @@ fn openrouter(conn: &Connection) -> Result<(Option<i64>, BTreeMap<String, Value>
     Ok((Some(id), map))
 }
 
-pub fn run(db_path: &Path) -> Result<()> {
-    let mut conn = db::open(db_path)?;
+pub fn run() -> Result<()> {
+    let conn = db::open()?;
     let tx = conn.transaction()?;
     let (ins, upd) = spec_fields::sync(&tx)?;
     eprintln!("specs: catalogue {ins} new + {upd} updated fields");
@@ -319,7 +318,7 @@ pub fn run(db_path: &Path) -> Result<()> {
                   order by (e.source_id=(select id from sources where name='hf_config')) desc limit 1)
              from models m order by m.id",
         )?;
-        st.query_map([], |r| {
+        st.query_map((), |r| {
             Ok(ModelRow {
                 id: r.get(0)?,
                 slug: r.get(1)?,
@@ -327,7 +326,7 @@ pub fn run(db_path: &Path) -> Result<()> {
                 ext: r.get(3)?,
             })
         })?
-        .collect::<rusqlite::Result<_>>()?
+        .collect::<crate::db::Result<_>>()?
     };
     let mut cache = RawCache::default();
     let (mut n_out, mut n_models) = (0usize, 0usize);

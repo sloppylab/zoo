@@ -4,8 +4,8 @@
 //! `spec_order`, `label`, `store`, `sources`, `derivable`, `spec_applies`, `needs` (added here for databases built before
 //! they were in `sql/schema.sql`). Existing definitions keep their `hf_keys`, `st_rule` and `calc_rule`.
 
+use crate::db::{Connection, params};
 use anyhow::{Context, Result};
-use rusqlite::{Connection, params};
 use serde::Deserialize;
 
 const FIELDS: &str = include_str!("../../seeds/spec_fields.csv");
@@ -93,12 +93,12 @@ const NEW_COLUMNS: [(&str, &str); 8] = [
 /// Adds the catalogue columns to a `param_definitions` that predates them.
 pub fn ensure_columns(conn: &Connection) -> Result<()> {
     let have: Vec<String> = conn
-        .prepare("select name from pragma_table_info('param_definitions')")?
-        .query_map([], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+        .prepare("select column_name::text from information_schema.columns where table_schema = current_schema() and table_name = 'param_definitions'")?
+        .query_map((), |r| r.get(0))?
+        .collect::<crate::db::Result<_>>()?;
     for (name, ty) in NEW_COLUMNS {
         if !have.iter().any(|h| h == name) {
-            conn.execute(&format!("alter table param_definitions add column {name} {ty}"), [])?;
+            conn.execute(&format!("alter table param_definitions add column {name} {ty}"), ())?;
         }
     }
     Ok(())
@@ -150,8 +150,8 @@ fn non_empty(s: &str) -> Option<&str> {
 }
 
 /// `zoo derive spec-fields`.
-pub fn run(db: &std::path::Path) -> Result<()> {
-    let mut conn = crate::db::open(db)?;
+pub fn run() -> Result<()> {
+    let conn = crate::db::open()?;
     let tx = conn.transaction()?;
     let (i, u) = sync(&tx)?;
     tx.commit()?;
@@ -205,24 +205,22 @@ mod tests {
 
     #[test]
     fn sync_fills_new_columns_and_keeps_existing_hf_keys() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let path = dir.path().join("r.db");
-        crate::db::init(&path)?;
-        let conn = crate::db::open(&path)?;
+        let scratch = crate::dbtest::Scratch::new()?;
+        let conn = scratch.conn()?;
         let before: String = conn.query_row(
             "select hf_keys from param_definitions where key='hidden_size'",
-            [],
+            (),
             |r| r.get(0),
         )?;
         sync(&conn)?;
         let (g, hf): (String, String) = conn.query_row(
             "select spec_group, hf_keys from param_definitions where key='hidden_size'",
-            [],
+            (),
             |r| Ok((r.get(0)?, r.get(1)?)),
         )?;
         assert_eq!(g, "architecture");
         assert_eq!(hf, before);
-        let rope: String = conn.query_row("select hf_keys from param_definitions where key='rope_type'", [], |r| {
+        let rope: String = conn.query_row("select hf_keys from param_definitions where key='rope_type'", (), |r| {
             r.get(0)
         })?;
         assert!(rope.contains("rope_scaling.type"));

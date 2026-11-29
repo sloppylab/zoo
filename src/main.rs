@@ -2,6 +2,8 @@
 //! (docs/PORT_STATUS.md). Rules: docs/rules/rust.md.
 
 mod db;
+#[cfg(test)]
+mod dbtest;
 mod derive;
 mod hf;
 mod http;
@@ -19,8 +21,6 @@ use clap::{Parser, Subcommand};
 #[command(version, about)]
 struct Cli {
     /// Registry database.
-    #[arg(long, global = true, default_value = "registry.db")]
-    db: PathBuf,
     #[command(subcommand)]
     cmd: Cmd,
 }
@@ -101,32 +101,32 @@ enum ReportCmd {
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Init => db::init(&cli.db),
+        Cmd::Init => db::init(),
         Cmd::Add { api, list } => {
             if !api {
                 bail!("only --api is implemented; `zoo add <repo>` is PORT_STATUS row 2");
             }
-            sources::openrouter_models::run(&cli.db, list.as_deref())
+            sources::openrouter_models::run(list.as_deref())
         }
-        Cmd::FetchFiles(args) => hf::files::run(&cli.db, &args),
-        Cmd::Paper(args) => papers::run(&cli.db, args),
+        Cmd::FetchFiles(args) => hf::files::run(&args),
+        Cmd::Paper(args) => papers::run(args),
         Cmd::Derive { cmd } => match cmd {
-            DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(&cli.db),
-            DeriveCmd::SpecFields => derive::spec_fields::run(&cli.db),
-            DeriveCmd::TensorClasses => derive::tensor_class::run(&cli.db),
-            DeriveCmd::Specs => derive::specs::run(&cli.db),
+            DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(),
+            DeriveCmd::SpecFields => derive::spec_fields::run(),
+            DeriveCmd::TensorClasses => derive::tensor_class::run(),
+            DeriveCmd::Specs => derive::specs::run(),
         },
         Cmd::Report { cmd } => match cmd {
-            ReportCmd::Fit(args) => report::fit::run(&db::open_ro(&cli.db)?, &args),
-            ReportCmd::Specs(args) => report::specs::run(&cli.db, &args),
-            ReportCmd::Bench(args) => report::bench::run(&cli.db, &args),
-            ReportCmd::Compare(args) => report::compare::run(&cli.db, &args),
-            ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&cli.db, &ids),
-            ReportCmd::Data { setups: true, .. } => report::data_setups::run(&cli.db, false),
-            ReportCmd::Data { gaps: true, .. } => report::data_setups::run(&cli.db, true),
+            ReportCmd::Fit(args) => report::fit::run(&db::open_ro()?, &args),
+            ReportCmd::Specs(args) => report::specs::run(&args),
+            ReportCmd::Bench(args) => report::bench::run(&args),
+            ReportCmd::Compare(args) => report::compare::run(&args),
+            ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&ids),
+            ReportCmd::Data { setups: true, .. } => report::data_setups::run(false),
+            ReportCmd::Data { gaps: true, .. } => report::data_setups::run(true),
             ReportCmd::Data {
                 bench, dataset, json, ..
-            } => report::data::run(&cli.db, bench.as_deref(), dataset.as_deref(), json),
+            } => report::data::run(bench.as_deref(), dataset.as_deref(), json),
         },
     }
 }

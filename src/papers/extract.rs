@@ -75,13 +75,13 @@ fn parse_reply(text: &str) -> Result<Value> {
 }
 
 /// OpenCode Go key: `$OPENCODE_GO_API_KEY`, else `secrets/env` next to the database. Never printed.
-fn api_key(db_path: &Path) -> Result<String> {
+fn api_key(root: &Path) -> Result<String> {
     if let Ok(k) = std::env::var("OPENCODE_GO_API_KEY")
         && !k.is_empty()
     {
         return Ok(k);
     }
-    let file = db_path.parent().unwrap_or(Path::new("")).join("secrets/env");
+    let file = root.join("secrets/env");
     let text =
         std::fs::read_to_string(&file).with_context(|| format!("read {} (no OPENCODE_GO_API_KEY)", file.display()))?;
     text.lines()
@@ -252,14 +252,14 @@ fn unique_chunks<'a>(blocks: &[batch::Block<'a>]) -> Vec<&'a Chunk> {
 }
 
 /// Known spec keys: `param_definitions` of the database, else none (the prompt then lists only the extra keys).
-fn param_keys(db_path: &Path) -> Vec<String> {
-    let Ok(conn) = crate::db::open_ro(db_path) else {
+fn param_keys() -> Vec<String> {
+    let Ok(conn) = crate::db::open_ro() else {
         return Vec::new();
     };
     let Ok(mut st) = conn.prepare("select key from param_definitions order by section, key") else {
         return Vec::new();
     };
-    st.query_map([], |r| r.get::<_, String>(0))
+    st.query_map((), |r| r.get::<_, String>(0))
         .map(|rows| rows.flatten().collect())
         .unwrap_or_default()
 }
@@ -306,7 +306,7 @@ fn run_one(ctx: &Ctx, lib: &Library, id: &str, pass: Pass) -> Result<Outcome> {
     let key = ctx.keys.clone();
     let system = pass.system(&key);
     let title = doc.title.as_deref().unwrap_or(id);
-    let mut arrays: Map<String, Value> = pass.arrays().iter().map(|k| ((*k).to_string(), json!([]))).collect();
+    let mut arrays: Map<String, Value> = pass.arrays().iter().map(|k| ((*k).to_string(), json!(()))).collect();
     let (mut st, mut reqs, mut errors) = (Stats::default(), Vec::new(), Vec::new());
     let (mut tin, mut tout, mut cost) = (0u64, 0u64, 0.0f64);
     if pass == Pass::Specs {
@@ -396,14 +396,7 @@ fn is_rule_duplicate(item: &Value, rules: &[Value]) -> bool {
 }
 
 #[allow(clippy::print_stdout)]
-pub fn run(
-    db_path: &Path,
-    lib: &Library,
-    ids: &[String],
-    limit: Option<usize>,
-    passes: &[Pass],
-    mode: Mode,
-) -> Result<()> {
+pub fn run(lib: &Library, ids: &[String], limit: Option<usize>, passes: &[Pass], mode: Mode) -> Result<()> {
     let ids: Vec<String> = if ids.is_empty() {
         lib.ids()?
             .into_iter()
@@ -414,13 +407,13 @@ pub fn run(
             .map(|i| normalize_id(i).ok_or_else(|| anyhow!("not an arXiv id: {i}")))
             .collect::<Result<_>>()?
     };
-    let keys = param_keys(db_path);
+    let keys = param_keys();
     let mut all_keys = keys.clone();
     all_keys.extend(rules::EXTRA_KEYS.iter().map(|s| (*s).to_string()));
     let key = if mode.dry_run || mode.rules_only {
         None
     } else {
-        Some(api_key(db_path)?)
+        Some(api_key(Path::new(""))?)
     };
     let ctx = Ctx {
         client: http::Client::new(),
@@ -711,7 +704,7 @@ Done."#;
             "HF_TOKEN=a\nOPENCODE_GO_API_KEY=\"k123\"\n",
         )?;
         if std::env::var_os("OPENCODE_GO_API_KEY").is_none() {
-            assert_eq!(api_key(&tmp.path().join("registry.db"))?, "k123");
+            assert_eq!(api_key(tmp.path())?, "k123");
         }
         Ok(())
     }

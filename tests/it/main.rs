@@ -11,14 +11,20 @@ mod report_bench;
 mod report_data;
 mod report_fit;
 
-use std::path::Path;
+#[path = "../../src/db.rs"]
+#[allow(dead_code)]
+mod db;
+#[path = "../../src/dbtest.rs"]
+mod dbtest;
+
 use std::process::Command;
 
-/// Runs `zoo --db <db> <args>` and fails the test with its stderr if it exits non-zero.
-pub fn zoo(db: &Path, args: &[&str]) -> anyhow::Result<String> {
+pub use dbtest::Scratch;
+
+/// Runs `zoo <args>` against the scratch schema `db` and fails the test with its stderr if it exits non-zero.
+pub fn zoo(db: &Scratch, args: &[&str]) -> anyhow::Result<String> {
     let out = Command::new(env!("CARGO_BIN_EXE_zoo"))
-        .arg("--db")
-        .arg(db)
+        .env("ZOO_DB_URL", &db.url)
         .args(args)
         .output()?;
     anyhow::ensure!(

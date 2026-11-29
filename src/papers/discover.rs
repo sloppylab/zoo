@@ -3,8 +3,8 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::{Context, Result};
-use rusqlite::{Connection, OptionalExtension, params};
 
 use super::{normalize_id, scan_ids};
 
@@ -66,8 +66,8 @@ pub fn run(conn: &mut Connection, root: &Path) -> Result<()> {
     }
     // Every paper row with an arxiv_id gets its paper_ids row (also papers whose id was written by Python scripts).
     tx.execute(
-        "insert or ignore into paper_ids(paper_id, scheme, value) select id, 'arxiv', arxiv_id from papers where arxiv_id is not null",
-        [],
+        "INSERT INTO paper_ids(paper_id, scheme, value) select id, 'arxiv', arxiv_id from papers where arxiv_id is not null ON CONFLICT DO NOTHING",
+        (),
     )?;
     tx.commit()?;
     eprintln!("paper discover: {} distinct ids, {total_new} new papers", seen.len());
@@ -77,7 +77,7 @@ pub fn run(conn: &mut Connection, root: &Path) -> Result<()> {
 /// Normalised ids of one column; values that are not arXiv ids are dropped.
 fn column_ids(conn: &Connection, sql: &str) -> Result<Vec<String>> {
     let mut st = conn.prepare(sql)?;
-    let rows = st.query_map([], |r| r.get::<_, String>(0))?;
+    let rows = st.query_map((), |r| r.get::<_, String>(0))?;
     let mut out = Vec::new();
     for raw in rows {
         if let Some(id) = normalize_id(&raw?) {
@@ -105,16 +105,17 @@ fn add_paper(conn: &Connection, id: &str) -> Result<bool> {
             {
                 return Ok(false);
             }
-            conn.execute(
-                "insert into papers(title, arxiv_id, url) values (?1, ?2, ?3)",
-                params![format!("arXiv:{id}"), id, format!("https://arxiv.org/abs/{id}")],
-            )
-            .with_context(|| format!("insert paper {id}"))?;
-            (conn.last_insert_rowid(), true)
+            let new_id = conn
+                .insert(
+                    "insert into papers(title, arxiv_id, url) values (?1, ?2, ?3)",
+                    params![format!("arXiv:{id}"), id, format!("https://arxiv.org/abs/{id}")],
+                )
+                .with_context(|| format!("insert paper {id}"))?;
+            (new_id, true)
         }
     };
     conn.execute(
-        "insert or ignore into paper_ids(paper_id, scheme, value) values (?1, 'arxiv', ?2)",
+        "INSERT INTO paper_ids(paper_id, scheme, value) values (?1, 'arxiv', ?2) ON CONFLICT DO NOTHING",
         params![pid, id],
     )?;
     Ok(created)

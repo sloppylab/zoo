@@ -20,9 +20,9 @@ mod specs_load;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use crate::db::Connection;
 use anyhow::{Context, Result};
 use clap::{Args as ClapArgs, Subcommand};
-use rusqlite::Connection;
 
 use crate::db;
 
@@ -127,10 +127,10 @@ enum Cmd {
     Report,
 }
 
-pub fn run(db_path: &Path, args: Args) -> Result<()> {
-    let lib = Library::new(library_dir(db_path, args.library));
+pub fn run(args: Args) -> Result<()> {
+    let lib = Library::new(library_dir(args.library));
     match args.cmd {
-        Cmd::Migrate => migrate(&db::open(db_path)?),
+        Cmd::Migrate => migrate(&db::open()?),
         Cmd::Discover {
             root,
             source,
@@ -138,9 +138,9 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             limit,
             venue,
         } => {
-            let root = root.unwrap_or_else(|| db_path.parent().map(Path::to_path_buf).unwrap_or_default());
+            let root = root.unwrap_or_default();
             if source == sources::Source::Local {
-                return discover::run(&mut db::open(db_path)?, &root);
+                return discover::run(&mut db::open()?, &root);
             }
             if let Some(s) = &since {
                 sources::days_from_ymd(s).with_context(|| format!("--since {s}: want YYYY-MM-DD"))?;
@@ -152,7 +152,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
                 today: sources::today(),
                 root,
             };
-            sources::run(db_path, &lib, source, &opts)
+            sources::run(&lib, source, &opts)
         }
         Cmd::Fetch {
             bulk,
@@ -163,7 +163,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
             root,
             ids,
         } => {
-            let root = root.or_else(|| db_path.parent().map(Path::to_path_buf));
+            let root = root.or_else(|| Some(PathBuf::new()));
             let opts = fetch::Opts {
                 bulk,
                 limit,
@@ -173,7 +173,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
                 min_score,
                 root,
             };
-            fetch::run(db_path, &lib, &opts)
+            fetch::run(&lib, &opts)
         }
         Cmd::Parse { force, ids } => parse::run(&lib, &ids, force),
         Cmd::Extract {
@@ -195,81 +195,33 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
                 }
             }
             chosen.dedup();
-            extract::run(
-                db_path,
-                &lib,
-                &ids,
-                limit,
-                &chosen,
-                extract::Mode { dry_run, rules_only },
-            )
+            extract::run(&lib, &ids, limit, &chosen, extract::Mode { dry_run, rules_only })
         }
-        Cmd::Counts { limit, force, dry_run } => counts::run(db_path, &lib, limit, force, dry_run),
-        Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
-        Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
+        Cmd::Counts { limit, force, dry_run } => counts::run(&lib, limit, force, dry_run),
+        Cmd::Load => load::run(&mut db::open()?, &lib),
+        Cmd::Report => report::run(&db::open_ro()?, &lib),
     }
 }
 
-fn library_dir(db_path: &Path, flag: Option<PathBuf>) -> PathBuf {
+fn library_dir(flag: Option<PathBuf>) -> PathBuf {
     flag.or_else(|| std::env::var_os("ZOO_LIBRARY").map(PathBuf::from))
-        .unwrap_or_else(|| db_path.parent().unwrap_or(Path::new("")).join("library"))
+        .unwrap_or_else(|| PathBuf::from("library"))
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Schema migration
 
-const SCHEMA_PAPERS: &str = include_str!("../../sql/schema_papers.sql");
-
-/// Statements of a schema file: `--` comments removed, split at `;`.
-fn statements(sql: &str) -> Vec<String> {
-    let no_comments: String = sql
-        .lines()
-        .map(|l| l.split("--").next().unwrap_or(""))
-        .collect::<Vec<_>>()
-        .join("\n");
-    no_comments
-        .split(';')
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect()
+pub(crate) fn has_column(conn: &Connection, table: &str, column: &str) -> Result<bool> {
+    Ok(conn
+        .prepare(
+            "select 1 from information_schema.columns where table_schema = current_schema() and table_name = ?1 and column_name = ?2",
+        )?
+        .exists([table, column])?)
 }
 
-/// `ALTER TABLE t ADD COLUMN c ...` -> (t, c).
-fn parse_add_column(stmt: &str) -> Option<(&str, &str)> {
-    let mut w = stmt.split_whitespace();
-    let (alter, table, t, add, col, name) = (w.next()?, w.next()?, w.next()?, w.next()?, w.next()?, w.next()?);
-    (alter.eq_ignore_ascii_case("alter")
-        && table.eq_ignore_ascii_case("table")
-        && add.eq_ignore_ascii_case("add")
-        && col.eq_ignore_ascii_case("column"))
-    .then_some((t, name))
-}
-
-fn has_column(conn: &Connection, table: &str, column: &str) -> Result<bool> {
-    let mut st = conn.prepare(&format!("select name from pragma_table_info('{table}')"))?;
-    let names = st.query_map([], |r| r.get::<_, String>(0))?;
-    for n in names {
-        if n? == column {
-            return Ok(true);
-        }
-    }
-    Ok(false)
-}
-
-pub fn migrate(conn: &Connection) -> Result<()> {
-    let (mut applied, mut skipped) = (0, 0);
-    for stmt in statements(SCHEMA_PAPERS) {
-        if let Some((t, c)) = parse_add_column(&stmt)
-            && has_column(conn, t, c)?
-        {
-            skipped += 1;
-            continue;
-        }
-        conn.execute_batch(&stmt)
-            .with_context(|| format!("schema_papers.sql: {stmt}"))?;
-        applied += 1;
-    }
-    eprintln!("paper migrate: {applied} statements applied, {skipped} columns already there");
+/// The papers tables live in schema/pg.sql; kept as a command so old scripts still run.
+pub fn migrate(_conn: &Connection) -> Result<()> {
+    eprintln!("paper migrate: nothing to do, the schema is schema/pg.sql (zoo init)");
     Ok(())
 }
 
@@ -501,13 +453,5 @@ mod tests {
         }
         assert_eq!(lib.ids()?, ["2611.20218", "hep-th/9901001"]);
         Ok(())
-    }
-
-    #[test]
-    fn statement_splitter_ignores_comments_and_semicolons_in_them() {
-        let s = statements("-- a; b\nCREATE TABLE t (a INTEGER); -- tail; more\nALTER TABLE t ADD COLUMN c TEXT;\n");
-        assert_eq!(s, ["CREATE TABLE t (a INTEGER)", "ALTER TABLE t ADD COLUMN c TEXT"]);
-        assert_eq!(parse_add_column(&s[1]), Some(("t", "c")));
-        assert_eq!(parse_add_column(&s[0]), None);
     }
 }

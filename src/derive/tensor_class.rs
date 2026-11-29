@@ -5,8 +5,6 @@
 //! `vit.`, `visual.` or `aligner.` were counted as text parameters. Runs after the tensor importers and before
 //! `py/physics.py`, which reads the components.
 
-use std::path::Path;
-
 use anyhow::Result;
 
 use crate::db;
@@ -138,13 +136,13 @@ pub fn logical(name: &str, dtype: &str, n_params: i64) -> i64 {
 
 /// `zoo derive tensor-classes`: rewrites the derived columns where they differ and drops a `consolidated*` checkpoint
 /// that duplicates the sharded one (mistral-7b-instruct-v0.3 counted 14.5B parameters).
-pub fn run(db_path: &Path) -> Result<()> {
-    let mut conn = db::open(db_path)?;
+pub fn run() -> Result<()> {
+    let conn = db::open()?;
     let tx = conn.transaction()?;
     let dup = tx.execute(
-        "delete from tensors where shard like 'consolidated%' and exists
-           (select 1 from tensors o where o.artifact_id=tensors.artifact_id and o.shard not like 'consolidated%')",
-        [],
+        "delete from tensors where shard ilike 'consolidated%' and exists
+           (select 1 from tensors o where o.artifact_id=tensors.artifact_id and o.shard not ilike 'consolidated%')",
+        (),
     )?;
     let mut changed = 0usize;
     let mut total = 0usize;
@@ -152,16 +150,17 @@ pub fn run(db_path: &Path) -> Result<()> {
     let mut logical_fixed = 0usize;
     {
         let mut read = tx.prepare(
-            "select rowid, name, component, layer_index, expert_index, dtype, n_params, params_logical from tensors",
+            "select artifact_id, name, component, layer_index, expert_index, dtype, n_params, params_logical from tensors",
         )?;
         let mut upd = tx.prepare(
-            "update tensors set component=?2, layer_index=?3, expert_index=?4, params_logical=?5 where rowid=?1",
+            "update tensors set component=?2, layer_index=?3, expert_index=?4, params_logical=?5 where artifact_id=?1 and name=?6",
         )?;
         let mut pending = Vec::new();
-        let mut rows = read.query([])?;
+        let mut rows = read.query(())?;
         while let Some(r) = rows.next()? {
             total += 1;
             let (id, name): (i64, String) = (r.get(0)?, r.get(1)?);
+            let key = name.clone();
             let (comp, layer, expert): (Option<String>, Option<i64>, Option<i64>) = (r.get(2)?, r.get(3)?, r.get(4)?);
             let (dtype, n, old): (String, Option<i64>, Option<i64>) = (r.get(5)?, r.get(6)?, r.get(7)?);
             let c = classify(&name);
@@ -172,12 +171,12 @@ pub fn run(db_path: &Path) -> Result<()> {
                     *moved.entry((comp.unwrap_or_default(), c.component)).or_default() += 1;
                 }
                 logical_fixed += usize::from(lg_changed);
-                pending.push((id, c, lg));
+                pending.push((id, key, c, lg));
             }
         }
         drop(rows);
-        for (id, c, lg) in pending {
-            upd.execute(rusqlite::params![id, c.component, c.layer, c.expert, lg])?;
+        for (id, key, c, lg) in pending {
+            upd.execute(crate::db::params![id, c.component, c.layer, c.expert, lg, key])?;
             changed += 1;
         }
     }

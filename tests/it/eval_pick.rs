@@ -1,16 +1,13 @@
 use anyhow::Result;
-use rusqlite::Connection;
 
 /// The view `v_eval_pick` keeps one row per condition, normalises effort and picks by source rank.
 #[test]
 fn eval_pick_is_unique_per_condition() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
-    crate::zoo(&db, &["init"])?;
-    let c = Connection::open(&db)?;
+    let db = crate::Scratch::new()?;
+    let c = db.conn()?;
     c.execute_batch(
-        "ALTER TABLE eval_results ADD COLUMN dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN mirror_of INTEGER;
-         ALTER TABLE benchmarks ADD COLUMN merged_into INTEGER;
+        "ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS dup_of INTEGER; ALTER TABLE eval_results ADD COLUMN IF NOT EXISTS mirror_of INTEGER;
+         ALTER TABLE benchmarks ADD COLUMN IF NOT EXISTS merged_into INTEGER;
          INSERT INTO sources(id,name,priority) VALUES (9001,'a',1),(9002,'b',1);
          INSERT INTO benchmarks(id,name) VALUES (1,'Alpha'),(2,'Alpha twin');
          UPDATE benchmarks SET merged_into=1 WHERE id=2;
@@ -25,16 +22,15 @@ fn eval_pick_is_unique_per_condition() -> Result<()> {
            (7,1,1,NULL,9001,'max','leaderboard','B');
          UPDATE eval_results SET dup_of=1 WHERE id=5;",
     )?;
-    c.execute_batch(&std::fs::read_to_string("sql/views/v_eval_pick.sql")?)?;
     let dups: i64 = c.query_row(
         "SELECT COUNT(*) FROM (SELECT 1 FROM v_eval_pick GROUP BY model_id,bench_id,subset,effort,checkpoint,variant,harness,n_shot,cot,tools HAVING COUNT(*)>1)",
-        [],
+        (),
         |r| r.get(0),
     )?;
     assert_eq!(dups, 0);
     let rows: Vec<(String, i64)> = c
         .prepare("SELECT effort, eval_id FROM v_eval_pick ORDER BY eval_id")?
-        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .query_map((), |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<Result<_, _>>()?;
     // id 5 is a dup, id 7 has no value; id 2 (merged bench, leaderboard) beats id 1 (self-reported) in the same group
     assert_eq!(

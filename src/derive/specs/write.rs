@@ -2,8 +2,8 @@
 
 use std::collections::BTreeMap;
 
+use crate::db::{Connection, OptionalExt, Value as Sql, params};
 use anyhow::Result;
-use rusqlite::{Connection, OptionalExtension, params, types::Value as Sql};
 use serde_json::{Value, json};
 
 use super::select::{self, Row};
@@ -78,15 +78,15 @@ impl<'a> Writer<'a> {
     pub fn new(c: &'a Connection, cat: &'a BTreeMap<String, Field>, or_id: Option<i64>) -> Result<Self> {
         let mut src = BTreeMap::new();
         let mut st = c.prepare("select name, id from sources")?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (n, i) = r?;
             src.insert(n, i);
         }
         // columns added later by importers (hf_last_modified, openness_class ...) may not exist in a fresh schema
         let have: Vec<String> = c
-            .prepare("select name from pragma_table_info('models')")?
-            .query_map([], |r| r.get(0))?
-            .collect::<rusqlite::Result<_>>()?;
+            .prepare("select column_name::text from information_schema.columns where table_schema = current_schema() and table_name = 'models'")?
+            .query_map((), |r| r.get(0))?
+            .collect::<crate::db::Result<_>>()?;
         let by_field = cat
             .values()
             .filter_map(|f| entity_of(f).map(|(e, fld)| ((e.to_string(), fld), f)))
@@ -107,13 +107,13 @@ impl<'a> Writer<'a> {
         if let Some(h) = self.src.get("hf_config") {
             self.c.execute(
                 "update field_provenance set method='config' where entity='model_params' and method='api' and source_id=?1
-                   and raw_import_id in (select id from raw_imports where external_id like '%#config.json')",
+                   and raw_import_id in (select id from raw_imports where external_id ilike '%#config.json')",
                 [h],
             )?;
         }
         self.c.execute(
             "delete from field_provenance where id not in (select min(id) from field_provenance group by entity, entity_id, field, method, source_id, value)",
-            [],
+            (),
         )?;
         Ok(())
     }
@@ -138,7 +138,7 @@ impl<'a> Writer<'a> {
         let existing: Option<i64> = self
             .c
             .query_row(
-                "select id from field_provenance where entity=?1 and entity_id=?2 and field=?3 and method=?4 and source_id is ?5 order by id limit 1",
+                "select id from field_provenance where entity=?1 and entity_id=?2 and field=?3 and method=?4 and source_id is not distinct from ?5 order by id limit 1",
                 params![entity, id, field, method, source],
                 |r| r.get(0),
             )
@@ -147,14 +147,14 @@ impl<'a> Writer<'a> {
         match existing {
             Some(row) => {
                 self.c.execute(
-                    "update field_provenance set value=?2, raw_value=?3, raw_import_id=?4, confidence=?5, fetched_at=date('now') where id=?1",
+                    "update field_provenance set value=?2, raw_value=?3, raw_import_id=?4, confidence=?5, fetched_at=current_date::text where id=?1",
                     params![row, v, r, raw_import, conf],
                 )?;
             }
             None => {
                 self.c.execute(
                     "insert into field_provenance(entity,entity_id,field,value,raw_value,source_id,raw_import_id,method,confidence,is_selected,fetched_at)
-                     values (?1,?2,?3,?4,?5,?6,?7,?8,?9,0,date('now'))",
+                     values (?1,?2,?3,?4,?5,?6,?7,?8,?9,0,current_date::text)",
                     params![entity, id, field, v, r, source, raw_import, method, conf],
                 )?;
             }
@@ -194,13 +194,17 @@ impl<'a> Writer<'a> {
     pub fn backfill_legacy(&mut self, model_id: i64) -> Result<()> {
         let rows: Vec<(String, Value, Option<i64>, bool)> = {
             let mut st = self.c.prepare_cached(
-                "select p.key, coalesce(p.value_int,p.value_real,p.value_text,p.value_json), p.source_id, p.is_computed, d.value_type
+                "select p.key, p.value_int, p.value_real, p.value_text, p.value_json::text, p.source_id, p.is_computed, d.value_type
                  from model_params p join param_definitions d on d.key=p.key where p.model_id=?1 and p.stage=''
                    and not exists (select 1 from field_provenance f where f.entity='model_params' and f.entity_id=p.model_id and f.field=p.key)",
             )?;
             st.query_map([model_id], |r| {
-                let raw: rusqlite::types::Value = r.get(1)?;
-                let vt: String = r.get(4)?;
+                // The first non-null of the four typed columns, like SQLite's loosely typed one.
+                let raw = (1..=4)
+                    .map(|i| r.get::<_, Sql>(i))
+                    .find(|v| !matches!(v, Ok(Sql::Null)))
+                    .unwrap_or(Ok(Sql::Null))?;
+                let vt: String = r.get(7)?;
                 let v = match raw {
                     Sql::Integer(i) if vt == "bool" => json!(i != 0),
                     Sql::Integer(i) => json!(i),
@@ -212,11 +216,11 @@ impl<'a> Writer<'a> {
                 Ok((
                     r.get::<_, String>(0)?,
                     v,
-                    r.get::<_, Option<i64>>(2)?,
-                    r.get::<_, i64>(3)? != 0,
+                    r.get::<_, Option<i64>>(5)?,
+                    r.get::<_, i64>(6)? != 0,
                 ))
             })?
-            .collect::<rusqlite::Result<_>>()?
+            .collect::<crate::db::Result<_>>()?
         };
         let names: BTreeMap<i64, String> = self.src.iter().map(|(n, i)| (*i, n.clone())).collect();
         for (key, v, src, computed) in rows.into_iter().filter(|r| !r.1.is_null()) {
@@ -341,7 +345,7 @@ impl<'a> Writer<'a> {
             }
             let Some(w) = select::pick(&rows, &order) else { continue };
             self.c.execute(
-                "update field_provenance set is_selected=(id=?4) where entity=?1 and entity_id=?2 and field=?3",
+                "update field_provenance set is_selected=(id=?4)::int where entity=?1 and entity_id=?2 and field=?3",
                 params![entity, model_id, field, rows[w].id],
             )?;
             let m = rows[w].method.as_str();
@@ -446,7 +450,7 @@ impl<'a> Writer<'a> {
         ts: Option<&tensors::Summary>,
     ) -> Result<()> {
         self.c.execute(
-            "delete from model_components where model_id=?1 and description like 'derived:%'",
+            "delete from model_components where model_id=?1 and description ilike 'derived:%'",
             [model_id],
         )?;
         let mut roles: Vec<(&str, String, Value)> = Vec::new();
@@ -531,7 +535,7 @@ impl<'a> Writer<'a> {
                 (None, None)
             };
             self.c.execute(
-                "insert into model_layers(model_id,layer_index,stack,block_type,attention_scope,window,uses_rope,ffn_type,num_experts,top_k,d_ff)
+                "insert into model_layers(model_id,layer_index,stack,block_type,attention_scope,\"window\",uses_rope,ffn_type,num_experts,top_k,d_ff)
                  values (?1,?2,'decoder',?3,?4,?5,?6,?7,?8,?9,?10)",
                 params![
                     model_id,

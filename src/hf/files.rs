@@ -6,12 +6,11 @@
 //! Payloads go to `raw_imports` as `<repo>#<file>` (source `hf_config`), exactly like `py/backfill_raw.py` stores them.
 
 use std::collections::BTreeSet;
-use std::path::Path;
 use std::time::Duration;
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::{Context, Result};
 use clap::Args as ClapArgs;
-use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
@@ -112,21 +111,21 @@ fn store(conn: &Connection, src: i64, repo: &str, kind: &str, payload: &Value) -
     let body = payload.to_string();
     let sha = format!("{:x}", Sha256::digest(body.as_bytes()));
     conn.execute(
-        "insert or ignore into raw_imports(source_id,external_id,payload,payload_sha256) values (?1,?2,?3,?4)",
+        "INSERT INTO raw_imports(source_id,external_id,payload,payload_sha256) values (?1,?2,?3,?4) ON CONFLICT DO NOTHING",
         params![src, format!("{repo}#{kind}"), body, sha],
     )?;
     Ok(())
 }
 
-pub fn run(db_path: &Path, a: &Args) -> Result<()> {
-    let mut conn = db::open(db_path)?;
+pub fn run(a: &Args) -> Result<()> {
+    let conn = db::open()?;
     let src: i64 = conn
-        .query_row("select id from sources where name='hf_config'", [], |r| r.get(0))
+        .query_row("select id from sources where name='hf_config'", (), |r| r.get(0))
         .context("source hf_config")?;
     let repos: Vec<String> = if a.repos.is_empty() {
-        conn.prepare("select external_id from external_ids where source_id=?1 and external_id not like '%#%' order by external_id")?
+        conn.prepare("select external_id from external_ids where source_id=?1 and external_id not ilike '%#%' order by external_id")?
             .query_map([src], |r| r.get(0))?
-            .collect::<rusqlite::Result<_>>()?
+            .collect::<crate::db::Result<_>>()?
     } else {
         a.repos.clone()
     };
@@ -147,14 +146,14 @@ pub fn run(db_path: &Path, a: &Args) -> Result<()> {
         };
         let have: BTreeSet<String> = {
             let mut st = tx.prepare(
-                "select substr(external_id, length(?1)+2) from raw_imports where external_id like ?2 escape '\\'",
+                "select substr(external_id, length(?1)+2) from raw_imports where external_id ilike ?2 escape '\\'",
             )?;
             let pat = format!(
                 "{}#%",
                 repo.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_")
             );
             let rows = st.query_map(params![repo, pat], |r| r.get::<_, String>(0))?;
-            let mut s: BTreeSet<String> = rows.collect::<rusqlite::Result<_>>()?;
+            let mut s: BTreeSet<String> = rows.collect::<crate::db::Result<_>>()?;
             if s.contains("tokenizer.json.summary") {
                 s.insert(BIG.to_string());
             }

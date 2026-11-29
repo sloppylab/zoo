@@ -11,11 +11,10 @@
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write as _;
-use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::{Context, Result};
 use clap::Args as ClapArgs;
-use rusqlite::Connection;
 
 use crate::db;
 
@@ -515,12 +514,12 @@ impl BenchAgg {
 }
 
 fn load(conn: &Connection) -> Result<Data> {
-    let today: String = conn.query_row("select date('now')", [], |r| r.get(0))?;
+    let today: String = conn.query_row("select current_date::text", (), |r| r.get(0))?;
     let mut models = HashMap::new();
     let mut st = conn.prepare(
         "select id, coalesce(release_date, api_release_date, weights_release_date), params_active, coalesce(name, slug) from models",
     )?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, Option<String>>(1)?,
@@ -542,7 +541,7 @@ fn load(conn: &Connection) -> Result<Data> {
     let mut benches = BTreeMap::new();
     let mut st =
         conn.prepare("select id, name||coalesce(' '||version,''), category from benchmarks where merged_into is null")?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, String>(1)?,
@@ -559,7 +558,7 @@ fn load(conn: &Connection) -> Result<Data> {
          where e.dup_of is null and e.mirror_of is null and e.qa_flag is null and e.value_pct between 0 and 100
            and s.name<>'lmarena' and b.merged_into is null and (e.subset is null or e.subset in ('','overall'))",
     )?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((
             r.get::<_, i64>(0)?,
             r.get::<_, i64>(1)?,
@@ -593,13 +592,13 @@ fn load(conn: &Connection) -> Result<Data> {
     }
     let mut bench_datasets: HashMap<i64, HashSet<i64>> = HashMap::new();
     let mut st = conn.prepare("select benchmark_id, dataset_id from benchmark_datasets")?;
-    for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
+    for r in st.query_map((), |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
         let (b, d) = r?;
         bench_datasets.entry(b).or_default().insert(d);
     }
     let mut model_train: HashMap<i64, HashSet<i64>> = HashMap::new();
     let mut st = conn.prepare("select model_id, dataset_id, role from model_datasets")?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?))
     })? {
         let (m, d, role) = r?;
@@ -902,8 +901,8 @@ pub fn card_text(c: &Card, min_models: usize) -> String {
 }
 
 #[allow(clippy::print_stdout)]
-pub fn run(db_path: &Path, a: &Args) -> Result<()> {
-    let conn = db::open_ro(db_path)?;
+pub fn run(a: &Args) -> Result<()> {
+    let conn = db::open_ro()?;
     let d = load(&conn).context("load benchmark data")?;
     if let Some(name) = &a.name {
         let ids = resolve(&conn, &d, name)?;

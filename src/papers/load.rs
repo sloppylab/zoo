@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 use std::path::Path;
 
+use crate::db::{OptionalExt, Transaction, params};
 use anyhow::{Context, Result};
-use rusqlite::{OptionalExtension, Transaction, params};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
@@ -221,15 +221,15 @@ impl Registry {
         // Models: HF repo ids sit in external_ids as `org/name` (no '#' variants). Lowest model id wins a tie.
         let mut models = HashMap::new();
         let mut st = tx.prepare(
-            "select lower(external_id), model_id from external_ids where external_id like '%/%' and external_id not like '%#%' order by model_id desc",
+            "select lower(external_id), model_id from external_ids where external_id ilike '%/%' and external_id not ilike '%#%' order by model_id desc",
         )?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (k, v) = r?;
             models.insert(k, v);
         }
         let mut datasets = HashMap::new();
         let mut st = tx.prepare("select lower(hf_id), id from datasets where hf_id is not null order by id desc")?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (k, v) = r?;
             datasets.insert(k, v);
         }
@@ -237,15 +237,15 @@ impl Registry {
         let mut benchmarks = HashMap::new();
         let mut st = tx.prepare(
             "select lower(coalesce(hf_dataset_id, name)), id from benchmarks
-             where (hf_dataset_id is not null or name like '%/%') order by id desc",
+             where (hf_dataset_id is not null or name ilike '%/%') order by id desc",
         )?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (k, v) = r?;
             benchmarks.insert(k, v);
         }
         let mut repos = HashMap::new();
         let mut st = tx.prepare("select url, id from code_repos order by id desc")?;
-        for r in st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
+        for r in st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))? {
             let (k, v) = r?;
             repos.insert(repo_key(&k), v);
         }
@@ -292,8 +292,8 @@ struct Link<'a> {
 
 fn insert_link(tx: &Transaction, l: &Link) -> Result<()> {
     tx.prepare_cached(
-        "insert or ignore into paper_links(paper_id, target_kind, target_id, target_raw, role, method, chunk_id)
-         values (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        "INSERT INTO paper_links(paper_id, target_kind, target_id, target_raw, role, method, chunk_id)
+         values (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT DO NOTHING",
     )?
     .execute(params![
         l.paper_id, l.target.0, l.target.1, l.target.2, l.role, l.method, l.chunk_id
@@ -314,15 +314,15 @@ struct Stats {
     not_in_db: usize,
 }
 
-pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
+pub fn run(conn: &mut crate::db::Connection, lib: &Library) -> Result<()> {
     let tx = conn.transaction()?;
     let reg = Registry::load(&tx)?;
-    tx.execute(&format!("delete from paper_links where method in ({OWN_METHODS})"), [])?;
+    tx.execute(&format!("delete from paper_links where method in ({OWN_METHODS})"), ())?;
     // OpenAlex rows (bib_key 'openalex') come from `paper discover`, not from library/: keep them.
-    tx.execute("delete from citations where bib_key is not 'openalex'", [])?;
+    tx.execute("delete from citations where bib_key is distinct from 'openalex'", ())?;
 
     // Facts from papers are rebuilt from extract/*.json like the links above.
-    tx.execute("delete from field_provenance where method='paper'", [])?;
+    tx.execute("delete from field_provenance where method='paper'", ())?;
     let paper_src = super::specs_load::paper_source(&tx)?;
     let mut specs = super::specs_load::SpecStats::default();
     let mut st = Stats::default();
@@ -349,13 +349,12 @@ pub fn run(conn: &mut rusqlite::Connection, lib: &Library) -> Result<()> {
     let ideas = super::ideas::load_seed(&tx)?;
     // Every paper gets a tier: `linked` when anything in the registry points at it, else `count_only`.
     tx.execute(
-        "update papers set fetch_tier='linked' where fetch_tier is not 'linked' and id in (
+        "update papers set fetch_tier='linked' where fetch_tier is distinct from 'linked' and id in (
            select paper_id from paper_links union select paper_id from model_papers union select paper_id from dataset_papers)",
-        [],
+        (),
     )?;
-    tx.execute("update papers set fetch_tier='count_only' where fetch_tier is null", [])?;
-    tx.execute("insert into chunks_fts(chunks_fts) values('rebuild')", [])?;
-    let links: i64 = tx.query_row("select count(*) from paper_links", [], |r| r.get(0))?;
+    tx.execute("update papers set fetch_tier='count_only' where fetch_tier is null", ())?;
+    let links: i64 = tx.query_row("select count(*) from paper_links", (), |r| r.get(0))?;
     super::counts::load(&tx, lib)?;
     tx.commit()?;
     eprintln!(
@@ -391,7 +390,7 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
         st.meta += 1;
         tx.execute(
             "update papers set
-               title = case when title like 'arXiv:%' then ?2 else title end,
+               title = case when title ilike 'arXiv:%' then ?2 else title end,
                abstract = ?3, published = ?4, updated = ?5, latest_version = ?6, primary_category = ?7, categories = ?8,
                doi = coalesce(doi, ?9), venue = coalesce(venue, ?10), year = coalesce(year, ?11), url = coalesce(url, ?12)
              where id = ?1",
@@ -412,12 +411,12 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
         )?;
         if let Some(doi) = &a.doi {
             tx.execute(
-                "insert or ignore into paper_ids(paper_id, scheme, value) values (?1, 'doi', ?2)",
+                "INSERT INTO paper_ids(paper_id, scheme, value) values (?1, 'doi', ?2) ON CONFLICT DO NOTHING",
                 params![paper_id, doi],
             )?;
         }
         tx.execute(
-            "insert or ignore into extractions(paper_id, step, input_sha, version, file) values (?1, 'meta', ?2, 'arxiv-atom-1', 'meta/arxiv.xml')",
+            "INSERT INTO extractions(paper_id, step, input_sha, version, file) values (?1, 'meta', ?2, 'arxiv-atom-1', 'meta/arxiv.xml') ON CONFLICT DO NOTHING",
             params![paper_id, sha256_hex(x.as_bytes())],
         )?;
     }
@@ -426,7 +425,7 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
         // HF fills only what arXiv did not (title, abstract); its own columns are always set.
         tx.execute(
             "update papers set
-               title = case when title like 'arXiv:%' and ?2 is not null then ?2 else title end,
+               title = case when title ilike 'arXiv:%' and ?2 is not null then ?2 else title end,
                abstract = coalesce(abstract, ?3), hf_upvotes = ?4, hf_summary = ?5
              where id = ?1",
             params![paper_id, h.title, h.summary, h.upvotes, h.ai_summary],
@@ -451,7 +450,7 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
         for (pos, (name, user)) in names.iter().enumerate() {
             let author_id = author(tx, name, user.as_deref())?;
             tx.execute(
-                "insert or ignore into paper_authors(paper_id, author_id, pos) values (?1, ?2, ?3)",
+                "INSERT INTO paper_authors(paper_id, author_id, pos) values (?1, ?2, ?3) ON CONFLICT DO NOTHING",
                 params![paper_id, author_id, pos as i64],
             )?;
         }
@@ -511,7 +510,7 @@ fn load_paper(tx: &Transaction, reg: &Registry, lib: &Library, id: &str, paper_i
             doc.input_sha.clone()
         };
         tx.execute(
-            "insert or ignore into extractions(paper_id, step, input_sha, version, file) values (?1, 'parse', ?2, ?3, 'parsed/doc.json')",
+            "INSERT INTO extractions(paper_id, step, input_sha, version, file) values (?1, 'parse', ?2, ?3, 'parsed/doc.json') ON CONFLICT DO NOTHING",
             params![paper_id, sha, doc.version],
         )?;
         let anchors = load_chunks(tx, paper_id, &doc)?;
@@ -562,11 +561,10 @@ fn author(tx: &Transaction, name: &str, user: Option<&str>) -> Result<i64> {
     if let Some(id) = found {
         return Ok(id);
     }
-    tx.execute(
+    Ok(tx.insert(
         "insert into authors(name, hf_user) values (?1, ?2)",
         params![name, user],
-    )?;
-    Ok(tx.last_insert_rowid())
+    )?)
 }
 
 /// Upserts the chunks (ids stay stable), drops the ones the new parse no longer has, returns anchor -> chunk id.
@@ -643,7 +641,7 @@ fn load_citations(tx: &Transaction, paper_id: i64, doc: &Doc, anchors: &HashMap<
             }
         };
         tx.execute(
-            "insert or ignore into citations(citing_id, cited_id, cited_raw, bib_key, chunk_id) values (?1, ?2, ?3, ?4, ?5)",
+            "INSERT INTO citations(citing_id, cited_id, cited_raw, bib_key, chunk_id) values (?1, ?2, ?3, ?4, ?5) ON CONFLICT DO NOTHING",
             params![paper_id, cited_id, raw, key, chunk_id],
         )?;
     }
@@ -653,16 +651,16 @@ fn load_citations(tx: &Transaction, paper_id: i64, doc: &Doc, anchors: &HashMap<
 /// model_papers / dataset_papers (written by Python scripts) -> paper_links, keeping their role.
 fn mirror_links(tx: &Transaction) -> Result<()> {
     tx.execute(
-        "insert or ignore into paper_links(paper_id, target_kind, target_id, role, method)
+        "INSERT INTO paper_links(paper_id, target_kind, target_id, role, method)
          select paper_id, 'model', model_id, coalesce(role, 'references'), 'hf_tag' from model_papers
-         where paper_id is not null and model_id is not null",
-        [],
+         where paper_id is not null and model_id is not null ON CONFLICT DO NOTHING",
+        (),
     )?;
     tx.execute(
-        "insert or ignore into paper_links(paper_id, target_kind, target_id, role, method)
+        "INSERT INTO paper_links(paper_id, target_kind, target_id, role, method)
          select paper_id, 'dataset', dataset_id, 'references', 'hf_tag' from dataset_papers
-         where paper_id is not null and dataset_id is not null",
-        [],
+         where paper_id is not null and dataset_id is not null ON CONFLICT DO NOTHING",
+        (),
     )?;
     Ok(())
 }
@@ -671,7 +669,7 @@ fn mirror_links(tx: &Transaction) -> Result<()> {
 fn benchmark_links(tx: &Transaction) -> Result<()> {
     let rows: Vec<(i64, String)> = {
         let mut st = tx.prepare("select benchmark_id, arxiv_id from benchmark_info where arxiv_id is not null")?;
-        st.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        st.query_map((), |r| Ok((r.get(0)?, r.get(1)?)))?
             .collect::<std::result::Result<_, _>>()?
     };
     for (bench, raw) in rows {
@@ -685,7 +683,7 @@ fn benchmark_links(tx: &Transaction) -> Result<()> {
             .optional()?;
         if let Some(p) = paper {
             tx.execute(
-                "insert or ignore into paper_links(paper_id, target_kind, target_id, role, method) values (?1, 'benchmark', ?2, 'introduces', 'benchmark_info')",
+                "INSERT INTO paper_links(paper_id, target_kind, target_id, role, method) values (?1, 'benchmark', ?2, 'introduces', 'benchmark_info') ON CONFLICT DO NOTHING",
                 params![p, bench],
             )?;
         }

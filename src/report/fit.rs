@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 use std::fmt::Write as _;
 
+use crate::db::{Connection, OptionalExt, params};
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, OptionalExtension, params};
 
 /// Fraction of device memory usable for weights + KV (rest: activations, CUDA graphs, fragmentation).
 const USABLE: f64 = 0.9;
@@ -270,7 +270,7 @@ pub fn load_spec(conn: &Connection, slug: &str) -> Result<Spec> {
 
     let mut p = Params::default();
     let mut st = conn.prepare_cached(
-        "select key, coalesce(value_real, value_int), cast(coalesce(value_text, value_json) as text) from model_params where model_id=?1 and stage=''",
+        "select key, coalesce(value_real, value_int), coalesce(value_text, value_json::text) from model_params where model_id=?1 and stage=''",
     )?;
     for r in st.query_map(params![id], |r| {
         Ok((
@@ -289,7 +289,7 @@ pub fn load_spec(conn: &Connection, slug: &str) -> Result<Spec> {
     // Layer kinds: model_layers, else layer_types, else all global.
     let mut layers: Vec<Layer> = Vec::new();
     let mut st = conn.prepare_cached(
-        "select block_type, attention_scope, window from model_layers where model_id=?1 and stack='decoder' order by layer_index",
+        "select block_type, attention_scope, \"window\" from model_layers where model_id=?1 and stack='decoder' order by layer_index",
     )?;
     for r in st.query_map(params![id], |r| {
         Ok((
@@ -398,7 +398,7 @@ pub fn load_hardware(conn: &Connection) -> Result<Vec<Hw>> {
                 (select min(usd_per_hour) from hardware_prices p where p.hardware_id=h.id)
          from hardware h where h.memory_gb is not null and h.mem_bandwidth_tbs is not null order by h.memory_gb, h.name",
     )?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok(Hw {
             name: r.get(0)?,
             mem_gb: r.get(1)?,
@@ -406,7 +406,7 @@ pub fn load_hardware(conn: &Connection) -> Result<Vec<Hw>> {
             usd_h: r.get(3)?,
         })
     })?;
-    Ok(rows.collect::<rusqlite::Result<_>>()?)
+    Ok(rows.collect::<crate::db::Result<_>>()?)
 }
 
 /// Checkpoint size and its dominant dtypes, from the first safetensors artifact's tensors (else param_breakdown).
@@ -778,8 +778,8 @@ pub fn render_json(spec: &Spec, ckpt: Option<&str>, rows: &[HwRow], ctxs: &[u64]
 fn summary(conn: &Connection) -> Result<String> {
     let slugs: Vec<String> = conn
         .prepare("select slug from models order by slug")?
-        .query_map([], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+        .query_map((), |r| r.get(0))?
+        .collect::<crate::db::Result<_>>()?;
     let (mut full, mut assumed, mut no_params, mut no_geom) = (0, 0, 0, 0);
     let mut by_kind: HashMap<&str, usize> = HashMap::new();
     let mut missing: Vec<String> = Vec::new();

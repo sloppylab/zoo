@@ -1,12 +1,12 @@
 //! `zoo paper report`: coverage of the paper library and the links (stdout).
 
+use crate::db::Connection;
 use anyhow::Result;
-use rusqlite::Connection;
 
 use super::Library;
 
 fn count(conn: &Connection, sql: &str) -> Result<i64> {
-    Ok(conn.query_row(sql, [], |r| r.get(0))?)
+    Ok(conn.query_row(sql, (), |r| r.get(0))?)
 }
 
 #[allow(clippy::print_stdout)]
@@ -28,7 +28,7 @@ pub fn run(conn: &Connection, lib: &Library) -> Result<()> {
     println!("  with metadata      {with_meta}  (abstract loaded)");
     println!(
         "  placeholder title  {}",
-        count(conn, "select count(*) from papers where title like 'arXiv:%'")?
+        count(conn, "select count(*) from papers where title ilike 'arXiv:%'")?
     );
     println!(
         "  with body          {with_body}  (source or PDF in {})",
@@ -44,9 +44,9 @@ pub fn run(conn: &Connection, lib: &Library) -> Result<()> {
 
     println!("links by target kind and role");
     let mut st = conn.prepare(
-        "select target_kind, role, count(*), sum(target_id is null) from paper_links group by 1, 2 order by 1, 2",
+        "select target_kind, role, count(*), count(*) filter (where target_id is null) from paper_links group by 1, 2 order by 1, 2",
     )?;
-    let rows = st.query_map([], |r| {
+    let rows = st.query_map((), |r| {
         Ok((
             r.get::<_, String>(0)?,
             r.get::<_, String>(1)?,

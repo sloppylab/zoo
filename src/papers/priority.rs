@@ -4,8 +4,8 @@
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::Result;
-use rusqlite::Connection;
 
 use super::{normalize_id, scan_ids};
 
@@ -80,7 +80,7 @@ pub fn score_all(conn: &Connection, root: Option<&Path>) -> Result<Vec<Scored>> 
          join paper_ids pi on pi.paper_id = p.id and pi.scheme = 'arxiv'",
     )?;
     let rows: Vec<Row> = st
-        .query_map([], |r| {
+        .query_map((), |r| {
             Ok(Row {
                 paper_id: r.get(0)?,
                 id: r.get(1)?,
@@ -106,7 +106,7 @@ pub fn score_all(conn: &Connection, root: Option<&Path>) -> Result<Vec<Scored>> 
          union all select mp.paper_id, coalesce(mp.role, 'introduces'), {class} from model_papers mp \
          join models m on m.id = mp.model_id"
     ))?;
-    for r in st.query_map([], |r| {
+    for r in st.query_map((), |r| {
         Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?, r.get::<_, String>(2)?))
     })? {
         let (p, role, class) = r?;
@@ -119,7 +119,7 @@ pub fn score_all(conn: &Connection, root: Option<&Path>) -> Result<Vec<Scored>> 
          from paper_links l where l.target_kind = 'benchmark' and l.role = 'introduces' and l.target_id is not null",
     )?;
     let mut bench: HashMap<i64, i64> = HashMap::new();
-    for r in st.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
+    for r in st.query_map((), |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))? {
         let (p, n) = r?;
         *bench.entry(p).or_default() += n;
     }
@@ -128,13 +128,13 @@ pub fn score_all(conn: &Connection, root: Option<&Path>) -> Result<Vec<Scored>> 
     let mut st = conn.prepare(
         "select paper_id from paper_links where target_kind = 'dataset' union select paper_id from dataset_papers",
     )?;
-    for r in st.query_map([], |r| r.get::<_, i64>(0))? {
+    for r in st.query_map((), |r| r.get::<_, i64>(0))? {
         with_dataset.insert(r?);
     }
 
     let mut found: HashSet<i64> = HashSet::new();
     let mut st = conn.prepare("select paper_id from paper_sources where source = 'hf-daily'")?;
-    for r in st.query_map([], |r| r.get::<_, i64>(0))? {
+    for r in st.query_map((), |r| r.get::<_, i64>(0))? {
         found.insert(r?);
     }
     let seeded = seeded_ids(root);
@@ -222,23 +222,21 @@ fn seeded_ids(root: Option<&Path>) -> HashSet<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::db;
 
-    fn conn() -> Result<(tempfile::TempDir, Connection)> {
-        let dir = tempfile::tempdir()?;
-        let path = dir.path().join("r.db");
-        db::init(&path)?;
-        Ok((dir, db::open(&path)?))
+    fn conn() -> Result<(crate::dbtest::Scratch, Connection)> {
+        let scratch = crate::dbtest::Scratch::new()?;
+        let conn = scratch.conn()?;
+        Ok((scratch, conn))
     }
 
     fn paper(c: &Connection, id: i64, arxiv: &str, published: &str, tier: &str) -> Result<()> {
         c.execute(
             "insert into papers(id, title, arxiv_id, published, fetch_tier) values (?1, ?2, ?3, ?4, ?5)",
-            rusqlite::params![id, format!("paper {id}"), arxiv, published, tier],
+            crate::db::params![id, format!("paper {id}"), arxiv, published, tier],
         )?;
         c.execute(
             "insert into paper_ids(paper_id, scheme, value) values (?1, 'arxiv', ?2)",
-            rusqlite::params![id, arxiv],
+            crate::db::params![id, arxiv],
         )?;
         Ok(())
     }
@@ -260,16 +258,16 @@ mod tests {
         paper(&c, 5, "2501.00005", "2025-01-05", "count_only")?; // newest, but count_only goes last
         paper(&c, 6, "2404.00006", "2024-04-05", "linked")?; // dataset
         paper(&c, 7, "2405.00007", "2024-05-05", "linked")?; // other model link
-        c.execute("alter table models add column openness_class text", [])?;
-        c.execute("insert into models(id, slug, name, openness_class) values (1, 'm', 'm', 'fully_open'), (2, 'n', 'n', 'proprietary')", [])?;
+        c.execute("alter table models add column if not exists openness_class text", ())?;
+        c.execute("insert into models(id, slug, name, openness_class) values (1, 'm', 'm', 'fully_open'), (2, 'n', 'n', 'proprietary')", ())?;
         c.execute(
             "insert into model_papers(model_id, paper_id, role) values (1, 1, 'introduces'), (2, 7, 'references')",
-            [],
+            (),
         )?;
-        c.execute("insert into benchmarks(id, name) values (1, 'b')", [])?;
+        c.execute("insert into benchmarks(id, name) values (1, 'b')", ())?;
         c.execute(
             "insert into paper_links(paper_id, target_kind, target_id, role, method) values (2, 'benchmark', 1, 'introduces', 'benchmark_info')",
-            [],
+            (),
         )?;
         for i in 0..15 {
             c.execute(
@@ -277,8 +275,8 @@ mod tests {
                 [format!("m{i}")],
             )?;
         }
-        c.execute("insert into datasets(id, name) values (1, 'd')", [])?;
-        c.execute("insert into dataset_papers(dataset_id, paper_id) values (1, 6)", [])?;
+        c.execute("insert into datasets(id, name) values (1, 'd')", ())?;
+        c.execute("insert into dataset_papers(dataset_id, paper_id) values (1, 6)", ())?;
 
         let s = score_all(&c, None)?;
         let order: Vec<&str> = s.iter().map(|p| p.id.as_str()).collect();

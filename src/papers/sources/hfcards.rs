@@ -1,8 +1,8 @@
 //! `--source hf-cards`: arXiv ids mentioned in model and dataset text already in the DB (dataset cards and descriptions,
 //! benchmark descriptions, source URLs and evidence, raw HF payloads). No network.
 
+use crate::db::params;
 use anyhow::Result;
-use rusqlite::params;
 
 use super::{Opts, Store, Work};
 use crate::papers::scan_ids;
@@ -29,11 +29,12 @@ pub fn run(store: &mut Store, opts: &Opts) -> Result<()> {
     let mut seen = std::collections::HashSet::new();
     let mut found: Vec<(String, String)> = Vec::new();
     for (table, col) in COLUMNS {
-        let sql = format!("select \"{col}\" from \"{table}\" where \"{col}\" like '%arxiv%'");
-        let Ok(mut st) = store.tx().prepare(&sql) else {
+        let sql = format!("select \"{col}\"::text from \"{table}\" where \"{col}\"::text ilike '%arxiv%'");
+        if !crate::papers::has_column(store.tx(), table, col)? {
             eprintln!("paper discover: hf-cards: no {table}.{col}, skipped");
             continue;
-        };
+        }
+        let mut st = store.tx().prepare(&sql)?;
         let rows = st.query_map(params![], |r| r.get::<_, Option<String>>(0))?;
         for text in rows.flatten().flatten() {
             for id in scan_ids(&text) {

@@ -1,5 +1,5 @@
+use crate::db::{Connection, params};
 use anyhow::Result;
-use rusqlite::{Connection, params};
 
 fn raw(c: &Connection, id: &str, payload: &str) -> Result<()> {
     c.execute(
@@ -11,9 +11,8 @@ fn raw(c: &Connection, id: &str, payload: &str) -> Result<()> {
 
 /// One open model whose stored values are wrong in the ways the real data was: HF total unreliable, paradigm from a seed,
 /// curated context length different from the config.
-fn tiny(path: &std::path::Path) -> Result<()> {
-    crate::zoo(path, &["init"])?;
-    let c = Connection::open(path)?;
+fn tiny(path: &crate::Scratch) -> Result<()> {
+    let c = path.conn()?;
     c.execute_batch(
         "INSERT INTO models(id,slug,name,access_type,paradigm,params_total,context_length,model_type)
            VALUES (1,'tiny','Tiny','open_weights','encoder_decoder',5,4096,'llama');
@@ -43,31 +42,30 @@ fn tiny(path: &std::path::Path) -> Result<()> {
 
 fn param(c: &Connection, key: &str) -> Result<Option<String>> {
     Ok(c.query_row(
-        "SELECT coalesce(value_int,value_real,value_text,value_json) FROM model_params WHERE model_id=1 AND key=?1",
+        "SELECT coalesce(value_int::text,value_real::text,value_text,value_json::text) FROM model_params WHERE model_id=1 AND key=?1",
         [key],
-        |r| r.get::<_, Option<rusqlite::types::Value>>(0),
+        |r| r.get::<_, Option<crate::db::Value>>(0),
     )
     .ok()
     .flatten()
     .map(|v| match v {
-        rusqlite::types::Value::Integer(i) => i.to_string(),
-        rusqlite::types::Value::Real(f) => f.to_string(),
-        rusqlite::types::Value::Text(t) => t,
+        crate::db::Value::Integer(i) => i.to_string(),
+        crate::db::Value::Real(f) => f.to_string(),
+        crate::db::Value::Text(t) => t,
         _ => String::new(),
     }))
 }
 
 #[test]
 fn files_beat_wrong_totals_and_seeds_and_curated_context_is_kept() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
+    let db = crate::Scratch::new()?;
     tiny(&db)?;
     crate::zoo(&db, &["derive", "tensor-classes"])?;
     crate::zoo(&db, &["derive", "specs"])?;
-    let c = Connection::open(&db)?;
+    let c = db.conn()?;
     let (total, paradigm, ctx): (i64, String, i64) = c.query_row(
         "SELECT params_total, paradigm, context_length FROM models WHERE id=1",
-        [],
+        (),
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
     assert_eq!(
@@ -92,8 +90,8 @@ fn files_beat_wrong_totals_and_seeds_and_curated_context_is_kept() -> Result<()>
     // provenance: every candidate is kept, exactly one is selected
     let rows: Vec<(String, i64)> = c
         .prepare("SELECT method, is_selected FROM field_provenance WHERE entity='models' AND entity_id=1 AND field='params_total' ORDER BY method")?
-        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
+        .query_map((), |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<crate::db::Result<_>>()?;
     assert_eq!(rows.iter().map(|r| r.1).sum::<i64>(), 1);
     assert!(rows.iter().any(|r| r.0 == "file_header" && r.1 == 1));
     assert!(rows.iter().any(|r| r.0 == "api"), "HF dtype sum kept as an alternative");
@@ -103,19 +101,18 @@ fn files_beat_wrong_totals_and_seeds_and_curated_context_is_kept() -> Result<()>
 
 #[test]
 fn second_run_changes_nothing_and_sheet_and_coverage_render() -> Result<()> {
-    let dir = tempfile::tempdir()?;
-    let db = dir.path().join("r.db");
+    let db = crate::Scratch::new()?;
     tiny(&db)?;
     crate::zoo(&db, &["derive", "specs"])?;
     let count =
-        |c: &Connection| -> Result<i64> { Ok(c.query_row("SELECT count(*) FROM field_provenance", [], |r| r.get(0))?) };
-    let n1 = count(&Connection::open(&db)?)?;
+        |c: &Connection| -> Result<i64> { Ok(c.query_row("SELECT count(*) FROM field_provenance", (), |r| r.get(0))?) };
+    let n1 = count(&db.conn()?)?;
     crate::zoo(&db, &["derive", "specs"])?;
-    let c2 = Connection::open(&db)?;
+    let c2 = db.conn()?;
     let fresh: Vec<String> = c2
         .prepare("SELECT entity||'.'||field||' '||method FROM field_provenance ORDER BY id DESC LIMIT ?1")?
         .query_map([count(&c2)? - n1], |r| r.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+        .collect::<crate::db::Result<_>>()?;
     assert_eq!(
         n1,
         count(&c2)?,

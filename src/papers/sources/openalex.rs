@@ -4,8 +4,8 @@
 //! Politeness: >= 0.25 s between requests; `mailto` is sent only when OPENALEX_MAILTO is set, `api_key` only when
 //! OPENALEX_API_KEY is set (OpenAlex now meters keyless use per IP).
 
+use crate::db::params;
 use anyhow::{Context, Result};
-use rusqlite::params;
 use serde_json::Value;
 
 use super::util::{enc, file_safe, norm_doi};
@@ -145,7 +145,7 @@ pub fn run_refs(ctx: &mut Ctx, store: &mut Store, opts: &Opts) -> Result<()> {
         let mut st = store
             .tx()
             .prepare("select arxiv_id from papers where fetch_tier='linked' and arxiv_id is not null order by id")?;
-        st.query_map([], |r| r.get::<_, String>(0))?
+        st.query_map((), |r| r.get::<_, String>(0))?
             .collect::<std::result::Result<_, _>>()?
     };
     let mut fetched = 0;

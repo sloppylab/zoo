@@ -5,8 +5,11 @@ import obs
 
 
 class T(unittest.TestCase):
+    def tearDown(self):
+        self.c.commit(); c = obs.pgdb.connect(autocommit=True); c.execute('drop schema if exists "%s" cascade' % self.p); c.close()
+
     def setUp(self):
-        self.d = tempfile.mkdtemp(); self.p = os.path.join(self.d, "obs.db"); os.environ["ZOO_OBS_DB"] = self.p; self.c = obs.connect()
+        self.d = tempfile.mkdtemp(); self.p = "obs_test_%d_%d" % (os.getpid(), int(time.time() * 1e6) % 10**9); os.environ["ZOO_OBS_SCHEMA"] = self.p; self.c = obs.connect()
 
     def test_price(self):
         self.assertAlmostEqual(obs.price(1_000_000, 1_000_000), 0.75)

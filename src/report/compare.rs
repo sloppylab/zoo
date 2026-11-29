@@ -1,22 +1,20 @@
 //! Head-to-head of two models on benchmarks: the one rule in `docs/rules/compare.md`.
 //!
 //! Replaces the benchmark part of `py/compare.py` (the arch/memory/price sections are not ported here).
-//! Input is the view `v_eval_pick` (`sql/views/v_eval_pick.sql`, created as a TEMP view so a read-only DB works).
+//! Input is the view `v_eval_pick` (schema/pg_post.sql).
 //! `compute` is pure (rows in, `Report` out); `load` + `run` do the I/O.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write as _;
-use std::path::Path;
 
+use crate::db::Connection;
 use anyhow::{Context, Result, bail};
 use clap::Args as ClapArgs;
-use rusqlite::Connection;
 use serde::Serialize;
 
 use super::bench::{mean, quantile, std_dev};
 use crate::db;
 
-const VIEW_SQL: &str = include_str!("../../sql/views/v_eval_pick.sql");
 const MIN_SD_MODELS: usize = 5;
 const BOOTSTRAP_N: usize = 1000;
 const BOOTSTRAP_SEED: u64 = 42;
@@ -522,21 +520,13 @@ pub fn compute(
 // ---------- I/O ----------
 
 pub fn load(conn: &Connection) -> Result<(Vec<Row>, HashMap<i64, BenchInfo>)> {
-    let view = VIEW_SQL
-        .replace(
-            "DROP VIEW IF EXISTS v_eval_pick",
-            "DROP VIEW IF EXISTS temp.v_eval_pick",
-        )
-        .replace("CREATE VIEW", "CREATE TEMP VIEW");
-    conn.execute_batch(&view)
-        .context("create v_eval_pick (needs benchmarks.merged_into: run py/apply_bench_identity.py first)")?;
     let mut st = conn.prepare(
         "SELECT model_id, bench_id, subset, effort, CAST(checkpoint AS TEXT), CAST(variant AS TEXT), CAST(harness AS TEXT),
                 CAST(n_shot AS TEXT), CAST(cot AS TEXT), CAST(tools AS TEXT), value_pct, stderr, trust_tier, source_kind
          FROM v_eval_pick",
     )?;
     let rows = st
-        .query_map([], |r| {
+        .query_map((), |r| {
             Ok(Row {
                 model_id: r.get(0)?,
                 bench_id: r.get(1)?,
@@ -559,7 +549,7 @@ pub fn load(conn: &Connection) -> Result<(Vec<Row>, HashMap<i64, BenchInfo>)> {
         .collect::<Result<Vec<_>, _>>()?;
     let mut st = conn.prepare("SELECT id, name, category, COALESCE(higher_is_better, 1), version FROM benchmarks")?;
     let benches = st
-        .query_map([], |r| {
+        .query_map((), |r| {
             Ok((
                 r.get::<_, i64>(0)?,
                 BenchInfo {
@@ -589,8 +579,8 @@ pub fn report(conn: &Connection, a: &str, b: &str, include_self: bool) -> Result
     Ok(compute(&rows, &benches, (ia, a), (ib, b), include_self))
 }
 
-pub fn run(db_path: &Path, args: &Args) -> Result<()> {
-    let conn = db::open_ro(db_path)?;
+pub fn run(args: &Args) -> Result<()> {
+    let conn = db::open_ro()?;
     let rep = report(&conn, &args.a, &args.b, args.include_self_reported)?;
     #[allow(clippy::print_stdout)]
     {
