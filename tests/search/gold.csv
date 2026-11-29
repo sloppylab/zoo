@@ -1,0 +1,26 @@
+query,expected,source,note
+Digital workers,2611.20218 2412.14161 2602.14229 2610.24960 2609.11999,owner,"owner-reported failure: junk (digital detox, sex workers, digital twins) and SWE-CoWork missing; relevant = LLM agents as employees/coworkers in organizations"
+removing near-duplicate documents from web text before training language models,2608.03089 2312.09469 2606.20089 2107.06499,agent,"dedup of pretraining data; titles say deduplication, query says removing duplicates"
+which expert each token is sent to in sparse mixture of experts,2412.16971 2509.00679 2604.00801 2507.05724,agent,MoE routing; titles: routers / routing
+using a language model to grade the answers of other models,2403.02839 2610.18108 2607.08535 2504.02867 2505.14279,agent,LLM-as-a-judge
+large open corpus of mathematical text for training language models,2312.17120 2310.06786,agent,"math pretraining corpora: MathPile, OpenWebMath"
+agents that operate a desktop by looking at screenshots and clicking,2411.10323 2610.03818 2606.24551 2609.38008 2506.07672,agent,GUI / computer-use agents
+picking the most useful training documents for a foundation model,2502.02494 2510.06048 2410.08102 2606.15216 2611.32294,agent,pretraining data selection
+making a model read longer inputs than it was trained on without fine-tuning,2402.04617 2411.02886 2502.14317 2611.15029,agent,training-free long-context extrapolation
+shrinking LLM weights to few bits,2409.02026 2507.16933 2410.17170,agent,weight quantization
+small draft model proposes tokens that a big model checks,2511.21699 2409.00142 2603.03383,agent,speculative decoding
+dropping old cached keys and values to save memory during generation,2603.20616 2610.06286 2605.23258 2609.33334 2510.22556 2412.08521,agent,KV cache eviction / compression
+combining weights of several fine-tuned networks into one,2507.23311 2310.12808 2412.17023 2502.13487,agent,model merging
+spotting when a chatbot makes up facts,2401.08358 2510.19318 2509.19372 2607.09774,agent,hallucination detection
+protecting chat models from adversarial prompts that bypass safety,2604.10403 2502.12970 2505.24519 2603.17372 2504.13201,agent,jailbreak defense
+reward model gets exploited by the policy during RLHF,2505.12763 2210.10760 2310.04373 2406.02900 2310.02743 2409.13156,agent,reward overoptimization / hacking
+does the written reasoning really reflect why the model answered,2508.19827 2402.14897 2305.04388 2605.25603 2607.23458,agent,CoT faithfulness
+spending more inference compute to get better answers,2604.00510 2604.10739 2502.05171 2506.12928 2507.14417,agent,test-time compute scaling
+benchmark of AI coding assistants fixing real GitHub issues,2609.08149 2606.13995 2506.17208 2408.14354 2506.09289,agent,SWE-bench style benchmarks
+splitting words into byte level pieces for language models,2412.03160 2506.15889 2508.04796 2410.23684,agent,BPE / byte tokenization
+keeping retrieval-augmented answers consistent with the retrieved passages,2506.08938 2505.15633 2406.13692 2505.21072,agent,faithful RAG
+Deduplicating Training Data Makes Language Models Better,2107.06499,agent,exact title
+Attention Is All You Need,1706.03762,agent,exact title
+The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale,2406.17557,agent,exact title
+2306.11644,2306.11644,agent,arXiv id query
+arXiv:2309.05463,2309.05463,agent,arXiv id with prefix
