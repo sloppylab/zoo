@@ -246,7 +246,8 @@ and `api_key` only from `OPENALEX_API_KEY` (keyless use now shares a small daily
 | `openalex-venues` | works of the venues in `seeds/paper_venues.csv` (NeurIPS, ICML, ICLR, ACL, EMNLP, NAACL, CVPR, AAAI; COLM is not an OpenAlex source), also those not on arXiv | `works?filter=primary_location.source.id:S..,publication_year:Y`, cursor | current year (`--since`) | 1.4 KB per work; a venue-year is 2-6k works |
 | `hf-cards` | arXiv ids in text already in the DB (dataset cards, descriptions, source URLs, raw HF payloads) | none | all | one scan |
 | Semantic Scholar | | needs an API key | | pending owner (key) |
-| arXiv bulk metadata (Kaggle dump), OpenAlex snapshot | | multi-GB download | | pending owner (wifi) |
+| arXiv bulk metadata (Kaggle dump) | | 1.9 GB zip, downloaded 2026-11-29: `library/_discovery/kaggle-arxiv/arxiv-v314.zip` | | no importer yet; scope pending owner (see "arXiv corpus sizes") |
+| OpenAlex snapshot | | multi-GB download | | pending owner |
 
 Not found by any source yet: papers outside OpenAlex's computer-science field and venues without an OpenAlex source.
 `update.sh` runs hf-daily (since yesterday), arxiv (the API lags the submission date by about 2 days, so the last 4 days) and
@@ -271,3 +272,26 @@ Lessons:
 - headline numbers sit in `\provisional{}`, so macros must be stripped before quote checks;
 - the scaffold confounds models (Codex vs Claude Code);
 - benchmark papers mostly yield `eval` and `agents` ideas.
+
+## arXiv corpus sizes (measured 2026-11-29)
+
+Paper counts from the Kaggle dump v314 (`arxiv-metadata-oai-snapshot.json`, 3.27M records, 5.7 GB unpacked, read from the zip).
+Sizes extrapolated from the 311 papers fetched with `--bulk` (registry-linked LLM papers): median 2.3 MB per PDF and 2.3 MB
+per LaTeX source, mean 5.1 MB each (large tech reports). Range below = median..mean; a typical arXiv paper is nearer the median.
+
+| Set | Papers | LaTeX source only | Source + PDF |
+|---|---|---|---|
+| All arXiv | 3,269,967 | ~7.5–17 TB | ~15–33 TB |
+| CS (any `cs.*` category) | 1,064,163 | ~2.5–5.5 TB | ~5–11 TB |
+| AI/ML (cs.AI/CL/LG/CV/NE/IR + stat.ML) | 660,408 | ~1.5–3.4 TB | ~3–7 TB |
+| Linked to registry entities (`fetch_tier = linked`) | 2,528 | | ~13 GB |
+| Metadata only, all arXiv | 3.27M | | 1.9 GB zip (have it) |
+
+CS papers per year (by last version): 2019 52K, 2020 67K, 2021 76K, 2022 80K, 2023 95K, 2024 121K, 2025 152K, 2026 225K.
+
+- Speed: arXiv web fetch is 3 s/request, 2 requests per paper, so ~6 s/paper: CS alone ~74 days, and arXiv asks bulk users
+  not to crawl. The supported bulk route is the requester-pays S3 bucket (paid egress, hundreds of dollars for CS), which
+  conflicts with free-only.
+- Decision so far: keep the full set as metadata only; fetch bodies for linked papers and for what extraction shows it
+  needs. If a full CS corpus is ever wanted: source only, convert to text, delete archives as you go (tens of GB), on an
+  external drive.
