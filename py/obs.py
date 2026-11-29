@@ -1,6 +1,6 @@
 #!/usr/bin/env python3 -I
-"""Pipeline observability: runs, metrics, LLM calls and eval scores of the paper/data pipeline in data/obs.db (stdlib only).
-The DB is separate from registry.db on purpose: build.sh rebuilds that one, history must survive.
+"""Pipeline observability: runs, metrics, LLM calls and eval scores of the paper/data pipeline in Postgres schema `obs` (needs psycopg: zoo/.venv).
+The schema is separate from `live` on purpose: build.sh swaps that one, history must survive.
 
   python3 -I py/obs.py status                 terminal summary: running, failed, spend vs caps, last evals
   python3 -I py/obs.py run [--step S] [--item I] [--batch B] -- <cmd...>   one run per command (exit code, log path, heartbeat)
@@ -12,8 +12,9 @@ In code:  import obs
       obs.llm("deepseek-v4.1-flash", tokens_in, tokens_out)      # after obs.check_budget(est_usd) before the call
       r.metric("chunks", 147)
   obs.eval_record("search-gold", "bm25", "recall@10", 0.71)
-Env: ZOO_OBS_DB (path), OBS_CAP_5H (default 12), OBS_CAP_WEEK (default 30), OBS_PRICE_IN / OBS_PRICE_OUT (USD per 1M tokens, 0.15 / 0.60)."""
-import os, sys, json, time, sqlite3, socket, threading, subprocess, glob, re, signal
+Env: ZOO_OBS_SCHEMA (schema, default obs), OBS_CAP_5H (default 12), OBS_CAP_WEEK (default 30), OBS_PRICE_IN / OBS_PRICE_OUT (USD per 1M tokens, 0.15 / 0.60)."""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys, json, time, pgdb, socket, threading, subprocess, glob, re, signal
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 STEPS = ("fetch", "parse", "label", "resolve", "embed", "eval", "import", "other")
@@ -36,7 +37,8 @@ class BudgetExceeded(RuntimeError):
 
 
 def db_path():
-    return os.environ.get("ZOO_OBS_DB") or os.path.join(ROOT, "data", "obs.db")
+    """The Postgres schema holding the obs tables (env ZOO_OBS_SCHEMA; tests use a throwaway one)."""
+    return os.environ.get("ZOO_OBS_SCHEMA") or "obs"
 
 
 class Store:
@@ -44,9 +46,10 @@ class Store:
     and portable SQL (no pragmas, no date functions, no `insert or replace`; see upsert_metric). A Postgres store replaces this class
     (translate ? to %s, run SCHEMA with serial keys) and nothing else in obs.py / obs_api.py changes."""
     def __init__(self, path=None, shared=False):
-        path = path or db_path(); os.makedirs(os.path.dirname(path), exist_ok=True)
-        self.db = sqlite3.connect(path, timeout=30, check_same_thread=not shared)
-        self.db.execute("pragma journal_mode=wal"); self.db.execute("pragma busy_timeout=30000"); self.db.execute("pragma foreign_keys=on"); self.db.executescript(SCHEMA)
+        self.schema = schema = path or db_path()
+        self.db = pgdb.connect(schema=schema, autocommit=True)
+        self.db.execute(f'create schema if not exists "{schema}"'); self.db.executescript(SCHEMA)
+        self.db.raw.autocommit = False; self.db.autocommit = False
 
     def execute(self, sql, args=()): return self.db.execute(sql, args)
     def commit(self): self.db.commit()
@@ -257,7 +260,7 @@ def backfill(root=ROOT, c=None, log=print):
     dbp = os.path.join(root, "registry.db")
     if os.path.exists(dbp):
         try:
-            r = sqlite3.connect("file:%s?mode=ro" % dbp, uri=True)
+            r = pgdb.connect("file:%s?mode=ro" % dbp, uri=True)
             for i, ax, step, ver, f, at, tok in r.execute("select e.id, p.arxiv_id, e.step, e.version, e.file, e.run_at, e.tokens from extractions e left join papers p on p.id=e.paper_id where e.step!='meta'"):
                 if step == "parse": continue   # status.json is the better source
                 ts = time.mktime(time.strptime(at[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")) if at else time.time()
@@ -284,7 +287,7 @@ def status(c=None, out=print):
     out("failed/killed in 7 days: %d" % len(bad))
     for i, st, it, s, e, er in bad: out("  #%d %-8s %-14s %-6s %s ago  %s" % (i, st, it or "", s, ago(e), er))
     out("last evals:")
-    for su, me, mt_, v, ts in c.execute("select suite,method,metric,value,max(ts) from evals group by suite,method,metric order by suite,method,metric"): out("  %-14s %-12s %-12s %.4g  (%s ago)" % (su, me, mt_, v, ago(ts)))
+    for su, me, mt_, v, ts in c.execute("select distinct on (suite,method,metric) suite,method,metric,value,ts from evals order by suite,method,metric,ts desc"): out("  %-14s %-12s %-12s %.4g  (%s ago)" % (su, me, mt_, v, ago(ts)))
     return b
 
 

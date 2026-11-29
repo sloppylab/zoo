@@ -5,8 +5,9 @@ Steps: (1) additive columns  (2) normalise printed names 'X<sub>(5 shot, CoT)</s
 (3) seeds/bench_merges.csv: results move to the canonical benchmark, old row kept with merged_into (never deleted; orig_benchmark_id kept)
 (4) seeds/run_method_fixes.csv  (5) rating-scale values out of value_pct  (6) source default protocol + origin_class
 (7) exact duplicates -> dup_of  (8) mirrors: aggregator row equal to a primary row -> mirror_of  (9) protocol_key  (10) catalog_tier."""
-import csv, os, re, sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csv, os, re, pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "seeds") + "/"
 def seed(name): return [r for r in csv.DictReader(l for l in open(SEEDS + name) if not l.startswith("#"))]
@@ -71,7 +72,8 @@ for r in seed("run_method_fixes.csv"):
     if r["action"] == "unlink":
         db.execute("DELETE FROM benchmark_run_methods WHERE benchmark_id=? AND harness=? AND task_id=?", (b, r["harness"], r["task_id"]))
     elif r["action"] == "move" and bid(r["target_name"], None):
-        db.execute("UPDATE OR IGNORE benchmark_run_methods SET benchmark_id=? WHERE benchmark_id=? AND harness=? AND task_id=?", (bid(r["target_name"], None), b, r["harness"], r["task_id"]))
+        t = bid(r["target_name"], None)   # UPDATE OR IGNORE: skip when the target key already exists
+        db.execute("UPDATE benchmark_run_methods SET benchmark_id=? WHERE benchmark_id=? AND harness=? AND task_id=? AND NOT EXISTS (SELECT 1 FROM benchmark_run_methods y WHERE y.benchmark_id=? AND y.harness=? AND y.task_id=?)", (t, b, r["harness"], r["task_id"], t, r["harness"], r["task_id"]))
         db.execute("DELETE FROM benchmark_run_methods WHERE benchmark_id=? AND harness=? AND task_id=?", (b, r["harness"], r["task_id"]))
 # (5) rating scales (Elo / AA 'score') are not percentages
 rat = [b for (b,) in db.execute("SELECT DISTINCT benchmark_id FROM eval_results WHERE value_pct>100 OR value_pct<0 OR metric IN ('elo','rating')")]
@@ -108,8 +110,8 @@ db.execute("""UPDATE eval_results SET mirror_of=(SELECT min(p.id) FROM eval_resu
     WHERE source_id IN (SELECT id FROM sources WHERE origin_class='aggregator') AND value IS NOT NULL""")
 stats["mirrors"] = db.execute("SELECT count(*) FROM eval_results WHERE mirror_of IS NOT NULL").fetchone()[0]
 # (9) protocol key: the conditions that must match for a strict comparison
-db.execute("""UPDATE eval_results SET protocol_key=lower(coalesce(harness,'?')||'|eff='||coalesce(reasoning_effort,'-')||'|tools='||coalesce(tools,'-')
-    ||'|shot='||coalesce(n_shot,'-')||'|cot='||coalesce(cot,'-')||'|fmt='||coalesce(prompt_format,'-')||'|metric='||coalesce(metric,'-'))""")
+db.execute("""UPDATE eval_results SET protocol_key=lower(coalesce(harness,'?')||'|eff='||coalesce(reasoning_effort,'-')||'|tools='||coalesce(tools::text,'-')
+    ||'|shot='||coalesce(n_shot::text,'-')||'|cot='||coalesce(cot::text,'-')||'|fmt='||coalesce(prompt_format,'-')||'|metric='||coalesce(metric,'-'))""")
 # (10) catalog tier
 db.execute("""UPDATE benchmarks SET catalog_tier=CASE
     WHEN merged_into IS NOT NULL THEN 'merged'

@@ -8,11 +8,11 @@ cd "$(dirname "$0")/.."; mkdir -p reports logs
 [ $# -ge 1 ] || { echo "usage: $0 <hf-repo-id> [...]"; exit 1; }
 for repo in "$@"; do
   slug=$(basename "$repo" | tr 'A-Z' 'a-z')
-  python3 -I py/import_hf.py registry.db "$repo" --slug "$slug"
-  python3 -I py/import_tensors.py registry.db "$repo" "$slug"
+  .venv/bin/python -I py/import_hf.py registry.db "$repo" --slug "$slug"
+  .venv/bin/python -I py/import_tensors.py registry.db "$repo" "$slug"
 done
-sqlite3 registry.db < sql/seed_cost_case.sql              # sourced facts that are not in config files
-python3 -I py/import_benchmarks.py registry.db           # Epoch, LMArena, HF evals, OpenRouter prices, Epoch training compute
-python3 -I py/physics.py registry.db > reports/physics_report.txt
+.venv/bin/python -I py/run_sql.py sql/seed_cost_case.sql              # sourced facts that are not in config files
+.venv/bin/python -I py/import_benchmarks.py registry.db           # Epoch, LMArena, HF evals, OpenRouter prices, Epoch training compute
+.venv/bin/python -I py/physics.py registry.db > reports/physics_report.txt
 echo "added: $*"
-python3 -I py/compare.py | head -20
+.venv/bin/python -I py/compare.py | head -20

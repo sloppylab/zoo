@@ -8,7 +8,8 @@ Stores raw payloads in raw_imports, maps config keys -> canonical params via
 param_definitions.hf_keys, builds the per-layer table, the artifact row, and
 computed fields (KV cache / recurrent state). Every value gets a field_provenance row.
 """
-import argparse, hashlib, json, sqlite3, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, json, pgdb, urllib.request
 
 HF = "https://huggingface.co"
 DTYPE_BYTES = {"F32": 4, "BF16": 2, "F16": 2, "F8_E4M3": 1, "F8_E5M2": 1, "F8_E8M0": 1, "I8": 1, "U8": 1, "I32": 4, "I64": 8}
@@ -73,7 +74,7 @@ def main():
     info = get_json(f"{HF}/api/models/{a.repo}?expand[]=safetensors&expand[]=cardData&expand[]=createdAt")
     tree = get_json(f"{HF}/api/models/{a.repo}/tree/main?recursive=1")
 
-    db = sqlite3.connect(a.db, timeout=900); db.execute("PRAGMA journal_mode=WAL"); db.execute("PRAGMA foreign_keys=ON")
+    db = pgdb.connect(a.db, timeout=900); db.execute("PRAGMA journal_mode=WAL"); db.execute("PRAGMA foreign_keys=ON")
     src_cfg, src_calc = source_id(db, "hf_config"), source_id(db, "calc")
 
     raw_ids = {}
@@ -118,7 +119,7 @@ def main():
     db.execute("""INSERT INTO models(slug,name,model_type,architecture_class,paradigm,is_moe,is_multimodal,
                     params_total,context_length,license_id,access_type,release_date,repo_url,model_card_url)
                   VALUES (?,?,?,?,?,?,?,?,?,?,'open_weights',?,?,?)
-                  ON CONFLICT(slug) DO UPDATE SET model_type=coalesce(excluded.model_type, model_type),
+                  ON CONFLICT(slug) DO UPDATE SET model_type=coalesce(excluded.model_type, models.model_type),
                     params_total=coalesce(models.params_total, excluded.params_total),
                     context_length=coalesce(models.context_length, excluded.context_length),
                     license_id=coalesce(models.license_id, excluded.license_id), updated_at=CURRENT_TIMESTAMP""",
@@ -141,7 +142,7 @@ def main():
                 break
     # keep unmapped keys too, so nothing from the source is lost
     extra = {k: flat[k] for k in sorted(unmapped) if not isinstance(flat[k], dict)}
-    db.execute("UPDATE models SET extra=json_set(coalesce(extra,'{}'),'$.unmapped_config',json(?)) WHERE id=?",
+    db.execute("UPDATE models SET extra=jsonb_set(coalesce(extra,'{}'::jsonb),'{unmapped_config}',?::jsonb) WHERE id=?",
                (json.dumps(extra), model_id))
 
     # ---- per-layer table
@@ -151,7 +152,7 @@ def main():
     for i in range(L):
         lt = layer_types[i] if layer_types else "full_attention"
         moe = bool(n_experts) and i >= first_dense
-        db.execute("""INSERT INTO model_layers(model_id,layer_index,stack,block_type,attention_scope,window,uses_rope,ffn_type,num_experts,top_k,d_ff)
+        db.execute("""INSERT INTO model_layers(model_id,layer_index,stack,block_type,attention_scope,\"window\",uses_rope,ffn_type,num_experts,top_k,d_ff)
                       VALUES (?,?,'decoder',?,?,?,?,?,?,?,?)""",
                    (model_id, i, "linear_attn" if lt == "linear_attention" else "attention",
                     "global" if lt == "full_attention" else ("sliding" if lt == "sliding_attention" else None),

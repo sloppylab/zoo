@@ -1,8 +1,9 @@
 """Benchmark table for any models side by side.  usage: python3 -I py/benchtable.py registry.db slug1 slug2 ... [--all] [--common] [--card] [--src AB|all]
 Default: independent (tier A/B) overall scores, every benchmark where at least one model has a score ('-' = missing); --common: only benchmarks where ALL models have a score. Best score per benchmark over efforts/harnesses.
 Last row: blended API price $/Mtok (3 in : 1 out), cheapest non-batch offering."""
-import sqlite3, sys
-a = sys.argv[1:]; db = sqlite3.connect(a[0]); flags = {x for x in a if x.startswith("--")}; slugs = [x for x in a[1:] if not x.startswith("--")]
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys
+a = sys.argv[1:]; db = pgdb.connect(a[0]); flags = {x for x in a if x.startswith("--")}; slugs = [x for x in a[1:] if not x.startswith("--")]
 tier = "AND e.source_id=(SELECT id FROM sources WHERE name='model_card_readme')" if "--card" in flags else "" if "--all" in flags else "AND e.trust_tier IN ('A','B')"
 ph = ",".join("?" * len(slugs))
 rows = db.execute(f"""SELECT k.name||coalesce(' '||k.version,''), m.slug, max(e.value_pct) FROM eval_results e JOIN benchmarks k ON k.id=e.benchmark_id JOIN models m ON m.id=e.model_id

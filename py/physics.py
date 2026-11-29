@@ -11,7 +11,8 @@ Weights come from `tensors` (real safetensors headers). Attention cost is modele
 Results go to models.params_active / model_params / param_breakdown / training_compute(basis='estimated').
 Decode speed, fit and cost are NOT written here: they are computed on demand by `zoo report fit` (served as /api/fit).
 """
-import json, math, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, math, pgdb, sys
 
 ASSUMPTIONS = {
     "pue": 1.2,
@@ -112,7 +113,7 @@ class Model:
 
 
 def main():
-    db = sqlite3.connect(sys.argv[1])
+    db = pgdb.connect(sys.argv[1])
     db.execute("""CREATE TABLE IF NOT EXISTS derived_metrics (id INTEGER PRIMARY KEY, model_id INTEGER REFERENCES models ON DELETE CASCADE,
         metric TEXT NOT NULL, scenario JSON, value REAL, unit TEXT, method TEXT, assumptions JSON, computed_at TEXT DEFAULT CURRENT_TIMESTAMP)""")  # kept empty: old readers (compare.py, cost_report.sql, catalogue) still select from it
     hw = {n: dict(zip(("id", "mem", "bw", "bf16", "fp8", "tdp"), r)) for n, *r in

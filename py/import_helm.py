@@ -9,7 +9,8 @@ Data: public GCS bucket https://storage.googleapis.com/crfm-helm-public/<project
 One source `helm` (tier A: independent run, public logs); project+release live in `origin` / `harness`.
 Only models that resolve to a registry model are stored (never creates models); ranks are over all models in the table.
 """
-import argparse, json, os, re, sqlite3, sys, urllib.parse
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, json, os, re, pgdb, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from import_benchmarks import Registry, get, norm, fnum, ranks
 
@@ -81,7 +82,7 @@ def main():
     ap.add_argument("--release", action="append", default=[], help="project=vX.Y.Z override")
     a = ap.parse_args()
     rel = dict(LATEST, **dict(x.split("=") for x in a.release))
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     db.execute("""INSERT OR IGNORE INTO sources(name,base_url,priority,license,default_trust_tier,cost,notes)
                   VALUES ('helm','https://crfm.stanford.edu/helm',22,'public results (code Apache-2.0)','A','free',
                   'Stanford HELM: independent harness, public per-run logs; protocol in run_specs.json. Release in origin/harness.')""")

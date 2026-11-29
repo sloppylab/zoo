@@ -1,7 +1,8 @@
 """Load true-OSS research JSON (see scratchpad BRIEF schema) into registry.db. Idempotent.
 Usage: python3 -I py/load_oss.py registry.db file1.json [file2.json ...]   (files may hold one family or {"families":[...]})"""
-import sqlite3, sys, json, datetime
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("pragma foreign_keys=on")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, json, datetime
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("pragma foreign_keys=on")
 db.execute("insert or ignore into sources(name,base_url,priority,default_trust_tier,notes) values('oss_research','',6,'B','agent research from primary sources; each item carries url')")
 SRC = db.execute("select id from sources where name='oss_research'").fetchone()[0]
 today = datetime.date.today().isoformat()
@@ -85,7 +86,7 @@ def load_family(f):
             st = it.get("status", "unknown"); st = "na" if st in ("n/a","na","N/A") else st; st = st if st in ("open","partial","closed","unknown","na") else "unknown"; l = it.get("license")
             db.execute("insert or replace into model_openness_items(model_id,component,status,license_id,osi_ok,url,evidence,source_id,checked_at) values(?,?,?,?,?,?,?,?,?)",
                        (mid, comp, st, lic(l), osi(l) if comp in ("license","weights") or l else None, it.get("url"), it.get("evidence"), SRC, today))
-        db.execute("delete from training_stages where model_id=? and extra like '%oss_research%'", (mid,))
+        db.execute("delete from training_stages where model_id=? and extra::text like '%oss_research%'", (mid,))
         db.execute("delete from model_datasets where model_id=? and role in ('pretrain','midtrain','sft','preference','rl')", (mid,))
         for s in m.get("stages", []):
             db.execute("insert into training_stages(model_id,stage_order,name,objective,tokens,seq_len,global_batch_tokens,steps,optimizer,lr_peak,lr_min,lr_schedule,warmup_steps,weight_decay,precision,framework,extra) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",

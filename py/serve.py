@@ -1,17 +1,24 @@
 #!/usr/bin/env python3 -I
-"""Live catalogue of registry.db. Free/OSS only (stdlib). Local only: binds 127.0.0.1.
-   python3 -I py/serve.py [port=8765]      ->  http://127.0.0.1:8765
+"""Live catalogue of the Postgres db `zoo` (schema live). Free/OSS only (needs psycopg: run with .venv/bin/python -I). Local only: binds 127.0.0.1.
+   zoo/.venv/bin/python -I py/serve.py [port=8765]      ->  http://127.0.0.1:8765
  - every request reads the DB live (cached until registry.db changes)
  - new data arrives by: (a) any importer/loader writing registry.db, (b) dropping research JSON into data/oss_research/ (auto-loaded within seconds),
    (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
-import os, sys, json, time, threading, subprocess, sqlite3
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB_URL") or pgdb.DSN; os.environ["ZOO_DB_URL"] = DB + ("&" if "?" in DB else "?") + "options=-csearch_path%3D" + (os.environ.get("ZOO_SCHEMA") or "live") + ",public"; RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, HERE); import export_catalog, papers_api, ideas_api, obs_api, search_client
-_cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
+_lock2 = threading.Lock(); _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
+_kc = None
 def dbkey():
-    return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
+    """Change token of the live schema (rows inserted/updated/deleted); replaces the registry.db mtime."""
+    global _kc
+    with _lock2:
+        if _kc is None: _kc = pgdb.connect(autocommit=True, readonly=True)
+        try: return (_kc.change_key(),)
+        except Exception: _kc = None; raise
 def data():
     k = dbkey()
     with _lock:
@@ -29,7 +36,7 @@ def fit_api(qs):
     from urllib.parse import parse_qs
     q = {k: v[0] for k, v in parse_qs(qs).items()}
     if not q.get("models") or not q.get("gpu"): return 400, json.dumps({"error": "models and gpu are required"})
-    args = [zoo_bin(), "--db", DB, "report", "fit", "--model", q["models"], "--gpu", q["gpu"], "--ctx", str(int(q.get("ctx") or 131072)), "--batch", str(int(q.get("batch") or 1))]
+    args = [zoo_bin(), "report", "fit", "--model", q["models"], "--gpu", q["gpu"], "--ctx", str(int(q.get("ctx") or 131072)), "--batch", str(int(q.get("batch") or 1))]
     if q.get("gpus"): args += ["--gpus", str(int(q["gpus"]))]
     if q.get("quant"): args += ["--quant", q["quant"]]
     if q.get("kv"): args += ["--kv", q["kv"]]
@@ -73,19 +80,19 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/datasets": return self._send(200, json.dumps(data()[1], separators=(",", ":")))
             if p == "/api/external": return self._send(200, json.dumps(data()[2], separators=(",", ":")))
             if p == "/api/hardware":
-                c = sqlite3.connect("file:%s?mode=ro" % DB, uri=True); c.row_factory = sqlite3.Row
+                c = pgdb.connect("file:%s?mode=ro" % DB, uri=True); c.row_factory = pgdb.Row
                 return self._send(200, json.dumps([dict(r) for r in c.execute("select * from hardware order by memory_gb, name")], separators=(",", ":")))
             if p == "/api/compare":  # head-to-head: the Rust rule (docs/rules/compare.md), shelled out until serve is ported
                 q = parse_qs(urlparse(self.path).query); a, b = (q.get("a") or [""])[0], (q.get("b") or [""])[0]
                 if not a or not b: return self._send(400, '{"error":"need a and b (model slugs)"}')
-                cmd = [zoo_bin(), "--db", DB, "report", "compare", a, b, "--json"] + (["--include-self-reported"] if (q.get("self") or ["0"])[0] == "1" else [])
+                cmd = [zoo_bin(), "report", "compare", a, b, "--json"] + (["--include-self-reported"] if (q.get("self") or ["0"])[0] == "1" else [])
                 r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(500, json.dumps({"error": r.stderr.strip()[-300:]}))
             if p in ("/api/report/data-setups", "/api/report/data-gaps"):  # ablation setups / never-compared gaps: zoo report data --setups|--gaps --json
-                r = subprocess.run([zoo_bin(), "--db", DB, "report", "data", "--setups" if p.endswith("setups") else "--gaps", "--json"], capture_output=True, text=True, cwd=ROOT, timeout=120)
+                r = subprocess.run([zoo_bin(), "report", "data", "--setups" if p.endswith("setups") else "--gaps", "--json"], capture_output=True, text=True, cwd=ROOT, timeout=120)
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(500, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
             if p in ("/api/report/data", "/api/dataset-compare"):  # dataset ranking / N-way dataset comparison: zoo report data --json / --compare
-                q = parse_qs(urlparse(self.path).query); cmd = [zoo_bin(), "--db", DB, "report", "data", "--json"]
+                q = parse_qs(urlparse(self.path).query); cmd = [zoo_bin(), "report", "data", "--json"]
                 if p == "/api/dataset-compare":
                     ids = (q.get("ids") or [""])[0]
                     if not ids: return self._send(400, '{"error":"need ids (comma-separated dataset ids, or l:<label>)"}')
@@ -97,7 +104,7 @@ class H(BaseHTTPRequestHandler):
                 with _lock:
                     hit = _bench_cache.get("key") == k and _bench_cache.get("body")
                 if not hit:
-                    r = subprocess.run([zoo_bin(), "--db", DB, "report", "bench", "--json", "--min-models", "1"], capture_output=True, text=True, cwd=ROOT, timeout=120)
+                    r = subprocess.run([zoo_bin(), "report", "bench", "--json", "--min-models", "1"], capture_output=True, text=True, cwd=ROOT, timeout=120)
                     if r.returncode != 0: return self._send(500, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
                     hit = r.stdout
                     with _lock: _bench_cache.update(key=k, body=hit)
@@ -109,14 +116,14 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/specs":  # spec sheet of one model with provenance: zoo report specs --model <slug>
                 slug = (parse_qs(urlparse(self.path).query).get("model") or [""])[0]
                 if not slug: return self._send(400, '{"error":"need model (slug)"}')
-                r = subprocess.run([zoo_bin(), "--db", DB, "report", "specs", "--model", slug], capture_output=True, text=True, cwd=ROOT, timeout=60)
+                r = subprocess.run([zoo_bin(), "report", "specs", "--model", slug], capture_output=True, text=True, cwd=ROOT, timeout=60)
                 return self._send(200, r.stdout) if r.returncode == 0 else self._send(404, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
             if p == "/api/spec-coverage":  # coverage of the spec catalogue over all models: zoo report specs --coverage --json, cached until the DB changes
                 k = dbkey()
                 with _lock:
                     hit = _bench_cache.get("speckey") == k and _bench_cache.get("specbody")
                 if not hit:
-                    r = subprocess.run([zoo_bin(), "--db", DB, "report", "specs", "--coverage", "--json"], capture_output=True, text=True, cwd=ROOT, timeout=120)
+                    r = subprocess.run([zoo_bin(), "report", "specs", "--coverage", "--json"], capture_output=True, text=True, cwd=ROOT, timeout=120)
                     if r.returncode != 0: return self._send(500, json.dumps({"error": (r.stderr.strip().splitlines() or ["zoo failed"])[-1]}))
                     hit = r.stdout
                     with _lock: _bench_cache.update(speckey=k, specbody=hit)

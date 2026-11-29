@@ -1,8 +1,9 @@
 """Quality-to-price ranking on independent (tier A/B) results. usage: python3 -I py/valuerank.py registry.db [coding|all] [min_benchmarks]
 Per benchmark(+version): best score per model (max over efforts/harnesses); converted to percentile among priced models having that benchmark;
 model quality = mean percentile over its benchmarks (>= min_benchmarks). Cost = blended $/Mtok (3 in : 1 out), cheapest offering."""
-import sqlite3, sys, re
-db = sqlite3.connect(sys.argv[1]); mode = sys.argv[2] if len(sys.argv) > 2 else "coding"; mn = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, re
+db = pgdb.connect(sys.argv[1]); mode = sys.argv[2] if len(sys.argv) > 2 else "coding"; mn = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 CODE = re.compile(r"swe|terminal|livecodebench|frontiercode|scicode|vibe code|code|deepswe|polyglot|aider|program bench|mirrorcode", re.I)
 price = {m: (3*i + o)/4 for m, i, o in db.execute("""SELECT o.model_id, min(CASE WHEN token_kind='input' THEN usd_per_mtok END), min(CASE WHEN token_kind='output' THEN usd_per_mtok END)
     FROM api_offerings o JOIN api_prices p ON p.offering_id=o.id GROUP BY 1""") if i is not None and o}

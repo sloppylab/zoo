@@ -10,7 +10,8 @@ eval_results row with harness set. Tier B, source_kind leaderboard. The site sho
 rank/rank_of are the site's own (rank among all rows on the board). Idempotent: this source's rows are
 deleted and re-inserted. Conventions copied from import_benchmarks.py.
 """
-import argparse, hashlib, json, re, sqlite3, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, json, re, pgdb, urllib.request
 
 SRC = "terminal-bench-leaderboard"
 URL = "https://www.tbench.ai/leaderboard/terminal-bench/2.0"
@@ -99,7 +100,7 @@ def main():
     html = open(a.html, encoding="utf-8").read() if a.html else \
         urllib.request.urlopen(urllib.request.Request(URL, headers=UA), timeout=120).read().decode("utf-8")
     board, rows = load_board(html)
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     db.execute("""INSERT OR IGNORE INTO sources(name, base_url, priority, license, default_trust_tier, cost, notes)
                   VALUES (?,?,?,?,?,?,?)""",
                (SRC, "https://www.tbench.ai/leaderboard", 28, None, "B", "free",

@@ -12,7 +12,8 @@ Models: HF repo id (external_ids/hf_config, case-insensitive) first; fallback Re
 for orgs already in the registry and only when no variant/date token had to be stripped. Never creates models.
 Idempotent: deletes this source's eval_results and reinserts. Neither dataset card declares a license -> sources.license NULL.
 """
-import argparse, json, os, re, sqlite3, sys, time, urllib.parse, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, json, os, re, pgdb, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from import_benchmarks import Registry, get, UA
 
@@ -176,7 +177,7 @@ def import_v1(R, match):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("db"); ap.add_argument("--sources", default="v2,v1")
     a = ap.parse_args()
-    db = sqlite3.connect(a.db, timeout=900); ensure_sources(db)
+    db = pgdb.connect(a.db, timeout=900); ensure_sources(db)
     R = Registry(db); match = Matcher(R)
     for key, name, fn in (("v2", V2, import_v2), ("v1", V1, import_v1)):
         if key in a.sources.split(","):

@@ -1,13 +1,14 @@
 """Papers for the catalogue (GET /api/papers, /api/paper?id=<arxiv>, /api/paper-pdf?id=<arxiv>). Read-only; the Rust serve must port it.
 Signals per paper: total citations and per year (OpenAlex, `zoo paper counts`), FWCI, builder citations (cited by a model tech report
 in the registry: model_papers.role = tech_report), models / datasets / benchmarks it belongs to, a derived kind."""
-import os, re, sqlite3
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, re, pgdb
 
 ARXIV = re.compile(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})$")
 
 
 def _db(path):
-    return sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    return pgdb.connect(f"file:{path}?mode=ro", uri=True)
 
 
 def _cols(db, t):
@@ -131,6 +132,15 @@ def fts_query(q):
     return " AND ".join(_stem(w) + "*" for w in ws)
 
 
+def pg_tsquery(q):
+    """(sql expression, param) for the user's text: FTS5-style syntax (quotes, parens, *, OR/AND/NOT) -> websearch_to_tsquery;
+    plain words -> every stemmed word as a prefix, all required (to_tsquery 'work:* & foo:*')."""
+    q = (q or "").strip()
+    if FTS_RAW.search(q): return "websearch_to_tsquery('english', %s)", q.replace("*", "")
+    ws = [w for w in re.findall(r"[^\W_]+", q.lower()) if len(w) > 1]
+    return "to_tsquery('english', %s)", " & ".join(_stem(w) + ":*" for w in ws)
+
+
 def library_state(root):
     """{arxiv: {"f": source fetched, "p": parsed, "l": labelled (v3 claims)}} from library/arxiv/<yymm>/<id>/, plus parse stats."""
     have, chunks, tables, other, notab = {}, [], [], [], 0
@@ -159,8 +169,9 @@ def word_ids(db, q, k=100):
     """Paper ids matching the FTS query, best bm25 first (title weight 8). [] on an empty or invalid query."""
     fq = fts_query(q)
     if not fq: return []
-    try: return [r[0] for r in db.execute("select rowid from papers_fts where papers_fts match ? order by bm25(papers_fts, 8.0, 1.0) limit ?", (fq, k))]
-    except sqlite3.OperationalError: return []
+    tq, arg = pg_tsquery(q)
+    try: return [r[0] for r in db.execute(f"with q as (select {tq} as q) select p.id from papers p, q where p.tsv @@ q.q order by ts_rank_cd(p.tsv, q.q) desc, p.id limit ?".replace("%s", "?"), (arg, k))]
+    except pgdb.Error: db.rollback(); return []
 
 
 WORD_W = float(os.environ.get("ZOO_WORD_W", "0.5"))   # weight of the word list in hybrid fusion (meaning list = 1)
@@ -199,8 +210,9 @@ def exact_title_ids(db, q):
     """Papers whose whole title equals the query (ignoring case and punctuation); only for queries of 3+ words."""
     n = _norm(q)
     if n.count(" ") < 2 or FTS_RAW.search(q or ""): return []
-    try: rows = db.execute("select p.id, p.arxiv_id, p.title from papers_fts f join papers p on p.id=f.rowid where papers_fts match ? limit 20", ('title:"%s"' % n,)).fetchall()
-    except sqlite3.OperationalError: return []
+    phrase = " <-> ".join("'%s':A" % w for w in n.split())   # weight A = title
+    try: rows = db.execute("select id, arxiv_id, title from papers where tsv @@ to_tsquery('english', ?) limit 20", (phrase,)).fetchall()
+    except pgdb.Error: db.rollback(); return []
     return [r[0] for r in sorted(rows, key=lambda r: r[1] is None) if _norm(r[2]) == n]
 
 
@@ -231,10 +243,12 @@ def search(path, root, q, limit=300, sem=None, mode="hybrid"):
     db = _db(path)
     ids, used = rank(db, q, mode, sem, limit)
     snip = {}
-    for i in ids[:30]:   # snippets for the top 30 only, one rowid lookup each (~45 ms): matching the whole query and filtering by rowid would scan millions of hits
+    tq, arg = pg_tsquery(q)
+    for i in ids[:30]:   # snippets for the top 30 only
         try:
-            r = db.execute("select snippet(papers_fts, 1, '[[', ']]', ' … ', 24) from papers_fts where papers_fts match ? and rowid=?", (fq, i)).fetchone()
-        except sqlite3.OperationalError as e:
+            r = db.execute("select ts_headline('english', abstract, " + tq.replace("%s", "?") + ", 'StartSel=[[, StopSel=]], MaxWords=24, MinWords=12, MaxFragments=1') from papers where id=? and abstract is not null", (arg, i)).fetchone()
+        except pgdb.Error as e:
+            db.rollback()
             if used == "word": return {"q": q, "fts": fq, "error": str(e), "total": 0, "papers": [], "mode": used}
             break
         if r: snip[i] = r[0]

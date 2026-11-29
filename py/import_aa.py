@@ -6,7 +6,8 @@ Source 'artificialanalysis': tier B, source_kind leaderboard. Page is server-ren
 is embedded as JSON ("initialModels") in the flight payload. Conventions copied from import_benchmarks.py.
 Idempotent: deletes and re-inserts only this source's rows. Unmatched labels are skipped (count printed).
 """
-import re, argparse, hashlib, json, re, sqlite3, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import re, argparse, hashlib, json, re, pgdb, urllib.request
 from datetime import date
 
 URL = "https://artificialanalysis.ai/leaderboards/models"
@@ -130,7 +131,7 @@ def main():
         with urllib.request.urlopen(urllib.request.Request(URL, headers=UA), timeout=120) as r:
             html = r.read().decode("utf-8")
     models = load_models(html)
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     db.execute("INSERT OR IGNORE INTO sources(name,base_url,priority,license,default_trust_tier,cost,notes) VALUES (?,?,?,?,?,?,?)",
                (SRC, URL, 28, None, "B", "free", "Artificial Analysis leaderboard: independent evals; Intelligence Index with cost per task"))
     R = Registry(db); sid = R.src[SRC] if SRC in R.src else db.execute("SELECT id FROM sources WHERE name=?", (SRC,)).fetchone()[0]

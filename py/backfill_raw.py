@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Store the extra raw HF payloads (full API info, generation/tokenizer/preprocessor config, README, LICENSE) for repos already in the registry.
 usage: python3 py/backfill_raw.py registry.db      (idempotent: skips payloads already stored)"""
-import hashlib, json, sqlite3, sys, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hashlib, json, pgdb, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 HF = "https://huggingface.co"
 EXP = ("downloadsAllTime downloads likes trendingScore childrenModelCount inferenceProviderMapping evalResults gguf spaces tags library_name "
@@ -22,7 +23,7 @@ def fetch(repo):
                   ("preprocessor_config.json", opt(f"{HF}/{repo}/raw/main/preprocessor_config.json")),
                   ("README.md", opt(f"{HF}/{repo}/raw/main/README.md", True)), ("LICENSE", opt(f"{HF}/{repo}/raw/main/LICENSE", True))]
 
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA journal_mode=WAL")
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("PRAGMA journal_mode=WAL")
 sid = db.execute("SELECT id FROM sources WHERE name='hf_config'").fetchone()[0]
 repos = [r for (r,) in db.execute("SELECT external_id FROM external_ids WHERE source_id=? AND external_id NOT LIKE '%#%'", (sid,))]
 n = 0

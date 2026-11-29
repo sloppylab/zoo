@@ -10,8 +10,9 @@ Classes (most open first):
   proprietary         API only, weights not released
 Orthogonal flags: gated (HF click-through/approval), noncommercial, license_kind (osi|restricted|noncommercial|unknown).
 License comes from models.license_id, else the HF 'license:' tag (stored raw payload or public API)."""
-import json, re, sqlite3, sys, urllib.request
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, re, pgdb, sys, urllib.request
+db = pgdb.connect(sys.argv[1], timeout=900)
 for c, d in [("openness_class", "TEXT"), ("openness_reason", "TEXT"), ("gated", "INTEGER"), ("license_kind", "TEXT"), ("license_tag", "TEXT")]:
     if c not in {r[1] for r in db.execute("PRAGMA table_info(models)")}: db.execute(f"ALTER TABLE models ADD COLUMN {c} {d}")
 OSI = {"apache-2.0", "mit", "bsd-2-clause", "bsd-3-clause", "isc", "mpl-2.0", "unlicense", "gpl-3.0", "lgpl-3.0", "agpl-3.0", "bsl-1.0", "artistic-2.0", "ecl-2.0", "zlib", "cc0-1.0", "0bsd"}

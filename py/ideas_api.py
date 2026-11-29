@@ -3,7 +3,8 @@ Ideas: scripts/pilot/ideas_registry.json (override: $ZOO_IDEAS_REGISTRY). Mentio
 (library/arxiv/<yymm>/<id>/extract/paragraphs.v2.json, $ZOO_LIBRARY overrides the library root), chunk.label.ideas[].
 Human decisions: seeds/idea_decisions.csv (a,b,decision,decided_at), the only place they live. same = b becomes an alias of a,
 child_of = b's parent is a, different = never suggest the pair again."""
-import csv, glob, json, math, os, re, sqlite3, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csv, glob, json, math, os, re, pgdb, time
 
 DECISIONS = ("same", "child_of", "different")
 STOP = set("the of for model models based a an and in on to with via using by from as at is are its their into over".split())
@@ -244,10 +245,10 @@ def build(root, db_path=None):
     decided = {frozenset((d["a"], d["b"])) for d in decs}
     ments, titles, claims = _mentions(root)
     titles_db, cites = {}, {}
-    if db_path and os.path.isfile(db_path):
+    if db_path:
         need = sorted({ax for m in ments.values() for ax in m} | {ax for i in by.values() for ax in i["papers"]})
         try:
-            db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
+            db = pgdb.connect("file:%s?mode=ro" % db_path, uri=True)
             for k in range(0, len(need), 500):
                 ch = need[k:k + 500]
                 for a, t, c in db.execute("select arxiv_id, title, citations from papers where arxiv_id in (%s)" % ",".join("?" * len(ch)), ch): titles_db[a] = t; cites[a] = c
@@ -295,7 +296,7 @@ _CL = threading.Lock()
 def _key(root, db_path):
     ks = []
     for f in (os.environ.get("ZOO_IDEAS_REGISTRY") or os.path.join(root, "scripts", "pilot", "ideas_registry.json"), decisions_file(root),
-              os.path.join(root, "tests", "ideas", "owner_review.csv"), db_path or "", (db_path or "") + "-wal"):
+              os.path.join(root, "tests", "ideas", "owner_review.csv")):
         try: ks.append(os.stat(f).st_mtime_ns)
         except OSError: ks.append(0)
     lab = glob.glob(os.path.join(_library(root), "arxiv", "*", "*", "extract", "paragraphs.v3.json"))

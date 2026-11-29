@@ -10,11 +10,12 @@ majority group), org_id (first creator equal to an organization), tags 'dpi-task
 datasets; entry 'Derived from Datasets' names that resolve to registry datasets. Every filled value gets a field_provenance row (source 'data_provenance'); relation rows
 have no source column, so they get a field_provenance row on the child (field 'relation:<kind>'). Parents that are not registry datasets are not stored, only counted.
 Writes data/dpi_candidates.csv: DPI datasets not in the registry that are notable (member of a registry collection, or >= 10k HF downloads)."""
-import collections, csv, glob, json, os, re, sqlite3, sys, time
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import collections, csv, glob, json, os, re, pgdb, sys, time
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dpi = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, "data", "data_provenance")
 if not os.path.isdir(os.path.join(dpi, "data_summaries")): print("data provenance: no", dpi, "- skipped"); sys.exit(0)
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA busy_timeout=900000")
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("PRAGMA busy_timeout=900000")
 norm = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
 def hfid(u):
     m = re.match(r"https?://(?:www\.)?huggingface\.co/datasets/([^?#\s]+)", u or ""); return m.group(1).strip("/").lower() if m else None
@@ -111,7 +112,7 @@ for attempt in range(30):   # one short write transaction; retry while the other
                 db.execute("INSERT INTO field_provenance(entity,entity_id,field,value,raw_value,source_id,method,confidence,fetched_at) VALUES ('datasets',?,?,?,?,?,'import',0.6,date('now'))",
                            (c, "relation:" + k, json.dumps(p), json.dumps(note), S))
         db.commit(); break
-    except sqlite3.OperationalError as ex:
+    except pgdb.OperationalError as ex:
         db.rollback()
         if "locked" not in str(ex) or attempt == 29: raise
         time.sleep(5)

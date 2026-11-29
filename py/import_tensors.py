@@ -3,7 +3,8 @@
 
 usage: python3 py/import_tensors.py registry.db <repo_id> <model_slug>
 """
-import json, re, sqlite3, struct, sys, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, re, pgdb, struct, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HF = "https://huggingface.co"
@@ -46,7 +47,7 @@ def classify(name):
 
 def main():
     db_path, repo, slug = sys.argv[1:4]
-    db = sqlite3.connect(db_path, timeout=900)
+    db = pgdb.connect(db_path, timeout=900)
     model_id, = db.execute("SELECT id FROM models WHERE slug=?", (slug,)).fetchone()
     art_id, = db.execute("SELECT id FROM artifacts WHERE model_id=? AND format='safetensors' ORDER BY id DESC", (model_id,)).fetchone()
     shards = [r[0] for r in db.execute("SELECT path FROM artifact_files WHERE artifact_id=? ORDER BY path", (art_id,))]

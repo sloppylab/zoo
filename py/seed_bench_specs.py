@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Seed benchmark_specs: every inspect_evals task is runnable (readiness=specced at best 'cataloged'),
 plus hand-written specs for the first calibration targets. usage: python3 -I py/seed_bench_specs.py registry.db"""
-import re, sqlite3, sys
-db = sqlite3.connect(sys.argv[1]); db.execute("PRAGMA foreign_keys=ON")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import re, pgdb, sys
+db = pgdb.connect(sys.argv[1]); db.execute("PRAGMA foreign_keys=ON")
 
 # 1) all inspect_evals entries: harness known, everything else unknown -> readiness 'cataloged'
 n = 0

@@ -2,8 +2,9 @@
 Bar v2: license gate only for software/weights; data = publicly accessible + named sources (per-source licenses informational);
 blog/engineering report counts as tech report; tokenizer = files public; 'na' = not applicable. Run AFTER load_oss.py. Idempotent.
 Each decision keeps the original status in notes. Only items listed here change; everything else stays as the agent graded it."""
-import sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900)
 R = "all sources public / documented; per-source license informational under bar v2"
 D = [  # slug, component, new_status, osi_ok(None=keep), reason
  ("smollm3-3b-base","post_train_data","na",None,"base model: no post-training"),

@@ -7,8 +7,9 @@ usage: python3 -I py/apply_dataset_fixes.py registry.db      run after import_da
    Keys are names or hf_ids ('name:<n>' / 'hf:<id>'), never ids. A step whose target is missing or already done is skipped.
    setfield: a=key, b=field (kind|domain|data_from|data_to|data_dates_how|license), c=value ('' sets NULL); note carries the source (URL + quote).
    field 'license' sets license_raw=c and license_id by licenses.spdx_id or name (case-insensitive), creating the licenses row if absent."""
-import csv, os, sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csv, os, pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def seed(n): return list(csv.DictReader(l for l in open(os.path.join(root, "seeds", n)) if not l.startswith("#")))
 def find(key):
@@ -24,8 +25,7 @@ for r in seed("datasets_add.csv"):
     db.execute("INSERT INTO datasets(name,hf_id,url,kind,license_id,license_raw,description) VALUES (?,?,?,?,?,?,?)",
                (r["name"], h, r["url"] or None, r["kind"] or None, lic and lic[0], r["license"] or None, r["description"] or None)); added += 1
 n = {"setfield": 0, "rename": 0, "merge": 0, "sethf": 0, "repoint": 0, "unlink": 0}
-refs = [(t, c) for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-        for (_, _, tbl, c, *_x) in db.execute(f"SELECT * FROM pragma_foreign_key_list('{t}')").fetchall() if tbl == "datasets"]
+refs = [(t, c) for t, c in db.execute("select c.conrelid::regclass::text, a.attname from pg_constraint c join pg_attribute a on a.attrelid=c.conrelid and a.attnum=c.conkey[1] where c.contype='f' and c.confrelid='datasets'::regclass").fetchall()]
 for r in seed("dataset_fixes.csv"):
     a, b, c, act = r["a"], r["b"], r["c"], r["action"]
     if act == "setfield":
@@ -45,7 +45,10 @@ for r in seed("dataset_fixes.csv"):
         if keep is None or drop is None or keep == drop: continue
         for t, col in refs:
             # unique indexes may reject a move (duplicate child rows); those rows are dropped with the merged dataset
-            db.execute(f"UPDATE OR IGNORE {t} SET {col}=? WHERE {col}=?", (keep, drop)); db.execute(f"DELETE FROM {t} WHERE {col}=?", (drop,))
+            for (ct,) in db.execute(f"SELECT ctid::text FROM {t} WHERE {col}=?", (drop,)).fetchall():   # UPDATE OR IGNORE, row by row
+                try: db.execute(f"UPDATE {t} SET {col}=? WHERE ctid=?::tid", (keep, ct))
+                except pgdb.IntegrityError: pass
+            db.execute(f"DELETE FROM {t} WHERE {col}=?", (drop,))
         db.execute("DELETE FROM datasets WHERE id=?", (drop,)); n["merge"] += 1
     elif act == "sethf":
         i = find(a)

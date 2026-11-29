@@ -1,6 +1,7 @@
 """Load external openness catalogues (data/catalogs/*.json) into ext_catalog_entries. Sources: opening-up-chatgpt.github.io (2022-24 snapshot), osai-index.eu (2026-08)."""
-import os, sqlite3, sys, json, datetime
-db = sqlite3.connect(sys.argv[1], timeout=900); today = datetime.date.today().isoformat()
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, pgdb, sys, json, datetime
+db = pgdb.connect(sys.argv[1], timeout=900); today = datetime.date.today().isoformat()
 d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'catalogs')
 for r in json.load(open(d + "/opening_up_chatgpt.json")):
     crit = {k: v[0] for k, v in r.items() if isinstance(v, list)}

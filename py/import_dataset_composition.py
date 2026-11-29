@@ -6,9 +6,10 @@ usage: python3 -I py/import_dataset_composition.py registry.db      run after ap
    unit 'tokens' -> tokens, any other unit (GB, files) stays in the note, share_pct = value / sum over the listed rows.
 2. seeds/dataset_relations.csv (child,parent,relation,note): dataset_relations rows. A key that matches no dataset is skipped with a warning.
 To add a dataset: one row in the seed (paper, table anchor, the column names). Nothing else."""
-import csv, json, os, re, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csv, json, os, re, pgdb, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
 def seed(n): return list(csv.DictReader(l for l in open(os.path.join(root, "seeds", n), encoding="utf-8") if not l.startswith("#")))
 def find(key):
     k, v = key.split(":", 1)

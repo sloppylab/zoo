@@ -9,7 +9,8 @@ Per dataset, cached under library/datasets/<org>__<name>/ (library/ is a symlink
   size.json    datasets-server.huggingface.co/size?dataset=<id>                    -> dataset_splits (only for datasets that have none), num_rows/num_bytes
   README.md    raw card text, kept for the LLM extraction pass (pass 2); also card_text when empty
 Run after apply_dataset_fixes.py (hf_ids final) and before import_languages.py (which parses datasets.languages into dataset_languages)."""
-import datetime, json, os, re, sqlite3, sys, time, urllib.parse, urllib.request, urllib.error
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import datetime, json, os, re, pgdb, sys, time, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(os.environ.get("ZOO_LIBRARY", os.path.join(ROOT, "library")), "datasets")
@@ -155,14 +156,14 @@ def w(db, fn):
     """short write transaction, retried on 'database is locked'"""
     for i in range(30):
         try: fn(); db.commit(); return
-        except sqlite3.OperationalError as e:
+        except pgdb.OperationalError as e:
             db.rollback()
             if "locked" not in str(e): raise
             time.sleep(1 + i)
     raise RuntimeError("database stayed locked")
 
 def main():
-    db = sqlite3.connect(sys.argv[1], timeout=120)
+    db = pgdb.connect(sys.argv[1], timeout=120)
     db.execute("PRAGMA busy_timeout=120000")
     rows = db.execute("SELECT id, hf_id FROM datasets WHERE hf_id LIKE '%/%' AND hf_id NOT LIKE '% %' ORDER BY id").fetchall()
     if ONLY: rows = [r for r in rows if r[1].lower() == ONLY]

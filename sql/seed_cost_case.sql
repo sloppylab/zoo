@@ -26,11 +26,11 @@ UPDATE models SET name='Qwen3.8-27B', release_date='2026-08-13', params_active=2
   WHERE slug='qwen3.8-27b';
 
 INSERT OR REPLACE INTO model_params(model_id,key,stage,value_int,value_real,source_id)
-SELECT id,'params_active_prefill','',8000000000,NULL,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
-SELECT id,'params_active_decode','',16000000000,NULL,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
-SELECT id,'kv_bytes_per_token_reported','',NULL,890,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
+SELECT id,'params_active_prefill','',8000000000::bigint,NULL::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
+SELECT id,'params_active_decode','',16000000000::bigint,NULL::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
+SELECT id,'kv_bytes_per_token_reported','',NULL::bigint,890::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash' UNION ALL
 -- tech report: 20-layer causal encoder + 20-layer decoder; consistent with tensors (layers 0-19 => 7.89B active = reported 8B prefill)
-SELECT id,'encoder_layers','',20,NULL,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash';
+SELECT id,'encoder_layers','',20::bigint,NULL::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash';
 
 -- Parameter accounting: built from real tensor headers by physics.py (param_breakdown)
 
@@ -39,8 +39,8 @@ SELECT id,'encoder_layers','',20,NULL,(SELECT id FROM sources WHERE name='manual
 -- ───── measured throughput (only what is published)
 DELETE FROM inference_measurements WHERE model_id IN (SELECT id FROM models WHERE slug='qwen3.8-27b');
 INSERT INTO inference_measurements(model_id,engine,hardware_id,hardware_count,batch_size,tokens_per_s,measured_at,notes)
-SELECT id,'vLLM (Unsloth bench)',NULL,1,64,3048.5,'2026','BF16, total decode tok/s; GPU model not stated by source' FROM models WHERE slug='qwen3.8-27b' UNION ALL
-SELECT id,'vLLM (Unsloth bench)',NULL,1,64,4407.2,'2026','NVFP4 (Blackwell), total decode tok/s; GPU model not stated' FROM models WHERE slug='qwen3.8-27b';
+SELECT id,'vLLM (Unsloth bench)',NULL::bigint,1,64,3048.5,'2026','BF16, total decode tok/s; GPU model not stated by source' FROM models WHERE slug='qwen3.8-27b' UNION ALL
+SELECT id,'vLLM (Unsloth bench)',NULL::bigint,1,64,4407.2,'2026','NVFP4 (Blackwell), total decode tok/s; GPU model not stated' FROM models WHERE slug='qwen3.8-27b';
 
 -- ───── reference workloads
 INSERT OR REPLACE INTO workloads(name,description,input_tokens,cached_input_fraction,output_tokens,requests) VALUES
@@ -69,8 +69,8 @@ UPDATE training_compute SET compute_flop=6*params_active_used*training_tokens,
 -- DeepSeek-V4.1-Flash-1017: config identical to V4.1-Flash (checked), post-training update of the same base
 UPDATE models SET name='DeepSeek-V4.1-Flash-1017' WHERE slug='deepseek-v4.1-flash-1017';
 INSERT OR REPLACE INTO model_params(model_id,key,stage,value_int,value_real,source_id)
-SELECT id,'encoder_layers','',20,NULL,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017' UNION ALL
-SELECT id,'kv_bytes_per_token_reported','',NULL,890,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017';
+SELECT id,'encoder_layers','',20::bigint,NULL::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017' UNION ALL
+SELECT id,'kv_bytes_per_token_reported','',NULL::bigint,890::double precision,(SELECT id FROM sources WHERE name='manual') FROM models WHERE slug='deepseek-v4.1-flash-1017';
 INSERT OR REPLACE INTO model_relations(child_id,parent_id,relation,details)
 SELECT c.id,p.id,'finetune','{"kind":"post-training update, same pretraining","source":"HF repo DeepSeek-V4.1-Flash-1017"}'
 FROM models c, models p WHERE c.slug='deepseek-v4.1-flash-1017' AND p.slug='deepseek-v4.1-flash';
@@ -80,4 +80,4 @@ FROM models c, models p WHERE c.slug='deepseek-v4.1-flash-1017' AND p.slug='deep
 -- V3.2 MLA cache = 61 layers x (512 latent + 64 rope) x 2 B = 70,272 B/token  ->  ~7,027 B/token (DERIVED, +-40%)
 UPDATE models SET paradigm='decoder_only', name='DeepSeek-V4-Pro-0813' WHERE slug='deepseek-v4-pro-0813';
 INSERT OR REPLACE INTO model_params(model_id,key,stage,value_int,value_real,source_id)
-SELECT id,'kv_bytes_per_token_reported','',NULL,7027,(SELECT id FROM sources WHERE name='calc') FROM models WHERE slug='deepseek-v4-pro-0813';
+SELECT id,'kv_bytes_per_token_reported','',NULL::bigint,7027::double precision,(SELECT id FROM sources WHERE name='calc') FROM models WHERE slug='deepseek-v4-pro-0813';

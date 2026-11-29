@@ -1,7 +1,8 @@
 """RAM needed to serve one sequence per model at 64K..1M context.  usage: python3 -I py/memctx.py registry.db [slug-substring]
 RAM = weights (tensor bytes) + KV bytes/token * ctx + recurrent state.  Excludes activations/runtime overhead (add ~5-10%)."""
-import sqlite3, sys, json
-db = sqlite3.connect(sys.argv[1]); flt = sys.argv[2] if len(sys.argv) > 2 else ""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, json
+db = pgdb.connect(sys.argv[1]); flt = sys.argv[2] if len(sys.argv) > 2 else ""
 CTX = [64, 128, 256, 512, 1024]
 rows = []
 for mid, slug, ctxmax in db.execute("SELECT id,slug,context_length FROM models WHERE slug LIKE ? ORDER BY slug", (f"%{flt}%",)):

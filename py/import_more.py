@@ -14,7 +14,8 @@ OpenCompass (JS app, no open API), lastexam.ai (static page, no table).
 Only rows whose model label resolves to an existing registry model are stored (no models added).
 Conventions copied from import_benchmarks.py / import_tbench.py; benchmark rows are reused case-insensitively.
 """
-import argparse, hashlib, html, json, re, sqlite3, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, html, json, re, pgdb, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -310,7 +311,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("db"); ap.add_argument("--sources", default="arcprize,matharena,scale")
     a = ap.parse_args()
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     chosen = a.sources.split(",")
     if "arcprize" in chosen: import_arc(db)
     if "matharena" in chosen: import_matharena(db)

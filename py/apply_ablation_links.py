@@ -5,8 +5,9 @@ Seed columns: dataset_label, variant, dataset_id, dataset_name, note.
   variant empty = rows whose variant is NULL/empty; a value = exact match.
 dataset_id is a build-local id and optional: empty = resolve by dataset_name (must be unique); if given, dataset_name must equal datasets.name, else the line is skipped with a warning.
 Only rows with NULL dataset_id, or already pointing at an id listed in the seed, are touched."""
-import csv, os, sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import csv, os, pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900)
 seed = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "seeds", "ablation_dataset_links.csv")
 ids = set(); changed = skipped = 0
 rows = list(csv.DictReader(l for l in open(seed) if not l.startswith("#")))

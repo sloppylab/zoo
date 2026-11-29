@@ -12,7 +12,8 @@ Sources (free, no key; catalogue entries only - no model results):
   bc_hf          Hugging Face datasets tagged `benchmark` (by likes)
 Existing benchmarks are matched by normalized name / hf_dataset_id; only genuinely new ones are inserted.
 """
-import json, re, sqlite3, sys, time, urllib.request, collections
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, re, pgdb, sys, time, urllib.request, collections
 
 UA = {"User-Agent": "model-registry-edu"}
 GH = "https://api.github.com/repos/%s/git/trees/HEAD?recursive=1"
@@ -49,7 +50,7 @@ def cat(name):
     return None
 
 def main(dbp, hf_limit):
-    db = sqlite3.connect(dbp); db.execute("PRAGMA foreign_keys=ON")
+    db = pgdb.connect(dbp); db.execute("PRAGMA foreign_keys=ON")
     existing = {}
     for i, n, h in db.execute("select id,name,hf_dataset_id from benchmarks"):
         existing.setdefault(norm(n), i)

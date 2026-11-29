@@ -6,7 +6,8 @@ claimed   HF model card `language` (raw_imports '<repo>#model_info'), plus field
 trained   datasets.languages (parsed, seeds/dataset_languages.csv overrides) of the model's training datasets
 measured  multilingual benchmark results (v_eval_pick) via seeds/bench_languages.csv
 Run after apply_dataset_fixes.py and apply_bench_identity.py (it reads datasets, v_eval_pick)."""
-import sqlite3, sys, os, re, csv, json
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, os, re, csv, json
 from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRAIN_ROLES = ("pretrain", "midtrain", "anneal", "sft", "preference", "rl")   # not eval, not 'referenced' (README mention only)
@@ -68,7 +69,7 @@ def parse(text, rz):
 
 def main():
     path = sys.argv[1]; report = "--report" in sys.argv
-    db = sqlite3.connect(path, timeout=60); db.row_factory = sqlite3.Row
+    db = pgdb.connect(path, timeout=60); db.row_factory = pgdb.Row
     cols = [r[1] for r in db.execute("pragma table_info(model_languages)")]
     if cols and "evidence" not in cols: db.execute("drop table model_languages")   # the empty pre-2026-11 placeholder
     db.executescript(open(os.path.join(ROOT, "sql", "schema_lang.sql"), encoding="utf-8").read())
@@ -111,7 +112,7 @@ def main():
                        (r["model_id"], c, "trained", "dataset", str(r["dataset_id"]), r["role"], n, None if sh is None else "%d%% of the dataset" % round(sh * 100)))
 
     # ---- claimed: HF card
-    for r in db.execute("""select distinct e.model_id, r.external_id, r.payload from raw_imports r join external_ids e on e.external_id||'#model_info'=r.external_id
+    for r in db.execute("""select distinct e.model_id, r.external_id, r.payload, r.id from raw_imports r join external_ids e on e.external_id||'#model_info'=r.external_id
                            order by r.id"""):
         repo = r["external_id"][:-len("#model_info")]
         try: j = json.loads(r["payload"])

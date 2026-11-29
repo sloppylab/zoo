@@ -4,7 +4,8 @@ usage (mop's venv has onnxruntime + tokenizers + numpy):
   ~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/search_embed.py run [all|priority]   # resumable, chunks of 20000
 Index dir data/search_index (symlink to ~/backups/loppylab/zoo/search_index): ids.<k>.npy (paper ids int64), vec.<k>.npy (int8 n x 384),
 order.npy (the full processing order). Chunk k holds order[k*CH:(k+1)*CH]; a finished chunk is never redone."""
-import os, sys, time, sqlite3
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'py'))
+import os, sys, time, pgdb
 import numpy as np, onnxruntime as ort
 from tokenizers import Tokenizer
 
@@ -58,7 +59,7 @@ def make_order(db):
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]; db = sqlite3.connect(f"file:{ZOO}/registry.db?mode=ro", uri=True); tok, sess = load()
+    cmd = sys.argv[1]; db = pgdb.connect(f"file:{ZOO}/registry.db?mode=ro", uri=True); tok, sess = load()
     if cmd == "bench":
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
         ids = [r[0] for r in db.execute("select id from papers where primary_category='cs.CL' and published>='2022' and abstract<>'' limit ?", (n,))]
@@ -83,4 +84,6 @@ if __name__ == "__main__":
             if k * CH >= limit: break
             v = embed(tok, sess, fetch(db, ids.tolist()))
             np.save(f"{IDX}/ids.{k:03d}.npy", ids); np.save(vf + ".tmp.npy", q8(v)); os.rename(vf + ".tmp.npy", vf)   # vec last = chunk done
+            try: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pg_load_vectors; pg_load_vectors.load()   # incremental: the new chunk goes into paper_vec
+            except Exception as e: print("pg load skipped:", e, flush=True)
             done += len(ids); print(f"chunk {k} done, {done/(time.time()-t0):.1f}/s, {done} this run", flush=True)

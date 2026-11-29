@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Register gated HF repos (config needs a token) as minimal 'stub' models from public metadata, so benchmark rows can attach.
 usage: python3 -I py/add_stub.py registry.db repo [repo...]    idempotent; a later full import_hf.py (with token) fills the rest."""
-import json, re, sqlite3, sys, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, re, pgdb, sys, urllib.request
 HF = "https://huggingface.co"
-db = sqlite3.connect(sys.argv[1], timeout=900)
+db = pgdb.connect(sys.argv[1], timeout=900)
 src = db.execute("SELECT id FROM sources WHERE name='hf_config'").fetchone()[0]
 for repo in sys.argv[2:]:
     slug = repo.split("/")[-1].lower()

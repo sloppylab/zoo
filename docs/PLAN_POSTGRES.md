@@ -1,6 +1,6 @@
 # PLAN_POSTGRES.md: zoo from SQLite to PostgreSQL 17 + pgvector
 
-Status: plan only. Nothing was installed or copied. Owner decided Postgres, so this plan does not revisit that.
+Status 2026-11-29: Postgres 18 + pgvector 0.8.7 running (port 5433, db `zoo`, schema `live`). Schema in `schema/*.sql`; Python side ported (`py/pgdb.py` shim, all importers/serve/obs/search); build via `build.sh` (build_<ts> + `scripts/pg_swap.sh`) or `scripts/pg_bulk_from_sqlite.sh` (pgloader from registry.db). Rust port in progress elsewhere. Importers are not run end to end on PG yet (network); SQL literals are checked by `scripts/pg_sqlcheck.py`. The text below is the original plan (it said PG 17).
 
 ## 0. Facts found
 

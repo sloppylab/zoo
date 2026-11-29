@@ -4,11 +4,12 @@ usage: python3 -I py/import_bench_harness.py registry.db <zipdir> [--inspect-pkg
   <zipdir> contains unpacked lm-evaluation-harness-main/, opencompass-main/, helm-main/  (curl -L codeload.github.com/<repo>/zip/refs/heads/main)
 Fills benchmark_run_methods (harness, task id, dataset path, metrics, n_shot, url), benchmark_links (paper/homepage), benchmark_info
 (description, arxiv, n_items) and, for inspect_evals, benchmark_specs details. Idempotent."""
-import glob, json, os, re, sqlite3, sys, urllib.request, concurrent.futures as cf
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glob, json, os, re, pgdb, sys, urllib.request, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from import_bench_meta import taxonomy
 
-db = sqlite3.connect(sys.argv[1]); db.execute("PRAGMA foreign_keys=ON")
+db = pgdb.connect(sys.argv[1]); db.execute("PRAGMA foreign_keys=ON")
 Z = sys.argv[2]
 INSPECT = next((a for a in sys.argv if a.startswith("--inspect-pkg=")), "--inspect-pkg=runs/.venv/lib/python3.14/site-packages/inspect_evals").split("=", 1)[1]
 SRC = {n: i for i, n in db.execute("select id,name from sources")}

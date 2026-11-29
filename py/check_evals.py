@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Guards on eval data. usage: python3 -I py/check_evals.py registry.db   exit 1 on hard errors (build.sh runs it after apply_bench_identity.py)."""
-import sqlite3, sys
-db = sqlite3.connect(sys.argv[1])
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys
+db = pgdb.connect(sys.argv[1])
 HARD = {
  "value_pct outside 0-100": "SELECT count(*) FROM eval_results WHERE value_pct<0 OR value_pct>100",
  "results on a merged benchmark": "SELECT count(*) FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id WHERE b.merged_into IS NOT NULL",

@@ -12,7 +12,8 @@ results.json (last entry 2025-04, no registry models).
 Only rows whose label resolves to a registry model are stored (no models are created); ranks are computed over ALL rows of
 the page. Idempotent: deletes and re-inserts only the eval_results/aliases of its own sources.
 """
-import argparse, hashlib, html, json, re, sqlite3, time, urllib.error, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, html, json, re, pgdb, time, urllib.error, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 EFFORTS = {"none", "minimal", "low", "medium", "high", "xhigh", "max", "unknown", "default"}
@@ -416,7 +417,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("db"); ap.add_argument("--sources", default="vals,livebench", help="scale is opt-in: scale-labs-seal (import_more.py) already covers those boards")
     a = ap.parse_args()
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     chosen = a.sources.split(",")
     names = {"vals": "vals_ai", "scale": "scale_seal", "livebench": "livebench"}
     for nm, (prio, url, notes) in SOURCES.items():

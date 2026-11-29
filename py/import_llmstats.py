@@ -10,7 +10,8 @@ Per row: self_reported=true -> source_kind self_reported / tier C; self_reported
 from analysis_method. Idempotent: deletes and reinserts only this source's eval_results / raw_imports.
 No model is added; unmatched ids are skipped. Per-benchmark ranks are not stored (site lists only ~10 neighbours).
 """
-import argparse, hashlib, json, re, sqlite3, sys, time, urllib.error, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, json, re, pgdb, sys, time, urllib.error, urllib.request
 
 BASE = "https://llm-stats.com"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -199,7 +200,7 @@ def pct(b):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("db"); a = ap.parse_args()
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     R = Registry(db)
     sm = get(f"{BASE}/sitemap/models.xml")
     ids = sorted(set(re.findall(rf"<loc>{BASE}/models/([^<]+)</loc>", sm)))

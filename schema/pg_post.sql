@@ -31,7 +31,7 @@ GROUP BY m.id;
 
 CREATE VIEW v_model_openness AS
 WITH req AS (
-  SELECT m.id mid, c.name comp, c.license_gate gate, i.status, i.osi_ok
+  SELECT m.id mid, c.name comp, c.license_gate gate, i.status, i.osi_ok, c.ctid AS ord
   FROM models m JOIN openness_components c ON c.required_for_true_oss=1
   LEFT JOIN model_openness_items i ON i.model_id=m.id AND i.component=c.name
   WHERE COALESCE(i.status,'') <> 'na')
@@ -39,8 +39,8 @@ SELECT m.id AS model_id, m.slug,
   (SELECT count(*) FROM req r WHERE r.mid=m.id) AS n_required,
   (SELECT count(*) FROM req r WHERE r.mid=m.id AND r.status='open' AND (r.gate=0 OR COALESCE(r.osi_ok,1)=1)) AS n_open,
   (SELECT count(*) FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS n_closed,
-  (SELECT string_agg(r.comp, ',') FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status='unknown')) AS unchecked,
-  (SELECT string_agg(r.comp, ',') FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS blockers,
+  (SELECT string_agg(r.comp, ',' ORDER BY r.ord) FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status='unknown')) AS unchecked,
+  (SELECT string_agg(r.comp, ',' ORDER BY r.ord) FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS blockers,
   CASE WHEN EXISTS (SELECT 1 FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) THEN 0
        WHEN NOT EXISTS (SELECT 1 FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status<>'open')) THEN 1
        ELSE NULL END AS true_oss   -- 1 yes, 0 a required part is closed/partial/non-OSI software, NULL = not fully checked
@@ -121,6 +121,6 @@ CREATE INDEX models_name_trgm ON models USING gin (name gin_trgm_ops);
 CREATE INDEX models_slug_trgm ON models USING gin (slug gin_trgm_ops);
 
 -- Meaning search: e5-small vectors (data/search_index/*.npy dequantized, loaded by scripts/pg_load_vectors.py).
-CREATE TABLE IF NOT EXISTS paper_vec (paper_id bigint PRIMARY KEY REFERENCES papers(id) ON DELETE CASCADE, emb halfvec(384) NOT NULL);
+CREATE TABLE IF NOT EXISTS paper_vec (paper_id bigint PRIMARY KEY, emb halfvec(384) NOT NULL);
 CREATE INDEX IF NOT EXISTS paper_vec_hnsw ON paper_vec USING hnsw (emb halfvec_cosine_ops) WITH (m = 16, ef_construction = 64);
 CREATE TABLE IF NOT EXISTS paper_vec_loaded (chunk text PRIMARY KEY, n bigint NOT NULL, loaded_at text DEFAULT to_char(now() at time zone 'utc','YYYY-MM-DD HH24:MI:SS'));

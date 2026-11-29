@@ -1,8 +1,8 @@
 # zoo — agent guide
 
 Sloppy Lab's registry of every model, dataset and benchmark: HF configs and safetensors headers, licenses, a true-openness
-grade, hardware, prices, and benchmark results from many published sources with where they disagree. Output: `registry.db`
-(rebuilt from scratch by `build.sh`) and the live catalogue (`py/serve.py` + `web/index.html`, http://127.0.0.1:8765).
+grade, hardware, prices, and benchmark results from many published sources with where they disagree. Output: the Postgres database `zoo`, schema `live`
+(rebuilt into `build_<ts>` and swapped by `build.sh`; plan and status: [`docs/PLAN_POSTGRES.md`](docs/PLAN_POSTGRES.md)) and the live catalogue (`py/serve.py` + `web/index.html`, http://127.0.0.1:8765).
 
 **Now: port from Python to one Rust binary `zoo`.** Brief: [`docs/RUST_PORT.md`](docs/RUST_PORT.md). Progress:
 [`docs/PORT_STATUS.md`](docs/PORT_STATUS.md). Data state: [`docs/HANDOFF.md`](docs/HANDOFF.md). File index: [`docs/REGISTRY.md`](docs/REGISTRY.md).
@@ -13,7 +13,8 @@ grade, hardware, prices, and benchmark results from many published sources with 
 | `src/` | Rust crate `zoo` (one binary). Module per concern, file per ported script: [`docs/rules/rust/code.md`](docs/rules/rust/code.md) |
 | `tests/it/` | integration tests (one binary); `tests/fixtures/<source>/` recorded responses |
 | `py/` | legacy Python, deleted script by script as ports reach parity |
-| `sql/` | `schema*.sql`, `seed_*.sql`, `reports/*.sql`, `parity/*.sql` |
+| `schema/` | Postgres schema: `pg.sql` (tables), `pg_fk.sql`, `pg_post.sql` (indexes, views, FTS, vectors), `pg_init.sql`; generated from the old SQLite schema by `scripts/gen_pg_schema.py` |
+| `sql/` | (SQLite-era) `schema*.sql`, `seed_*.sql`, `reports/*.sql`, `parity/*.sql` |
 | `seeds/` | **human decisions** (`*.csv`, `models/*.txt`): the only place they live, since `build` deletes the DB |
 | `data/` | checked-in inputs: `catalogs/`, `oss_research/` (auto-loaded by the server), `research/` |
 | `web/index.html` | the catalogue page (kept as is; Rust embeds it) |
@@ -36,6 +37,9 @@ grade, hardware, prices, and benchmark results from many published sources with 
 - Never hand-edit `registry.db`; `backups/` (2.1 GB) is kept.
 
 ## Commands
+- Postgres 18 (port 5433, db `zoo`, user rumata, trust auth): `pg_ctl -D ~/backups/loppylab/pg18 -l ~/backups/loppylab/pg18/server.log start` (binaries in `/opt/homebrew/opt/postgresql@18/bin`). `ZOO_DB_URL` overrides the DSN, `ZOO_SCHEMA` the schema (default `live`).
+- Python needs `zoo/.venv` (psycopg; the venv lives in `~/backups/loppylab/zoo/.venv`): `.venv/bin/python -I py/serve.py 8766`. `py/pgdb.py` is the sqlite3-like shim all Python uses. `scripts/pg_sqlcheck.py` PREPAREs every SQL literal, `scripts/pg_parity.py` compares two servers.
+- Vectors: `scripts/pg_load_vectors.py` (incremental, after `scripts/search_embed.py`).
 - `make check`: the gate (rustfmt, clippy `-D warnings`, tests). Run it before every commit and before saying "done".
 - `make test T=<name>`: run only the test you wrote or changed. Report the real output.
 - `make parity A=py.db B=rs.db T="<tables>"`: row-level diff of two databases.

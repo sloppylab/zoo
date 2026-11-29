@@ -11,7 +11,7 @@ CREATE TABLE "api_offerings" (
   "max_output_tokens" bigint,
   "quantization" text,
   "concurrency_limit" bigint,
-  "features" jsonb,
+  "features" json,
   "as_of" text,
   "source_url" text,
   PRIMARY KEY ("id")
@@ -40,13 +40,13 @@ CREATE TABLE "artifacts" (
   "quant_method" text,
   "quant_bits" double precision,
   "quant_group_size" bigint,
-  "quant_config" jsonb,
+  "quant_config" json,
   "gguf_file_type" text,
   "total_size_bytes" bigint,
   "shard_count" bigint,
   "url" text,
-  "header" jsonb,
-  "quality_delta" jsonb,
+  "header" json,
+  "quality_delta" json,
   "fetched_at" text,
   PRIMARY KEY ("id")
 );
@@ -335,7 +335,7 @@ CREATE TABLE "derived_metrics" (
   "value" double precision,
   "unit" text,
   "method" text,
-  "assumptions" jsonb,
+  "assumptions" json,
   "computed_at" text DEFAULT to_char(now() at time zone 'utc','YYYY-MM-DD HH24:MI:SS'),
   PRIMARY KEY ("id")
 );
@@ -348,7 +348,7 @@ CREATE TABLE "edu_notes" (
   "prerequisites" text,
   "run_recipe" text,
   "comparison_notes" text,
-  "quiz" jsonb,
+  "quiz" json,
   PRIMARY KEY ("id")
 );
 CREATE TABLE "edu_resources" (
@@ -433,7 +433,7 @@ CREATE TABLE "ext_catalog_entries" (
   "name" text NOT NULL,
   "maker" text,
   "model_id" bigint,
-  "criteria" jsonb,
+  "criteria" json,
   "url" text,
   "fetched_at" text,
   PRIMARY KEY ("source", "name")
@@ -462,8 +462,8 @@ CREATE TABLE "field_provenance" (
   "entity" text NOT NULL,
   "entity_id" bigint NOT NULL,
   "field" text NOT NULL,
-  "value" jsonb,
-  "raw_value" jsonb,
+  "value" json,
+  "raw_value" json,
   "source_id" bigint,
   "raw_import_id" bigint,
   "method" text,
@@ -484,7 +484,7 @@ CREATE TABLE "findings" (
   "metric" text,
   "value" double precision,
   "unit" text,
-  "conditions" jsonb,
+  "conditions" json,
   "provisional" bigint,
   "chunk_id" bigint,
   "quote" text,
@@ -622,7 +622,7 @@ CREATE TABLE "model_components" (
   "role" text NOT NULL,
   "component_model_id" bigint,
   "description" text,
-  "config" jsonb,
+  "config" json,
   UNIQUE NULLS NOT DISTINCT ("model_id", "role", "component_model_id")
 );
 CREATE TABLE "model_datasets" (
@@ -702,7 +702,7 @@ CREATE TABLE "model_params" (
   "value_int" bigint,
   "value_real" double precision,
   "value_text" text,
-  "value_json" jsonb,
+  "value_json" json,
   "source_id" bigint,
   "is_computed" bigint DEFAULT 0,
   PRIMARY KEY ("model_id", "key", "stage")
@@ -711,7 +711,7 @@ CREATE TABLE "model_relations" (
   "child_id" bigint,
   "parent_id" bigint,
   "relation" text NOT NULL,
-  "details" jsonb,
+  "details" json,
   PRIMARY KEY ("child_id", "parent_id", "relation")
 );
 CREATE TABLE "model_tags" (
@@ -799,7 +799,7 @@ CREATE TABLE "or_endpoint_snapshots" (
   "tools" bigint,
   "structured_outputs" bigint,
   "reasoning_effort" bigint,
-  "supported_parameters" jsonb,
+  "supported_parameters" json,
   PRIMARY KEY ("model_id", "or_id", "provider", "tag", "taken_at")
 );
 CREATE TABLE "or_model_snapshots" (
@@ -814,9 +814,9 @@ CREATE TABLE "or_model_snapshots" (
   "modality" text,
   "tokenizer" text,
   "is_moderated" bigint,
-  "reasoning" jsonb,
-  "supported_parameters" jsonb,
-  "default_parameters" jsonb,
+  "reasoning" json,
+  "supported_parameters" json,
+  "default_parameters" json,
   "n_endpoints" bigint,
   "n_providers_up" bigint,
   PRIMARY KEY ("model_id", "or_id", "taken_at")
@@ -944,8 +944,8 @@ CREATE TABLE "param_definitions" (
   "unit" text,
   "description" text,
   "applies_to" text,
-  "hf_keys" jsonb,
-  "gguf_keys" jsonb,
+  "hf_keys" json,
+  "gguf_keys" json,
   "st_rule" text,
   "calc_rule" text,
   "spec_group" text,
@@ -978,7 +978,7 @@ CREATE TABLE "pipeline_steps" (
   "step_order" bigint NOT NULL,
   "step_type" text,
   "tool" text,
-  "params" jsonb,
+  "params" json,
   "input_dataset_id" bigint,
   "output_dataset_id" bigint,
   "docs_in" bigint,
@@ -1054,7 +1054,7 @@ CREATE TABLE "tensors" (
   "artifact_id" bigint,
   "name" text,
   "dtype" text,
-  "shape" jsonb,
+  "shape" json,
   "n_params" bigint,
   "layer_index" bigint,
   "component" text,
@@ -1121,10 +1121,10 @@ CREATE TABLE "training_stages" (
   "grad_clip" double precision,
   "precision" text,
   "framework" text,
-  "parallelism" jsonb,
+  "parallelism" json,
   "teacher_model_id" bigint,
   "reward_model_id" bigint,
-  "extra" jsonb,
+  "extra" json,
   PRIMARY KEY ("id")
 );
 CREATE TABLE "workloads" (

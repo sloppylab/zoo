@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fill missing dataset metadata (created, modified, downloads, likes, gated, license tag, languages, size category, task categories) from the public HF API.
 usage: python3 -I py/fill_dataset_meta.py registry.db    idempotent; only fills NULL fields (coalesce), refreshes downloads/likes/modified."""
-import json, sqlite3, sys, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, pgdb, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-db = sqlite3.connect(sys.argv[1], timeout=900)
+db = pgdb.connect(sys.argv[1], timeout=900)
 def get(h):
     try: return h, json.load(urllib.request.urlopen(urllib.request.Request(f"https://huggingface.co/api/datasets/{h}", headers={"User-Agent": "model-registry-edu"}), timeout=60))
     except Exception: return h, None

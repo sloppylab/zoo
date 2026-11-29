@@ -2,9 +2,10 @@
 """Offline reading list: library/index.html with every paper that has a local PDF (title, date, authors, abstract,
 what it is linked to in the registry, link to the PDF). Works without network; open the file in a browser.
 usage: python3 -I scripts/library_index.py registry.db library [ids.txt]   (ids.txt: priority order, one id per line)"""
-import html, json, os, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'py'))
+import html, json, os, pgdb, sys
 
-db = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
+db = pgdb.connect(f"file:{sys.argv[1]}?mode=ro", uri=True)
 lib = sys.argv[2]
 order = [l.strip() for l in open(sys.argv[3])] if len(sys.argv) > 3 else []
 rank = {a: i for i, a in enumerate(order)}
@@ -26,12 +27,12 @@ for pid, aid, title, abstract, published, cats in db.execute(
     if not pdf:
         continue
     authors = [a for (a,) in db.execute(
-        "select a.name from paper_authors pa join authors a on a.id=pa.author_id where pa.paper_id=? order by pos", (pid,))]
+        "select a.name from paper_authors pa join authors a on a.id=pa.author_id where pa.paper_id=? order by pos", (pid, pid, pid))]
     links = [f"{k}: {n}" for k, n in db.execute("""
-        select 'model', m.name from model_papers mp join models m on m.id=mp.model_id where mp.paper_id=?1
-        union select 'dataset', d.name from dataset_papers dp join datasets d on d.id=dp.dataset_id where dp.paper_id=?1
+        select 'model', m.name from model_papers mp join models m on m.id=mp.model_id where mp.paper_id=?
+        union select 'dataset', d.name from dataset_papers dp join datasets d on d.id=dp.dataset_id where dp.paper_id=?
         union select 'benchmark', b.name from paper_links l join benchmarks b on b.id=l.target_id
-              where l.paper_id=?1 and l.target_kind='benchmark' and l.role='introduces'""", (pid,))]
+              where l.paper_id=? and l.target_kind='benchmark' and l.role='introduces'""", (pid, pid, pid))]
     rows.append((rank.get(aid, 10**9), aid, title, abstract or "", (published or "")[:10], authors, links, pdf))
 rows.sort(key=lambda r: (r[0], r[1]))
 

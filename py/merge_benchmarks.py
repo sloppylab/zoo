@@ -1,7 +1,8 @@
 """Merge duplicate benchmark rows (same test, different spelling) and normalise names. Idempotent. usage: python3 -I py/merge_benchmarks.py registry.db
 Different VERSIONS (Terminal-Bench 2.0 vs 4.1, DeepSWE 1.1) stay separate on purpose: scores are not comparable across versions."""
-import sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900)
 RENAME = {"SWE-bench/SWE-bench_Verified": "SWE-bench Verified", "SWE-bench/SWE-bench_Multilingual": "SWE-bench Multilingual",
           "SWE-bench/SWE-bench_Multimodal": "SWE-bench Multimodal", "frontiercode 2 0": "FrontierCode 2.0", "FrontierCode 1.1": "FrontierCode 1.1"}
 # (duplicate name -> canonical name); resolved by name so it is idempotent

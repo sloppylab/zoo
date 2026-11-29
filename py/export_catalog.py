@@ -1,5 +1,6 @@
 """Build catalogue JSON from registry.db (used live by serve.py; CLI dumps static files). Usage: python3 -I py/export_catalog.py registry.db outdir"""
-import sqlite3, sys, json, os
+import re, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, json, os
 # Raw config.json keys that facets.js needs for architecture detection (QK-norm, norm kind, NoPE, ALiBi, SSM) but that have no
 # param_definitions row. Additive: exported as model["cfg"] = {key: value}; text_config wins over a top-level key of the same name.
 CFG_KEYS = ("use_qk_norm", "qk_norm", "qk_layernorm", "apply_qk_norm", "normalize_qk_projections", "qk_norm_type",
@@ -29,7 +30,7 @@ def model_lang(db, mid):
     return {"c": c, "t": [[k, v] for k, v in t.items()], "m": m, "dt": dt, "du": du}
 def build_lang(path):
     """GET /api/languages: per language the models that claim / were trained on / were measured in it, best scores, and the datasets"""
-    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
+    db = pgdb.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = pgdb.Row
     if not db.execute("select 1 from sqlite_master where name='model_languages'").fetchone(): return {"languages": [], "benches": []}
     q = lambda s, a=(): [dict(r) for r in db.execute(s, a)]
     langs = {r["code"]: dict(r, claimed=[], trained=[], measured=[], datasets=[], benches=[]) for r in db.execute("select code,name,iso3,family,script from languages")}
@@ -66,10 +67,10 @@ def release_date_of(db, mid, m):
     return rel, "hf_created_at" in meth
 
 def build(path):
-    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
+    db = pgdb.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = pgdb.Row
     def q(s, a=()): return [dict(r) for r in db.execute(s, a)]
     def cut(s, n): return s if not s or len(s) <= n else s[:n - 1] + "…"
-    comps = q("select name,required_for_true_oss req,license_gate gate,description from openness_components order by required_for_true_oss desc, rowid")
+    comps = q("select name,required_for_true_oss req,license_gate gate,description from openness_components order by required_for_true_oss desc, ctid")
     res = {r["model_id"] for r in db.execute("select distinct model_id from model_openness_items")}
     models, dsused = [], set()
     has_lang = bool(db.execute("select 1 from sqlite_master where name='model_languages'").fetchone())
@@ -79,10 +80,13 @@ def build(path):
         lic = q("select spdx_id from licenses where id=?", (m["license_id"],)) if m["license_id"] else []
         items = {r["component"]: {"s": r["status"], "l": (db.execute("select spdx_id from licenses where id=?", (r["license_id"],)).fetchone() or [None])[0] if r["license_id"] else None, "osi": r["osi_ok"], "u": r["url"], "e": cut(r["evidence"], 420), "n": cut(r["notes"], 200)} for r in q("select * from model_openness_items where model_id=?", (mid,))}
         facts = {k: v for k, v in m.items() if v not in (None, "") and k not in ("id", "extra", "created_at", "updated_at", "license_id", "family_id")}
-        params = q("select d.section,p.key,p.stage,coalesce(p.value_int,p.value_real,p.value_text,p.value_json) val,d.unit,p.is_computed comp from model_params p left join param_definitions d on d.key=p.key where p.model_id=? order by d.section,p.key", (mid,))
+        params = q("select d.section,p.key,p.stage,p.value_int, p.value_real, p.value_text, p.value_json,d.unit,p.is_computed comp from model_params p left join param_definitions d on d.key=p.key where p.model_id=? order by d.section,p.key", (mid,))
         for p in params:
+            p["val"] = next((p[k] for k in ("value_int", "value_real", "value_text", "value_json") if p[k] is not None), None)
+            if isinstance(p["val"], str) and re.fullmatch(r"-?\d+(\.\d+)?", p["val"]) and p["value_json"] == p["val"]: p["val"] = float(p["val"]) if "." in p["val"] else int(p["val"])   # SQLite kept numbers typed in the JSON column
+            for k in ("value_int", "value_real", "value_text", "value_json"): del p[k]
             if isinstance(p["val"], str): p["val"] = cut(p["val"], 160)
-        layers = q("select stack,block_type,attention_scope,ffn_type,count(*) n,max(num_experts) experts,max(top_k) topk,max(window) win from model_layers where model_id=? group by stack,block_type,attention_scope,ffn_type", (mid,))
+        layers = q("select stack,block_type,attention_scope,ffn_type,count(*) n,max(num_experts) experts,max(top_k) topk,max(\"window\") win from model_layers where model_id=? group by stack,block_type,attention_scope,ffn_type", (mid,))
         brk = q("select component,params_logical,dtype,bytes,used_per_token from param_breakdown where model_id=?", (mid,))
         arts = q("select a.format,a.dtype,a.quant_method,a.quant_bits,a.total_size_bytes,a.shard_count,a.url,(select count(*) from tensors t where t.artifact_id=a.id) tensors from artifacts a where a.model_id=?", (mid,))
         api = []
@@ -90,7 +94,7 @@ def build(path):
             o["prices"] = q("select token_kind,time_window,context_min,context_max,usd_per_mtok from api_prices where offering_id=? order by token_kind", (o["id"],)); api.append(o)
         orep = q("select provider,tag,quantization,context_length,price_in,price_out,uptime_1d,latency_30m,throughput_30m,taken_at from or_endpoint_snapshots where model_id=? and taken_at=(select max(taken_at) from or_endpoint_snapshots where model_id=?)", (mid, mid))
         comp = q("select scope,basis,method,training_tokens,params_active_used,compute_flop,hardware_count,gpu_hours,wallclock_days,mfu,cost_usd,energy_kwh,source_url,notes from training_compute where model_id=?", (mid,))
-        der = q("select metric,scenario,value,unit,method from derived_metrics where model_id=? order by metric limit 400", (mid,))
+        der = q("select metric,scenario,value,unit,method from derived_metrics where model_id=? order by metric, id limit 400", (mid,))
         for d in der: d["scenario"] = cut(d["scenario"], 140)
         alias = q("select alias,reasoning_effort eff,checkpoint,(select name from sources where id=a.source_id) src from model_aliases a where model_id=? order by alias", (mid,))
         extid = q("select (select name from sources where id=e.source_id) src,external_id,url from external_ids e where model_id=?", (mid,))
@@ -102,7 +106,7 @@ def build(path):
             stages.append({k: s[k] for k in ("stage_order", "name", "objective", "tokens", "seq_len", "global_batch_tokens", "steps", "optimizer", "lr_peak", "lr_min", "lr_schedule", "warmup_steps", "weight_decay", "precision", "framework")} | {"hw": ex.get("hardware"), "gpuh": ex.get("gpu_hours"), "url": ex.get("url")})
         mds = q("select dataset_id,role,tokens,weight,epochs from model_datasets where model_id=? order by role", (mid,))
         for d in mds: dsused.add(d["dataset_id"])
-        ev = q("select b.name||coalesce(' '||b.version,'') bench,b.category cat,e.subset,e.metric,e.value_pct v,e.value raw,e.reasoning_effort eff,e.harness,e.trust_tier tier,e.url,s.name src,e.source_kind kind,e.n_shot shot,e.mirror_of is not null mir from eval_results e join benchmarks b on b.id=e.benchmark_id left join sources s on s.id=e.source_id where e.model_id=? and e.dup_of is null order by b.category,b.name,e.subset", (mid,))
+        ev = q("select b.name||coalesce(' '||b.version,'') bench,b.category cat,e.subset,e.metric,e.value_pct v,e.value raw,e.reasoning_effort eff,e.harness,e.trust_tier tier,e.url,s.name src,e.source_kind kind,e.n_shot shot,e.mirror_of is not null mir from eval_results e join benchmarks b on b.id=e.benchmark_id left join sources s on s.id=e.source_id where e.model_id=? and e.dup_of is null order by b.category,b.name,e.subset,e.id", (mid,))
         code = q("select distinct r.url,r.name,r.kind,(select spdx_id from licenses where id=r.license_id) lic,r.last_commit from code_usage u join code_repos r on r.id=u.repo_id where u.model_id=?", (mid,))
         pap = q("select p.title,p.url,p.arxiv_id from model_papers mp join papers p on p.id=mp.paper_id where mp.model_id=?", (mid,))
         ck = q("select url,kind,hf_revision how from model_checkpoints where model_id=?", (mid,))
@@ -141,7 +145,7 @@ def build(path):
     return cat, ds, ext
 def build_div(path):
     """cross-source divergence (tables written by divergence.py); empty when it has not run"""
-    db = sqlite3.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = sqlite3.Row
+    db = pgdb.connect("file:%s?mode=ro" % path, uri=True, timeout=30); db.row_factory = pgdb.Row
     q = lambda s, a=(): [dict(r) for r in db.execute(s, a)]
     if not db.execute("select 1 from sqlite_master where name='eval_divergence'").fetchone(): return {"items": [], "bias": [], "bench": []}
     items = q("""select d.model_id mid,m.slug,b.name||coalesce(' '||b.version,'') bench,d.subset,d.n_sources n,d.min_pct lo,d.max_pct hi,d.spread,d.min_src lo_src,d.max_src hi_src,

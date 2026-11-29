@@ -3,8 +3,9 @@
 usage: python3 -I py/import_dataset_quality.py registry.db [dir]     idempotent (rebuilds the table)
 Each row = (dataset, variant) trained at a fixed model size + token budget, scored on a benchmark. Datasets are matched by hf_id, else by name; unknown hf_ids are added
 to `datasets` (kind 'pretrain', name from the paper) so they can be browsed; rows without any dataset id keep the printed name only."""
-import glob, json, os, sqlite3, sys
-db = sqlite3.connect(sys.argv[1], timeout=900); d = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "dataset_quality")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glob, json, os, pgdb, sys
+db = pgdb.connect(sys.argv[1], timeout=900); d = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "dataset_quality")
 db.executescript("""DROP TABLE IF EXISTS dataset_quality_evals;
 CREATE TABLE dataset_quality_evals(id INTEGER PRIMARY KEY, dataset_id INTEGER REFERENCES datasets, dataset_label TEXT, variant TEXT,
   paper TEXT, url TEXT, setup_ref TEXT, model_params REAL, train_tokens REAL, arch TEXT, harness TEXT,
@@ -35,4 +36,4 @@ for f in sorted(glob.glob(os.path.join(d, "*.json"))):
             db.execute("""INSERT INTO dataset_quality_evals(dataset_id,dataset_label,variant,paper,url,setup_ref,model_params,train_tokens,arch,harness,benchmark,n_shot,value,metric,notes,file,rank_in_setup,n_in_setup)
                           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", r + rank[i]); n += 1
 db.commit()
-print("dataset_quality_evals:", n, "rows;", db.execute("SELECT count(DISTINCT coalesce(dataset_id,dataset_label)) FROM dataset_quality_evals").fetchone()[0], "datasets")
+print("dataset_quality_evals:", n, "rows;", db.execute("SELECT count(DISTINCT coalesce(dataset_id::text,dataset_label)) FROM dataset_quality_evals").fetchone()[0], "datasets")

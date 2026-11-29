@@ -3,10 +3,11 @@
 usage: python3 -I py/import_papers.py registry.db [dir]      idempotent: replaces all 'paper_tables' rows.
 Own-model columns -> source_kind self_reported, tier C. Competitor columns -> 'third_party_paper', tier B (the vendor ran someone else's model).
 Models are matched by hf_repo (external_ids, case-insensitive), then by label via import_benchmarks.Registry.resolve. Never creates models."""
-import glob, json, os, re, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glob, json, os, re, pgdb, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from import_benchmarks import Registry
-db = sqlite3.connect(sys.argv[1], timeout=900); d = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "paper_tables")
+db = pgdb.connect(sys.argv[1], timeout=900); d = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "paper_tables")
 SRC = "paper_tables"
 db.execute("INSERT OR IGNORE INTO sources(name,base_url,priority,default_trust_tier,cost,notes) VALUES (?,?,?,?,?,?)",
            (SRC, "https://arxiv.org", 55, "C", "free", "Benchmark tables from technical reports, numbers as printed; competitor columns are third-party runs in the vendor's harness"))

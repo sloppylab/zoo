@@ -3,8 +3,9 @@
 - models.release_date NULL -> HF repo createdAt (approximate: repos can be created privately before release); recorded in field_provenance (method 'hf_created_at', confidence 0.7)
 - models.hf_last_modified <- HF lastModified (last time weights/card changed) for every HF model.
 Uses stored raw payloads (#model_info_full) first, else the public HF API."""
-import json, sqlite3, sys, urllib.request
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, pgdb, sys, urllib.request
+db = pgdb.connect(sys.argv[1], timeout=900)
 if "hf_last_modified" not in {r[1] for r in db.execute("PRAGMA table_info(models)")}: db.execute("ALTER TABLE models ADD COLUMN hf_last_modified TEXT")
 src = db.execute("SELECT id FROM sources WHERE name='hf_config'").fetchone()[0]
 def info(repo):

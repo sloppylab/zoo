@@ -1,9 +1,10 @@
 """Populate orgs/licenses/papers/datasets/benchmark->dataset links from data already in registry.db + HF dataset API.
 Usage: python3 -I py/import_meta.py registry.db [--no-fetch]. Idempotent. Raw API payloads go to raw_imports (source hf_dataset)."""
-import os, sqlite3, sys, json, re, hashlib, urllib.request, urllib.parse, concurrent.futures as cf
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, pgdb, sys, json, re, hashlib, urllib.request, urllib.parse, concurrent.futures as cf
 try: import yaml
 except ImportError: yaml = None
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("pragma journal_mode=wal"); db.execute("pragma foreign_keys=on")
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("pragma journal_mode=wal"); db.execute("pragma foreign_keys=on")
 FETCH = "--no-fetch" not in sys.argv
 db.executescript(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sql", "schema_ext.sql")).read())
 cols = {r[1] for r in db.execute("pragma table_info(datasets)")}

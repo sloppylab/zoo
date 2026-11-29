@@ -17,7 +17,8 @@ Only rows whose model label resolves to an existing registry model are stored (n
 skipped. Reuses existing benchmark rows. Idempotent: only these sources' eval_results / raw_imports are deleted and re-inserted.
 Conventions copied from import_benchmarks.py / import_tbench.py.
 """
-import argparse, hashlib, json, os, re, sqlite3, statistics, urllib.request
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, hashlib, json, os, re, pgdb, statistics, urllib.request
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -325,7 +326,7 @@ def main():
     if a.save:
         os.makedirs(a.save, exist_ok=True)
     save = lambda name, txt: a.save and open(os.path.join(a.save, name), "w", encoding="utf-8").write(txt)
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     for key in a.sources.split(","):
         name, base, prio, tier, notes = SOURCES[key]
         try:

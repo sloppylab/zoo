@@ -4,10 +4,11 @@
 usage: python3 py/evolution.py slug1 slug2 slug3 ...   (order = columns, oldest first)
 Each cell: best score per (benchmark, source, tools); '·' = not measured; Δ = last column minus first, where both exist.
 """
-import os, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, pgdb, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-db = sqlite3.connect(os.path.join(ROOT, "registry.db"))
+db = pgdb.connect(os.path.join(ROOT, "registry.db"))
 slugs = sys.argv[1:]
 if len(slugs) < 2:
     sys.exit(__doc__)

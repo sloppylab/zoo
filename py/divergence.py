@@ -6,8 +6,9 @@ Compares, for every (model, benchmark, subset), the values different sources pub
   source_bias         per source: mean signed deviation from the other sources' median on shared items (+ = reports higher)
   benchmark_agreement per benchmark: median spread across models, n pairs (how much can you trust one number)
 Cause tags (first that applies): identical_copy (all sources print the same number: one origin, copied; excluded from agreement stats), same_protocol (strict protocol_key match -> a real disagreement), effort_mismatch, harness_or_scaffold, vendor_vs_independent, unknown."""
-import json, sqlite3, statistics as st, sys
-db = sqlite3.connect(sys.argv[1], timeout=900)
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, pgdb, statistics as st, sys
+db = pgdb.connect(sys.argv[1], timeout=900)
 rows = db.execute("""SELECT e.model_id, m.slug, e.benchmark_id, b.name||coalesce(' '||b.version,''), coalesce(e.subset,''), s.name, e.source_kind, e.value_pct,
     e.reasoning_effort, e.harness, e.protocol_key, e.id, e.url
   FROM eval_results e JOIN models m ON m.id=e.model_id JOIN benchmarks b ON b.id=e.benchmark_id JOIN sources s ON s.id=e.source_id

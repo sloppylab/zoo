@@ -12,7 +12,8 @@ Applied, never overwriting curated values:
   dataset_relations   parent resolves to a registry dataset (hf_id or name) -> row + field_provenance 'relation:<kind>'; otherwise only counted
   datasets            size_tokens, data_from, data_to (+ data_dates_how 'card: <quote>' / 'paper <arxiv>: <quote>'), languages, domain: only when NULL/empty
 Provenance: source 'dataset_card_llm', field_provenance(entity 'datasets', value, raw_value {quote, src}), as py/import_data_provenance.py."""
-import concurrent.futures as cf, json, os, re, sqlite3, sys, threading, time, urllib.error, urllib.request, uuid
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import concurrent.futures as cf, json, os, re, pgdb, sys, threading, time, urllib.error, urllib.request, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, "library")
@@ -124,7 +125,7 @@ def as_int(x):
 
 
 def main():
-    a = sys.argv[1:]; db = sqlite3.connect(a[0], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
+    a = sys.argv[1:]; db = pgdb.connect(a[0], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
     opt = lambda f: a[a.index(f) + 1] if f in a else None
     limit = int(opt("--limit") or 10**9); only = set((opt("--only") or "").split(",")) - {""}; dry = "--dry" in a
     live = os.environ.get("ZOO_LLM") == "1"; budget = Budget(float(os.environ.get("ZOO_LLM_BUDGET", "3")))

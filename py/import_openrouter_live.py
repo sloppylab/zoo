@@ -1,6 +1,7 @@
 """Snapshot of OpenRouter per-model metadata and per-provider live stats (throughput, latency, uptime, caching, tool support, quantization, limits).
 Append-only time series: rerun to build history.  usage: python3 -I py/import_openrouter_live.py registry.db"""
-import sqlite3, sys, json, urllib.request, datetime, concurrent.futures as cf
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, json, urllib.request, datetime, concurrent.futures as cf
 UA = {"User-Agent": "Mozilla/5.0"}
 def get(u):
     for i in range(4):
@@ -8,7 +9,7 @@ def get(u):
             return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
         except Exception:
             if i == 3: return None
-db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA journal_mode=WAL")
+db = pgdb.connect(sys.argv[1], timeout=900); db.execute("PRAGMA journal_mode=WAL")
 db.executescript("""
 CREATE TABLE IF NOT EXISTS or_model_snapshots (model_id INTEGER REFERENCES models ON DELETE CASCADE, taken_at TEXT, or_id TEXT, created INTEGER, knowledge_cutoff TEXT,
   expiration_date TEXT, context_length INTEGER, max_completion INTEGER, modality TEXT, tokenizer TEXT, is_moderated INTEGER, reasoning JSON,

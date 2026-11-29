@@ -3,7 +3,8 @@ usage (needs numpy for the semantic leg, so mop's venv):
   ~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/eval_search.py [-v] [gold.csv]
 -v prints a row per query. 'idx' = share of the expected papers that are already in the meaning index (data/search_index); the
 'indexed-only' block scores each query against its indexed expected papers only, so a half-built index is not blamed for what it lacks."""
-import csv, os, sqlite3, sys, time
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'py'))
+import csv, os, pgdb, sys, time
 ZOO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ZOO, "py"))
 import papers_api, search_sem
 

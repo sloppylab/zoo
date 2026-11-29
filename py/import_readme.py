@@ -3,8 +3,9 @@
 usage: python3 -I py/import_readme.py registry.db [slug-substring]
 Source 'model_card_readme': tier C, self_reported (vendor numbers, vendor harness). Only the column that belongs to the card's own model is taken
 (competitor columns are NOT imported); '-Base' columns are skipped. Idempotent: replaces only this source's rows."""
-import sqlite3, sys, re, json
-db = sqlite3.connect(sys.argv[1], timeout=900); flt = sys.argv[2] if len(sys.argv) > 2 else ""
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pgdb, sys, re, json
+db = pgdb.connect(sys.argv[1], timeout=900); flt = sys.argv[2] if len(sys.argv) > 2 else ""
 SRC = "model_card_readme"
 db.execute("INSERT OR IGNORE INTO sources(name,base_url,priority,license,default_trust_tier,cost,notes) VALUES (?,?,?,?,?,?,?)",
            (SRC, "https://huggingface.co", 60, None, "C", "free", "Benchmark tables parsed from the model's own README; vendor-reported"))

@@ -21,7 +21,8 @@ def split_top(s):
 
 TEXT_JSON = {("raw_imports", "payload")}   # raw archive; holds Infinity/NaN tokens, so not valid jsonb
 NULL_PK = {"model_components"}          # SQLite allowed NULL in PK columns here; use UNIQUE NULLS NOT DISTINCT
-TYPE = {"integer": "bigint", "text": "text", "real": "double precision", "json": "jsonb"}
+JSONB = {("derived_metrics", "scenario"), ("models", "extra")}   # compared / modified with jsonb operators; the rest is `json` so the original text round-trips
+TYPE = {"integer": "bigint", "text": "text", "real": "double precision", "json": "json"}
 NOW = "to_char(now() at time zone 'utc','YYYY-MM-DD HH24:MI:SS')"
 tables, fks = {}, []   # tables[name] = dict(cols=[(name,type,notnull,default,check)], pk=[..], uniq=[[..]], identity=col)
 for name, sql in rows:
@@ -36,7 +37,9 @@ for name, sql in rows:
             cols = [c.strip() for c in m.group(2).split(",")]
             (t["pk"].extend(cols) if m.group(1).upper().startswith("PRIMARY") else t["uniq"].append(cols)); continue
         m = re.match(r"(\w+)\s+(\w+)(.*)", it); cn, ty, rest = m.group(1), m.group(2).lower(), m.group(3)
-        pt = TYPE[ty] if (name, cn) not in TEXT_JSON else "text"; nn = bool(re.search(r"(?i)NOT NULL", rest)); df = None; chk = None
+        pt = TYPE[ty] if (name, cn) not in TEXT_JSON else "text"
+        if ty == "json" and (name, cn) in JSONB: pt = "jsonb"
+        nn = bool(re.search(r"(?i)NOT NULL", rest)); df = None; chk = None
         if re.search(r"(?i)PRIMARY KEY", rest):
             t["pk"].append(cn); nn = True
             if ty == "integer": t["identity"] = cn
@@ -85,9 +88,9 @@ open(f"{ZOO}/schema/pg_fk.sql", "w").write("\n".join(fk) + "\n")
 ad = ["-- Adopt tables loaded by pgloader into the same final shape (types, NOT NULL, defaults, PK, UNIQUE, identity).", ""]
 for n, t in tables.items():
     for cn, pt, nn, df, chk in t["cols"]:
-        if pt == "jsonb":
+        if pt in ("jsonb", "json"):
             ad.append(f"UPDATE \"{n}\" SET \"{cn}\" = regexp_replace(\"{cn}\", '^(-?[0-9.]+)d(-?[0-9]+)$', '\\1e\\2') WHERE \"{cn}\" ~ '^-?[0-9.]+d-?[0-9]+$';  -- pgloader prints REAL as 1.0d0")
-            ad.append(f'ALTER TABLE "{n}" ALTER "{cn}" TYPE jsonb USING "{cn}"::jsonb;')
+            ad.append(f'ALTER TABLE "{n}" ALTER "{cn}" TYPE {pt} USING "{cn}"::{pt};')
         if nn: ad.append(f'ALTER TABLE "{n}" ALTER "{cn}" SET NOT NULL;')
         if df: ad.append(f'ALTER TABLE "{n}" ALTER "{cn}" SET DEFAULT {df};')
         if chk: ad.append(f'ALTER TABLE "{n}" ADD CHECK {chk};')

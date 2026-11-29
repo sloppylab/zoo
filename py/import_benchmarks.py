@@ -12,7 +12,8 @@ Sources (all free, no API key):
 Only rows whose model label resolves to a registry model are stored; ranks are computed against
 ALL models in the source so "rank 3 of 140" is meaningful.
 """
-import argparse, csv, hashlib, io, json, re, sqlite3, urllib.parse, urllib.request, zipfile
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, csv, hashlib, io, json, re, pgdb, urllib.parse, urllib.request, zipfile
 
 EPOCH_ZIP = "https://epoch.ai/data/benchmark_data.zip"
 DS_SERVER = "https://datasets-server.huggingface.co"
@@ -379,7 +380,7 @@ def main():
     ap.add_argument("db"); ap.add_argument("--sources", default="epoch,lmarena,hf,openrouter,epochmodels")
     ap.add_argument("--full", action="store_true", help="re-import everything (default: skip models that already have results from that source)")
     a = ap.parse_args()
-    db = sqlite3.connect(a.db, timeout=900)
+    db = pgdb.connect(a.db, timeout=900)
     R = Registry(db)
     chosen = a.sources.split(",")
     for s, name in (("epoch", "epoch_benchmarks"), ("lmarena", "lmarena"), ("hf", "hf_eval_results")):

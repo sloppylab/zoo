@@ -8,7 +8,8 @@ usage:
   python3 py/compare.py A B --db other.db
 Every number is read from registry.db (built by ./build.sh); nothing is hard-coded here.
 """
-import argparse, json, os, sqlite3, sys
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import argparse, json, os, pgdb, sys
 from itertools import groupby
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -231,7 +232,7 @@ def main():
     ap.add_argument("--only", default="id,arch,layers,params,phase,memory,throughput,price,train,flops,own,bench,gaps")
     ap.add_argument("--util", type=float, default=0.2, help="own section: fraction of roofline max-batch throughput actually achieved (and sold)")
     args = ap.parse_args()
-    db = sqlite3.connect(args.db)
+    db = pgdb.connect(args.db)
     if not args.a or not args.b:
         print("models in registry:")
         for s, n in db.execute("SELECT slug, name FROM models ORDER BY slug"):
@@ -345,7 +346,7 @@ def main():
 
     if "throughput" in only:
         section("7. Decode roofline per GPU (physics.py; assumptions stored with each row)")
-        q = """SELECT json_extract(scenario,'$.hw'), json_extract(scenario,'$.ctx'), json_extract(scenario,'$.B'), value,
+        q = """SELECT (scenario->>'hw'), (scenario->>'ctx')::numeric, (scenario->>'B')::numeric, value,
                       (SELECT value FROM derived_metrics j WHERE j.model_id=d.model_id AND j.metric='joules_per_token' AND j.scenario=d.scenario)
                FROM derived_metrics d WHERE model_id=? AND metric='decode_tok_s_per_gpu' ORDER BY 1,2,3"""
         for m in (A, B):
@@ -442,8 +443,8 @@ def main():
                 if "input" in pr_ and "output" in pr_:
                     apis.append(((pr_["input"] + pr_["output"]) / 2, prov))
         api_p, api_by = min(apis) if apis else (None, None)
-        rows = db.execute("""SELECT json_extract(scenario,'$.hw'), json_extract(scenario,'$.B'), value FROM derived_metrics
-                             WHERE model_id=? AND metric='decode_tok_s_per_gpu' AND json_extract(scenario,'$.ctx')=8192""", (A.id,)).fetchall()
+        rows = db.execute("""SELECT (scenario->>'hw'), (scenario->>'B')::numeric, value FROM derived_metrics
+                             WHERE model_id=? AND metric='decode_tok_s_per_gpu' AND (scenario->>'ctx')::numeric=8192""", (A.id,)).fetchall()
         opts = {}
         for h, B_, v in rows:
             d = opts.setdefault(h, {"b1": 0, "max": 0, "B": 0})
