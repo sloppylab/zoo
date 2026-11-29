@@ -61,7 +61,7 @@ Missed important claims: 0 of 8 long no-claim chunks. Recall is not the problem;
 Order to do: 1, 2, 5, 9 (code only, no LLM) then 3, 4 (prompt and filter, free or cheaper) then 6-8 with one `--rejudge` run to confirm.
 
 ## Caveats
-- One judge (Sonnet), one pass; role and "partly" calls are judgemental (22 of 30 disputed cases are the borderline ones). The Opus tie-break set is `disputed.jsonl` (30 items, full packets).
+- One judge (Sonnet), one pass; role and "partly" calls are judgemental. The Opus tie-break set is `disputed.jsonl` (30 items, full packets).
 - Link sample "merged" excludes trivially different spellings (case, plural, order); including them would lower the merged error rate.
 - The near-not-merged pool (9058 candidates) is dominated by easy negatives; 20 random draws cannot estimate the missed-merge rate precisely (2 of 20, CI 3-30%).
 - Original (pre-resolution) concept names come from `paragraphs.v3.json.raw.json`, matched by quote.
