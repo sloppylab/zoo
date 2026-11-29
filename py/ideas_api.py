@@ -80,13 +80,24 @@ def _same_outcome(a, b):
     return ta == tb or len(ta & tb) / len(ta | tb) >= 0.5 or (min(len(ta), len(tb)) >= 2 and (ta <= tb or tb <= ta))
 
 
+def _compatible(x, y):
+    """Two claims can contradict each other only when both are measured, and the benchmark / setting and the metric they state do not differ."""
+    if x.get("basis") != "measured" or y.get("basis") != "measured": return False
+    cx, cy = _toks(x.get("conditions") or ""), _toks(y.get("conditions") or "")
+    if cx and cy and not cx & cy: return False   # both state a setting or benchmark and share no word: different experiments
+    mx = {t for n in x.get("numbers") or [] if isinstance(n, dict) for t in _toks(n.get("metric") or "")}
+    my = {t for n in y.get("numbers") or [] if isinstance(n, dict) for t in _toks(n.get("metric") or "")}
+    return not (mx and my and not mx & my)
+
+
 def _contested(claims):
-    """Papers disagree only when one says positive and another negative about the SAME counterpart AND the SAME outcome
-    (a claim that dedup helps "data retained" does not contradict one that it hurts "downstream accuracy"). Claims without an outcome never conflict."""
+    """Papers disagree only when one MEASURED claim is positive and another MEASURED claim from a different paper is negative about the SAME counterpart,
+    the SAME outcome, and (when both state them) the same benchmark / setting and metric. A claim that dedup helps "data retained" does not
+    contradict one that it hurts "downstream accuracy"; cited or asserted claims and claims without an outcome never conflict (audit 2026-11-29: 6 of 6 flags were false)."""
     out = []
     by = {}
     for x in claims:
-        if x["direction"] in ("positive", "negative") and (x.get("outcome") or "").strip(): by.setdefault(x["vs"] or "", []).append(x)
+        if x["direction"] in ("positive", "negative") and (x.get("outcome") or "").strip() and x.get("basis") == "measured": by.setdefault(x["vs"] or "", []).append(x)
     for v, xs in by.items():
         groups = []   # greedy clusters of claims whose outcomes match the cluster's first claim
         for x in xs:
@@ -94,8 +105,8 @@ def _contested(claims):
                 if _same_outcome(g[0]["outcome"], x["outcome"]): g.append(x); break
             else: groups.append([x])
         for g in groups:
-            pos = {x["paper"] for x in g if x["direction"] == "positive"}; neg = {x["paper"] for x in g if x["direction"] == "negative"}
-            if any(p != q for p in pos for q in neg): out.append({"vs": v or None, "outcome": g[0]["outcome"], "positive": sorted(pos), "negative": sorted(neg)})
+            pairs = [(x, y) for x in g if x["direction"] == "positive" for y in g if y["direction"] == "negative" and x["paper"] != y["paper"] and _compatible(x, y)]
+            if pairs: out.append({"vs": v or None, "outcome": g[0]["outcome"], "positive": sorted({x["paper"] for x, _ in pairs}), "negative": sorted({y["paper"] for _, y in pairs})})
     return out
 
 
