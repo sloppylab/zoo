@@ -125,3 +125,23 @@ setfield,name:DCLM-Edu,data_dates_how,"seed: derived from DCLM-Baseline (CC prio
 setfield,hf:marin-community/megamath,data_from,2014-04-07,https://huggingface.co/datasets/LLM360/MegaMath: re-extracted from Common Crawl; dates from the existing LLM360/MegaMath row
 setfield,hf:marin-community/megamath,data_to,2024-11-11,https://huggingface.co/datasets/LLM360/MegaMath: re-extracted from Common Crawl; dates from the existing LLM360/MegaMath row
 setfield,hf:marin-community/megamath,data_dates_how,seed: same as LLM360/MegaMath row (CC snapshot names),https://huggingface.co/datasets/LLM360/MegaMath: re-extracted from Common Crawl; dates from the existing LLM360/MegaMath row
+# review 2026-11-29 (PLAN_V0_RECIPE step 1): domain fixes against cards; derived data dates
+setfield,hf:marin-community/stackexchange-markdown,domain,other,"https://huggingface.co/datasets/marin-community/stackexchange-markdown: Stack Exchange Q&A across all sites (technical discussions), not math-only"
+setfield,hf:marin-community/grug-moe-mix-swarm,domain,other,"https://huggingface.co/datasets/marin-community/grug-moe-mix-swarm: tags data-mixing, scaling-laws; table of mix-experiment runs, not a math corpus"
+setfield,hf:IFM/Pretrain-Behaviors,domain,other,https://huggingface.co/datasets/IFM/Pretrain-Behaviors: configs reasoning / general / planning; multi-domain
+setfield,hf:openbmb/UltraX-Preview,domain,web,"https://huggingface.co/datasets/openbmb/UltraX-Preview: tag web-corpus; configs UltraX-FineWeb, UltraX-RedPajama-V2 (refined web data)"
+setfield,hf:common-pile/stackv2_edu_filtered,domain,code,https://huggingface.co/datasets/common-pile/stackv2_edu_filtered: code from openly licensed repositories of Stack V2
+setfield,hf:allenai/dolmino-mix-1124,domain,other,"https://huggingface.co/datasets/allenai/dolmino-mix-1124: configs dclm, flan, math, wiki, stackexchange, ...; multi-domain"
+setfield,hf:nvidia/Nemotron-Pretraining-Specialized-v1,domain,other,"https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Specialized-v1: configs Wiki-Rewrite, Math-Textbooks, STEM-SFT, Scientific-Coding, ...; multi-domain"
+setfield,hf:OpenLLM-France/Lucie-Training-Dataset,domain,other,"https://huggingface.co/datasets/OpenLLM-France/Lucie-Training-Dataset: multilingual (en, fr, de, es, it) text plus code; not code-only"
+setfield,hf:yulan-team/YuLan-Mini-Datasets,domain,other,"https://huggingface.co/datasets/yulan-team/YuLan-Mini-Datasets: configs span code instruction, math, general synthetic data (arXiv 2412.17743)"
+setfield,hf:allenai/dolma3_mix-6T,data_to,2024-12,https://arxiv.org/abs/2512.13961: Dolma 3 pool (source of this mix) has a December 2024 cutoff
+setfield,hf:allenai/dolma3_mix-6T,data_dates_how,derived: parent Dolma 3 Pool cutoff Dec 2024 (paper 2512.13961); start not stated,same
+setfield,hf:allenai/dolma3_mix-5.5T-1125,data_to,2024-12,https://arxiv.org/abs/2512.13961: Dolma 3 pool (source of this mix) has a December 2024 cutoff
+setfield,hf:allenai/dolma3_mix-5.5T-1125,data_dates_how,derived: parent Dolma 3 Pool cutoff Dec 2024 (paper 2512.13961); start not stated,same
+setfield,hf:allenai/dolma3_dolmino_pool,data_to,2024-12,https://arxiv.org/abs/2512.13961: Dolma 3 pool (source of this mix) has a December 2024 cutoff
+setfield,hf:allenai/dolma3_dolmino_pool,data_dates_how,derived: parent Dolma 3 Pool cutoff Dec 2024 (paper 2512.13961); start not stated,same
+setfield,hf:cerebras/SlimPajama-627B,data_to,2023-03,https://www.cerebras.ai/blog/slimpajama-a-627b-token-cleaned-and-deduplicated-version-of-redpajama: filtered from RedPajama (dump of 2023-03-20)
+setfield,hf:cerebras/SlimPajama-627B,data_dates_how,derived: SlimPajama is a cleaned subset of RedPajama-Data-1T (card: dump from 2023-03-20); start not stated,same
+setfield,hf:allenai/OLMoE-mix-0924,data_to,2023-10,OLMoE paper arXiv 2409.02060: mix of DCLM-Baseline (CC before 2023) and Dolma 1.7 (cutoff Oct 2023)
+setfield,hf:allenai/OLMoE-mix-0924,data_dates_how,derived: latest of components DCLM-Baseline (2022) and Dolma 1.7 (Oct 2023); start not stated,same
