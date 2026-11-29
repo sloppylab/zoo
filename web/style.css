@@ -77,7 +77,7 @@ tr:last-child td{border-bottom:0} td.num{font-family:var(--font-mono);font-size:
 .cm td:first-child{font-weight:500}.cm .y{color:var(--open);font-weight:600}.cm .zero{color:var(--closed)}
 @media(prefers-reduced-motion:no-preference){.row{transition:background .12s}}
 
-.nav a{font:inherit;text-decoration:none;border:1px solid transparent;color:var(--mute);padding:6px 12px;border-radius:6px;cursor:pointer;display:inline-block}
+.nav a{font:inherit;text-decoration:none;border:1px solid transparent;color:var(--mute);padding:6px 10px;border-radius:6px;cursor:pointer;display:inline-block;white-space:nowrap}
 .nav a[aria-current="page"]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:600}
 .nav a.soon{opacity:.7}
 .row{text-decoration:none;color:var(--accent)}
