@@ -1,0 +1,7 @@
+# Dataset composition read from a parsed paper table (library/arxiv/<yymm>/<id>/parsed/doc.json), imported by py/import_dataset_composition.py.
+# One row = one table. dataset = hf:<hf_id> or name:<name>. anchor = chunk anchor of the table (T2; T1+T2 when the parser split it over pages). name_col / value_col / files_col / aux_col = column
+# names from the chunk's table.columns (files_col and aux_col optional: they only go into the note). unit = unit of value_col as published (GB, tokens, files).
+# value_col is stored as-is: unit tokens -> dataset_components.tokens; any other unit goes into the note (the table has no bytes column). share_pct is always
+# value / sum(value of the listed rows). value_label says what value_col measures (goes into the note). Rows with an empty name (totals) are skipped.
+dataset,arxiv,anchor,name_col,value_col,unit,value_label,files_col,aux_col,aux_label,note
+hf:bigcode/starcoderdata,2305.06161,T1+T2,Language,After filters and decont. / Volume (GB),GB,after near-dedup and filtering,After filters and decont. / Num. files,After dedup / Volume (GB),after near-dedup only,"Table 1 of the StarCoder paper (T1+T2 in the parsed doc, split over two pages): 86 programming languages plus GitHub issues, Git commits and Jupyter notebooks. The paper's own Percentage column is weight-based (yaml, commits are down-weighted); share here is by data volume. Jupyter language split (T3, initial scripts) is not stored: components have no nesting."

@@ -45,6 +45,7 @@ Status: `todo` · `wip` · `green` (parity clean, Python deleted) · a note that
 | 37 | `py/add_anthropic.py` | `zoo add --api` | `sources/openrouter_models.rs` | green: replaced; now every closed model of seeds/api_vendors.csv from OpenRouter, not 4 Claude |
 | 38 | `py/merge_benchmarks.py` | (delete) | | todo: superseded by apply_bench_identity |
 | 39 | `py/import_languages.py` | `zoo derive languages` | `derive/languages.rs` | todo: offline; seeds/languages.csv, dataset_languages.csv, bench_languages.csv; schema `sql/schema_lang.sql`; see `docs/LANGUAGES.md` |
+| 40 | `py/import_dataset_composition.py` | `zoo import dataset-composition` | `sources/dataset_composition.rs` | todo: offline; seeds/dataset_composition.csv (paper table anchor + column names -> dataset_components, dataset_papers) and seeds/dataset_relations.csv (-> dataset_relations); reads `library/arxiv/*/parsed/doc.json`. `/api/datasets` entries gained `rel` (`[{id,dir,relation}]`, dir parent|child); the page's Similar datasets list is computed client side in `web/js/views/datasets.js` |
 
 ## New commands (not ports)
 | Command | What it does |

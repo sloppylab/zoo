@@ -106,6 +106,7 @@ def build(path):
         did = d["id"]; d["description"] = cut(d["description"], 600)
         d["comps"] = q("select name,child_id,share_pct,tokens,note from dataset_components where parent_id=? order by coalesce(share_pct,-1) desc, coalesce(tokens,-1) desc", (did,))
         d["part_of"] = q("select c.parent_id id,p.name,c.share_pct from dataset_components c join datasets p on p.id=c.parent_id where c.child_id=?", (did,))
+        d["rel"] = q("select parent_id id,'parent' dir,relation from dataset_relations where child_id=? union all select child_id,'child',relation from dataset_relations where parent_id=?", (did, did))   # lineage; the page derives "Similar datasets" from it
         d["pipe"] = q("select step_order o,step_type t,tool,params,docs_in,docs_out,tokens_in,tokens_out,url,notes from pipeline_steps where dataset_id=? order by step_order", (did,))
         d["feat"] = [r["name"] for r in db.execute("select distinct name from dataset_features where dataset_id=? limit 30", (did,))]
         sp = db.execute("select count(distinct config), count(*), sum(num_rows), sum(num_bytes) from dataset_splits where dataset_id=?", (did,)).fetchone()

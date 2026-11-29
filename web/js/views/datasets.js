@@ -62,6 +62,7 @@ function dsDetail(x){
     h+='<div class="tw"><table><thead><tr><th></th><th>Source</th><th class="r" title="share of the mix, percent">Share (%)</th><th class="r">Tokens</th><th>Note</th></tr></thead><tbody>'+x.comps.map(function(c,i){var pi=P.indexOf(c);return '<tr><td style="width:14px">'+(pi>=0?'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+PAL[pi%PAL.length]+'"></span>':'')+'</td><td>'+(c.child_id&&DS[c.child_id]?'<button class="dsbtn" data-ds="'+c.child_id+'">'+esc(c.name)+'</button>':esc(c.name))+'</td><td class="num">'+(c.share_pct!=null?(+c.share_pct).toFixed(c.share_pct<1?2:1):'—')+'</td><td class="num">'+num(c.tokens)+'</td><td class="ev">'+dash(c.note)+'</td></tr>'}).join('')+'</tbody></table></div>'+(P.length&&Math.abs(tot-100)>2?'<p style="font-size:12px;color:var(--mute)">Shares sum to '+tot.toFixed(1)+'% (source table is partial or uses another unit; see notes).</p>':'')}
   else h+='<div class="empty">Contents not recorded yet: the registry has no paper or card that lists this dataset\'s sources and their shares.</div>';
   if(x.part_of.length)h+='<p style="font-size:13px">Part of: '+x.part_of.map(function(p){return '<button class="dsbtn" data-ds="'+p.id+'">'+esc(p.name)+'</button>'+(p.share_pct!=null?' ('+p.share_pct+'%)':'')}).join(', ')+'</p>';
+  h+=simHtml(x);
   // users
   h+='<h3 class="h3">Models trained on it <small>'+U.length+' · '+(U.length?Z.facet.a('dataset',x.id,'open these in the Models list',{raw:x.id+':any'}):'')+'</small></h3>'+Z.sx('Registry models whose training stages use this dataset, with the stage, tokens consumed and mixture weight.')+(U.length?'<div class="tw"><table><thead><tr><th>Model</th><th>Openness</th><th>Stage</th><th class="r">Tokens used</th><th class="r" title="share of the stage mixture">Mix weight</th><th class="r" title="passes over this data">Epochs</th></tr></thead><tbody>'+U.map(function(u){var c=CLS[u.cls]||['?','p-na'];return '<tr><td><a href="'+Z.link('model',u.slug+'/data')+'">'+esc(u.slug)+'</a></td><td><span class="pill '+c[1]+'">'+c[0]+'</span></td><td>'+Z.labHtml(u.role)+'</td><td class="num">'+num(u.tokens)+'</td><td class="num">'+(u.weight!=null?u.weight:'—')+'</td><td class="num">'+(u.epochs!=null?u.epochs:'—')+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">No model in the registry is linked to it: none of the tracked models documents training on this dataset.</div>');
   h+='<h3 class="h3">How it was built <small>'+x.pipe.length+' steps</small></h3>'+Z.sx('Processing steps in order, with document and token counts before → after where published.')+(x.pipe.length?pipeHtml(x):'<div class="empty">No pipeline recorded yet: the filtering and dedup steps for this dataset are not documented in a source we hold.</div>');
@@ -71,6 +72,41 @@ function dsDetail(x){
   if(x.papers.length)h+='<h3 class="h3">Papers</h3><ul>'+x.papers.map(function(p){return '<li>'+link(p.url,p.title)+'</li>'}).join('')+'</ul>';
   if(x.tags.length)h+='<p style="font-size:12px;color:var(--mute)">tags: '+x.tags.map(esc).join(' · ')+'</p>';
   return h;
+}
+/* Similar datasets: lineage (dataset_relations), shared components, same paper, then same domain + kind ranked by closeness of size and date. Computed here from Z.data.datasets. */
+var RELW={filtered_from:'filtered from',derived_from:'derived from',translation_of:'translation of',subset_of:'subset of',synthetic_from:'synthetic data made from'};
+/* domain is empty in the registry for most datasets: fall back to modality, then to keywords in name, HF id and languages (not the description: general corpora mention code there) */
+var DOMKEY=[['code',/\b(code|coder|stack|programming|github|software|swe)\b|starcoder/i],['math',/\bmath|\bgsm|proof|theorem/i],['science',/\bpeS2o|arxiv|scientific|academic|papers\b/i],['web',/\bweb\b|common ?crawl|fineweb|dclm|\bcc\b|crawl/i],['books',/\bbooks?\b|gutenberg/i]];
+function dsDomain(x){if(x.domain)return x.domain;if(x.modality&&x.modality!=='text')return x.modality;var t=[x.name,x.hf_id,x.languages].join(' ');for(var i=0;i<DOMKEY.length;i++)if(DOMKEY[i][1].test(t))return DOMKEY[i][0];return null}
+function dsSize(x){return x.size_tokens||x.num_bytes||x.num_rows||x.size_samples||null}
+function dsTime(x){var t=Date.parse((x.created||x.modified||'').slice(0,10));return isNaN(t)?null:t}
+function simList(x){
+  var S={},ORD={rel:0,comp:1,paper:2,dom:3};
+  function add(id,tier,why,w){var o=DS[id];if(!o||o.id===x.id)return;var e=S[id]=S[id]||{x:o,tier:tier,why:[],w:0};if(tier<e.tier)e.tier=tier;if(e.why.indexOf(why)<0)e.why.push(why);e.w+=w}
+  var kids={};
+  (x.rel||[]).forEach(function(r){var nm=RELW[r.relation]||r.relation;
+    if(r.dir==='parent'){add(r.id,0,'source: '+x.name+' is '+nm+' it',10);
+      Object.keys(DS).forEach(function(k){var o=DS[k];(o.rel||[]).forEach(function(q){if(q.dir==='parent'&&q.id===r.id&&o.id!==x.id)add(o.id,0,'sibling: also '+(RELW[q.relation]||q.relation)+' '+DS[r.id].name,6)})})}
+    else add(r.id,0,'derived from this: it is '+nm+' '+x.name,9)});
+  (x.part_of||[]).forEach(function(p){add(p.id,1,'its mix contains '+x.name+(p.share_pct!=null?' ('+p.share_pct+'%)':''),5);
+    var P=DS[p.id];if(P)P.comps.forEach(function(c){if(c.child_id)add(c.child_id,4,'in the same mix: '+P.name,3)})});
+  x.comps.forEach(function(c){if(c.child_id)add(c.child_id,1,'component of '+x.name,5)});
+  var cs={};x.comps.forEach(function(c){if(c.child_id)cs[c.child_id]=1});
+  Object.keys(DS).forEach(function(k){var o=DS[k];if(o.id===x.id)return;
+    var sh=o.comps.filter(function(c){return c.child_id&&cs[c.child_id]});if(sh.length)add(o.id,1,'shares '+sh.length+' component'+(sh.length>1?'s':'')+' ('+sh.slice(0,2).map(function(c){return c.name}).join(', ')+')',2+sh.length);
+    if(x.papers.length&&o.papers.some(function(p){return x.papers.some(function(q){return q.arxiv_id&&q.arxiv_id===p.arxiv_id})}))add(o.id,2,'described in the same paper',4)});
+  var sz=dsSize(x),tm=dsTime(x),dom=[];
+  var xd=dsDomain(x);if(xd&&x.kind)Object.keys(DS).forEach(function(k){var o=DS[k];if(o.id===x.id||S[o.id]||dsDomain(o)!==xd||(o.kind||'').replace('?','')!==(x.kind||'').replace('?',''))return;
+    var os=dsSize(o),ot=dsTime(o),d=0;d+=sz&&os?Math.abs(Math.log10(sz/os)):2;d+=tm&&ot?Math.abs(tm-ot)/3.15e10:2;dom.push([d,o])});
+  dom.sort(function(a,b){return a[0]-b[0]}).slice(0,8).forEach(function(p){add(p[1].id,3,'same domain ('+xd+') and kind ('+x.kind.replace('?','')+'), similar size and date',0)});
+  var n4=0;return Object.keys(S).map(function(k){return S[k]}).sort(function(a,b){return a.tier-b.tier||b.w-a.w||(b.x.downloads||0)-(a.x.downloads||0)}).filter(function(e){return e.tier<4||++n4<=3}).slice(0,16);
+}
+function simHtml(x){
+  var L=simList(x);
+  var h='<h3 class="h3">Similar datasets <small>'+L.length+'</small></h3>'+Z.sx('Lineage first (what it was filtered or derived from, siblings with the same source), then datasets sharing components or a paper, then the same domain and kind closest in size and date.');
+  if(!L.length)return h+'<div class="empty">No related dataset found: no lineage or shared component is recorded, and no dataset has the same domain and kind.</div>';
+  return h+'<div class="tw"><table><thead><tr><th>Dataset</th><th>Why</th><th class="r">Tokens</th><th>Created</th></tr></thead><tbody>'+L.map(function(e){var o=e.x;
+    return '<tr><td><button class="dsbtn" data-ds="'+o.id+'">'+esc(o.name)+'</button></td><td>'+e.why.slice(0,3).map(esc).join('; ')+'</td><td class="r">'+(o.size_tokens!=null?num(o.size_tokens):'<span class="mut">-</span>')+'</td><td>'+esc((o.created||'').slice(0,10))+'</td></tr>'}).join('')+'</tbody></table></div>';
 }
 function render(el,arg,P){return Z.data.datasets().then(function(d){DS=d;dsView(el,arg,P)})}
 Z.view('datasets',{title:'Datasets',nav:true,keep:true,render:render});

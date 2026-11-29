@@ -1,0 +1,6 @@
+# Lineage between datasets, imported by py/import_dataset_composition.py. child / parent = hf:<hf_id> or name:<name>.
+# relation: derived_from|filtered_from|translation_of|subset_of|synthetic_from
+child,parent,relation,note
+hf:bigcode/starcoderdata,hf:bigcode/the-stack-dedup,filtered_from,"StarCoder paper 3.1: 86 languages selected from The Stack v1 dedup, then filtered"
+hf:HuggingFaceTB/stack-edu,name:StarCoder2Data,filtered_from,"Stack-Edu: educational-quality filter over StarCoder2Data"
+name:StarCoder2Data,hf:bigcode/the-stack-v2,derived_from,"StarCoder2 training data: The Stack v2 source plus extras"
