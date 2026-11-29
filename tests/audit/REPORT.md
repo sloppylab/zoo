@@ -65,3 +65,14 @@ Order to do: 1, 2, 5, 9 (code only, no LLM) then 3, 4 (prompt and filter, free o
 - Link sample "merged" excludes trivially different spellings (case, plural, order); including them would lower the merged error rate.
 - The near-not-merged pool (9058 candidates) is dominated by easy negatives; 20 random draws cannot estimate the missed-merge rate precisely (2 of 20, CI 3-30%).
 - Original (pre-resolution) concept names come from `paragraphs.v3.json.raw.json`, matched by quote.
+
+## Opus tie-break (30 disputed items, `verdicts_opus.jsonl`)
+Agreement with Sonnet: **24 of 30 = 80%** on the verdict (label-37 agrees on the verdict but not the reason). The 6 changes:
+- parse-10 wrong -> partly (text is usable, role is wrong); parse-14 partly -> wrong (a two-line code fragment is not a usable chunk). The parse counts do not change.
+- label-10 partly -> ok: the `vs` "complete initial disclosure" paraphrases the chunk's topic sentence ("detailed customer opening").
+- label-37 stays partly, but "improves for every strategy" is true under its stated condition (Overall, n=85). The real defect is claim 3 (`mixed`, odd `vs`). Take it out of the overclaim examples.
+- gold-12: the judge's child_of -> same (keyword vs term/symbol search is the same technique). gold-22 and gold-23: the judge's parent_of is defensible (b = a plus a design choice), so they no longer count as judge over-links.
+
+Corrected rates: Parse unchanged (3 wrong, 16 wrong+partly). **Label wrong+partly 21 -> 20 = 40% (28-54)**; wrong unchanged (3); overclaim type x5 -> x4; 30 of 50 fully correct. Link and disagree unchanged. **Gold: judge wrong in 27 of 36 = 75% (59-86)**, now 18 same-downgrades and 9 over-links.
+
+Fix ranking: nothing is dropped and the top 5 keep their order. Fix 1 gains evidence (parse-08 also lost two `Table~\ref`). Fix 4 gains evidence (parse-14). Fix 3(d): "vs must appear in the chunk" should accept a paraphrase, or it will strip valid `vs` like label-10. Fix 6: don't teach the judge that every instance-of-a-general-idea pair is `different` (gold-22/23 are fair children).

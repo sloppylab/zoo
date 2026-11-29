@@ -1,0 +1,30 @@
+{"id": "parse-01", "stage": "parse", "verdict": "partly", "sonnet_right": true, "note": "Validation experiment section; role should be eval, not other."}
+{"id": "parse-08", "stage": "parse", "verdict": "partly", "sonnet_right": true, "note": "Role should be data; Sonnet also missed two dropped Table refs."}
+{"id": "parse-10", "stage": "parse", "verdict": "partly", "sonnet_right": false, "note": "Text usable; wrong role plus dropped footnotes is a defect, not unusable. Same as other role cases."}
+{"id": "parse-14", "stage": "parse", "verdict": "wrong", "sonnet_right": false, "note": "Two lines of a code listing as a paragraph; line numbers lost; unusable as a chunk."}
+{"id": "parse-24", "stage": "parse", "verdict": "partly", "sonnet_right": true, "note": "Second header row (Unsafe/Rej.) stored as data; columns duplicate row 1."}
+{"id": "parse-25", "stage": "parse", "verdict": "partly", "sonnet_right": true, "note": "Corpus/benchmark statistics table; appendix-data, not appendix-eval."}
+{"id": "label-04", "stage": "label", "verdict": "wrong", "sonnet_right": true, "note": "Future-work questions stored as directional claims."}
+{"id": "label-10", "stage": "label", "verdict": "ok", "sonnet_right": false, "note": "vs matches the topic sentence 'detailed customer opening'; numbers and direction supported."}
+{"id": "label-14", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "'beyond' became 'more than'; hedge lost; outcome F2P not in chunk."}
+{"id": "label-16", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "Design intent stored as a claim; should give no claim."}
+{"id": "label-21", "stage": "label", "verdict": "wrong", "sonnet_right": true, "note": "Prompt instructions turned into unstated benefit claims; about slug not in concepts."}
+{"id": "label-23", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "Root-cause claim framed positive; qualitative remarks marked measured."}
+{"id": "label-26", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "Single anecdote marked measured; text itself supports 'sometimes'."}
+{"id": "label-29", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "Intro background SOTA trend pinned to a coarse concept."}
+{"id": "label-34", "stage": "label", "verdict": "wrong", "sonnet_right": true, "note": "Concept not in the one-sentence fragment."}
+{"id": "label-37", "stage": "label", "verdict": "partly", "sonnet_right": true, "note": "Verdict right, reason wrong: claim 1 holds for Overall n=85; defect is claim 3 'mixed'/odd vs."}
+{"id": "link-m10", "stage": "link", "verdict": "partly", "relation": "child_of", "sonnet_right": true, "note": "The ask_user tool is a concrete child of the clarification behaviour."}
+{"id": "link-m15", "stage": "link", "verdict": "wrong", "relation": "different", "sonnet_right": true, "note": "Backbone sweep vs fixed shared harness: different ideas."}
+{"id": "link-n00", "stage": "link", "verdict": "wrong", "relation": "same", "sonnet_right": true, "note": "Same taxonomy, both quote 2401.02954; should merge."}
+{"id": "link-n11", "stage": "link", "verdict": "partly", "relation": "child_of", "sonnet_right": true, "note": "Cumulative one-field-at-a-time ablation is a protocol of field ablation."}
+{"id": "dis-flag-02", "stage": "disagree", "verdict": "wrong", "sonnet_right": true, "note": "All claims say localisation fails; positive label is a direction error."}
+{"id": "dis-flag-04", "stage": "disagree", "verdict": "wrong", "sonnet_right": true, "note": "Different outcomes (code quality vs test leakage); no real disagreement."}
+{"id": "dis-flag-05", "stage": "disagree", "verdict": "wrong", "sonnet_right": true, "note": "Motivation sentence vs subset benefit; both papers agree."}
+{"id": "gold-12", "stage": "gold", "verdict": "wrong", "relation": "same", "sonnet_right": false, "note": "Both grep-style search for task terms; keyword vs term/symbol does not change technique."}
+{"id": "gold-21", "stage": "gold", "verdict": "ok", "relation": "different", "sonnet_right": true, "note": "b's 'interactive' means NPC agents; different from sandbox command loop."}
+{"id": "gold-01", "stage": "gold", "verdict": "wrong", "relation": "same", "sonnet_right": true, "note": "Same idea; 'agent' qualifier only."}
+{"id": "gold-22", "stage": "gold", "verdict": "ok", "relation": "child_of", "sonnet_right": false, "note": "Pre-Norm RMSNorm is RMSNorm plus a placement choice; b child of a defensible."}
+{"id": "gold-23", "stage": "gold", "verdict": "ok", "relation": "child_of", "sonnet_right": false, "note": "b is a specific repo-grounded pipeline adding design choices; b child of a defensible."}
+{"id": "gold-25", "stage": "gold", "verdict": "wrong", "relation": "different", "sonnet_right": true, "note": "Validating repro tests is a sub-step, not a variant."}
+{"id": "gold-29", "stage": "gold", "verdict": "wrong", "relation": "different", "sonnet_right": true, "note": "Same mechanism, different use (eval vs RL reward); not a specialisation."}
