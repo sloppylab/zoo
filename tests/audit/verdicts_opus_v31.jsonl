@@ -1,0 +1,8 @@
+{"id": "v31-01", "verdict": "partly", "sonnet_right": true, "note": "Measured human/LLM ranking agreement labelled basis asserted; concepts acceptable."}
+{"id": "v31-02", "verdict": "partly", "sonnet_right": true, "note": "Claim subject 'long-horizon agentic tasks' not in chunk; measured struggle labelled asserted."}
+{"id": "v31-05", "verdict": "partly", "sonnet_right": true, "note": "Concept imports clarification/code-execution detail; chunk says only multi-agent systems."}
+{"id": "v31-17", "verdict": "wrong", "sonnet_right": false, "note": "Results table got no label at all; missed result, not unsure."}
+{"id": "v31-25", "verdict": "partly", "sonnet_right": true, "note": "Simulator access detail and single/multi-agent variant come from outside the chunk."}
+{"id": "v31-28", "verdict": "partly", "sonnet_right": true, "note": "DeepSeek-V3 results attached to evaluation-method concept; model anonymised in claims."}
+{"id": "v31-32", "verdict": "partly", "sonnet_right": true, "note": "Verdict right; main defect is rel 'uses' where chunk says 'we propose'."}
+{"id": "v31-36", "verdict": "partly", "sonnet_right": true, "note": "Weak concept from stats table; Multi-SWE-bench itself not the subject."}
