@@ -1,0 +1,1967 @@
+{
+ "v31-00": {
+  "anchor": "s1p20",
+  "label": {
+   "anchor": "s1p20",
+   "first_words": "In the remainder of this",
+   "type": "other",
+   "summary": "Outlines the rest of the paper: architecture, infrastructure, pre-training, post-training, then conclusions, limitations and future directions.",
+   "quote": "In the remainder of this paper, we first present a detailed exposition of our DeepSeek-V3 model architecture",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3"
+    }
+   ],
+   "concepts": [],
+   "claims": [],
+   "links": [
+    {
+     "to": "s2p1",
+     "rel": "details"
+    },
+    {
+     "to": "s4.1p1",
+     "rel": "details"
+    },
+    {
+     "to": "s5.1p1",
+     "rel": "details"
+    },
+    {
+     "to": "s6p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 5573
+ },
+ "v31-21": {
+  "anchor": "s5.2.1p1",
+  "label": {
+   "anchor": "s5.2.1p1",
+   "first_words": "We employ a rule-based Reward Model",
+   "type": "method",
+   "summary": "The RL process uses two reward sources: a rule-based reward model and a model-based reward model.",
+   "quote": "We employ a rule-based Reward Model (RM) and a model-based RM in our RL process.",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "model-based reward model",
+     "definition": "A learned reward model that scores model responses and supplies feedback during reinforcement learning.",
+     "variant": "Reward model trained from DeepSeek-V3 SFT checkpoints, used alongside rule-based rewards.",
+     "rel": "uses",
+     "quote": "a model-based RM in our RL process"
+    }
+   ],
+   "claims": []
+  },
+  "usage": 9736
+ },
+ "v31-28": {
+  "anchor": "s5.3.3p1",
+  "label": {
+   "anchor": "s5.3.3p1",
+   "first_words": [
+    "In",
+    "addition",
+    "to",
+    "standard",
+    "benchmarks,"
+   ],
+   "type": "result",
+   "summary": "Open-ended generation is judged by LLMs under AlpacaEval 2.0 and Arena-Hard configs; DeepSeek-V3 reaches over 86% win rate against GPT-4-0314 on Arena-Hard.",
+   "quote": "On Arena-Hard, DeepSeek-V3 achieves an impressive win rate of over 86% against the baseline GPT-4-0314",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "Arena-Hard"
+    },
+    {
+     "kind": "benchmark",
+     "name": "AlpacaEval 2.0"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-4-0314"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-4-Turbo-1106"
+    },
+    {
+     "kind": "model",
+     "name": "Claude-Sonnet-3.5-1022"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "open-ended-generation-evaluation",
+     "name": "Open-ended generation evaluation",
+     "variant": "Arena-Hard and AlpacaEval 2.0 open-ended prompts judged by LLMs",
+     "rel": "uses",
+     "quote": "we also evaluate our models on open-ended generation tasks using LLMs as judges"
+    },
+    {
+     "ref": "llm-as-a-judge-rating",
+     "name": "LLM-as-a-judge rating",
+     "variant": "pairwise comparisons judged by GPT-4-Turbo-1106",
+     "rel": "uses",
+     "quote": "which leverage GPT-4-Turbo-1106 as judges for pairwise comparisons"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "On Arena-Hard, an LLM-judged pairwise evaluation gives a model a win rate above 86% against a GPT-4-0314 baseline.",
+     "about": "open-ended-generation-evaluation",
+     "vs": "GPT-4-0314 baseline",
+     "direction": "positive",
+     "outcome": "win rate against baseline",
+     "conditions": "Arena-Hard, GPT-4-Turbo-1106 as judge",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "win rate on Arena-Hard",
+       "value": "over 86%",
+       "baseline": "GPT-4-0314"
+      }
+     ],
+     "quote": "On Arena-Hard, DeepSeek-V3 achieves an impressive win rate of over 86% against the baseline GPT-4-0314"
+    },
+    {
+     "claim": "The first open-source model to exceed 85% on Arena-Hard is reported, narrowing the gap to closed-source models under this LLM-judged evaluation.",
+     "about": "open-ended-generation-evaluation",
+     "vs": "closed-source models",
+     "direction": "positive",
+     "outcome": "Arena-Hard score",
+     "conditions": "Arena-Hard, LLM-judged",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "Arena-Hard score",
+       "value": "over 85%",
+       "baseline": null
+      }
+     ],
+     "quote": "DeepSeek-V3 achieves a groundbreaking milestone as the first open-source model to surpass 85% on the Arena-Hard benchmark"
+    }
+   ],
+   "links": [
+    {
+     "to": "T7",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 15338
+ },
+ "v31-32": {
+  "anchor": "s3.3.1p1",
+  "label": {
+   "anchor": "s3.3.1p1",
+   "first_words": "Building upon widely adopted techniques",
+   "type": "method",
+   "summary": "Proposes a mixed precision framework for FP8 training, with most compute-dense operations in FP8 and a few key operations kept in their original formats.",
+   "quote": "In this framework, most compute-density operations are conducted in FP8, while a few key operations are strategically maintained",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "fp8",
+     "name": "FP8 weights or training",
+     "definition": null,
+     "variant": "mixed precision framework where most compute-dense operations run in FP8",
+     "rel": "uses",
+     "quote": "we propose a mixed precision framework for FP8 training"
+    },
+    {
+     "ref": "selective-precision-retention",
+     "name": "Selective precision retention",
+     "definition": null,
+     "variant": "a few key operations kept in their original data formats within the FP8 framework",
+     "rel": "uses",
+     "quote": "a few key operations are strategically maintained in their original data formats"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "F6",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 21009
+ },
+ "v31-38": {
+  "anchor": "s4.4.2p1",
+  "label": {
+   "anchor": "s4.4.2p1",
+   "first_words": "In Table 3, we compare",
+   "type": "result",
+   "summary": "DeepSeek-V3-Base is compared with open-source base models under one shared internal evaluation setting. It outperforms DeepSeek-V2-Base and Qwen2.5 72B Base and beats LLaMA-3.1 405B Base on most benchmarks.",
+   "quote": "DeepSeek-V3-Base comprehensively outperforms DeepSeek-V2-Base and Qwen2.5 72B Base, and surpasses LLaMA-3.1 405B Base in the majority of benchmarks",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3-Base"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-V2-Base"
+    },
+    {
+     "kind": "model",
+     "name": "Qwen2.5 72B Base"
+    },
+    {
+     "kind": "model",
+     "name": "LLaMA-3.1 405B Base"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "broad-multi-task-evaluation-suite",
+     "name": "broad multi-task evaluation suite",
+     "definition": null,
+     "variant": "Base models compared under the authors' internal evaluation framework with a shared evaluation setting.",
+     "rel": "uses",
+     "quote": "We evaluate all these models with our internal evaluation framework, and ensure that they share the same evaluation setting."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "A new base model outperforms several open-source base models of larger or similar scale on a broad set of benchmarks under a shared internal evaluation setting.",
+     "about": "deepseek-v3-base",
+     "vs": "other open-source base models",
+     "direction": "positive",
+     "outcome": "benchmark performance",
+     "conditions": "internal evaluation framework, shared evaluation setting",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "DeepSeek-V3-Base comprehensively outperforms DeepSeek-V2-Base and Qwen2.5 72B Base, and surpasses LLaMA-3.1 405B Base in the majority of benchmarks"
+    }
+   ],
+   "links": [
+    {
+     "to": "T3",
+     "rel": "uses_result_of"
+    }
+   ]
+  },
+  "usage": 28197
+ },
+ "_usage": [
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5571,
+   "opencode": {
+    "list_cost": 0.008964900000000001
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4161,
+   "opencode": {
+    "list_cost": 0.0033568
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5600,
+   "opencode": {
+    "list_cost": 0.003955800000000001
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5669,
+   "opencode": {
+    "list_cost": 0.0036822500000000006
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 7186,
+   "opencode": {
+    "list_cost": 0.00456415
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4897,
+   "opencode": {
+    "list_cost": 0.0030656500000000005
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 13812,
+   "opencode": {
+    "list_cost": 0.00771935
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 8449,
+   "opencode": {
+    "list_cost": 0.005084249999999999
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 1464,
+   "opencode": {
+    "list_cost": 0.0019687000000000003
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5568,
+   "opencode": {
+    "list_cost": 0.0040251
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 6047,
+   "opencode": {
+    "list_cost": 0.0037370500000000004
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 6395,
+   "opencode": {
+    "list_cost": 0.00392585
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 6976,
+   "opencode": {
+    "list_cost": 0.004207550000000001
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 8542,
+   "opencode": {
+    "list_cost": 0.005191749999999999
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4429,
+   "opencode": {
+    "list_cost": 0.003412
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 13079,
+   "opencode": {
+    "list_cost": 0.00747745
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5239,
+   "opencode": {
+    "list_cost": 0.0034886500000000003
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 1028,
+   "opencode": {
+    "list_cost": 0.00168395
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 3146,
+   "opencode": {
+    "list_cost": 0.00217915
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4374,
+   "opencode": {
+    "list_cost": 0.0028537500000000004
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 6224,
+   "opencode": {
+    "list_cost": 0.004528300000000001
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 8282,
+   "opencode": {
+    "list_cost": 0.0057581
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 1754,
+   "opencode": {
+    "list_cost": 0.0023693
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 3737,
+   "opencode": {
+    "list_cost": 0.0032883999999999995
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5483,
+   "opencode": {
+    "list_cost": 0.0037582500000000003
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 2564,
+   "opencode": {
+    "list_cost": 0.0021551499999999998
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5004,
+   "opencode": {
+    "list_cost": 0.0038281
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 2971,
+   "opencode": {
+    "list_cost": 0.0031332
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4023,
+   "opencode": {
+    "list_cost": 0.0029660500000000005
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 12096,
+   "opencode": {
+    "list_cost": 0.0074213000000000005
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5618,
+   "opencode": {
+    "list_cost": 0.0041081
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 6902,
+   "opencode": {
+    "list_cost": 0.0047003
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 1190,
+   "opencode": {
+    "list_cost": 0.0016955
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 4081,
+   "opencode": {
+    "list_cost": 0.0034138000000000003
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 2303,
+   "opencode": {
+    "list_cost": 0.0018268499999999999
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 5364,
+   "opencode": {
+    "list_cost": 0.00342535
+   }
+  },
+  {
+   "prompt_tokens": 2,
+   "completion_tokens": 1537,
+   "opencode": {
+    "list_cost": 0.0015140499999999999
+   }
+  }
+ ],
+ "_prompt": "v3.1-68df1dbd",
+ "v31-01": {
+  "anchor": "sEp1",
+  "label": {
+   "anchor": "sEp1",
+   "first_words": [
+    "Figure",
+    "15",
+    "and",
+    "Figure",
+    "16"
+   ],
+   "type": "finding",
+   "summary": "Human and LLM judges rank naturalness identically but differ on coherence, where human raters favor the schema-guided GPT-5-mini agent.",
+   "quote": "While human annotators and our LLM-as-a-judge rank system naturalness identically",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "GPT-5-mini"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "human-annotation-of-dialogue-naturalness",
+     "name": "human annotation of dialogue naturalness",
+     "variant": "360 dialogues, human-annotated subset",
+     "rel": "uses",
+     "quote": "Figure 15 and Figure 16 respectively present the results of our human annotation for the naturalness and coherence on 360 dialogues"
+    },
+    {
+     "ref": "human-annotation-of-dialogue-coherence",
+     "name": "human annotation of dialogue coherence",
+     "variant": "360 dialogues, human-annotated subset",
+     "rel": "uses",
+     "quote": "Notably, human coherence ratings rate schema-guided agent with GPT-5-mini highest"
+    },
+    {
+     "ref": "llm-as-a-judge-evaluation",
+     "name": "LLM-as-a-judge evaluation",
+     "variant": "naturalness and coherence on the human-annotated subset",
+     "rel": "uses",
+     "quote": "Figure 17 and Figure 18 present the LLM-as-a-judge results for the same human-annotated subset."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "LLM-as-a-judge naturalness rankings of agent systems match human annotators' rankings.",
+     "about": "llm-as-a-judge-evaluation",
+     "vs": "human annotation of dialogue naturalness",
+     "direction": "positive",
+     "outcome": "agreement with human ranking of system naturalness",
+     "conditions": "human-annotated subset of 360 dialogues",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "While human annotators and our LLM-as-a-judge rank system naturalness identically"
+    },
+    {
+     "claim": "LLM-as-a-judge coherence rankings diverge from human coherence rankings, ranking the schema-guided GPT-5-mini agent equal to or below other agents while humans rank it highest.",
+     "about": "llm-as-a-judge-evaluation",
+     "vs": "human annotation of dialogue coherence",
+     "direction": "negative",
+     "outcome": "agreement with human ranking of system coherence",
+     "conditions": "human-annotated subset of 360 dialogues",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Notably, human coherence ratings rate schema-guided agent with GPT-5-mini highest, where the LLM-as-a-judge ranks it equal to or below other agents."
+    }
+   ],
+   "links": [
+    {
+     "to": "F15",
+     "rel": "details"
+    },
+    {
+     "to": "F16",
+     "rel": "details"
+    },
+    {
+     "to": "F17",
+     "rel": "details"
+    },
+    {
+     "to": "F18",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 4899
+ },
+ "v31-19": {
+  "anchor": "F2",
+  "label": {
+   "anchor": "F2",
+   "first_words": "Overview of our benchmark setup",
+   "type": "method",
+   "summary": "Each SWE problem starts with a fixed query, then a user simulator replies to each agent message. A self-revision step validates and revises simulated user replies when needed.",
+   "quote": "the dialogue starts with an initial fixed query, and proceeds with an online evaluation of agents with a user simulator which replies to each agent message",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "dialogue-driven-coding-agent-evaluation",
+     "name": "dialogue-driven coding agent evaluation",
+     "variant": null,
+     "rel": "uses",
+     "quote": "the dialogue starts with an initial fixed query, and proceeds with an online evaluation of agents with a user simulator which replies to each agent message"
+    },
+    {
+     "ref": "NEW",
+     "name": "simulated user reply self-revision",
+     "definition": "Validating a simulated user's generated reply and revising it if necessary before it is returned to the agent.",
+     "variant": "Self-revision step for the user simulator",
+     "rel": "uses",
+     "quote": "we include a self-revision step for the user (Section 3.3), where a generated reply $u'_{t+1}$ is validated and then revised if necessary."
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "s3.3p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 18713
+ },
+ "v31-26": {
+  "anchor": "sAp3",
+  "label": {
+   "anchor": "sAp3",
+   "first_words": "Generating Follow-Up Responses. To produce",
+   "type": "method",
+   "summary": "Follow-up replies are generated by the user LLM with reversed roles, then checked for hallucinations or violations and revised if any are found.",
+   "quote": "we use a self-revision step, in which we prompt the user LLM with the candidate",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "llm-self-revision-of-simulated-user-replies",
+     "name": "LLM self-revision of simulated user replies",
+     "variant": "user LLM checks a candidate follow-up reply for hallucinations or setting violations and revises it if violations are recorded",
+     "rel": "uses",
+     "quote": "we use a self-revision step, in which we prompt the user LLM with the candidate"
+    },
+    {
+     "ref": "user-simulator-prompting",
+     "name": "user simulator prompting",
+     "variant": "system prompt combined with dialogue history with roles reversed so the user LLM produces an assistant-role message",
+     "rel": "uses",
+     "quote": "We combine the system prompt detailed in Figure 10 with the dialogue history thus far, with roles reversed."
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "F10",
+     "rel": "details"
+    },
+    {
+     "to": "F11",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 27164
+ },
+ "v31-02": {
+  "anchor": "s7.2p1",
+  "label": {
+   "anchor": "s7.2p1",
+   "first_words": "How well do agents operate",
+   "type": "result",
+   "summary": "Most models struggle on RocketChat and ownCloud platforms; authors attribute this to social communication and complex web Office UI.",
+   "quote": "We see that most models struggle with RocketChat and ownCloud.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "RocketChat"
+    },
+    {
+     "kind": "software",
+     "name": "ownCloud"
+    }
+   ],
+   "concepts": [],
+   "claims": [
+    {
+     "claim": "Agents perform poorly on tasks requiring social communication platforms and complex web-based office suites.",
+     "about": "long-horizon agentic tasks",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "task success rate by platform",
+     "conditions": "TheAgentCompany platform breakdown of OpenHands-style agents",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the low scores suggest that LLMs still lack communication skills."
+    }
+   ],
+   "links": [
+    {
+     "to": "F2",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 1466
+ },
+ "v31-13": {
+  "anchor": "s7p1",
+  "label": {
+   "anchor": "s7p1",
+   "first_words": "We evaluate popular foundation models",
+   "type": "experiment_setup",
+   "summary": "Evaluates closed and open foundation models on TheAgentCompany with OpenHands CodeAct and OWL-Roleplay; fixes the simulated-colleague LLM to Claude-3-5-Sonnet-20241022.",
+   "quote": "we fix their backbone LLM to Claude-3-5-Sonnet-20241022, which demonstrated the best qualitative accuracy in simulating human colleagues",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "TheAgentCompany"
+    },
+    {
+     "kind": "software",
+     "name": "OpenHands CodeAct agent"
+    },
+    {
+     "kind": "software",
+     "name": "OWL-Roleplay"
+    },
+    {
+     "kind": "model",
+     "name": "Claude-3-5-Sonnet-20241022"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "cross-model-comparison-on-an-agent-benchmark",
+     "name": "cross-model comparison on an agent benchmark",
+     "definition": null,
+     "variant": "Closed and open foundation models evaluated on TheAgentCompany using OpenHands CodeAct and OWL-Roleplay.",
+     "rel": "uses",
+     "quote": "We evaluate popular foundation models, both closed and open, on TheAgentCompany benchmark."
+    },
+    {
+     "ref": "fixed-llm-backbone-for-simulated-environment-com",
+     "name": "fixed LLM backbone for simulated environment components",
+     "definition": null,
+     "variant": "Claude-3-5-Sonnet-20241022 fixed as the backbone for LLM evaluators and NPCs.",
+     "rel": "uses",
+     "quote": "since LLM evaluators and NPCs are part of the environment rather than the agent being evaluated, we fix their backbone LLM"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Choosing a Claude model as the fixed backbone for simulated colleagues and deliverable judging gave the best qualitative accuracy in preliminary tests.",
+     "about": "fixed LLM backbone for simulated environment components",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "accuracy of simulating colleagues and judging deliverables",
+     "conditions": "preliminary experiments, qualitative assessment",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "which demonstrated the best qualitative accuracy in simulating human colleagues and judging deliverables in preliminary experiments"
+    }
+   ],
+   "links": []
+  },
+  "usage": 7036
+ },
+ "v31-16": {
+  "anchor": "s4p2",
+  "label": {
+   "anchor": "s4p2",
+   "first_words": "Task Intent Each task begins with",
+   "type": "design_choice",
+   "summary": "Tasks begin with an English description that simulates a user instructing an LLM agent, and are meant to be clear enough for a human to complete without further user instructions.",
+   "quote": "Each task begins with an English description, simulating how a user would instruct an LLM-based agent to perform a real-world task.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "user-simulating-task-instruction",
+     "name": "user-simulating task instruction",
+     "definition": null,
+     "variant": "English task description written as a simulated user request.",
+     "rel": "uses",
+     "quote": "simulating how a user would instruct an LLM-based agent to perform a real-world task"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 13085
+ },
+ "v31-34": {
+  "anchor": "s2p4",
+  "label": {
+   "anchor": "s2p4",
+   "first_words": "Long-horizon Tasks with Checkpoints In",
+   "type": "contribution",
+   "summary": "The authors claim two novel contributions: tasks requiring more consecutive work than prior benchmarks, and granular evaluators that score subtasks of larger tasks.",
+   "quote": "provide granular evaluators that measure the ability of models to perform subtasks of larger tasks",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "long-horizon-agentic-tasks",
+     "name": "long-horizon agentic tasks",
+     "definition": null,
+     "variant": "tasks requiring significantly more consecutive work than previous benchmarks",
+     "rel": "uses",
+     "quote": "contain tasks that require an agent to perform significantly more consecutive work"
+    },
+    {
+     "ref": "NEW",
+     "name": "checkpoint-based subtask evaluation",
+     "definition": "Scoring an agent on intermediate subtasks of a larger task using granular evaluators rather than only the final outcome.",
+     "variant": "granular evaluators for subtasks of larger benchmark tasks",
+     "rel": "proposes",
+     "quote": "One novel contribution of TheAgentCompany is that we both (1) contain tasks"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 19482
+ },
+ "v31-03": {
+  "anchor": "F3",
+  "label": {
+   "anchor": "F3",
+   "first_words": "IsoFLOP curves. For various model",
+   "type": "result",
+   "summary": "IsoFLOP curves at fixed compute show a clear loss valley, and the valley locations project optimal sizes for Gopher's compute budget.",
+   "quote": "We find a clear valley in loss, meaning that for a given FLOP budget there is an optimal model to train",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "Gopher"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "isoflop-curve",
+     "name": "IsoFLOP curve",
+     "definition": null,
+     "variant": "Tokens chosen so final FLOPs stay constant across model sizes; cosine cycle length matched to the FLOP target.",
+     "rel": "uses",
+     "quote": "For various model sizes, we choose the number of training tokens such that the final FLOPs is a constant."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "For a given FLOP budget, IsoFLOP curves show a clear valley in loss, indicating that an optimal model size exists for that budget.",
+     "about": "isoflop-curve",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "existence of an optimal model size per compute budget",
+     "conditions": "Fixed FLOP budgets with varied model sizes",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "We find a clear valley in loss, meaning that for a given FLOP budget there is an optimal model to train"
+    }
+   ],
+   "links": []
+  },
+  "usage": 6978
+ },
+ "v31-04": {
+  "anchor": "s6.3p8",
+  "label": {
+   "anchor": "s6.3p8",
+   "first_words": "For certain TypeScript projects, the length",
+   "type": "finding",
+   "summary": "For some TypeScript projects, the extracted repository structure exceeds the context length, so MagentLess cannot perform fault localization.",
+   "quote": "the length of the extracted repository structure often exceeds the model's maximum context length, preventing MagentLess from performing fault localization",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "MagentLess"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "repository-structure-based fault localization",
+     "definition": "Localizing faults by supplying the model an extracted listing of the repository structure as context.",
+     "variant": "Extracted repository structure too long for TypeScript projects",
+     "rel": "mentions",
+     "quote": "the length of the extracted repository structure often exceeds the model's maximum context length, preventing MagentLess from performing fault localization"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Fixed workflows that rely on an extracted repository structure can fail to localize faults when the structure exceeds the model's context length.",
+     "about": "repository-structure-based fault localization",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "fault localization",
+     "conditions": "Certain TypeScript projects",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the length of the extracted repository structure often exceeds the model's maximum context length, preventing MagentLess from performing fault localization"
+    }
+   ],
+   "links": []
+  },
+  "usage": 8544
+ },
+ "v31-12": {
+  "anchor": "s3.1.1p5",
+  "label": {
+   "anchor": "s3.1.1p5",
+   "first_words": "This filtering process results in a",
+   "type": "finding",
+   "summary": "The authors state that the filtering yields repositories representative of real-world, production-level codebases, a foundation for later phases.",
+   "quote": "This filtering process results in a robust foundation of repositories that are representative of real-world, production-level codebases",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "open-source-repository-selection-criteria",
+     "name": "open-source repository selection criteria",
+     "variant": "Combined popularity, maintenance, CI/CD, and build-viability filters.",
+     "rel": "uses",
+     "quote": "This filtering process results in a robust foundation of repositories that are representative of real-world, production-level codebases"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Filtering repositories by popularity, maintenance, CI/CD, and build viability yields repositories representative of real-world production-level codebases.",
+     "about": "open-source repository selection criteria",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "representativeness of benchmark codebases",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "This filtering process results in a robust foundation of repositories that are representative of real-world, production-level codebases"
+    }
+   ],
+   "links": []
+  },
+  "usage": 12975
+ },
+ "v31-15": {
+  "anchor": "s5.1p3",
+  "label": {
+   "anchor": "s5.1p3",
+   "first_words": "We revised all prompts to",
+   "type": "design_choice",
+   "summary": "Prompts in MagentLess were revised to accommodate the newly added languages.",
+   "quote": "We revised all prompts to accommodate the newly added languages.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "multilingual-adaptation-of-issue-resolving",
+     "name": "multilingual adaptation of issue-resolving methods",
+     "variant": "prompt revision for new languages",
+     "rel": "uses",
+     "quote": "We revised all prompts to accommodate the newly added languages."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 26056
+ },
+ "v31-31": {
+  "anchor": "s6.1.3p1",
+  "label": {
+   "anchor": "s6.1.3p1",
+   "first_words": "To understand how repository characteristics affect",
+   "type": "experiment_setup",
+   "summary": "Examines two repository factors: quality (stars, forks, PRs, issues) and complexity (lines of code, files, language entropy).",
+   "quote": "we examine two factors: (1) repository quality, which includes the number of stars, forks, PRs, and issues",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "repository-characteristic-stratification",
+     "name": "repository characteristic stratification",
+     "definition": null,
+     "variant": "Splitting results by repository quality (stars, forks, PRs, issues) and complexity (lines of code, files, language entropy).",
+     "rel": "uses",
+     "quote": "we examine two factors: (1) repository quality, which includes the number of stars, forks, PRs, and issues"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 31297
+ },
+ "v31-36": {
+  "anchor": "T1",
+  "label": {
+   "anchor": "T1",
+   "first_words": "Statistics of the Multi-SWE-bench. #A2P2P,",
+   "type": "data",
+   "summary": "Per-repository statistics for Multi-SWE-bench across languages: files, LoC, instance counts, issue token lengths, fix patch sizes, and average unit test counts by transition type.",
+   "quote": "Statistics of the Multi-SWE-bench. #A2P2P, #A2F2P, and #A2N2P represent the average counts of Any→PASSED&FAILED&NONE→PASSED unit tests.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "Multi-SWE-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "repository-level-task-characterization",
+     "name": "repository-level task characterization",
+     "variant": "Multi-SWE-bench per-repository averages for issue tokens, patch lines, hunks, files, and unit test transition counts across about 40 repositories in several languages.",
+     "rel": "uses",
+     "quote": "Statistics of the Multi-SWE-bench. #A2P2P, #A2F2P, and #A2N2P represent the average counts of Any→PASSED&FAILED&NONE→PASSED unit tests."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 32327
+ },
+ "v31-05": {
+  "anchor": "u2p2",
+  "label": {
+   "anchor": "u2p2",
+   "first_words": "We also acknowledge the environmental",
+   "type": "limitation",
+   "summary": "Authors note that multi-agent systems add inference overhead, environmental and financial cost, which must be weighed against developer productivity gains.",
+   "quote": "the increased inference overhead in multi-agent systems is a trade-off that must be weighed against the gains in developer productivity.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "multi-agent-decomposition-of-clarification-detec",
+     "name": "multi-agent decomposition of clarification detection and code execution",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "the increased inference overhead in multi-agent systems is a trade-off that must be weighed against the gains in developer productivity."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Multi-agent decomposition of clarification detection and code execution increases inference overhead, a cost that must be weighed against developer productivity gains.",
+     "about": "multi-agent decomposition of clarification detection and code execution",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "inference cost and environmental impact",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the increased inference overhead in multi-agent systems is a trade-off that must be weighed against the gains in developer productivity."
+    }
+   ],
+   "links": [
+    {
+     "to": "sEp1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 3148
+ },
+ "v31-07": {
+  "anchor": "s3.3.2p2",
+  "label": {
+   "anchor": "s3.3.2p2",
+   "first_words": "Uncertainty-Aware (Single). In this configuration,",
+   "type": "method",
+   "summary": "In the single-agent configuration, one coding agent is prompted at every turn to check for underspecification and query the user if it is detected.",
+   "quote": "a single coding agent is prompted at each turn to check for underspecification and, if detected, to query the user",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "recurring-underspecification-reminder-prompt",
+     "name": "recurring underspecification reminder prompt",
+     "variant": "single agent (UA-Single)",
+     "rel": "uses",
+     "quote": "a single coding agent is prompted at each turn to check for underspecification and, if detected, to query the user"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 7524
+ },
+ "v31-25": {
+  "anchor": "s3.3.2p1",
+  "label": {
+   "anchor": "s3.3.2p1",
+   "first_words": "To investigate how agents can",
+   "type": "method",
+   "summary": "Proposes two uncertainty-aware scaffolds that query a simulated user only when missing context is detected. They use the default SWE-bench task prompt instead of a hardcoded interaction prompt.",
+   "quote": "they do not rely on a hardcoded interaction prompt, instead using the default SWE-bench task prompt",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "uncertainty-aware clarification-seeking scaffold",
+     "definition": "A coding agent scaffold that adapts its information-seeking to the extent of missing context and queries a user only when clarification is judged necessary.",
+     "variant": "two scaffolds (single-agent and multi-agent) using the default task prompt",
+     "rel": "proposes",
+     "quote": "To investigate how agents can independently detect and resolve underspecification, we propose two scaffolds."
+    },
+    {
+     "ref": "llm-user-simulator-with-access-to-original-task-",
+     "name": "LLM user simulator with access to original task and removed values",
+     "variant": "same simulated user as the Interactive Baseline",
+     "rel": "uses",
+     "quote": "While these agents can query the same simulated user as the Interactive Baseline"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 7524
+ },
+ "v31-06": {
+  "anchor": "s3p1",
+  "label": {
+   "anchor": "s3p1",
+   "first_words": "Although DeepSeek-R1-Zero exhibits strong reasoning",
+   "type": "motivation",
+   "summary": "DeepSeek-R1-Zero has strong reasoning but poor readability and language mixing, which motivates the DeepSeek-R1 pipeline; base model was trained on English and Chinese.",
+   "quote": "Although DeepSeek-R1-Zero exhibits strong reasoning capabilities, it faces several issues.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1-Zero"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3-Base"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1"
+    }
+   ],
+   "concepts": [],
+   "claims": [],
+   "links": [
+    {
+     "to": "F2",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 6226
+ },
+ "v31-08": {
+  "anchor": "s2.3p2",
+  "label": {
+   "anchor": "s2.3p2",
+   "first_words": "Figure 1(a) depicts the performance",
+   "type": "result",
+   "summary": "R1-Zero's average AIME 2024 pass@1 rose during RL from 15.6% to 77.9%, and self-consistency decoding raised it to 86.7%.",
+   "quote": "jumping from an initial 15.6% to 77.9%",
+   "weight": 3,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "AIME 2024"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1-Zero"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "reinforcement-learning-for-reasoning",
+     "name": "reinforcement learning for reasoning",
+     "variant": "Measured as AIME 2024 pass@1 gains during RL training of R1-Zero.",
+     "rel": "uses",
+     "quote": "the average pass@1 score on AIME 2024 shows a significant increase, jumping from an initial 15.6% to 77.9%"
+    },
+    {
+     "ref": "NEW",
+     "name": "self-consistency decoding",
+     "definition": "Sampling multiple responses to a question and aggregating them, such as by majority vote, to select a final answer.",
+     "variant": "Applied to the RL-trained R1-Zero model on AIME 2024.",
+     "rel": "uses",
+     "quote": "by leveraging the self-consistency decoding, the model's performance can be further improved, achieving an accuracy of 86.7%"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Reinforcement learning on a base model can substantially raise average AIME 2024 pass@1 accuracy over the course of training.",
+     "about": "reinforcement learning for reasoning",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "AIME 2024 average pass@1",
+     "conditions": "DeepSeek-V3 base model trained into DeepSeek-R1-Zero",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "AIME 2024 average pass@1",
+       "value": "77.9%",
+       "baseline": "15.6%"
+      }
+     ],
+     "quote": "jumping from an initial 15.6% to 77.9%"
+    },
+    {
+     "claim": "Self-consistency decoding further improves the accuracy of an RL-trained reasoning model on AIME 2024.",
+     "about": "self-consistency decoding",
+     "vs": "single-sample pass@1",
+     "direction": "positive",
+     "outcome": "AIME 2024 accuracy",
+     "conditions": "DeepSeek-R1-Zero on AIME 2024",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "AIME 2024 accuracy",
+       "value": "86.7%",
+       "baseline": "77.9%"
+      }
+     ],
+     "quote": "by leveraging the self-consistency decoding, the model's performance can be further improved, achieving an accuracy of 86.7%"
+    },
+    {
+     "claim": "An RL-trained reasoning model's AIME 2024 performance surpasses the average performance of human competitors.",
+     "about": "reinforcement learning for reasoning",
+     "vs": "average human competitor performance",
+     "direction": "positive",
+     "outcome": "AIME 2024 accuracy",
+     "conditions": "DeepSeek-R1-Zero with self-consistency decoding",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "This performance significantly surpasses the average performance across all human competitors."
+    }
+   ],
+   "links": [
+    {
+     "to": "F1",
+     "rel": "details"
+    },
+    {
+     "to": "F10",
+     "rel": "supports"
+    }
+   ]
+  },
+  "usage": 14510
+ },
+ "v31-10": {
+  "anchor": "s2.3p1",
+  "label": {
+   "anchor": "s2.3p1",
+   "first_words": "Specifically, we apply the RL",
+   "type": "method",
+   "summary": "Applies RL to the DeepSeek-V3 base to train R1-Zero, using a template that requires reasoning followed by an answer, with constraints limited to that structure.",
+   "quote": "We intentionally limit our constraints to this structural format, avoiding any content-specific biases",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1-Zero"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "format-only-constraint-in-rl-template",
+     "name": "format-only constraint in RL template",
+     "variant": "Template requires the model to first produce a reasoning process, then the final answer, with no content-specific constraints.",
+     "rel": "uses",
+     "quote": "we design a straightforward template, to require DeepSeek-R1-Zero to first produce a reasoning process, followed by the final answer"
+    },
+    {
+     "ref": "reinforcement-learning-for-reasoning",
+     "name": "reinforcement learning for reasoning",
+     "variant": "RL applied to the DeepSeek-V3 base model to produce DeepSeek-R1-Zero.",
+     "rel": "uses",
+     "quote": "we apply the RL technique on the DeepSeek-V3 base to train DeepSeek-R1-Zero"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 14510
+ },
+ "v31-11": {
+  "anchor": "T19",
+  "label": {
+   "anchor": "T19",
+   "first_words": "Arena-Hard is an open-ended evaluation",
+   "type": "data",
+   "summary": "Describes Arena-Hard, an open-ended benchmark of challenging prompts curated from Chatbot Arena, emphasizing coding and math, with an evaluation model approximating human judgment.",
+   "quote": "It presents models with challenging, novel, and diverse prompts curated from Chatbot Arena, a continuously evolving, crowd-sourced platform.",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "Arena-Hard"
+    },
+    {
+     "kind": "dataset",
+     "name": "Chatbot Arena"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "LLM-as-judge evaluation",
+     "definition": "Using a language model as an evaluator that judges model responses to open-ended prompts to approximate human preference judgments.",
+     "variant": "Arena-Hard uses an evaluation model to judge open-ended responses in place of human raters.",
+     "rel": "mentions",
+     "quote": "the benchmark necessitates the use of an evaluation model to approximate human judgment effectively"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 16266
+ },
+ "v31-17": {
+  "anchor": "U4",
+  "label": null,
+  "usage": 20005
+ },
+ "v31-18": {
+  "anchor": "sE.2p1",
+  "label": {
+   "anchor": "sE.2p1",
+   "first_words": "Despite rigorous efforts to eliminate",
+   "type": "result",
+   "summary": "DeepSeek-R1 scores 75% Pass@1 on post-training AIME 2025, near o1's 80%, and 143.7/150 on AMC 12 2024.",
+   "quote": "DeepSeek-R1 achieves a 75% solve rate (Pass@1), approaching o1's performance of 80%.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "AIME 2025"
+    },
+    {
+     "kind": "benchmark",
+     "name": "AMC 12 2024"
+    },
+    {
+     "kind": "benchmark",
+     "name": "USAMO"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1"
+    },
+    {
+     "kind": "model",
+     "name": "OpenAI o1"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "post-cutoff-benchmark-evaluation",
+     "name": "post-cutoff benchmark evaluation",
+     "variant": "AIME 2025, a test set released after the model's training",
+     "rel": "uses",
+     "quote": "we evaluate our model on AIME 2025, providing insights into its generalization capabilities on unseen data"
+    },
+    {
+     "ref": "human-competitor-baseline-comparison",
+     "name": "human-competitor baseline comparison",
+     "variant": "AMC 12 2024 plus AIME scores compared against the USAMO qualification threshold",
+     "rel": "uses",
+     "quote": "yields a score exceeding the qualification threshold for attending the USAMO"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "A reasoning model reaches a Pass@1 solve rate close to OpenAI o1's on AIME 2025, a test set released after training.",
+     "about": "post-cutoff benchmark evaluation",
+     "vs": "OpenAI o1",
+     "direction": "neutral",
+     "outcome": "AIME 2025 Pass@1 solve rate",
+     "conditions": "AIME 2025 test set released after the model's training; Pass@1",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "Pass@1 solve rate on AIME 2025",
+       "value": "75%",
+       "baseline": "80% (o1)"
+      }
+     ],
+     "quote": "DeepSeek-R1 achieves a 75% solve rate (Pass@1), approaching o1's performance of 80%."
+    },
+    {
+     "claim": "Combining a model's AMC 12 2024 score with its AIME results can exceed the USAMO qualification threshold, which the paper reads as placing the model among top high school students.",
+     "about": "human-competitor baseline comparison",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "standing relative to high school competitors",
+     "conditions": "AMC 12 2024 and AIME 2025 scores combined",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "AMC 12 2024 score (out of 150)",
+       "value": "143.7",
+       "baseline": null
+      }
+     ],
+     "quote": "a performance that, when combined with its AIME results, yields a score exceeding the qualification threshold for attending the USAMO"
+    }
+   ],
+   "links": [
+    {
+     "to": "U4",
+     "rel": "supports"
+    }
+   ]
+  },
+  "usage": 20005
+ },
+ "v31-20": {
+  "anchor": "sD.1p7",
+  "label": {
+   "anchor": "sD.1p7",
+   "first_words": "Evaluation Prompts. Following the setup",
+   "type": "experiment_setup",
+   "summary": "Benchmarks follow DeepSeek-V3 setup with simple-evals prompts. Few-shot prompts for MMLU-Pro, C-Eval and CLUE-WSC were changed to zero-shot; other datasets use default creator prompts.",
+   "quote": "we slightly modify the prompt to the zero-shot setting",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "MMLU"
+    },
+    {
+     "kind": "benchmark",
+     "name": "DROP"
+    },
+    {
+     "kind": "benchmark",
+     "name": "GPQA Diamond"
+    },
+    {
+     "kind": "benchmark",
+     "name": "SimpleQA"
+    },
+    {
+     "kind": "benchmark",
+     "name": "MMLU-Redux"
+    },
+    {
+     "kind": "benchmark",
+     "name": "MMLU-Pro"
+    },
+    {
+     "kind": "benchmark",
+     "name": "C-Eval"
+    },
+    {
+     "kind": "benchmark",
+     "name": "CLUE-WSC"
+    },
+    {
+     "kind": "benchmark",
+     "name": "HumanEval-Mul"
+    },
+    {
+     "kind": "benchmark",
+     "name": "LiveCodeBench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "Codeforces"
+    },
+    {
+     "kind": "benchmark",
+     "name": "SWE-Bench verified"
+    },
+    {
+     "kind": "software",
+     "name": "simple-evals"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek-V3"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "zero-shot-prompt-reformatting-of-few-shot-benchm",
+     "name": "Zero-shot prompt reformatting of few-shot benchmarks",
+     "variant": "MMLU-Pro, C-Eval and CLUE-WSC prompts modified to zero-shot",
+     "rel": "uses",
+     "quote": "since the original prompts are few-shot, we slightly modify the prompt to the zero-shot setting"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 25490
+ },
+ "v31-24": {
+  "anchor": "sB.4.3p1",
+  "label": {
+   "anchor": "sB.4.3p1",
+   "first_words": [
+    "For",
+    "distillation,",
+    "we",
+    "fine-tune",
+    "the"
+   ],
+   "type": "experiment_setup",
+   "summary": "Distillation fine-tunes each base model for 2–3 epochs on 800k samples, using cosine decay to one-tenth of the initial rate, 32,768 max context, and batch size 64.",
+   "quote": "We employ a cosine decay learning rate scheduler that gradually decreases the learning rate to one-tenth of its initial value.",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "800k data"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "cosine-learning-rate-schedule",
+     "name": "Cosine learning-rate schedule",
+     "definition": "A learning rate that decays following a cosine curve over the course of training, with the schedule length set to the total number of training tokens.",
+     "variant": "Decays the learning rate to one-tenth of its initial value during distillation fine-tuning.",
+     "rel": "uses",
+     "quote": "We employ a cosine decay learning rate scheduler that gradually decreases the learning rate to one-tenth of its initial value."
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "T6",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 28056
+ },
+ "v31-33": {
+  "anchor": "s5p2",
+  "label": {
+   "anchor": "s5p2",
+   "first_words": "In Supplementary Appendix D.3, we",
+   "type": "safety",
+   "summary": "Safety report covers open-source and in-house benchmarks, multilingual and jailbreak tests; R1 is roughly moderate, comparable to GPT-4o, and higher with a risk control system.",
+   "quote": "when coupled with the risk control system, the model's safety level is elevated to a superior standard",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek-R1"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-4o (2024-05-13)"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "safety-benchmark-evaluation",
+     "name": "safety benchmark evaluation",
+     "variant": "open-source and in-house safety benchmarks",
+     "rel": "uses",
+     "quote": "performance on open-source and in-house safety evaluation benchmarks"
+    },
+    {
+     "ref": "jailbreak-robustness-evaluation",
+     "name": "jailbreak robustness evaluation",
+     "variant": "jailbreak attacks across multiple languages",
+     "rel": "uses",
+     "quote": "safety levels across multiple languages and against jailbreak attacks"
+    },
+    {
+     "ref": "NEW",
+     "name": "risk control system",
+     "definition": "A separate safeguard system applied alongside a model to control risky outputs and raise its safety level.",
+     "variant": null,
+     "rel": "mentions",
+     "quote": "when coupled with the risk control system, the model's safety level is elevated to a superior standard"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The inherent safety level of the reasoning model is generally moderate, comparable to GPT-4o (2024-05-13) across state-of-the-art models.",
+     "about": "safety benchmark evaluation",
+     "vs": "GPT-4o (2024-05-13)",
+     "direction": "neutral",
+     "outcome": "inherent safety level",
+     "conditions": "multi-perspective safety analysis including multilingual and jailbreak tests",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the inherent safety level of the DeepSeek-R1 model, compared to other state-of-the-art models, is generally at a moderate level"
+    },
+    {
+     "claim": "Pairing the reasoning model with a risk control system raises its overall safety level to a superior standard.",
+     "about": "risk control system",
+     "vs": "inherent model safety level",
+     "direction": "positive",
+     "outcome": "overall safety level",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "when coupled with the risk control system, the model's safety level is elevated to a superior standard"
+    }
+   ],
+   "links": [
+    {
+     "to": "sD.3p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 33062
+ },
+ "v31-35": {
+  "anchor": "T25",
+  "label": {
+   "anchor": "T25",
+   "first_words": "An example of C-SimpleQA. It",
+   "type": "experiment_setup",
+   "summary": "C-SimpleQA is a Chinese short fact-seeking benchmark graded by a few-shot LLM judge assigning correct, incorrect, or not-attempted labels.",
+   "quote": "请根据给定问题、标准答案和模型预测的答案来评估模型的回答是否正确。",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "C-SimpleQA"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "llm-judge-grading-with-few-shot-examples",
+     "name": "LLM judge grading with few-shot examples",
+     "definition": null,
+     "variant": "Chinese-language grader assigns 正确, 错误, or 未尝试 after labeled example answers for each grade",
+     "rel": "uses",
+     "quote": "以下是【正确】的答复示例："
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 36035
+ },
+ "v31-37": {
+  "anchor": "T1",
+  "label": null,
+  "usage": 40060
+ },
+ "v31-09": {
+  "anchor": "s3.5.2p1",
+  "label": {
+   "anchor": "s3.5.2p1",
+   "first_words": "These metrics evaluate the agent's",
+   "type": "method",
+   "summary": "Introduces multi-turn metrics assessing an agent's performance across an extended dialogue, including context management, iterative questioning, and collaboration efficiency.",
+   "quote": "These metrics evaluate the agent's performance throughout an extended dialogue",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "multi-turn-dialogue-clarification-evaluation",
+     "name": "multi-turn dialogue clarification evaluation",
+     "definition": null,
+     "variant": "metric suite over an extended dialogue",
+     "rel": "uses",
+     "quote": "These metrics evaluate the agent's performance throughout an extended dialogue"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 12098
+ },
+ "v31-14": {
+  "anchor": "s3.1p5",
+  "label": {
+   "anchor": "s3.1p5",
+   "first_words": "For each original task $T_i$,",
+   "type": "method",
+   "summary": "Each original task yields one or more ambiguous variants via the injection function, each annotated with a golden standard of required disambiguation information.",
+   "quote": "Each ambiguous task is annotated with a golden standard that defines the information required for complete disambiguation.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "underspecified-task-variant-benchmark",
+     "name": "underspecified task variant benchmark",
+     "definition": null,
+     "variant": "one or more ambiguous variants per source task, each with a golden standard",
+     "rel": "uses",
+     "quote": "Each ambiguous task is annotated with a golden standard that defines the information required for complete disambiguation."
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "s3.1p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 17718
+ },
+ "v31-22": {
+  "anchor": "s2.3p2",
+  "label": {
+   "anchor": "s2.3p2",
+   "first_words": "Most notably, HumanEvalComm pioneered the",
+   "type": "related_work",
+   "summary": "HumanEvalComm injected ambiguity to test clarification; it focuses on question-asking and final code correctness rather than communication efficiency.",
+   "quote": "HumanEvalComm pioneered the injection of ambiguity to test clarification competence",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "HumanEvalComm"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "ambiguity-injection-into-coding-task",
+     "name": "ambiguity injection into coding tasks",
+     "definition": null,
+     "variant": "HumanEvalComm injects ambiguity to test clarification competence",
+     "rel": "mentions",
+     "quote": "HumanEvalComm pioneered the injection of ambiguity to test clarification competence"
+    },
+    {
+     "ref": "clarification-capability-evaluation-metric",
+     "name": "clarification capability evaluation metrics",
+     "definition": null,
+     "variant": "binary question-asking measure (Good-Question metric)",
+     "rel": "mentions",
+     "quote": "it focuses primarily on the binary capability of asking questions (e.g., Good-Question metric)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Ambiguity-injection benchmarks focus mainly on whether an agent asks questions and whether its final code is correct, not on the cost of communication.",
+     "about": "ambiguity injection into coding tasks",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "coverage of communication efficiency",
+     "conditions": null,
+     "basis": "cited",
+     "numbers": [],
+     "quote": "it focuses primarily on the binary capability of asking questions (e.g., Good-Question metric) and the ultimate correctness of the code"
+    }
+   ],
+   "links": []
+  },
+  "usage": 24622
+ },
+ "v31-23": {
+  "anchor": "s3.5p1",
+  "label": {
+   "anchor": "s3.5p1",
+   "first_words": [
+    "We",
+    "propose",
+    "a",
+    "suite",
+    "of"
+   ],
+   "type": "contribution",
+   "summary": "The paper proposes a suite of metrics that measure clarification capability in two phases: initial single-turn intent inference and sustained multi-turn dialogue.",
+   "quote": "We propose a suite of metrics to quantify clarification capability across two distinct phases: initial intent inference (single-turn) and sustained dialogue (multi-turn).",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "clarification-capability-evaluation-metric",
+     "name": "clarification capability evaluation metrics",
+     "variant": "a suite covering single-turn intent inference and multi-turn sustained dialogue",
+     "rel": "proposes",
+     "quote": "We propose a suite of metrics to quantify clarification capability across two distinct phases"
+    },
+    {
+     "ref": "single-turn-clarification-evaluation",
+     "name": "single-turn clarification evaluation",
+     "variant": "initial intent inference phase",
+     "rel": "uses",
+     "quote": "two distinct phases: initial intent inference (single-turn) and sustained dialogue (multi-turn)"
+    },
+    {
+     "ref": "multi-turn-dialogue-clarification-evaluation",
+     "name": "multi-turn dialogue clarification evaluation",
+     "variant": "sustained dialogue phase",
+     "rel": "uses",
+     "quote": "two distinct phases: initial intent inference (single-turn) and sustained dialogue (multi-turn)"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 25814
+ },
+ "v31-27": {
+  "anchor": "sGp1",
+  "label": {
+   "anchor": "sGp1",
+   "first_words": "ClarEval successfully moves beyond functional",
+   "type": "motivation",
+   "summary": "ClarEval is presented as moving beyond functional correctness to assess code agents' collaborative intelligence across intent inference, technical clarification, and interaction efficiency.",
+   "quote": "This shift from correctness-only to collaboration-aware evaluation is essential for developing the next generation of usable, trustworthy, and human-aligned programming assistants.",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "ClarEval"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "clarification-skill-evaluation-for-code-agent",
+     "name": "clarification skill evaluation for code agents",
+     "variant": "ClarEval as a standardized framework across intent inference, technical clarification, and interaction efficiency",
+     "rel": "mentions",
+     "quote": "ClarEval successfully moves beyond functional correctness, providing a standardized framework to assess and, ultimately, improve the collaborative intelligence of code agents."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 29897
+ },
+ "v31-30": {
+  "anchor": "sD.1p5",
+  "label": {
+   "anchor": "sD.1p5",
+   "first_words": "We compared these semantic labels",
+   "type": "method",
+   "summary": "Semantic judge labels are compared against the deterministic Hit/Miss labels produced by the paper's rule-based user simulator.",
+   "quote": "We compared these semantic labels with the deterministic labels (Hit/Miss) generated by our rule-based User Simulator.",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "llm-judge-validation-of-rule-based-simulation",
+     "name": "LLM-judge validation of rule-based simulation",
+     "variant": "semantic labels compared with deterministic Hit/Miss labels from the rule-based simulator",
+     "rel": "uses",
+     "quote": "We compared these semantic labels with the deterministic labels (Hit/Miss) generated by our rule-based User Simulator."
+    },
+    {
+     "ref": "rule-based-user-simulator",
+     "name": "rule-based user simulator",
+     "variant": "the paper's simulator producing deterministic Hit/Miss labels",
+     "rel": "uses",
+     "quote": "deterministic labels (Hit/Miss) generated by our rule-based User Simulator"
+    }
+   ],
+   "claims": []
+  },
+  "usage": 32202
+ },
+ "v31-29": {
+  "anchor": "T1",
+  "label": {
+   "anchor": "T1",
+   "first_words": [
+    "$\\tau^\\tau$-bench",
+    "tasks",
+    "a",
+    "developer",
+    "agent"
+   ],
+   "type": "comparison",
+   "summary": "Benchmark has a developer agent build a customer-service agent from recovered business artifacts, evaluated in simulated-user conversation under cost and model constraints.",
+   "quote": "tasks a developer agent with delivering a complete agent whose requirements must be recovered from multimodal business artifacts",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "τ²-bench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "PaperBench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "TheAgentCompany"
+    },
+    {
+     "kind": "benchmark",
+     "name": "ICAE-Bench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "Meta-Agent Challenge"
+    },
+    {
+     "kind": "benchmark",
+     "name": "τ^τ-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "organization-grounded-coding-agent-benchmark",
+     "name": "organization-grounded coding agent benchmark",
+     "variant": "developer agent recovers requirements from business artifacts and an interactive client to build a customer-service agent",
+     "rel": "uses",
+     "quote": "whose requirements must be recovered from multimodal business artifacts and an interactive client"
+    },
+    {
+     "ref": "simulated-user-agentic-benchmark-evaluation",
+     "name": "simulated-user agentic benchmark evaluation",
+     "variant": "result evaluated in conversation with simulated users under cost and model constraints",
+     "rel": "uses",
+     "quote": "evaluates the result as it would be deployed: in conversation with simulated users, under cost and model constraints."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 5366
+ },
+ "v31-39": {
+  "anchor": "T5",
+  "label": null,
+  "usage": 6905
+ }
+}

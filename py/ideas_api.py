@@ -81,34 +81,40 @@ def _same_outcome(a, b):
     return ta == tb or len(ta & tb) / len(ta | tb) >= 0.5 or (min(len(ta), len(tb)) >= 2 and (ta <= tb or tb <= ta))
 
 
-def _compatible(x, y):
-    """Two claims can contradict each other only when both are measured, and the benchmark / setting and the metric they state do not differ."""
+def _comparable(x, y):
+    """Two claims are about the same experiment question: both MEASURED with a number each (a "models fail" claim without a counterpart is not a comparison),
+    the same counterpart (a real one: vs is not empty), the same outcome, and a benchmark / setting and metric that do not differ (when both state them)."""
     if x.get("basis") != "measured" or y.get("basis") != "measured": return False
+    if not (x.get("vs") or "") or (x.get("vs") or "") != (y.get("vs") or ""): return False
+    nx = [n for n in x.get("numbers") or [] if isinstance(n, dict) and n.get("value")]
+    ny = [n for n in y.get("numbers") or [] if isinstance(n, dict) and n.get("value")]
+    if not nx or not ny or not _same_outcome(x.get("outcome") or "", y.get("outcome") or ""): return False
     cx, cy = _toks(x.get("conditions") or ""), _toks(y.get("conditions") or "")
     if cx and cy and not cx & cy: return False   # both state a setting or benchmark and share no word: different experiments
-    mx = {t for n in x.get("numbers") or [] if isinstance(n, dict) for t in _toks(n.get("metric") or "")}
-    my = {t for n in y.get("numbers") or [] if isinstance(n, dict) for t in _toks(n.get("metric") or "")}
+    mx = {t for n in nx for t in _toks(n.get("metric") or "")}
+    my = {t for n in ny for t in _toks(n.get("metric") or "")}
     return not (mx and my and not mx & my)
 
 
-def _contested(claims):
-    """Papers disagree only when one MEASURED claim is positive and another MEASURED claim from a different paper is negative about the SAME counterpart,
-    the SAME outcome, and (when both state them) the same benchmark / setting and metric. A claim that dedup helps "data retained" does not
-    contradict one that it hurts "downstream accuracy"; cited or asserted claims and claims without an outcome never conflict (audit 2026-11-29: 6 of 6 flags were false)."""
-    out = []
-    by = {}
-    for x in claims:
-        if x["direction"] in ("positive", "negative") and (x.get("outcome") or "").strip() and x.get("basis") == "measured": by.setdefault(x["vs"] or "", []).append(x)
-    for v, xs in by.items():
-        groups = []   # greedy clusters of claims whose outcomes match the cluster's first claim
-        for x in xs:
-            for g in groups:
-                if _same_outcome(g[0]["outcome"], x["outcome"]): g.append(x); break
-            else: groups.append([x])
-        for g in groups:
-            pairs = [(x, y) for x in g if x["direction"] == "positive" for y in g if y["direction"] == "negative" and x["paper"] != y["paper"] and _compatible(x, y)]
-            if pairs: out.append({"vs": v or None, "outcome": g[0]["outcome"], "positive": sorted({x["paper"] for x, _ in pairs}), "negative": sorted({y["paper"] for _, y in pairs})})
-    return out
+def _compare(claims):
+    """(contested, agreeing). A pair of claims from DIFFERENT papers is comparable (see _comparable); opposite directions (positive vs negative) = disagreement,
+    equal direction = agreement. Each entry: {vs, outcome, positive: [papers], negative: [papers]} for contested, {vs, outcome, direction, papers} for agreeing.
+    Audit 2026-11-29: 6 of 6, then 2 of 2 flags were false (a claim with no counterpart reads "positive/negative" as sentiment, not as an effect), so vs is required."""
+    cs = [x for x in claims if x["direction"] in ("positive", "negative") and (x.get("outcome") or "").strip() and x.get("basis") == "measured" and x.get("vs")]
+    con, agr = {}, {}
+    for i, x in enumerate(cs):
+        for y in cs[i + 1:]:
+            if x["paper"] == y["paper"] or not _comparable(x, y): continue
+            if x["direction"] != y["direction"]:
+                p, n = (x, y) if x["direction"] == "positive" else (y, x)
+                e = con.setdefault((x["vs"], x["outcome"]), {"vs": x["vs"], "outcome": x["outcome"], "positive": set(), "negative": set()}); e["positive"].add(p["paper"]); e["negative"].add(n["paper"])
+            else:
+                e = agr.setdefault((x["vs"], x["direction"], x["outcome"]), {"vs": x["vs"], "outcome": x["outcome"], "direction": x["direction"], "papers": set()}); e["papers"] |= {x["paper"], y["paper"]}
+    return ([dict(e, positive=sorted(e["positive"]), negative=sorted(e["negative"])) for e in con.values()],
+            [dict(e, papers=sorted(e["papers"])) for e in agr.values()])
+
+
+def _contested(claims): return _compare(claims)[0]
 
 
 def _claims(out, claims, top, titles):
@@ -123,7 +129,7 @@ def _claims(out, claims, top, titles):
         if b in out and b != a: out[b]["claims"].append(dict(base, vs=a if a in out else None, direction=FLIP.get(k.get("direction"), k.get("direction") or "neutral"), side="vs"))
     for o in out.values():
         c = o["claims"]; o["dir"] = {d: sum(1 for x in c if x["direction"] == d) for d in ("positive", "negative", "neutral", "mixed")}
-        o["contested"] = _contested(c)
+        o["contested"], o["agreeing"] = _compare(c)
         o["claim_papers"] = len({x["paper"] for x in c})
         o["claims"].sort(key=lambda x: (x["vs"] or "~", x["direction"], x["paper"]))
 

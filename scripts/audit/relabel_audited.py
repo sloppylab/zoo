@@ -21,6 +21,18 @@ if len(sys.argv) > 2 and sys.argv[1] == "--one":   # child: --one <ax> <ids.json
     sys.modules["obs"] = types.SimpleNamespace(Run=_Run, check_budget=_check, llm=_llm)
     src = open(os.path.join(ZOO, "scripts/pilot/label_v3.py")).read()
     g = {"__name__": "label_v3_prefix"}; exec(compile(src[:src.index("t0 = time.time()")], "label_v3.py", "exec"), g)
+    if os.environ.get("ZOO_LLM") == "claude":   # OpenCode Go over its limit: same SYS prompt + same batching, model = Claude Haiku via the CLI
+        def _cli(system, user, max_tokens=16000, **extra):
+            for _ in range(3):
+                try:
+                    p = subprocess.run(["claude", "-p", "--model", "haiku", "--output-format", "json", "--tools", "", "--system-prompt", system, user], capture_output=True, text=True, timeout=600, cwd=tempfile.gettempdir(), env={k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL")})   # subscription login only, never the paid API key
+                    j = json.loads(p.stdout); t = j.get("result") or ""; spent[0] += j.get("total_cost_usd") or 0
+                    g["USAGE"].append({"prompt_tokens": (j.get("usage") or {}).get("input_tokens", 0), "completion_tokens": (j.get("usage") or {}).get("output_tokens", 0), "opencode": {"list_cost": j.get("total_cost_usd")}})
+                    if "{" not in t: raise ValueError("no JSON: " + t[:100])
+                    return json.loads(t[t.find("{"): t.rfind("}") + 1])
+                except Exception as e: print("  cli retry:", str(e)[:150], flush=True)
+            return {}
+        g["llm"] = _cli
     res, done = {}, {}
     for pid, anchor in ids.items():
         bi = next(i for i, b in enumerate(g["B"]) if any(c["anchor"] == anchor for c in b))
@@ -29,7 +41,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--one":   # child: --one <ax> <ids.json
     res["_prompt"] = g["PROMPT"]; res["_usage"] = g["USAGE"]
     json.dump(res, open(outp, "w"), ensure_ascii=False)
     sys.exit(0)
-rows = [json.loads(l) for l in open(os.path.join(ZOO, "tests/audit/packets/label.jsonl"))]
+rows = [json.loads(l) for l in open(os.environ.get("PACKET") or os.path.join(ZOO, "tests/audit/packets/label.jsonl"))]
 by = {}
 for r in rows: by.setdefault(r["paper"], {})[r["id"]] = r["anchor"]
 reg = tempfile.mktemp(suffix=".json"); shutil.copy(os.path.join(ZOO, "scripts/pilot/ideas_registry.json"), reg)
