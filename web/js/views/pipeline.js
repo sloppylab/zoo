@@ -44,7 +44,7 @@ function card(x,now,names){
   var col=SCOL[x.status]||'var(--mute)',num=function(lab,v,link,c){return '<div style="min-width:0"><div style="font-size:11px;color:var(--mute)">'+lab+'</div><div style="font-family:var(--font-mono);font-weight:600;color:'+(c||'inherit')+'">'+lk(link,v==null?'-':nf(v))+'</div></div>'}.bind(null);
   var pl_=x.pending!=null&&PENDL[x.id]?['papers',PENDL[x.id]]:null,fl_=x.step?['pipeline',{step:x.step,status:'error'}]:null;
   var h='<div class="scard" data-id="'+x.id+'" style="border:1px solid var(--line);border-left:4px solid '+col+';border-radius:8px;background:var(--panel);padding:7px 8px;font-size:11.5px;line-height:1.35;overflow-wrap:anywhere;min-width:0">'+
-   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><b style="font-size:14px">'+esc(x.name)+'</b><span style="color:'+col+';font-weight:600;white-space:nowrap">'+(x.running?'&#9654; ':'')+esc(x.status)+'</span></div>'+
+   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><b style="font-size:14px">'+esc(x.name)+'</b> <a href="'+esc(Z.link('stage',x.id))+'" title="metrics of this stage: what is good and what is bad" style="font-size:11px">metrics</a><span style="color:'+col+';font-weight:600;white-space:nowrap">'+(x.running?'&#9654; ':'')+esc(x.status)+'</span></div>'+
    '<div style="margin:3px 0">'+esc(x.what)+'</div>'+
    '<div style="color:var(--mute)">'+esc(x.inp)+' &rarr; <span style="color:var(--ink)">'+esc(x.out)+'</span></div>'+
    '<div style="margin:3px 0"><code style="font-size:11px;user-select:all;word-break:break-all">'+esc(x.tool)+'</code>'+(x.version?' <span class="vchip">'+esc(x.version)+'</span>':'')+'</div>'+

@@ -156,6 +156,12 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, json.dumps(one, separators=(",", ":"))) if one else self._send(404, '{"error":"paper not found"}')
                 f = papers_api.pdf_path(ROOT, ax)
                 return self._send(200, open(f, "rb").read(), "application/pdf") if f else self._send(404, '{"error":"no PDF in the library"}')
+            if p == "/api/stage":  # metrics of one pipeline stage (#/stage/<id>): py/pipeline_stages.py METRICS, values from py/stage_metrics.py
+                import stage_metrics, pipeline_stages
+                sid = (parse_qs(urlparse(self.path).query).get("id") or [""])[0]; st = pipeline_stages.STAGES_BY_ID.get(sid)
+                if not st: return self._send(404, '{"error":"no such stage"}')
+                o = stage_metrics.compute(ROOT, sid); o.update(name=st["name"], what=st["what"], looks=pipeline_stages.LOOKS.get(sid, ""), tool=st["tool"])
+                return self._send(200, json.dumps(o, separators=(",", ":"), default=str))
             if p == "/api/obs": return self._send(200, json.dumps(obs_api.summary(ROOT, DB), separators=(",", ":")))  # pipeline observability (py/obs.py, data/obs.db)
             if p == "/api/obs/run":
                 one = obs_api.one_run(ROOT, int((qs.get("id") or ["0"])[0] or 0)); return self._send(200 if one else 404, json.dumps(one or {"error": "no such run"}))

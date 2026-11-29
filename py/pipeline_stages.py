@@ -157,3 +157,87 @@ def status(o, last_status, spec):
     if not o.get("done"): return "not started"
     if o.get("pending"): return "stalled"
     return "ok"
+
+
+# ---- stage metric pages (#/stage/<id>): declarative spec; values are computed by py/stage_metrics.py FUNCS[fn].
+# kind: good = output is correct (precision, audits, gold sets); right = output is what we need (coverage, recall, end-task success).
+# dir up = higher is better (green if v >= green, amber if >= amber); down = lower is better. Fractions are 0-1. green None = information only.
+def M(id, kind, name, defn, how, fn, green=None, amber=None, dir="up", fmt="pct"):
+    return dict(id=id, kind=kind, name=name, defn=defn, how=how, fn=fn, green=green, amber=amber, dir=dir, fmt=fmt)
+
+STAGES_BY_ID = {s["id"]: s for s in STAGES}
+
+LOOKS = {
+    "index": "Every arXiv CS / stat.ML paper of the last years is present once, with an abstract, and the newest paper is days old.",
+    "counts": "Every paper we care about has a citation count that is less than a month old.",
+    "link": "Papers that a model, dataset or benchmark card points to are all marked linked and carry an arXiv id.",
+    "fetch": "Every linked paper has its LaTeX source in library/; PDF-only is the exception; failures say why.",
+    "parse": "Chunks read like the paper: every table present, no holes where references were, sections have the right role. One parser version for the whole library.",
+    "load": "The database holds exactly the chunks of parsed/doc.json for every parsed paper.",
+    "label": "Claims are findings that the text states, with verified quotes and an honest basis; no finding is missed; cost per paper stays small.",
+    "resolve": "The same idea in two papers is one concept; one idea in one paper is one concept (not five variants); the graph links papers.",
+    "search_embed": "A query in other words finds the right papers: gold queries rank their papers in the top 10, every priority paper has a vector, answers come in well under a second.",
+    "idea_embed": "Related ideas are close, unrelated ones are far apart, so the shortlist finds the partner without flooding the judge.",
+    "quality": "The product claims (disagreements, both-sided evidence) hold up in an audit that is fresh.",
+}
+
+METRICS = {
+ "index": [
+  M("idx_cov", "right", "Coverage vs arXiv listing", "Share of the papers arXiv lists for CS per month that we hold; a gap means whole months are invisible.", "not measured: arXiv listing totals vs papers per month", "idx_coverage", .98, .9),
+  M("idx_abs", "good", "Missing abstracts", "Share of papers without an abstract; they cannot be searched or embedded.", "papers.abstract null or empty", "idx_missing_abstract", .001, .01, "down"),
+  M("idx_dup", "good", "Duplicate ids", "Papers stored twice under one arXiv id would double count citations and ideas.", "count(arxiv_id) - count(distinct arxiv_id)", "idx_dupes", 0, 0, "down", "int"),
+  M("idx_fresh", "right", "Freshness lag", "Days between today and the newest paper date; stale means the nightly import broke.", "today - max(papers.published)", "idx_fresh", 7, 21, "down", "days")],
+ "counts": [
+  M("c_cov", "right", "Coverage of linked papers", "Share of papers tied to a model, dataset or benchmark that have a citation count.", "papers fetch_tier=linked with citations_at", "c_cov", .98, .9),
+  M("c_lab", "right", "Coverage of labelled papers", "Share of papers we have labelled that have a citation count (importance ranking needs it).", "library v3 labels joined to papers.citations", "c_label_cov", .98, .9),
+  M("c_stale", "right", "Staleness", "Share of linked papers whose count is older than 30 days.", "papers.citations_at < now - 30 d", "c_stale", .1, .3, "down"),
+  M("c_match", "good", "Id match rate", "Of papers asked, the share OpenAlex matched by id and returned a count for.", "citations_at set and citations not null", "c_match", .9, .75)],
+ "link": [M("l_ax", "right", "Linked papers with an arXiv id", "Linked papers without an arXiv id can never be fetched.", "fetch_tier=linked and arxiv_id not null", "l_arxiv", .95, .8)],
+ "fetch": [
+  M("f_ok", "right", "Success rate", "Share of linked papers that have a source or PDF in library/.", "linked papers vs library status.json", "f_success", .95, .8),
+  M("f_tex", "right", "LaTeX available", "Share of fetched papers with LaTeX source; PDF-only papers parse badly or not at all.", "status.json fetched source.tar.gz", "f_latex", .85, .7),
+  M("f_fail", "good", "Failed fetch runs", "Share of fetch runs that ended in error, with the reasons.", "obs runs step=fetch status error/killed", "f_fail", .02, .1, "down")],
+ "parse": [
+  M("p_tab", "right", "Table recall", "Table chunks per tabular environment in the LaTeX source; a lost table is a lost result.", "source.tar.gz tabular envs vs doc.json table chunks (current parser)", "p_table_recall", .9, .75),
+  M("p_dang", "good", "Dangling references", "Chunks per paper where a Figure/Table reference left a hole in the text.", "regex on doc.json chunks", "p_dangling", 1, 5, "down", "num"),
+  M("p_oth", "right", "'other' role share", "Share of paragraphs whose section got no real role; roles steer the labelling.", "doc.json chunk roles", "p_other", .1, .25, "down"),
+  M("p_txt", "good", "Text and table fidelity (audit)", "Audited parse items with nothing wrong or partly wrong in text or table.", "tests/audit verdicts_sonnet.jsonl stage parse", "p_text", .8, .6),
+  M("p_role", "good", "Role accuracy (audit)", "Audited parse items whose section role is right.", "tests/audit verdicts, error types role_*", "p_role", .9, .8),
+  M("p_old", "right", "Papers needing re-parse", "Share of parsed papers on an older parser version than the newest.", "doc.json version", "p_reparse", 0, .2, "down")],
+ "load": [M("ld_eq", "good", "DB chunks equal doc.json", "Papers whose chunk count in the database equals the parsed document; a mismatch means search and reading disagree.", "paper_chunks count vs doc.json", "load_match", 1, .98)],
+ "label": [
+  M("lb_prec", "good", "Claim precision (audit)", "Audited label items without a claim defect (not-a-finding, wrong direction, overclaim).", "audit verdicts stage label", "lab_claim_prec", .9, .75),
+  M("lb_miss", "right", "No missed claims (audit)", "Of long chunks with no claim, the share where nothing important was missed.", "audit: 8 long no-claim chunks", "lab_missed", .95, .85),
+  M("lb_q", "good", "Quotes verified", "Share of chunk summary quotes found verbatim in the chunk.", "paragraphs.v3.json stats.summary_quote_ok / labelled", "lab_quotes", .95, .85),
+  M("lb_al", "good", "Aligned chunks", "Share of labels that belong to the chunk they sit on.", "stats.aligned / labelled", "lab_aligned", .98, .9),
+  M("lb_keep", "good", "Claims kept after checks", "Share of claims the model wrote that pass quote and shape checks.", "stats.claims_kept / claims_in", "lab_kept", .9, .75),
+  M("lb_basis", "good", "Basis correct (audit)", "Audited items whose basis (measured, anecdote, claimed) matches the text.", "audit error types basis/overclaim", "lab_basis", .95, .85),
+  M("lb_usd", "right", "Cost per paper", "Median list-price dollars per paper (label + resolve).", "usage in paragraphs.v3.json", "lab_cost", .1, .25, "down", "usd"),
+  M("lb_ch", "right", "Chunks per paper", "Median chunks sent to the LLM per paper; cost scales with it.", "stats.chunks", "lab_chunks", 150, 300, "down", "num")],
+ "resolve": [
+  M("r_sl", "right", "Shortlist recall", "Share of true same-idea pairs the e5 shortlist hands to the judge.", "not measured: gold_pairs rank of partner", "r_shortlist", .95, .85),
+  M("r_jp", "good", "Judge precision", "Pairs the judge calls same that are the same (gold).", "not measured: judge on tests/ideas/gold_pairs.csv", "r_judge_precision", .9, .8),
+  M("r_jr", "right", "Judge recall", "True same pairs the judge calls same (it downgrades to parent/child on qualifier words).", "not measured", "r_judge_recall", .8, .6),
+  M("r_mp", "good", "Merge precision (gold)", "Merged concept pairs in the registry that are truly the same.", "obs evals linking-gold registry-merge same-precision", "r_merge_precision", .9, .8),
+  M("r_mr", "right", "Merge recall (gold)", "True same pairs that ended as one concept.", "obs evals linking-gold same-recall", "r_merge_recall", .8, .6),
+  M("r_lp", "good", "Link precision (audit)", "Audited merged/near pairs judged not wrong.", "audit verdicts stage link", "r_link_audit", .95, .85),
+  M("r_pp", "right", "Concepts per paper", "Median distinct concepts per paper; too many means variants of one idea.", "v3 labels", "r_per_paper", 40, 80, "down", "num"),
+  M("r_nd", "right", "Near-duplicate concepts in one paper", "Share of a paper's concepts that are lexical variants of another concept of the same paper (fragmentation).", "slug token Jaccard within a paper", "r_neardup", .1, .25, "down"),
+  M("r_dep", "right", "Parent-chain depth", "Longest parent chain; deep chains are over-splitting.", "ideas_registry.json parent", "r_depth", 4, 7, "down", "num"),
+  M("r_x", "right", "Cross-paper concepts", "Share of concepts that occur in 2+ papers: the graph only exists through these.", "v3 labels slug -> papers", "r_cross", .3, .15),
+  M("r_one", "right", "Single-paper concepts", "Share of concepts in one paper only (complement of the above).", "v3 labels", "r_single", None, None, "down"),
+  M("r_kn", "right", "Known end-task", "SWE-CoWork 2611.20218 and TheAgentCompany 2412.14161 must share a concept (simulated colleagues).", "v3 labels of both papers", "r_known", 1, 1, "up", "text")],
+ "search_embed": [
+  M("s_r10", "right", "Recall@10 (gold)", "Share of expected papers in the top 10 for the gold queries.", "obs evals search-gold hybrid recall@10; tests/search/gold.csv", "s_recall", .6, .4),
+  M("s_mrr", "right", "MRR (gold)", "Mean reciprocal rank of the first expected paper.", "obs evals search-gold hybrid mrr", "s_mrr", .6, .4),
+  M("s_end", "right", "End-task: 'Digital workers'", "Reciprocal rank of SWE-CoWork for the owner's failing query (1 = first).", "scripts/stage_probe.py", "s_endtask", .1, .033),
+  M("s_cov", "right", "Index coverage", "Priority papers that have a vector.", "data/search_index vs priority_count.txt", "s_cov", .98, .8),
+  M("s_lat", "right", "Query latency", "Seconds for one semantic query with a warm worker.", "scripts/stage_probe.py", "s_latency", .3, 1, "down", "sec")],
+ "idea_embed": [
+  M("ie_con", "good", "Unrelated-pair similarity", "Mean cosine of random concept pairs; high values mean no contrast, so thresholds fail.", "emb_cache.npz vs registry texts", "ie_contrast", .75, .85, "down", "num"),
+  M("ie_sl", "right", "Shortlist recall @k", "Share of gold same pairs whose partner is in the top k neighbours.", "not measured", "ie_shortlist", .95, .85)],
+ "quality": [
+  M("q_dis", "good", "Disagree-flag precision", "Flagged disagreements that are real disagreements (audit).", "audit stage disagree", "q_disagree", .8, .5),
+  M("q_both", "right", "Ideas with evidence on both sides", "Of concepts with claims in 2+ papers, those with a positive and a negative claim.", "v3 claims direction", "q_both", None, None),
+  M("q_fr", "right", "Audit freshness", "Days since the last audit report.", "tests/audit/REPORT.md date", "q_fresh", 14, 45, "down", "days")],
+}
