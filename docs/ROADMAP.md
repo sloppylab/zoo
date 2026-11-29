@@ -60,3 +60,10 @@ Running in parallel: A1–A7, B2 (prompt v3.2 + re-audit), B3 (parser table reca
 rebuild, then registry.db moved to backups), saved topics (#/topic/digital-workers), D1 (exports + #/changes),
 D2 (lineage, data-mix, pipeline-step pages, recipe gaps C4), D3 (tokenizers, #/archdiff, adoption per period), E (catalogue fixes).
 Waiting on the owner: B1 top-100 labelling (postponed), C2 GPU for proxies, F decisions.
+
+## Paper selection after the top-100 (decided 2026-11-30)
+1. Snowball: significant references of labelled papers. 2. Gaps: papers testing thin/contested ideas (#/open).
+3. Saved topics + weekly #/new top. Stop rule: saturation metric (new concepts per added paper) per topic.
+Throughput: Haiku ~9 min/paper serial, ~150/day at 4 parallel.
+## Parse re-audit (after B3 / latex-6)
+Fresh seeded sample (Sonnet verdicts, Opus disputes) for text fidelity + role accuracy + tables; result on #/stage/parse.
