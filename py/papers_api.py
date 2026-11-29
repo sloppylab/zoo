@@ -34,6 +34,12 @@ def kind(linked_report, bench_link, dataset_link, title):
     return "research"
 
 
+def first_year(ax):
+    """Year of first submission from a new-style arXiv id (YYMM.NNNNN); papers.year can be the latest version's year."""
+    m = re.match(r"^(\d{2})(\d{2})\.\d{4,5}$", ax or "")
+    return 2000 + int(m.group(1)) if m and 1 <= int(m.group(2)) <= 12 else None
+
+
 def build_list(path):
     db = _db(path); pc = _cols(db, "papers")
     opt = lambda c: c if c in pc else "null"
@@ -50,7 +56,7 @@ def build_list(path):
     out = []
     for pid, ax, t, y, c, fw, pct, up, tier, pub in rows:
         k = kind(pid in tech or bool(models.get(pid)), bool(ax and ax.lower() in bench_ax), bool(dsets.get(pid)), t or "")
-        out.append({"id": pid, "ax": ax, "t": t, "y": y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c, "fw": fw, "pct": pct,
+        out.append({"id": pid, "ax": ax, "t": t, "y": first_year(ax) or y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c, "fw": fw, "pct": pct,
                     "up": up, "tier": tier, "b": builder.get(pid, 0), "m": models.get(pid, 0), "d": dsets.get(pid, 0), "k": k,
                     "by": yrs.get(pid) or {}})
     return {"papers": out, "tech_reports": len(tech), "with_counts": sum(1 for p in out if p["c"] is not None)}
@@ -64,6 +70,7 @@ def build_one(path, ax):
     if not r: return None
     pid = r[0]
     p = dict(zip(["id", "ax", "t", "y", "c", "fw", "pct", "abs", "hfsum", "up", "url", "pub", "cat", "cat_at"], r))
+    p["y"] = first_year(p["ax"]) or p["y"]
     p["authors"] = [a for (a,) in db.execute("select a.name from paper_authors pa join authors a on a.id=pa.author_id where pa.paper_id=? order by pa.pos", (pid,))]
     p["by"] = _years(db).get(pid) or {}
     tech = {x for (x,) in db.execute("select distinct paper_id from model_papers where role='tech_report'")}
