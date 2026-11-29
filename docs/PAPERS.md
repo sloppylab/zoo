@@ -323,6 +323,9 @@ idea resolution, `LABEL_ONLY=1` stops after labelling, `REASONING=low` sets the 
   outside knowledge), v2 20/20.
 - **Cost**: OpenCode Go list price for deepseek-v4.1-flash, fitted from extract files: $0.15 / 1M in, $0.60 / 1M out. v2 on
   2401.02954 (168 chunks): 174K in, 208K out = $0.15, most of the output is reasoning.
+- **Reasoning effort** (`REASONING=low`): same 20 chunks 20/20 correct, 165/168 aligned, 161 quotes verified; 129K in / 116K out =
+  $0.09 per paper (40% cheaper). Default for bulk runs. Top-100 estimate: 99 papers, 19.3K chunks, 8.7M chars, about $9 labelling
+  with low reasoning (about $15 at default); surveys are the most expensive and add few ideas.
 - **Idea resolution**: the registry (`scripts/pilot/ideas_registry.json`, seeded from `seeds/ideas.csv` + `seeds/arch_concepts.csv`)
   grows with candidates. e5-small similarity is NOT usable as a threshold (unrelated short names score 0.82-0.90); it only proposes
   the 4 nearest neighbours per new idea; an LLM judges pairs (12 per request, reasoning low): same / child_of / parent_of /
