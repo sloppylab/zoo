@@ -222,6 +222,7 @@ CREATE INDEX ix_eval_paper ON eval_results(paper_id);
 |---|---|---|
 | `discover [--source S] [--since D] [--limit N] [--venue V]` | Default `--source local`: collects arXiv ids from the DB and checked-in files into `papers` + `paper_ids` (`papers`, `benchmark_info.arxiv_id`, `seeds/arch_concepts.csv`, `data/research/**`, `data/oss_research/*.json`), no network. Other sources: see "Discovery sources". | local: none |
 | `fetch [--bulk] [--limit N] [--dry-run] [--hf-workers N] [--min-score S] [ids]` | Writes metadata to `library/` (arXiv batch, HF paper, HF repos), skipping what already exists, in priority order (registry links, benchmarks with results, datasets, open models first; `count_only` last), 100 papers per progress line. arXiv on one thread, HF on N threads with N requests per second at most, 429/503 back off per host (30 s to 10 min). `--bulk` also fetches source and PDF. | small / wifi |
+| `counts [--limit N] [--force] [--dry-run]` | OpenAlex citation counts (total, FWCI, percentile, per year) for papers with an arXiv id: up to 100 DOIs per request (`filter=doi:10.48550/arXiv.<id>\|...`), raw responses cached in `library/_discovery/openalex-counts/`. Never-asked papers first, then the longest ago; papers asked less than 7 days ago are skipped unless `--force`; `--limit` bounds papers; `--dry-run` prints the request count, no network. `load` writes `papers.citations/fwci/cite_pct/citations_at` and `paper_citation_years`. See "Counts cache". | OpenAlex (about 106 requests per full pass; keyless use allows about 1000 a day) |
 | `parse [--force] [ids]` | Turns `v1/source.tar.gz` into `parsed/doc.json` (tables, roles). Skips when `status.json` already has the same input sha and parser version (a new parser version re-parses everything); `--force` parses again. | none |
 | `extract [--pass ideas,specs,data,evals\|all] [--dry-run] [--rules-only] [--limit N] [ids]` | Extraction passes into `extract/<pass>.<ver>.json` (default pass `ideas`). OpenCode Go, `deepseek-v4.1-flash` only; key from `$OPENCODE_GO_API_KEY` or `secrets/env` next to `--db`; the DB is read only for the spec key list. See "Extraction passes". | LLM |
 | `load` | Loads `library/` + `seeds/` into the DB, idempotently: metadata, authors, `paper_ids`, chunks + FTS, `paper_links` (HF repos, LaTeX URLs, the model/dataset_papers mirror), citations resolved through `paper_ids`, `extractions` rows for every extract file and verified `specs` facts as `field_provenance` (method `paper`). Run by `build.sh`. | none |
@@ -245,6 +246,7 @@ and `api_key` only from `OPENALEX_API_KEY` (keyless use now shares a small daily
 | `openalex-refs` | references and first 200 citing works of `linked` papers, Computer Science only; citation rows (`bib_key 'openalex'`) | work by arXiv DOI, `filter=openalex:W..`, `filter=cites:W..` | `--limit N` papers per run | about 120 new papers and 130 KB per seed paper |
 | `openalex-venues` | works of the venues in `seeds/paper_venues.csv` (NeurIPS, ICML, ICLR, ACL, EMNLP, NAACL, CVPR, AAAI; COLM is not an OpenAlex source), also those not on arXiv | `works?filter=primary_location.source.id:S..,publication_year:Y`, cursor | current year (`--since`) | 1.4 KB per work; a venue-year is 2-6k works |
 | `hf-cards` | arXiv ids in text already in the DB (dataset cards, descriptions, source URLs, raw HF payloads) | none | all | one scan |
+| OpenAlex counts | citation counts per paper (`zoo paper counts`, not a discovery source: finds no papers) | `works?filter=doi:<arXiv DOIs, 100 per request>&select=...` | papers never asked or asked over 7 days ago | about 12 KB per 3 papers, 106 requests for 10.5k papers |
 | Semantic Scholar | | needs an API key | | pending owner (key) |
 | arXiv bulk metadata (Kaggle dump) | | 1.9 GB zip, downloaded 2026-11-29: `library/_discovery/kaggle-arxiv/arxiv-v314.zip` | | no importer yet; scope pending owner (see "arXiv corpus sizes") |
 | OpenAlex snapshot | | multi-GB download | | pending owner |
@@ -252,6 +254,14 @@ and `api_key` only from `OPENALEX_API_KEY` (keyless use now shares a small daily
 Not found by any source yet: papers outside OpenAlex's computer-science field and venues without an OpenAlex source.
 `update.sh` runs hf-daily (since yesterday), arxiv (the API lags the submission date by about 2 days, so the last 4 days) and
 openalex-refs (`--limit 200`); venues and hf-cards are run by hand.
+
+### Counts cache
+`library/_discovery/openalex-counts/counts-<date>-<first id>-<n>.json`, one per request batch:
+`{"fetched": "YYYY-MM-DD", "ids": [<requested arXiv ids>], "response": <raw OpenAlex response>}`. Works are matched to a
+requested id again on every load (OpenAlex often returns the journal DOI for a merged work): by any arXiv DOI, `ids` entry
+or `arxiv.org/abs|pdf/<id>` URL in `doi`, `ids`, `locations[]`; ids are compared lower case without `vN`. Unmatched works
+are counted and skipped; requested ids that got no work are counted and not asked again for 7 days. The newest `fetched`
+per paper wins on load. Other files (the old `counts-*.jsonl`) are ignored.
 
 ## Phases
 1. **(now)** Schema, `discover`, `fetch` (metadata), `load`, LaTeX `parse`, and the missing link in `load_oss.py`.

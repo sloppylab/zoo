@@ -3,6 +3,7 @@
 //!
 //! `discover` (DB + checked-in files -> papers) -> `fetch` (network -> library/) -> `load` (library/ -> DB) -> `report`.
 
+mod counts;
 mod discover;
 mod extract;
 mod fetch;
@@ -107,6 +108,19 @@ enum Cmd {
         /// arXiv ids (default: every parsed paper in the library).
         ids: Vec<String>,
     },
+    /// OpenAlex citation counts (total, FWCI, percentile, per year) of the papers with an arXiv id, cached under
+    /// library/_discovery/openalex-counts/; `load` puts them into the DB. Papers asked less than 7 days ago are skipped.
+    Counts {
+        /// Ask for at most this many papers (never-asked first, then the longest ago).
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Ask again even papers whose counts are younger than 7 days.
+        #[arg(long)]
+        force: bool,
+        /// Print the number of papers and requests, then stop (no network).
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Load library/ and the existing link tables into the DB, idempotently (no network).
     Load,
     /// Coverage counts: papers, links, entities without papers, unresolved links (stdout).
@@ -190,6 +204,7 @@ pub fn run(db_path: &Path, args: Args) -> Result<()> {
                 extract::Mode { dry_run, rules_only },
             )
         }
+        Cmd::Counts { limit, force, dry_run } => counts::run(db_path, &lib, limit, force, dry_run),
         Cmd::Load => load::run(&mut db::open(db_path)?, &lib),
         Cmd::Report => report::run(&db::open_ro(db_path)?, &lib),
     }
