@@ -22,6 +22,7 @@ JUDGE_LOG = os.path.join(ZOO, "scripts/pilot/judge_log.jsonl")   # every pairwis
 EMB_CACHE = os.path.join(ZOO, "scripts/pilot/emb_cache.npz")
 E5 = os.path.expanduser("~/disk/sloppylab/mop/classifiers/v2/emb/e5s")
 MODEL = "deepseek-v4.1-flash"
+PROMPT_VERSION = "v3.1"   # bump with every SYS change; stored as out["prompt"] so labels from different prompts are never mixed silently
 
 # ---------- embeddings (multilingual-e5-small int8, CPU) ----------
 tok = Tokenizer.from_file(f"{E5}/tokenizer.json"); tok.enable_truncation(512); tok.enable_padding(pad_id=1, pad_token="<pad>")
@@ -159,7 +160,16 @@ Return ONLY JSON: {{"chunks":[...]}} with one object per chunk given, in the sam
            prior work) | compares | replaces (used instead of an alternative) | mentions,
     "quote": verbatim span from this chunk naming or describing it}}.
 - "claims": what the chunk says WORKS or DOES NOT WORK, as reusable statements about concepts. Only claims stated in this chunk:
-  measured results, conclusions, and also cited claims ("prior work found ...", basis cited). Each:
+  measured results, conclusions, and also cited claims ("prior work found ...", basis cited).
+  NO claim (return "claims": []) from: future work or hypotheses ("future studies should examine whether ...", "could / may help");
+  prompt or instruction templates and text addressed to an agent; definitions of datasets, metrics, tools or methods and method descriptions
+  ("the tool can select patches that ..."); background or motivation sentences ("the full benchmark is costly"); logs, tool output, code.
+  Such chunks also get no concepts when they only contain tool output, a log line, a prompt placeholder like {{severity_instruction}}, or a code signature.
+  A concept must be named or described by the chunk itself, never inferred from neighbouring text.
+  "basis": measured ONLY when the quote itself has a number or a table cell; a qualitative remark about this paper's own runs is asserted;
+  anecdotes and single examples are asserted. "direction" is the effect on the "about" concept's outcome ("agents fail to find the root cause"
+  is negative about the agent, not positive about root-cause analysis). Do not write "for every / all X" unless every case in the chunk supports it.
+  "vs" is the alternative the chunk compares against; it may be a paraphrase of the chunk's wording, but null when the chunk names none. Each:
   {{"claim": one general sentence another paper could confirm or contradict (no "we", no paper name),
     "about": the concept the claim is about (slug from CANDIDATE CONCEPTS, or a concept name; use the same name as in "concepts" when it is there),
     "vs": the alternative concept it is compared against (slug or name), or null,
@@ -171,6 +181,19 @@ Return ONLY JSON: {{"chunks":[...]}} with one object per chunk given, in the sam
     "quote": verbatim span from this chunk stating it}}.
 - "links": [{{"to": anchor of another chunk of the paper,"rel": supports|details|explains|motivated_by|contradicts|uses_result_of}}] only for explicit references (e.g. "as shown in Table 3", "see Section 3")."""
 
+JUDGE_VERSION = "j2"   # pairwise judge prompt; j1 was the one-line "same | child_of | parent_of | different" prompt (audit 2026-11-29: 18 of 36 disputed gold pairs were true "same" downgraded to parent/child)
+JUDGE_SYS = ("For each pair of research ideas decide the relation. Return ONLY JSON {\"r\":[...]} with one word per pair in order.\n"
+             "same = one technique, metric or setup. Qualifier words that do not change the technique itself (\"for agents\", \"model-based\", \"empirical\", "
+             "\"automated\", \"benchmark\", \"comparison\", \"analysis\", word order, plural, a \"model\"/\"method\" suffix, a vaguer vs a more specific phrasing "
+             "of the same thing) mean same.\n"
+             "child_of = A is a narrower case of B: it changes a design parameter of B's technique or adds a component or restriction to it. parent_of = A is broader than B in that sense.\n"
+             "different = anything else: a method vs its input, output, metric, benchmark or tooling; a tool vs the evaluation that uses it; a method vs the benchmark it produces; sibling alternatives; ideas that only share a topic or words.\n"
+             "Examples: \"sandboxed code execution\" / \"sandboxed code execution for agents\" = same; \"Few-shot evaluation\" / \"few-shot benchmark evaluation\" = same; "
+             "\"reinforcement learning for reasoning\" / \"reinforcement learning for reasoning elicitation\" = same; \"reward modeling\" / \"model-based reward modeling\" = same; "
+             "\"user simulator\" / \"human-in-the-loop agent evaluation\" = different (a tool vs the evaluation that uses it); "
+             "\"PR-based task collection\" / \"repository-level issue resolution benchmark\" = different (a method vs the benchmark it produces); "
+             "\"SWE-bench\" / \"SWE-bench infrastructure\" = different (a benchmark vs its tooling).")
+PROMPT = f"{PROMPT_VERSION}-{hashlib.sha1(SYS.encode()).hexdigest()[:8]}"
 d = json.load(open(os.path.join(ZOO, "library/arxiv", AX.split(".")[0], AX, "parsed/doc.json")))
 CH = d["chunks"]; ANCH = [c["anchor"] for c in CH]
 def ctext(c): return c["text"] if len(c["text"]) <= 3500 else c["text"][:3500] + " …[truncated]"
@@ -199,6 +222,7 @@ labels, offered = {}, {}
 RAW = OUT + ".raw.json"
 if os.environ.get("REUSE") and os.path.exists(RAW):
     labels = json.load(open(RAW)); print("reusing cached labels", RAW, flush=True); B = []
+    if labels.pop("_prompt", None) != PROMPT: print("  warning: cached labels were made with another prompt than", PROMPT, flush=True)
 with cf.ThreadPoolExecutor(4) as ex:
     for (res, cs), batch in zip(ex.map(label, B), B):
         labels.update(res)
@@ -212,7 +236,7 @@ if miss:   # retry missing chunks in small groups (2 per request)
             labels.update({k: v for k, v in res.items() if k in {c["anchor"] for c in batch}})
             for c in batch: offered[c["anchor"]] = cs
 print(f"{len(CH)} chunks, {len(B)} requests, {time.time()-t0:.0f}s, failed requests {len(FAILED)}", flush=True)
-import copy; os.makedirs(os.path.dirname(RAW), exist_ok=True); json.dump(copy.deepcopy(labels), open(RAW, "w"))
+import copy; os.makedirs(os.path.dirname(RAW), exist_ok=True); json.dump(dict(copy.deepcopy(labels), _prompt=PROMPT), open(RAW, "w"))
 if os.environ.get("LABEL_ONLY"): RUN.metrics({"chunks": len(CH), "requests": len(B), "failed_requests": len(FAILED), "seconds": time.time() - t0}); RUN.end(); print("LABEL_ONLY: labels cached in", RAW, "| tokens", sum(u.get("prompt_tokens", 0) for u in USAGE), sum(u.get("completion_tokens", 0) for u in USAGE)); sys.exit(0)
 
 # ---------- verify ----------
@@ -295,9 +319,7 @@ if keys:
     pairs = sorted(pairs)
     def jbatch(ps):
         txt = "\n".join(f"{n}. A = {ntext(NODES[a])}\n   B = {ntext(NODES[b])}" for n, (a, b) in enumerate(ps))
-        res = llm("For each pair of research ideas decide the relation. Return ONLY JSON {\"r\":[...]} with one word per pair in order: "
-                  "same (one idea, different wording) | child_of (A is a narrower case or variant of B) | parent_of (A is broader than B) | different.",
-                  txt, 8000, reasoning_effort="low")
+        res = llm(JUDGE_SYS, txt, 8000, reasoning_effort="low")
         r = res.get("r") or []
         return list(zip(ps, r)) if len(r) == len(ps) else []
     batches = [pairs[i:i + 12] for i in range(0, len(pairs), 12)]
@@ -353,7 +375,7 @@ bib = {b["key"]: b for b in d["bib"]}; cites = {}
 for ci in d["cites"]: cites.setdefault(ci["anchor"], []).append({"key": ci["key"], "arxiv": bib.get(ci["key"], {}).get("arxiv_id"), "title": bib.get(ci["key"], {}).get("title")})
 for l in labels.values():
     for i in l.get("ideas", []): i["name"] = i.get("canon") or i.get("name")
-out = {"paper": AX, "title": d["title"], "version": "v3", "model": MODEL, "stats": stats, "new_ideas": added, "claims": stats["claims_kept"], "judged": len(judge),
+out = {"paper": AX, "title": d["title"], "version": "v3", "prompt": PROMPT, "model": MODEL, "stats": stats, "new_ideas": added, "claims": stats["claims_kept"], "judged": len(judge),
        "chunks": [dict(c, label=labels.get(c["anchor"]), cites=cites.get(c["anchor"], [])) for c in CH], "usage": USAGE,
        "missing": [c["anchor"] for c in CH if c["anchor"] not in labels]}
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(out, open(OUT, "w"), indent=1)

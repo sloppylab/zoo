@@ -21,7 +21,7 @@ ap.add_argument("--registry", default=os.path.join(ZOO, "scripts/pilot/ideas_reg
 ap.add_argument("--gold", default=os.path.join(ZOO, "tests/ideas/gold_pairs.csv"))
 ap.add_argument("--cache", default=os.path.join(ZOO, "scripts/pilot/emb_cache.npz"))
 ap.add_argument("--judge-cache", default=os.path.join(ZOO, "tests/ideas/judge_cache.json"))
-ap.add_argument("--rejudge", choices=["v3", "v4"])
+ap.add_argument("--rejudge", choices=["v3", "v4", "v5"])
 args = ap.parse_args()
 
 REG = json.load(open(args.registry)); SL = {x["slug"]: x for x in REG}
@@ -141,6 +141,11 @@ JSYS = {"v3": 'For each pair of research ideas decide the relation. Return ONLY 
               "vague vs a specific phrasing of the same thing); child_of = A is a narrower case, variant or component of B; parent_of = A is "
               "broader than B; different = anything else, including sibling alternatives (X vs its opposite or its competitor), a method vs "
               "its input/output/metric, and ideas that merely share a topic or words."}
+def _label_v3_const(name):   # the live judge prompt of label_v3.py (that script is not importable: it runs on import)
+    import ast
+    t = ast.parse(open(os.path.join(ZOO, "scripts/pilot/label_v3.py")).read())
+    return ast.literal_eval(next(n.value for n in t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == name))
+JSYS["v5"] = _label_v3_const("JUDGE_SYS")   # j2
 def jkey(p): return p.a_name + " || " + p.b_name
 def rejudge(v):
     import urllib.request, uuid, time
