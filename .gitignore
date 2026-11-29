@@ -24,3 +24,4 @@ data/catalogs/zips/
 /.cache/
 .claude/worktrees/
 library/
+data/data_provenance

@@ -67,6 +67,8 @@ python3 -I py/fill_dataset_meta.py registry.db
 python3 -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
 python3 -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv + seeds/dataset_fixes.csv: missing corpora, renames, merges
 python3 -I py/import_dataset_composition.py registry.db   # seeds/dataset_composition.csv (paper table -> components, paper link) + seeds/dataset_relations.csv
+[ -d data/data_provenance ] || { mkdir -p ~/backups/loppylab/data-provenance && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Data-Provenance-Initiative/Data-Provenance-Collection.git ~/backups/loppylab/data-provenance/repo && git -C ~/backups/loppylab/data-provenance/repo sparse-checkout set data_summaries constants && ln -sfn ~/backups/loppylab/data-provenance/repo data/data_provenance; }
+python3 -I py/import_data_provenance.py registry.db   # Data Provenance Initiative: licences, lineage, languages, domain hints; writes data/dpi_candidates.csv
 python3 -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv -> dataset_id on unlinked ablation rows
 python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.py: seeds/*.csv, never deletes
 sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
