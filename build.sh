@@ -44,6 +44,8 @@ $PY -I py/import_boards.py registry.db
 $PY -I py/import_openrouter_live.py registry.db
 $PY -I py/import_readme.py registry.db
 $PY -I py/import_meta.py registry.db
+$PY -I py/import_card_tables.py registry.db   # HF README tables of open models (after import_readme: skips models it covered) -> eval_results
+$PY -I py/import_evalplus.py registry.db   # EvalPlus leaderboard (needs external_ids hf_config)
 ./py/add_many.sh seeds/models/true_oss.txt 8
 ./py/add_many.sh seeds/models/compare.txt 6          # models that papers/leaderboards compare against (divergence)
 ./py/add_many.sh seeds/models/registry_backfill.txt 6   # registry models added by other importers (load_oss, catalogs) that had no config
