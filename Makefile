@@ -3,14 +3,14 @@
 
 check:            ## the gate: before every commit
 	cargo fmt --check
-	cargo clippy --all-targets -- -D warnings
-	cargo test
+	cargo clippy --release --all-targets -- -D warnings
+	cargo test --release
 
 fmt:
 	cargo fmt
 
 test:             ## one test: make test T=name
-	cargo test $(T)
+	cargo test --release $(T)
 
 build:            ## full registry rebuild (network, ~1 h): mixed Python/Rust until the port is done
 	./build.sh
