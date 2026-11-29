@@ -37,6 +37,7 @@ def save_decision(root, a, b, decision):
         w = csv.writer(fh, lineterminator="\n")
         if new: w.writerow(["a", "b", "decision", "decided_at"])
         w.writerow([a, b, decision, time.strftime("%Y-%m-%dT%H:%M:%S")])
+    invalidate()
     return True, None
 
 
@@ -72,6 +73,32 @@ def _mentions(root):
 FLIP = {"positive": "negative", "negative": "positive"}
 
 
+def _same_outcome(a, b):
+    """Two outcome strings measure the same thing: equal, or stemmed content words overlap by >= 50% (Jaccard) or one contains the other."""
+    ta, tb = _toks(a), _toks(b)
+    if not ta or not tb: return False
+    return ta == tb or len(ta & tb) / len(ta | tb) >= 0.5 or (min(len(ta), len(tb)) >= 2 and (ta <= tb or tb <= ta))
+
+
+def _contested(claims):
+    """Papers disagree only when one says positive and another negative about the SAME counterpart AND the SAME outcome
+    (a claim that dedup helps "data retained" does not contradict one that it hurts "downstream accuracy"). Claims without an outcome never conflict."""
+    out = []
+    by = {}
+    for x in claims:
+        if x["direction"] in ("positive", "negative") and (x.get("outcome") or "").strip(): by.setdefault(x["vs"] or "", []).append(x)
+    for v, xs in by.items():
+        groups = []   # greedy clusters of claims whose outcomes match the cluster's first claim
+        for x in xs:
+            for g in groups:
+                if _same_outcome(g[0]["outcome"], x["outcome"]): g.append(x); break
+            else: groups.append([x])
+        for g in groups:
+            pos = {x["paper"] for x in g if x["direction"] == "positive"}; neg = {x["paper"] for x in g if x["direction"] == "negative"}
+            if any(p != q for p in pos for q in neg): out.append({"vs": v or None, "outcome": g[0]["outcome"], "positive": sorted(pos), "negative": sorted(neg)})
+    return out
+
+
 def _claims(out, claims, top, titles):
     """Attach claims to concepts. A claim "A vs B: positive" is listed on A as is and on B flipped ("B vs A: negative").
     Per concept: counts by direction and the counterparts where papers disagree (one paper positive, another negative)."""
@@ -84,10 +111,7 @@ def _claims(out, claims, top, titles):
         if b in out and b != a: out[b]["claims"].append(dict(base, vs=a if a in out else None, direction=FLIP.get(k.get("direction"), k.get("direction") or "neutral"), side="vs"))
     for o in out.values():
         c = o["claims"]; o["dir"] = {d: sum(1 for x in c if x["direction"] == d) for d in ("positive", "negative", "neutral", "mixed")}
-        by = {}
-        for x in c: by.setdefault(x["vs"] or "", {}).setdefault(x["direction"], set()).add(x["paper"])
-        o["contested"] = [{"vs": v or None, "positive": sorted(d.get("positive", ())), "negative": sorted(d.get("negative", ()))}
-                          for v, d in by.items() if any(p != q for p in d.get("positive", ()) for q in d.get("negative", ()))]
+        o["contested"] = _contested(c)
         o["claim_papers"] = len({x["paper"] for x in c})
         o["claims"].sort(key=lambda x: (x["vs"] or "~", x["direction"], x["paper"]))
 
@@ -99,7 +123,7 @@ def _importance(out, cites):
     """importance = evidence + citations + contested + mentions (all components kept in o["imp"] so the UI can show why):
       evidence  = sum over papers with a claim of the strongest basis weight in that paper (measured 1, asserted .4, cited .2); mention-only paper .1
       citations = 0.25 * sum over the idea's papers of log1p(citations)
-      contested = +1.5 if two papers disagree (one positive, one negative, same counterpart)
+      contested = +1.5 if two papers disagree (one positive, one negative, same counterpart and same outcome)
       mentions  = 0.5 * log1p(paragraph mentions)
     Support/against counts and outcome balance are reported, not scored. Adoption (models using it) is not included: no cheap concept->model mapping."""
     for o in out.values():
@@ -149,8 +173,21 @@ def suggest(ideas, decided, limit=80):
         o = i.get("related")
         for x in ([o] if isinstance(o, str) else o or []): rel[frozenset((i["slug"], x))] = i.get("relation") or "related"
     out = []
-    for x in range(len(ideas)):
-        for y in range(x + 1, len(ideas)):
+    pos = {i["slug"]: n for n, i in enumerate(ideas)}
+    tok, tgt = {}, {}   # inverted indexes: pairs that can score >= .5 share a name token, or an acronym with the other's name/initials/alias
+    for n, i in enumerate(ideas):
+        ta, aa, ia, la, na = info[i["slug"]]
+        for t in ta: tok.setdefault(t, []).append(n)
+        for k in aa | la | {ia, na}:
+            if k: tgt.setdefault(k, []).append(n)
+    cand = set()
+    for n, i in enumerate(ideas):
+        ta, aa = info[i["slug"]][:2]
+        for t in ta: cand.update((n, m) if n < m else (m, n) for m in tok[t] if m != n)
+        for a in aa: cand.update((n, m) if n < m else (m, n) for m in tgt.get(a, ()) if m != n)
+    cand.update((pos[a], pos[b]) if pos[a] < pos[b] else (pos[b], pos[a]) for a, b in map(tuple, rel) if a in pos and b in pos and a != b)
+    if True:
+        for x, y in sorted(cand):
             A, B = ideas[x], ideas[y]; key = frozenset((A["slug"], B["slug"]))
             if key in decided: continue
             ta, aa, ia, la, na = info[A["slug"]]; tb, ab, ib, lb, nb = info[B["slug"]]
@@ -166,6 +203,17 @@ def suggest(ideas, decided, limit=80):
             if score >= 0.5 and why: out.append({"a": A["slug"], "b": B["slug"], "score": round(score, 2), "why": why})
     out.sort(key=lambda s: (-s["score"], s["a"], s["b"]))
     return out[:limit]
+
+
+def _owner_review(root, ideas, decided):
+    """Gold-set pairs the owner should label first (tests/ideas/owner_review.csv, made by scripts/pilot/gold_owner.py pick). They head the
+    suggestion queue with score 9; once clicked they land in seeds/idea_decisions.csv and `gold_owner.py import` turns them into source=owner gold rows."""
+    f = os.path.join(root, "tests", "ideas", "owner_review.csv")
+    if not os.path.isfile(f): return []
+    slugs = {i["slug"] for i in ideas}
+    with open(f, newline="", encoding="utf-8") as fh:
+        return [{"a": r["a_slug"], "b": r["b_slug"], "score": 9, "why": ["gold set: owner label needed"]} for r in csv.DictReader(fh)
+                if r["a_slug"] in slugs and r["b_slug"] in slugs and frozenset((r["a_slug"], r["b_slug"])) not in decided]
 
 
 def build(root, db_path=None):
@@ -186,10 +234,12 @@ def build(root, db_path=None):
     ments, titles, claims = _mentions(root)
     titles_db, cites = {}, {}
     if db_path and os.path.isfile(db_path):
+        need = sorted({ax for m in ments.values() for ax in m} | {ax for i in by.values() for ax in i["papers"]})
         try:
             db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
-            titles_db = {a: t for a, t in db.execute("select arxiv_id, title from papers where arxiv_id is not null")}
-            cites = {a: c for a, c in db.execute("select arxiv_id, citations from papers where arxiv_id is not null")}
+            for k in range(0, len(need), 500):
+                ch = need[k:k + 500]
+                for a, t, c in db.execute("select arxiv_id, title, citations from papers where arxiv_id in (%s)" % ",".join("?" * len(ch)), ch): titles_db[a] = t; cites[a] = c
         except Exception: pass
     out = {s: {"slug": s, "name": i["name"], "aliases": list(i["aliases"]), "definition": i.get("definition") or "", "status": i.get("status") or "candidate",
                "merged": [], "papers": set(i["papers"]), "rels": {}, "mentions": 0, "quotes": [], "pm": {}} for s, i in by.items() if s not in merged}
@@ -209,14 +259,115 @@ def build(root, db_path=None):
         p = parent_set.get(s) or by[s].get("parent")
         p = top(p) if p in by else None
         o["parent"] = p if p in out and p != s else None
+    kids = {}
+    for c, x in out.items():
+        if x["parent"]: kids.setdefault(x["parent"], []).append(c)
     for s, o in out.items():
-        o["children"] = sorted(c for c, x in out.items() if x["parent"] == s)
+        o["children"] = sorted(kids.get(s, []))
         o["papers"] = [{"id": ax, "title": titles_db.get(ax) or titles.get(ax) or "", "n": o["pm"].get(ax, 0)}
                        for ax in sorted(o["papers"], key=lambda a: (-o["pm"].get(a, 0), a))]
         del o["pm"]; o["quotes"] = o["quotes"][:10]
     _claims(out, claims, top, titles)
     _importance(out, cites)
     live = [dict(by[s], aliases=out[s]["aliases"], parent=out[s]["parent"]) for s in out]
-    sug = suggest(live, decided)
+    sug = _owner_review(root, live, decided) + suggest(live, decided)
     return {"ideas": sorted(out.values(), key=lambda o: (-o["imp"]["score"], o["name"].lower())), "suggestions": sug, "decided": len(decs), "claims": len(claims),
-            "papers_labelled": len(titles)}
+            "papers_labelled": len(titles), "labelled_ids": set(titles)}
+
+
+# ---- cached, split endpoints: list (ranked page), detail (one idea), queue (merge suggestions); build() above stays the one source of truth ----
+import threading
+_C = {"key": None, "t": 0, "d": None}
+_CL = threading.Lock()
+
+
+def _key(root, db_path):
+    ks = []
+    for f in (os.environ.get("ZOO_IDEAS_REGISTRY") or os.path.join(root, "scripts", "pilot", "ideas_registry.json"), decisions_file(root),
+              os.path.join(root, "tests", "ideas", "owner_review.csv"), db_path or "", (db_path or "") + "-wal"):
+        try: ks.append(os.stat(f).st_mtime_ns)
+        except OSError: ks.append(0)
+    lab = glob.glob(os.path.join(_library(root), "arxiv", "*", "*", "extract", "paragraphs.v3.json"))
+    ks.append(len(lab)); ks.append(max((os.stat(f).st_mtime_ns for f in lab), default=0))
+    return tuple(ks)
+
+
+def invalidate():
+    with _CL: _C["key"] = None; _C["t"] = 0
+
+
+def build_index(root, db_path=None):
+    """build() cached; the inputs' mtimes are re-checked at most every 5 s."""
+    with _CL:
+        if _C["d"] is not None and time.time() - _C["t"] < 5: return _C["d"]
+    k = _key(root, db_path)
+    with _CL:
+        if _C["d"] is not None and _C["key"] == k: _C["t"] = time.time(); return _C["d"]
+    d = build(root, db_path); d["by"] = {o["slug"]: o for o in d["ideas"]}
+    byp = {}
+    for o in d["ideas"]:
+        for p in o["papers"]: byp.setdefault(p["id"], []).append(o)
+    d["byp"] = byp
+    d["gone"] = {m["slug"]: o["slug"] for o in d["ideas"] for m in o["merged"]}
+    with _CL: _C.update(key=k, t=time.time(), d=d)
+    return d
+
+
+def _row(o):
+    m = o["imp"]; dr = o["dir"]
+    return {"slug": o["slug"], "name": o["name"], "status": o["status"], "def": (o["definition"] or "")[:200], "mentions": o["mentions"], "np": len(o["papers"]),
+            "dir": dr, "contested": len(o["contested"]), "cp": o["claim_papers"], "nm": len(o["merged"]), "parent": o["parent"],
+            "score": m["score"], "meas": m["measured"], "asrt": m["asserted"], "cited": m["cited"], "imp": {k: m[k] for k in ("evidence", "citations", "contested", "mentions", "citations_raw", "n_papers")},
+            "basis": "measured" if m["measured"] else "asserted" if m["asserted"] else "cited" if m["cited"] else ""}
+
+
+def list_page(root, db_path, q="", status="", sort="importance", contested=False, basis="", n=150):
+    d = build_index(root, db_path); A = d["ideas"]; q = q.lower().strip()
+    R = [o for o in A if (not status or o["status"] == status) and (not contested or o["contested"]) and (not basis or _row_basis(o) == basis)
+         and (not q or q in (o["name"] + " " + " ".join(o["aliases"]) + " " + o["definition"]).lower())]
+    ks = {"mentions": lambda o: (-o["mentions"], -len(o["papers"]), o["name"].lower()), "name": lambda o: o["name"].lower(), "papers": lambda o: (-len(o["papers"]), o["name"].lower()),
+          "claims": lambda o: (-o["claim_papers"], -len(o["claims"]), o["name"].lower()), "positive": lambda o: (-o["dir"]["positive"], o["name"].lower()),
+          "negative": lambda o: (-o["dir"]["negative"], o["name"].lower())}
+    R.sort(key=ks.get(sort, lambda o: (-o["imp"]["score"], o["name"].lower())))
+    st = {}
+    for o in A: st[o["status"]] = st.get(o["status"], 0) + 1
+    return {"ideas": [_row(o) for o in R[:max(1, min(int(n), 1000))]], "total": len(R), "all": len(A), "status": st, "contested": sum(1 for o in A if o["contested"]),
+            "max": max([0.01] + [o["imp"]["score"] for o in A]), "decided": d["decided"], "claims": d["claims"], "papers_labelled": d["papers_labelled"], "queue": len(d["suggestions"])}
+
+
+def _row_basis(o):
+    m = o["imp"]
+    return "measured" if m["measured"] else "asserted" if m["asserted"] else "cited" if m["cited"] else "none"
+
+
+def detail(root, db_path, slug):
+    d = build_index(root, db_path); o = d["by"].get(slug)
+    if o is None:
+        g = d["gone"].get(slug)
+        return {"redirect": g} if g else None
+    names = {}
+    for s in [o["parent"]] + o["children"] + [c.get("vs") for c in o["claims"]]:
+        if s and s in d["by"]: names[s] = d["by"][s]["name"]
+    return dict(o, names=names)
+
+
+def queue(root, db_path):
+    d = build_index(root, db_path); out = []
+    for p in d["suggestions"]:
+        card = lambda s: {k: (d["by"][s][k] if k != "def" else d["by"][s]["definition"][:260]) for k in ("slug", "name", "status")} | {"def": d["by"][s]["definition"][:260],
+              "mentions": d["by"][s]["mentions"], "np": len(d["by"][s]["papers"]), "aka": [a for a in d["by"][s]["aliases"] if "_" not in a][:4]} if s in d["by"] else {"slug": s, "name": s}
+        out.append(dict(p, A=card(p["a"]), B=card(p["b"])))
+    return {"suggestions": out}
+
+
+def paper_ideas(root, db_path, ax):
+    """Ideas and claims one paper contributes: {labelled, ideas: [{slug, name, n, claims[]}]}; claims first, then mention-only ideas."""
+    d = build_index(root, db_path); out = []
+    for o in d["byp"].get(ax, []):
+        n = next((p["n"] for p in o["papers"] if p["id"] == ax), 0)
+        cl = [{k: c.get(k) for k in ("claim", "direction", "outcome", "basis", "vs", "vs_name", "anchor", "side")} for c in o["claims"] if c["paper"] == ax]
+        for c in cl:
+            if c["vs"] and c["vs"] in d["by"]: c["vs_name"] = d["by"][c["vs"]]["name"]
+        out.append({"slug": o["slug"], "name": o["name"], "n": n, "claims": cl})
+    out.sort(key=lambda i: (-len(i["claims"]), -i["n"], i["name"].lower()))
+    return {"labelled": ax in d["labelled_ids"], "ideas": out}

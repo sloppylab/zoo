@@ -8,7 +8,7 @@ import os, sys, json, time, threading, subprocess, sqlite3
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_catalog, papers_api, ideas_api
+sys.path.insert(0, HERE); import export_catalog, papers_api, ideas_api, obs_api, search_client
 _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 def dbkey():
     return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
@@ -127,13 +127,17 @@ class H(BaseHTTPRequestHandler):
                 import csv
                 with open(os.path.join(ROOT, "seeds", "arch_concepts.csv"), newline="", encoding="utf-8") as fh: return self._send(200, json.dumps(list(csv.DictReader(fh)), separators=(",", ":")))
             if p == "/api/languages": return self._send(200, json.dumps(export_catalog.build_lang(DB), separators=(",", ":")))  # per language: models claiming / trained / measured, scores; the Rust serve must port it
-            if p == "/api/papers":  # paper list with citation signals (py/papers_api.py), cached until the DB changes; the Rust serve must port it
-                k = dbkey()
-                with _lock: hit = _bench_cache.get("papers") if _bench_cache.get("paperskey") == k else None
-                if hit is None:
-                    hit = json.dumps(papers_api.build_list(DB), separators=(",", ":"))
-                    with _lock: _bench_cache.update(paperskey=k, papers=hit)
-                return self._send(200, hit)
+            if p == "/api/papers":  # one server-side ranked page of papers (py/papers_api.py list_page): ?k=&w=&sort=&have=&ax=&n=; the Rust serve must port it
+                qs = parse_qs(urlparse(self.path).query); g = lambda x, d="": (qs.get(x) or [d])[0]
+                return self._send(200, papers_api.list_page(DB, ROOT, dbkey(), g("k"), g("w", "24"), g("sort", "now"), g("have"), g("ax"), g("n", "100")))
+            if p == "/api/paper-search":  # paper search: meaning (py/search_worker.py, e5 vectors) fused with words (papers_fts); ?mode=word forces words only; falls back to words when the index is absent; the Rust serve must port it
+                qs = parse_qs(urlparse(self.path).query)
+                return self._send(200, json.dumps(papers_api.search(DB, ROOT, (qs.get("q") or [""])[0], sem=search_client.sem, mode=(qs.get("mode") or ["hybrid"])[0]), separators=(",", ":")))
+            if p == "/api/paper-library":  # what is downloaded / parsed / labelled + parse quality, read from library/ (not cached: 0.2 s)
+                have, q = papers_api.library_state(ROOT)
+                db = papers_api._db(DB)
+                q["chunks_in_db"] = db.execute("select count(distinct paper_id) from paper_chunks").fetchone()[0]
+                return self._send(200, json.dumps({"have": have, "quality": q}, separators=(",", ":")))
             if p == "/api/paper-labels":  # paragraph labels (pilot) for the reading view #/read/<arxiv>
                 qs = parse_qs(urlparse(self.path).query)
                 body = papers_api.labels(ROOT, (qs.get("id") or [""])[0], (qs.get("v") or [""])[0])
@@ -145,8 +149,19 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, json.dumps(one, separators=(",", ":"))) if one else self._send(404, '{"error":"paper not found"}')
                 f = papers_api.pdf_path(ROOT, ax)
                 return self._send(200, open(f, "rb").read(), "application/pdf") if f else self._send(404, '{"error":"no PDF in the library"}')
-            if p == "/api/ideas":  # research ideas + merge suggestions (py/ideas_api.py); the Rust serve must port it
-                return self._send(200, json.dumps(ideas_api.build(ROOT, DB), separators=(",", ":")))
+            if p == "/api/obs": return self._send(200, json.dumps(obs_api.summary(ROOT, DB), separators=(",", ":")))  # pipeline observability (py/obs.py, data/obs.db)
+            if p == "/api/obs/run":
+                one = obs_api.one_run(ROOT, int((qs.get("id") or ["0"])[0] or 0)); return self._send(200 if one else 404, json.dumps(one or {"error": "no such run"}))
+            if p == "/api/ideas":  # ranked page of research ideas (py/ideas_api.py list_page): ?q=&status=&sort=&contested=1&basis=&n=; cached by input mtimes; the Rust serve must port it
+                qs = parse_qs(urlparse(self.path).query); g = lambda x, d="": (qs.get(x) or [d])[0]
+                return self._send(200, json.dumps(ideas_api.list_page(ROOT, DB, g("q"), g("status"), g("sort", "importance"), g("contested") == "1", g("basis"), g("n", "150")), separators=(",", ":")))
+            if p == "/api/idea":  # one idea in full (claims, quotes, papers); ?slug=
+                r = ideas_api.detail(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0])
+                return self._send(200, json.dumps(r, separators=(",", ":"))) if r else self._send(404, '{"error":"no such idea"}')
+            if p == "/api/paper-ideas":  # ideas and claims one paper contributes (from its paragraph labels); ?id=<arxiv>
+                return self._send(200, json.dumps(ideas_api.paper_ideas(ROOT, DB, (parse_qs(urlparse(self.path).query).get("id") or [""])[0]), separators=(",", ":")))
+            if p == "/api/idea-queue":  # duplicate-review queue, gold set first
+                return self._send(200, json.dumps(ideas_api.queue(ROOT, DB), separators=(",", ":")))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
@@ -170,4 +185,8 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     threading.Thread(target=watcher, daemon=True).start()
+    def _warm():  # fill the papers / ideas caches so the first page load is fast
+        try: papers_api.list_page(DB, ROOT, dbkey()); ideas_api.build_index(ROOT, DB)
+        except Exception as e: log("warm failed: %s" % e)
+    threading.Thread(target=_warm, daemon=True).start()
     log("catalogue on http://127.0.0.1:%d  (db %s)" % (port, DB)); ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

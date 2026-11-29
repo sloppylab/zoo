@@ -343,7 +343,54 @@ idea resolution, `LABEL_ONLY=1` stops after labelling, `REASONING=low` sets the 
   judging is now 40% of the cost). Known gaps: synonyms left unmerged (single-dump vs individual-snapshot deduplication,
   mixture-of-experts vs mixture-of-experts-model); "disagree" also fires when the two claims measure different outcomes.
 
+- **Measuring the linking** (`scripts/pilot/eval_linking.py`, free, no LLM): gold set `tests/ideas/gold_pairs.csv` (121 pairs from the 22 labelled
+  papers: a_slug, b_slug, a_name, b_name, relation same|child_of|different, source known-failure|agent|owner, note). Rows with a_slug = b_slug are pairs
+  the pipeline had merged (b_name is an alias); they are scored by name so the file survives registry rebuilds. The agent labels are a first pass:
+  the 25 most uncertain are in `tests/ideas/owner_review.csv` and head the `#/ideas` queue (score 9, "gold set: owner label needed"); after the
+  owner clicks, `scripts/pilot/gold_owner.py import` folds `seeds/idea_decisions.csv` into the gold file as `source=owner`. Judge decisions on the gold
+  pairs are cached in `tests/ideas/judge_cache.json` (`--rejudge v3|v4`, about $0.01-0.02 each); label_v3.py now logs every pairwise decision
+  to `scripts/pilot/judge_log.jsonl`. Report: (a) shortlist recall by k/floor, (b) judge precision/recall, (c) final registry merge, (d) a pipeline
+  simulation (name match, else shortlist + cached judge).
+  Findings on 2026-11-29 (registry of 2659 concepts): the registry merged only 43% of the gold "same" pairs (precision 0.84); e5 top-3 above 0.9
+  reaches 76% of same/child partners (15% of true pairs score below 0.9; the rank is fine, median 1, the floor is what loses them); the judge
+  says "same" for 61% of them and often "parent_of" for qualifier differences ("sandboxed code execution" vs "... for agents"); it over-merges
+  metric variants ("pass@1" with "complete task pass rate"). A stricter judge prompt (v4) lowered recall without removing those errors, so it was not adopted.
+  Changes in label_v3.py: order-free, plural-free, stop/generic-word-free name match key (`match_key`), shortlist k=4 floor 0.85 plus lexical
+  neighbours (name word Jaccard >= 0.5). Offline simulation on gold: link recall 76% -> 93%, child links 13 -> 22 of 25, same precision/recall
+  0.88/0.57 -> 0.89/0.63, at 2.3 -> 4.9 judged pairs per concept (judge cost about doubles). The existing registry is NOT re-resolved; a merge
+  pass over its concepts would be about 7K pairs, roughly $1.3 via OpenCode Go. "Papers disagree" now needs the same counterpart AND the same outcome
+  (stemmed outcome words overlap >= 50% or one contains the other): 49 flagged concepts -> 6 on the current 22 papers.
+
 ## Idea importance (`py/ideas_api.py`, shown on `#/ideas`)
 `importance = evidence + citations + contested + mentions`. Evidence: per paper the strongest claim basis (measured 1, asserted .4, cited .2, mention-only .1), summed over papers.
 Citations: 0.25 * sum of log1p(citations) over the idea's papers (`papers.citations`). Contested: +1.5 if papers disagree. Mentions: 0.5 * log1p(mentions).
 Papers for/against and outcome balance are reported, not scored. Adoption by models is omitted: no concept-to-model mapping exists for ideas.
+
+## Search (`/api/paper-search?q=`, `?mode=word` forces words only)
+Three methods over the 1.07M papers, all in `py/papers_api.py`:
+- **word**: FTS5 `papers_fts` (title+abstract, bm25 title weight 8), crude stem + prefix, all words required.
+- **semantic**: `py/search_sem.py`: multilingual-e5-small int8 ONNX (mop's `classifiers/v2/emb/e5s`) embeds `"query: ..."`, dot product against
+  `"passage: title. abstract"` vectors (first 256 tokens, int8 x300, 384 dims = 384 B/paper). Needs numpy, so `py/serve.py` (system python, no numpy)
+  talks to one long-lived worker `py/search_worker.py` in mop's venv via `py/search_client.py`. No index, no venv or a dead worker: the route answers with words only
+  (`mode: "word"` in the reply, and the UI note says so).
+- **hybrid** (default): weighted reciprocal rank fusion, meaning list weight 1, word list 0.5 (`ZOO_WORD_W`); duplicate rows of one paper are merged by title;
+  a query equal to a whole title, or a bare arXiv id, puts that paper first.
+
+Index: `scripts/search_embed.py run priority|all` (resumable, chunks of 20000 in `data/search_index/` -> `~/backups/loppylab/zoo/search_index`, about 170 MB for
+439k papers, 410 MB for all). Order: `fetch_tier='linked'` first, then cs.CL/AI/LG/SE/IR/CV + stat.ML from 2020 (newest first), then the rest. Throughput on the M5 CPU
+about 20-24 papers/s under load (other jobs running): priority subset (439k) ~5 h, all 1.07M ~12-14 h. `search_embed.py gold` embeds the gold papers into chunk 900 so the eval works on a half-built index.
+Papers not yet embedded are found by words only.
+
+Gold set `tests/search/gold.csv` (query, expected arXiv ids, source, note): the owner's "Digital workers" case, 19 paraphrase queries whose expected papers were
+checked by title in registry.db (source=agent), 3 exact titles, 2 arXiv-id forms. Expected lists are short, so recall is a lower bound (other relevant papers can outrank them).
+`scripts/eval_search.py [-v]` (mop venv) prints recall@10, recall@50, MRR per method (~40 s).
+
+Numbers, 2026-11-29, with only 20,085 papers embedded (newest 20k + the 92 gold papers, so the candidate pool is tiny and absolute values are NOT the final ones; rerun when the index is full):
+
+| method | R@10 | R@50 | MRR |
+|---|---|---|---|
+| word | 0.200 | 0.200 | 0.200 |
+| semantic | 0.299 | 0.433 | 0.354 |
+| hybrid | 0.299 | 0.433 | 0.353 |
+
+Word search finds none of the 20 paraphrase queries (only the 5 exact-title / id ones count for it).

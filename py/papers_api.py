@@ -108,3 +108,212 @@ def labels(root, ax, v=""):
         f = os.path.join(d, name)
         if os.path.isfile(f): return open(f, "rb").read()
     return None
+
+
+# ---- full-text search (GET /api/paper-search?q=) and library state (what is downloaded / parsed / labelled) ----
+import glob, json, statistics
+
+FTS_RAW = re.compile(r'["()*]|\b(OR|AND|NOT|NEAR)\b')
+
+
+def _stem(w):
+    for s in ("ers", "er", "ing", "ed", "es", "s"):
+        if w.endswith(s) and len(w) - len(s) >= 4: return w[:-len(s)]
+    return w
+
+
+def fts_query(q):
+    """User text -> FTS5 query. Text with quotes, parentheses, * or OR/AND/NOT is passed as is (FTS5 syntax);
+    otherwise every word is cut to a crude stem and matched as a prefix, all words required (workers -> work*)."""
+    q = (q or "").strip()
+    if FTS_RAW.search(q): return q
+    ws = [w for w in re.findall(r"[^\W_]+", q.lower()) if len(w) > 1]
+    return " AND ".join(_stem(w) + "*" for w in ws)
+
+
+def library_state(root):
+    """{arxiv: {"f": source fetched, "p": parsed, "l": labelled (v3 claims)}} from library/arxiv/<yymm>/<id>/, plus parse stats."""
+    have, chunks, tables, other, notab = {}, [], [], [], 0
+    for st in glob.glob(os.path.join(root, "library", "arxiv", "*", "*", "status.json")):
+        d = os.path.dirname(st); ax = os.path.basename(d)
+        h = {"f": bool(glob.glob(os.path.join(d, "v*", "source.tar.gz")) or glob.glob(os.path.join(d, "v*", "paper.pdf"))),
+             "p": os.path.isfile(os.path.join(d, "parsed", "doc.json")),
+             "l": os.path.isfile(os.path.join(d, "extract", "paragraphs.v3.json"))}
+        if not any(h.values()): continue
+        have[ax] = {k: 1 for k, v in h.items() if v}
+        if h["p"]:
+            try: cs = json.load(open(os.path.join(d, "parsed", "doc.json"))).get("chunks", [])
+            except Exception: continue
+            chunks.append(len(cs)); t = sum(1 for c in cs if c.get("kind") == "table"); tables.append(t); notab += t == 0
+            other.append(sum(1 for c in cs if c.get("role") == "other") / max(1, len(cs)))
+    med = lambda v: statistics.median(v) if v else None
+    q = {"parsed": len(chunks), "chunks_median": med(chunks), "chunks_min": min(chunks) if chunks else None, "tables_median": med(tables),
+         "no_tables": notab, "other_role_median": med(other), "mostly_other": sum(1 for x in other if x > 0.5)}
+    return have, q
+
+
+ID_Q = re.compile(r"^(?:arxiv:)?\s*(\d{4}\.\d{4,5})(?:v\d+)?$", re.I)
+
+
+def word_ids(db, q, k=100):
+    """Paper ids matching the FTS query, best bm25 first (title weight 8). [] on an empty or invalid query."""
+    fq = fts_query(q)
+    if not fq: return []
+    try: return [r[0] for r in db.execute("select rowid from papers_fts where papers_fts match ? order by bm25(papers_fts, 8.0, 1.0) limit ?", (fq, k))]
+    except sqlite3.OperationalError: return []
+
+
+WORD_W = float(os.environ.get("ZOO_WORD_W", "0.5"))   # weight of the word list in hybrid fusion (meaning list = 1)
+
+
+def rrf(lists, k=60, weights=None):
+    """Weighted reciprocal rank fusion of ranked id lists: score = sum w/(k+rank)."""
+    sc = {}
+    for n, ids in enumerate(lists):
+        w = weights[n] if weights else 1
+        for r, i in enumerate(ids): sc[i] = sc.get(i, 0) + w / (k + r + 1)
+    return sorted(sc, key=lambda i: -sc[i])
+
+
+def dedupe(db, ids):
+    """Drop repeated rows of one paper (same normalized title; the arXiv-id row wins its place)."""
+    info = {}
+    for s in range(0, len(ids), 500):
+        part = ids[s:s + 500]
+        info.update({r[0]: (r[1], re.sub(r"\W+", " ", (r[2] or "").lower()).strip()) for r in db.execute("select id, arxiv_id, title from papers where id in (%s)" % ",".join(map(str, part)))})
+    seen, out = {}, []
+    for i in ids:
+        ax, t = info.get(i, (None, str(i)))
+        if t in seen:
+            j = seen[t]
+            if ax and not info[out[j]][0]: out[j] = i
+            continue
+        seen[t] = len(out); out.append(i)
+    return out
+
+
+def _norm(t): return re.sub(r"\W+", " ", (t or "").lower()).strip()
+
+
+def exact_title_ids(db, q):
+    """Papers whose whole title equals the query (ignoring case and punctuation); only for queries of 3+ words."""
+    n = _norm(q)
+    if n.count(" ") < 2 or FTS_RAW.search(q or ""): return []
+    try: rows = db.execute("select p.id, p.arxiv_id, p.title from papers_fts f join papers p on p.id=f.rowid where papers_fts match ? limit 20", ('title:"%s"' % n,)).fetchall()
+    except sqlite3.OperationalError: return []
+    return [r[0] for r in sorted(rows, key=lambda r: r[1] is None) if _norm(r[2]) == n]
+
+
+def rank(db, q, mode="hybrid", sem=None, k=100):
+    """Ranked paper ids for a query. mode word: FTS only; semantic: vectors only; hybrid: RRF of both (falls back to word when `sem` is None
+    or fails). `sem(q, k)` -> [(paper_id, score)]. A bare arXiv id (optionally arXiv:-prefixed) puts that paper first. Returns (ids, mode used)."""
+    lists, used = [], "word"
+    if mode in ("semantic", "hybrid") and sem:
+        try:
+            h = sem(q, k)
+            if h: lists.append([i for i, _ in h]); used = "semantic" if mode == "semantic" else "hybrid"
+        except Exception: pass
+    if mode != "semantic" or not lists: lists.append(word_ids(db, q, k))
+    ids = dedupe(db, rrf(lists, weights=[1, WORD_W]) if len(lists) > 1 else lists[0])
+    first = exact_title_ids(db, q)
+    if first: ids = first + [i for i in ids if i not in first]
+    m = ID_Q.match((q or "").strip())
+    if m:
+        r = db.execute("select id from papers where lower(arxiv_id)=?", (m.group(1),)).fetchone()
+        if r: ids = [r[0]] + [i for i in ids if i != r[0]]
+    return ids, used
+
+
+def search(path, root, q, limit=300, sem=None, mode="hybrid"):
+    """Paper search. Hybrid (meaning + words) when `sem` works, else words only. Result rows carry a snippet for word hits."""
+    q = (q or "").strip(); fq = fts_query(q)
+    if not fq: return {"q": q, "fts": fq, "total": 0, "papers": [], "mode": "word"}
+    db = _db(path)
+    ids, used = rank(db, q, mode, sem, limit)
+    snip = {}
+    for i in ids[:30]:   # snippets for the top 30 only, one rowid lookup each (~45 ms): matching the whole query and filtering by rowid would scan millions of hits
+        try:
+            r = db.execute("select snippet(papers_fts, 1, '[[', ']]', ' … ', 24) from papers_fts where papers_fts match ? and rowid=?", (fq, i)).fetchone()
+        except sqlite3.OperationalError as e:
+            if used == "word": return {"q": q, "fts": fq, "error": str(e), "total": 0, "papers": [], "mode": used}
+            break
+        if r: snip[i] = r[0]
+    rows = {r[0]: r for r in db.execute("select id, arxiv_id, title, year, published, citations, fetch_tier from papers where id in (%s)" % ",".join(map(str, ids or [0])))}
+    have, _ = library_state(root)
+    out = []
+    for i in ids[:limit]:
+        _, a, t, y, pub, c, tier = rows[i]
+        out.append({"id": i, "ax": a, "t": t, "y": first_year(a) or y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c,
+                    "tier": tier, "s": snip.get(i, ""), "h": have.get(a) or {}})
+    return {"q": q, "fts": fq, "total": len(out), "papers": out, "mode": used}
+
+
+# ---- server-side paged list (GET /api/papers?k=&w=&sort=&have=&ax=&n=): the 1.07M-row list stays in memory, the browser gets one page ----
+import heapq, threading, time as _time
+_LC = {"key": None, "rows": None, "meta": None, "rank": None, "byax": None, "pages": {}, "lib": (0, None)}
+_LL = threading.Lock()
+
+
+def _loaded(path, key):
+    with _LL:
+        if _LC["key"] == key and _LC["rows"] is not None: return
+    d = build_list(path)
+    rows = d["papers"]; cnt = {}
+    for p in rows: cnt[p["k"]] = cnt.get(p["k"], 0) + 1
+    with _LL:
+        _LC.update(key=key, rows=rows, rank=[p for p in rows if p["c"] is not None or p["b"]], pages={},
+                   byax={(p["ax"] or "").lower(): p for p in rows if p["ax"]},
+                   meta={"tech_reports": d["tech_reports"], "with_counts": d["with_counts"], "indexed": len(rows), "kinds": cnt,
+                         "linked": sum(1 for p in rows if p["tier"] == "linked")})
+
+
+def _have(root):
+    t, v = _LC["lib"]
+    if v is None or _time.time() - t > 30: v = library_state(root)[0]; _LC["lib"] = (_time.time(), v)
+    return v
+
+
+def list_page(path, root, key, k="", w=24, sort="now", have="", ax="", n=100):
+    """One ranked page of papers (same ranking as the old browser code) + funnel counts. Cached per (db key, params)."""
+    _loaded(path, key)
+    n = max(1, min(int(n or 100), 2000)); w = 12 if str(w) == "12" else 24
+    pk = (k, w, sort, have, ax, n)
+    with _LL:
+        hit = _LC["pages"].get(pk)
+        if hit and _time.time() - hit[0] < 60: return hit[1]
+    H = _have(root); rows, meta = _LC["rows"], _LC["meta"]
+    now = _time.localtime(); CY = now.tm_year
+    FRAC = max(0.05, (_time.time() - _time.mktime((CY, 1, 1, 0, 0, 0, 0, 0, -1))) / (365.25 * 86400)); CM = FRAC * 12
+
+    def win(p, a, b):
+        s, by = 0.0, p["by"]
+        for y in range(CY, CY - 5, -1):
+            ln = CM if y == CY else 12; end = 0 if y == CY else CM + (CY - 1 - y) * 12; start = end + ln
+            lo, hi = max(a, end), min(b, start)
+            if hi > lo: s += (by.get(y) or by.get(str(y)) or 0) * (hi - lo) / ln
+        return s
+    def age(p): return max(3, (CY - p["y"]) * 12 + CM - 6) if p["y"] else None
+    def growth(p):
+        a, b = win(p, 12, 24), win(p, 0, 12)
+        return b / a if a >= 20 else (9 if b >= 50 else 0)
+    keys = {"now": lambda p: win(p, 0, w), "rising": lambda p: growth(p) if win(p, 0, 12) >= 30 else 0,
+            "young": lambda p: ((p["c"] or 0) / age(p) if age(p) else 0) if p["y"] and p["y"] >= CY - 1 else 0,
+            "builder": lambda p: p["b"] * 1e7 + (p["c"] or 0), "total": lambda p: p["c"] or 0,
+            "fwci": lambda p: (p["fw"] or 0) if (p["c"] or 0) >= 20 else 0, "new": lambda p: (p["y"] or 0) * 1e7 + (p["c"] or 0)}
+    kf = keys.get(sort, keys["now"])
+    isax = bool(ax)
+    if isax: pool = [p for p in [_LC["byax"].get(ax.lower())] if p]
+    elif have in ("f", "p", "l"): pool = [_LC["byax"][a] for a, h in H.items() if h.get(have) and a.lower() in _LC["byax"]]
+    elif have == "linked": pool = [p for p in rows if p["tier"] == "linked"]
+    elif sort == "new": pool = rows
+    else: pool = _LC["rank"]
+    if k: pool = [p for p in pool if p["k"] == k]
+    top = heapq.nlargest(n, pool, key=kf) if not isax else pool
+    out = []
+    for p in top:
+        r = {f: p[f] for f in ("id", "ax", "t", "y", "c", "fw", "tier", "b", "k", "by")}; r["h"] = H.get(p["ax"]) or {}; out.append(r)
+    hc = {"linked": meta["linked"], "f": sum(1 for h in H.values() if h.get("f")), "p": sum(1 for h in H.values() if h.get("p")), "l": sum(1 for h in H.values() if h.get("l"))}
+    res = json.dumps({"papers": out, "total": len(pool), "tech_reports": meta["tech_reports"], "with_counts": meta["with_counts"], "indexed": meta["indexed"],
+                      "kinds": meta["kinds"], "have": hc}, separators=(",", ":"))
+    with _LL: _LC["pages"][pk] = (_time.time(), res)
+    return res

@@ -6,9 +6,12 @@
 (function(){
 'use strict';
 var Z=window.Z,esc=Z.esc;
-var LIST=null;
-function list(){return LIST||(LIST=fetch('api/papers').then(function(r){if(!r.ok)throw new Error('api/papers '+r.status);return r.json()}))}
-window.addEventListener('zoo:dbchange',function(){LIST=null});
+/* the list is ranked, filtered and paged on the server (py/papers_api.py list_page): one page of rows + the funnel counts */
+function list(o){var u='api/papers?'+Object.keys(o).filter(function(k){return o[k]}).map(function(k){return k+'='+encodeURIComponent(o[k])}).join('&');return fetch(u).then(function(r){if(!r.ok)throw new Error('api/papers '+r.status);return r.json()})}
+function lib(){return fetch('api/paper-library').then(function(r){return r.ok?r.json():{have:{},quality:{}}}).catch(function(){return {have:{},quality:{}}})}
+var AXQ=/^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?\/\d{7})(v\d+)?$/i;
+var HAVE=[['linked','Linked to the registry'],['f','Downloaded'],['p','Parsed'],['l','Labelled']];
+function badges(h){h=h||{};return (h.l?'<span class="vchip" title="ideas and claims labelled (v3)">labelled</span> ':'')+(h.p?'<span class="vchip" title="LaTeX parsed into sections and tables">parsed</span> ':'')+(h.f&&!h.p?'<span class="vchip" title="source / PDF in library, not parsed">downloaded</span>':'')}
 var NOW=new Date(),CY=NOW.getFullYear(),FRAC=Math.max(0.05,(NOW-new Date(CY,0,1))/(365.25*864e5));   /* share of the current year elapsed */
 var KINDS=[['research','Research'],['model report','Model reports'],['benchmark','Benchmarks'],['dataset','Datasets'],['survey','Surveys']];
 var SORTS=[['now','Cited in window'],['rising','Rising'],['young','Young and fast'],['builder','Cited by model reports'],['total','Total citations'],['fwci','Field-normalised (FWCI)'],['new','Newest']];
@@ -35,37 +38,47 @@ function kindLab(k){var r=KINDS.filter(function(x){return x[0]===k})[0];return r
 function plink(p){return p.ax?'<a href="'+esc(Z.link('paper',p.ax))+'">'+esc(p.t||p.ax)+'</a>':esc(p.t||'')}
 
 function index(el,P){
-  P=P||{};var kind=P.k||'',sort=P.sort||'now',W=P.w==='12'?12:24,q=(P.q||'').toLowerCase(),lim=+P.n||100;
+  P=P||{};var kind=P.k||'',sort=P.sort||'now',W=P.w==='12'?12:24,q=(P.q||'').trim().toLowerCase(),lim=+P.n||100,hv=P.have||'';
   el.innerHTML='<section class="panel detail"><div class="empty">Loading papers…</div></section>';
-  return list().then(function(D){
-    var A=D.papers;
-    var R=A.filter(function(p){return (!kind||p.k===kind)&&(!q||(p.t||'').toLowerCase().indexOf(q)>=0||(p.ax||'')===q)});
-    if(sort!=='new')R=R.filter(function(p){return p.c!=null||p.b});
-    var key={now:function(p){return last(p,W)},rising:function(p){return last(p,12)>=30?growth(p):0},young:function(p){return p.y&&p.y>=CY-1?rate(p):0},builder:function(p){return p.b*1e7+(p.c||0)},
-      total:function(p){return p.c||0},fwci:function(p){return (p.c||0)>=20?(p.fw||0):0},new:function(p){return (p.y||0)*1e7+(p.c||0)}}[sort]||function(p){return last(p,W)};
-    R.sort(function(a,b){return key(b)-key(a)});
-    function link(o){var p={k:kind,sort:sort,w:W===12?'12':'',q:P.q||''};for(var k in o)p[k]=o[k];for(var k2 in p)if(!p[k2]||(k2==='sort'&&p[k2]==='now'))delete p[k2];return Z.link('papers','',p)}
+  var isAx=q&&AXQ.test(q),qax=isAx?q.replace(/v\d+$/,''):'';
+  return Promise.all([list({k:kind,w:W===12?'12':'',sort:sort,have:hv,ax:qax,n:lim}),lib()]).then(function(X){
+    var D=X[0],L=X[1];
+    var R=D.papers;
+    function link(o){var p={k:kind,sort:sort,w:W===12?'12':'',q:P.q||'',have:hv};for(var k in o)p[k]=o[k];for(var k2 in p)if(!p[k2]||(k2==='sort'&&p[k2]==='now'))delete p[k2];return Z.link('papers','',p)}
     function chip(on,href,t){return '<a class="chip" href="'+esc(href)+'" aria-pressed="'+on+'" style="text-decoration:none">'+t+'</a>'}
-    var cnt={};A.forEach(function(p){cnt[p.k]=(cnt[p.k]||0)+1});
-    var h='<div class="dh"><div><h2>Papers <small style="font-weight:400;color:var(--mute)">which papers the field builds on, and when</small></h2><div class="sub"><span>'+n(A.length)+' papers</span><span>'+n(D.with_counts)+' with citation counts</span><span>'+D.tech_reports+' model tech reports as "builders"</span></div></div></div>';
+    var cnt=D.kinds||{},hc=D.have||{};
+    var Q=L.quality||{};
+    var h='<div class="dh"><div><h2>Papers <small style="font-weight:400;color:var(--mute)">which papers the field builds on, and when</small></h2><div class="sub"><span>'+D.tech_reports+' model tech reports as "builders"</span></div></div></div>';
+    var tiles=[['Indexed',D.indexed,link({have:'',q:'',n:''}),'arXiv CS + stat.ML: title and abstract (Kaggle dump), searchable'],['With citation counts',D.with_counts,link({have:'',q:'',sort:'total',n:''}),'OpenAlex counts fetched']]
+      .concat(HAVE.map(function(x){return [x[1],hc[x[0]],link({have:x[0],q:'',n:'',sort:'new'}),{linked:'tied to a model, dataset or benchmark in zoo',f:'LaTeX source and/or PDF in library/',p:'LaTeX parsed: sections, tables, roles (parser latex-4)',l:'paragraphs labelled with ideas and claims by the LLM (v3)'}[x[0]]]}));
+    h+='<section class="panel" style="margin-top:10px"><h3 class="h3">Library <small>how far each paper got; click a number to list those papers</small></h3><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:stretch">'+tiles.map(function(t,i){var on=(i>1&&hv===HAVE[i-2][0]);return (i>1?'<span style="align-self:center;color:var(--mute)">›</span>':'')+'<a href="'+esc(t[2])+'" title="'+esc(t[3])+'" style="text-decoration:none;color:inherit;padding:6px 10px;border:1px solid '+(on?'var(--c1)':'var(--line)')+';border-radius:8px;min-width:96px"><div style="font-size:12px;color:var(--mute)">'+t[0]+'</div><div style="font-size:20px;font-weight:600">'+n(t[1])+'</div></a>'}).join('')+'</div>'+
+      (Q.parsed?'<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Parse quality over '+n(Q.parsed)+' parsed papers (structure, not hand-checked): median '+n(Q.chunks_median)+' chunks and '+n(Q.tables_median)+' tables per paper; '+n(Q.no_tables)+' with no table; chunks with no section role ("other"): median '+Math.round((Q.other_role_median||0)*100)+'%, '+n(Q.mostly_other)+' papers mostly "other". '+
+      'Only LaTeX source is parsed (no PDF parser): tables pasted as images and tabu/tblr tables are lost, figures keep only captions. '+n(Q.chunks_in_db)+' parsed papers are loaded into the DB for full-text search inside the body. Labelling accuracy: 20/20 random chunks of one paper (DeepSeek LLM) hand-checked; ~95% of quotes match the source.</p>':'')+'</section>';
     h+='<section class="panel" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Kind</b>'+chip(!kind,link({k:'',n:''}),'All')+KINDS.map(function(k){return chip(kind===k[0],link({k:k[0],n:''}),k[1]+' <small>'+n(cnt[k[0]]||0)+'</small>')}).join('')+'</div>'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Window</b>'+chip(W===24,link({w:'',n:''}),'Last 24 months')+chip(W===12,link({w:'12',n:''}),'Last 12 months')+'</div>'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+SORTS.map(function(s){return chip(sort===s[0],link({sort:s[0],n:''}),s[1])}).join('')+'</div>'+
-      '<form class="chips" id="pq"><b style="font-size:12px;align-self:center;width:60px">Find</b><input name="q" value="'+esc(P.q||'')+'" placeholder="title words or arXiv id" style="font:inherit;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:280px"></form></section>';
+      '<form class="chips" id="pq"><b style="font-size:12px;align-self:center;width:60px">Find</b><input name="q" value="'+esc(P.q||'')+'" placeholder="words in title or abstract, or an arXiv id" style="font:inherit;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:280px"></form></section>';
+    if(q&&!isAx){el.innerHTML=h+'<section class="panel" style="margin-top:10px"><div class="empty">Searching…</div></section>';bindFind();
+      return fetch('api/paper-search?q='+encodeURIComponent(P.q.trim())).then(function(r){return r.json()}).then(function(S){
+        var rows=(S.papers||[]).filter(function(p){return !hv||(hv==='linked'?p.tier==='linked':p.h&&p.h[hv])}).map(function(p,i){var sn=esc(p.s||'').replace(/\[\[/g,'<mark>').replace(/\]\]/g,'</mark>');
+          return '<tr><td class="num" style="color:var(--mute)">'+(i+1)+'</td><td style="max-width:640px">'+plink(p)+(sn?'<div style="font-size:12px;color:var(--mute);margin-top:2px">'+sn+'</div>':'')+'</td><td class="mono">'+(p.y||'')+'</td><td>'+badges(p.h)+(p.tier==='linked'?'<span class="vchip" title="tied to a model, dataset or benchmark in zoo">in registry</span>':'')+'</td><td class="num">'+n(p.c)+'</td></tr>'});
+        el.innerHTML=h+'<section class="panel" style="margin-top:10px"><p style="margin:0 0 8px;font-size:13px">'+(S.error?'<b>Query error:</b> '+esc(S.error):'<b>'+n(S.total)+'</b> papers, best first'+(S.mode==='word'?' (words: title counts 8× abstract)':' (meaning + words)'))+' · word part sent as <code>'+esc(S.fts)+'</code></p>'+
+          Z.tbl(['>#','Paper','Year','Library','>Citations'],rows,'No papers match.')+
+          '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">'+(S.mode==='word'?'Word search only, not meaning search (the meaning index is missing or still building): every word is cut to a stem and must appear (workers → work*). Synonyms are not found by themselves: write them out, e.g. <code>"digital employee" * OR "digital worker" * OR "AI coworker" *</code> (quotes = phrase, * after the quote = prefix; OR, AND, NOT, parentheses work).':'Meaning + words: the query is embedded (e5-small) and compared with the title+abstract vectors of the papers indexed so far, then fused with the word matches (reciprocal rank fusion). Papers not yet in the vector index (older, or outside cs.CL/AI/LG/SE/IR/CV and stat.ML) are found by words only. Quotes, * , OR/AND/NOT still work for the word part.')+'</p></section>';bindFind()})}
     var rows=R.slice(0,lim).map(function(p,i){
       var g=growth(p);
-      return '<tr><td class="num" style="color:var(--mute)">'+(i+1)+'</td><td style="max-width:520px">'+plink(p)+'</td><td class="mono">'+(p.y||'')+'</td><td><small>'+esc(kindLab(p.k))+'</small></td>'+
+      return '<tr><td class="num" style="color:var(--mute)">'+(i+1)+'</td><td style="max-width:520px">'+plink(p)+' '+badges(p.h)+'</td><td class="mono">'+(p.y||'')+'</td><td><small>'+esc(kindLab(p.k))+'</small></td>'+
         '<td class="num">'+n(p.c)+'</td><td class="num" title="last 12 months ≈ '+n(Math.round(last(p,12)))+', the 12 before ≈ '+n(Math.round(win(p,12,24)))+(age(p)&&age(p)<30?'; '+n(Math.round(rate(p)))+' per month since published':'')+'">'+n(Math.round(last(p,W)))+(g>=1.5&&last(p,12)>=30?' <small style="color:var(--c2)">↑</small>':g&&g<0.67&&win(p,12,24)>=100?' <small style="color:var(--c4)">↓</small>':'')+'</td>'+
         '<td>'+spark(p.by,p.y)+'</td><td class="num" title="cited by '+p.b+' model tech reports in the registry">'+(p.b||'')+'</td><td class="num">'+(p.fw!=null?(+p.fw).toFixed(p.fw>=10?0:1):'')+'</td></tr>'});
     h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['>#','Paper','Year','Kind','>Total','>Last '+W+' mo','Per year','>By model reports','>FWCI'],rows,'No papers match.')+
-      (R.length>lim?'<p><a href="'+esc(link({n:String(lim+200)}))+'">Show more ('+n(R.length-lim)+' left)</a></p>':'')+
+      (D.total>lim?'<p><a href="'+esc(link({n:String(lim+200)}))+'">Show more ('+n(D.total-lim)+' left)</a></p>':'')+
       '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Counts from OpenAlex, which gives them per calendar year: rolling windows spread each year evenly over its months (estimate). ↑/↓ = last 12 months vs the 12 before (×1.5 / ×0.67). '+
       '"Young and fast" = papers from '+(CY-1)+'–'+CY+' by citations per month since publication. Bars: per year, '+CY+' scaled to a full year (lighter). '+
       '"By model reports" = how many model tech reports in the registry cite the paper: the builders\' vote. FWCI 1.0 = average for the field and year. '+
-      'Only papers the registry knows are listed (models, datasets, benchmarks and their references), not all of arXiv.</p></section>';
-    el.innerHTML=h;
-    var f=el.querySelector('#pq');if(f)f.onsubmit=function(e){e.preventDefault();location.hash=link({q:f.q.value.trim(),n:''})};
+      (hv?'':'Without a Library filter only papers with citation counts or builder citations are ranked; pick a Library number or search to see the rest.')+'</p></section>';
+    el.innerHTML=h;bindFind();
+    function bindFind(){var f=el.querySelector('#pq');if(f)f.onsubmit=function(e){e.preventDefault();location.hash=link({q:f.q.value.trim(),n:''})}}
   })}
 
 function bars(by,y0){
@@ -98,10 +111,23 @@ function page(el,ax){
     (p.benches||[]).forEach(function(b){links.push('<a class="fl vchip" href="'+esc(Z.link('bench',b))+'">'+esc(b)+'</a>')});
     (p.ideas||[]).forEach(function(i){links.push('<span class="vchip" title="'+esc(i.role)+'">💡 '+esc(i.name)+'</span>')});
     if(links.length)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">In the registry <small>models, datasets, benchmarks and ideas from this paper</small></h3><div class="chips">'+links.join('')+'</div></section>';
+    h+='<section class="panel detail" id="pideas" style="margin-top:10px"><h3 class="h3">Ideas and claims from this paper</h3><div class="empty">Loading…</div></section>';
     function ptab(L,empty){return Z.tbl(['Paper','Year','>Citations',''],L.slice(0,60).map(function(x){return '<tr><td>'+plink(x)+'</td><td class="mono">'+(x.y||'')+'</td><td class="num">'+n(x.c)+'</td><td>'+(x.tr?'<small style="color:var(--c2)">model report</small>':'')+'</td></tr>'}),empty)+(L.length>60?'<p><small>showing 60 of '+L.length+'</small></p>':'')}
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Cited by <small>'+(p.citedby||[]).length+' papers in the registry, newest first</small></h3>'+ptab(p.citedby||[],'No paper in the registry cites it yet.')+'</section>';
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">References <small>'+(p.refs||[]).length+' in the registry'+(p.refs_raw?', '+p.refs_raw+' not resolved':'')+', most cited first</small></h3>'+ptab(p.refs||[],'References not parsed yet (needs the LaTeX source: zoo paper parse + load).')+'</section>';
     el.innerHTML=h;
+    var DC={positive:['works','var(--c2)'],negative:['does not work','var(--c4)'],neutral:['no clear effect','var(--mute)'],mixed:['mixed','var(--c3)']};
+    fetch('api/paper-ideas?id='+encodeURIComponent(p.ax)).then(function(r){return r.ok?r.json():null}).then(function(I){
+      var box=el.querySelector('#pideas');if(!box||!I)return;
+      var nc=0;I.ideas.forEach(function(i){nc+=i.claims.length});
+      var body;
+      if(!I.labelled)body='<div class="empty">Not labelled yet: no ideas or claims extracted from this paper. <a href="'+esc(Z.link('read',p.ax))+'">Open the reading view</a>.</div>';
+      else if(!I.ideas.length)body='<div class="empty">Labelled, but no idea matched the registry.</div>';
+      else body=I.ideas.map(function(i){
+        return '<div style="margin:8px 0"><a href="'+esc(Z.link('idea',i.slug))+'"><b>'+esc(i.name)+'</b></a> <small style="color:var(--mute)">'+i.n+' paragraphs · <a href="'+esc(Z.link('read',p.ax,{idea:i.slug}))+'">read</a></small>'+
+          i.claims.map(function(c){var d=DC[c.direction]||DC.neutral,vs=c.vs?'<a href="'+esc(Z.link('idea',c.vs))+'">'+esc(c.vs_name||c.vs)+'</a>':(c.vs_name?esc(c.vs_name):'');
+            return '<div style="font-size:13px;margin:3px 0;padding-left:8px;border-left:3px solid '+d[1]+';max-width:110ch"><b style="color:'+d[1]+'">'+d[0]+'</b>'+(vs?' vs '+vs:'')+(c.outcome?' <span style="color:var(--mute)">on '+esc(c.outcome)+'</span>':'')+': '+esc(c.claim)+' <small style="color:var(--mute)">'+esc(c.basis||'')+'</small></div>'}).join('')+'</div>'}).join('');
+      box.innerHTML='<h3 class="h3">Ideas and claims from this paper <small>'+I.ideas.length+' ideas, '+nc+' claims</small></h3>'+body});
   })}
 
 Z.view('papers',{title:'Papers',nav:true,render:function(el,arg,P){return index(el,P||{})}});
