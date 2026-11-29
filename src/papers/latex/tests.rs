@@ -33,7 +33,7 @@ fn chunk<'a>(d: &'a Doc, anchor: &str) -> &'a Chunk {
 fn single_gzipped_tex() {
     let tex = "\\documentclass{article}\n\\title{A \\emph{Fine} Paper}\n\\begin{document}\n\\begin{abstract}\nWe study 50\\% of things~here \\cite{k1}.\n\\end{abstract}\n\\section{Intro}\nHello \\textbf{world}, see \\url{https://example.org/x_y}. % comment\n\nSecond para.\n\\end{document}\n";
     let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
-    assert_eq!(d.version, "latex-4");
+    assert_eq!(d.version, "latex-5");
     assert_eq!(d.input_sha.len(), 64);
     assert_eq!(d.title.as_deref(), Some("A Fine Paper"));
     assert_eq!(chunk(&d, "abstract").text, "We study 50% of things here.");
@@ -162,4 +162,15 @@ fn real_paper_smoke() {
         let hit = d.chunks.iter().find(|c| verify_quote(&c.text, q));
         eprintln!("quote {q:?}: {:?}", hit.map(|c| &c.anchor));
     }
+}
+
+#[test]
+fn refs_resolve_to_numbers_including_forward_refs() {
+    let tex = "\\documentclass{article}\n\\begin{document}\n\\section{Intro}\\label{sec:intro}\nSee \\autoref{tab:main}, Fig.~\\ref{fig:a}, \\cref{sec:method,sec:intro} and \\S~\\ref{sec:method}; Eq.~\\eqref{eq:b} and \\Cref{eq:a}. Unknown: Table~\\ref{tab:nope}, \\ref{fig:zzz}.\n\\section{Method}\\label{sec:method}\n\\begin{equation}\\label{eq:a} x=1 \\end{equation}\n\\begin{align} y&=2 \\label{eq:b}\\\\ z&=3 \\nonumber\\\\ w&=4\\end{align}\n\\subsection{Sub}\n\\begin{figure}\\includegraphics{a.pdf}\\caption{A.}\\label{fig:a}\\end{figure}\n\\begin{table}\\caption{T.}\\label{tab:main}\\begin{tabular}{l}x\\end{tabular}\\end{table}\n\\appendix\n\\section{Extra}\\label{app:x}\nSee \\ref{app:x} and \\autoref{app:x}.\n\\end{document}\n";
+    let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
+    assert_eq!(
+        chunk(&d, "s1p1").text,
+        "See Table 1, Fig. 1, Sections 2 and 1 and Section 2; Eq. 2 and Eq. 1. Unknown: Table, the figure."
+    );
+    assert!(chunk(&d, "sAp1").text.contains("See Appendix A and Appendix A."), "{}", chunk(&d, "sAp1").text);
 }

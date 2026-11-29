@@ -74,8 +74,22 @@ const RULES: &[(&str, &[&str])] = &[
         ],
     ),
     (
+        // dataset facts, not results: "Benchmark Statistics", "Full Corpus Statistics", "Repository Selection"
+        "data",
+        &[
+            "statistics",
+            "benchmark construction",
+            "dataset construction",
+            "repository selection",
+            "task selection",
+            "instance selection",
+            "data selection",
+        ],
+    ),
+    (
         "eval",
         &[
+            "pipeline validation",
             "evaluat",
             "result",
             "experiment",
@@ -166,9 +180,6 @@ const RULES: &[(&str, &[&str])] = &[
             "preference",
             "reward",
             "implementation detail",
-            "configuration",
-            "setup",
-            "setting",
             "continual",
             "continued",
         ],
@@ -181,8 +192,6 @@ const RULES: &[(&str, &[&str])] = &[
             "tokenization",
             "vocabulary",
             "method",
-            "approach",
-            "design",
             "attention",
             "transformer",
             "mixture-of-experts",
@@ -314,6 +323,29 @@ mod tests {
     }
 
     #[test]
+    fn audited_headings_no_longer_misfire() {
+        for (title, want) in [
+            // 2203.15556 s3.2: "Approach 2" is not an architecture
+            ("Approach 2: IsoFLOP profiles", None),
+            (
+                "Approach 1: Fix model sizes and vary number of training tokens",
+                Some("training"),
+            ),
+            // 2608.09072 s3.3, 2609.04611 appendix B: dataset statistics are data, not eval
+            ("Benchmark Statistics and Characteristics", Some("data")),
+            ("Full Corpus Statistics", Some("data")),
+            ("Repository Selection", Some("data")),
+            ("Pipeline Validation", Some("eval")),
+            ("Designing for Human-AI Agents", None),
+            ("Single-Turn Setting", None),
+            ("Configuration", None),
+            ("Ablation: design choices", Some("ablation")),
+        ] {
+            assert_eq!(classify(title), want, "{title}");
+        }
+    }
+
+    #[test]
     fn prefix_match_does_not_fire_inside_words() {
         // "result" must not match "resulting"-less words by substring; "data" must not match "update" or "metadata"
         assert_eq!(classify("Update schedule"), Some("training"));
@@ -358,8 +390,8 @@ mod tests {
         assert_eq!(role("s1p1"), "intro");
         assert_eq!(role("s2p1"), "eval");
         assert_eq!(role("s2.1p1"), "eval");
-        // "Setup" is a training word, and a caption names its own role
-        assert_eq!(role("s2.2p1"), "training");
+        // "Setup" names no role (it was a training keyword): it keeps the parent's, and a caption names its own role
+        assert_eq!(role("s2.2p1"), "eval");
         assert_eq!(role("T1"), "training");
         assert_eq!(role("u1p1"), "other");
         assert_eq!(role("sAp1"), "appendix-eval");

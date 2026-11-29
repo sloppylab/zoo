@@ -28,6 +28,29 @@ pub struct Walk {
     nuntab: u32,
     /// Role named by the current section, subsection and subsubsection heading (`None`: no rule matched).
     roles: [Option<&'static str>; 3],
+    /// label key -> "Table 3" / "Section 4.1" / "Eq. 5", filled while walking (used for a second pass).
+    pub labels: HashMap<String, String>,
+    /// "Section 4.1" of the current numbered heading.
+    secref: Option<String>,
+    neq: u32,
+    /// "Table 3" of a `\captionof` just emitted: a `\label` right after it names that float.
+    pending_cap: Option<String>,
+}
+
+/// Every `\label{key}` in `s` with its byte position.
+fn labels_in(s: &str) -> Vec<(usize, String)> {
+    let mut v = Vec::new();
+    let mut i = 0;
+    while let Some((at, after)) = find_cmd(s, "label", i) {
+        match group(s, skip_ws(s, after)) {
+            Some((s0, e0, a0)) => {
+                v.push((at, s[s0..e0].trim().to_string()));
+                i = a0;
+            }
+            None => i = after.max(at + 1),
+        }
+    }
+    v
 }
 
 fn letters(n: u32) -> String {
@@ -159,6 +182,7 @@ impl Walk {
         if raw.trim().is_empty() {
             return;
         }
+        self.pending_cap = None;
         let inl = clean(&raw);
         let anchor = if inl.text.is_empty() {
             format!("{}p0", self.prefix)
@@ -179,6 +203,7 @@ impl Walk {
             *r = None;
         }
         if starred {
+            self.secref = None;
             self.unnumbered += 1;
             self.prefix = format!("u{}", self.unnumbered);
             self.label = Some(title);
@@ -203,6 +228,12 @@ impl Walk {
         };
         self.prefix = format!("s{num}");
         self.label = Some(format!("{num} {title}"));
+        let word = if self.appendix { "Appendix" } else { "Section" };
+        let secref = format!("{word} {num}");
+        for (_, k) in labels_in(title_raw) {
+            self.labels.insert(k, secref.clone());
+        }
+        self.secref = Some(secref);
     }
 
     fn caption(&mut self, kind: char, raw: &str) {
@@ -293,6 +324,13 @@ impl Walk {
                 }
             })
             .collect();
+        for (p, key) in labels_in(inner) {
+            let ci = caps.iter().rposition(|(cp, _)| *cp < p).unwrap_or(0);
+            if let Some(a) = anchors.get(ci) {
+                let word = if kind == 'F' { "Figure" } else { "Table" };
+                self.labels.insert(key, format!("{word} {}", &a[1..]));
+            }
+        }
         // caption index -> tabulars (by position) paired with it
         let mut groups: Vec<Vec<&TabEnv>> = vec![Vec::new(); caps.len()];
         let mut loose: Vec<&TabEnv> = Vec::new();
@@ -462,12 +500,30 @@ impl Walk {
                     let kind = if s[s0..e0].contains("figure") { 'F' } else { 'T' };
                     if let Some((c0, c1, a1)) = group(s, skip_ws(s, skip_opts(s, a0))) {
                         self.caption(kind, &s[c0..c1]);
+                        let (w, n) = if kind == 'F' {
+                            ("Figure", self.nfig)
+                        } else {
+                            ("Table", self.ntab)
+                        };
+                        self.pending_cap = Some(format!("{w} {n}"));
                         return a1;
                     }
                 }
             }
             "caption" => {
                 if let Some((_, _, a0)) = group(s, skip_ws(s, skip_opts(s, j1))) {
+                    return a0;
+                }
+            }
+            "label" => {
+                if let Some((s0, e0, a0)) = group(s, skip_ws(s, j1)) {
+                    if let Some(r) = self.pending_cap.take() {
+                        self.labels.insert(s[s0..e0].trim().to_string(), r);
+                    } else if self.raw.trim().is_empty() {
+                        if let Some(r) = self.secref.clone() {
+                            self.labels.insert(s[s0..e0].trim().to_string(), r);
+                        }
+                    }
                     return a0;
                 }
             }
@@ -481,6 +537,36 @@ impl Walk {
         }
         self.raw.push_str(&s[i..j]);
         j
+    }
+
+    /// Number the lines of a numbered display-math environment and record its labels as "Eq. n".
+    fn equation(&mut self, env: &str, body: &str) {
+        if env.ends_with('*')
+            || !matches!(
+                env,
+                "equation" | "align" | "gather" | "multline" | "eqnarray" | "flalign" | "alignat"
+            )
+        {
+            return;
+        }
+        let rows: Vec<&str> = if matches!(env, "equation" | "multline") {
+            vec![body]
+        } else {
+            body.split("\\\\").collect()
+        };
+        let last = rows.len() - 1;
+        for (ri, row) in rows.iter().enumerate() {
+            if row.trim().is_empty() && ri == last && ri > 0 {
+                continue;
+            }
+            if row.contains("\\nonumber") || row.contains("\\notag") {
+                continue;
+            }
+            self.neq += 1;
+            for (_, k) in labels_in(row) {
+                self.labels.insert(k, format!("Eq. {}", self.neq));
+            }
+        }
     }
 
     fn begin(&mut self, s: &str, at: usize, j: usize) -> usize {
@@ -508,7 +594,10 @@ impl Walk {
                         self.uncaptioned(whole, t);
                     }
                 }
-                None => self.raw.push(' '),
+                None => {
+                    self.equation(en, &s[a0..ie]);
+                    self.raw.push(' ');
+                }
             }
             return ae;
         }

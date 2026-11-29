@@ -1,7 +1,123 @@
-//! Inline LaTeX to plain text: strips formatting, expands accents and ligatures, drops refs and labels,
+//! Inline LaTeX to plain text: strips formatting, expands accents and ligatures, resolves refs to "Table 3" via a label map, drops labels,
 //! and collects `\cite` keys, URLs and footnotes found on the way. Math (`$..$`) is kept verbatim.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
+
 use super::tex::{cmd_at, group, opt, skip_opts, skip_ws};
+
+thread_local! {
+    /// label key -> "Table 3" / "Figure 2" / "Section 4.1" / "Eq. 5", set by the parser around its second walk.
+    static LABELS: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
+}
+
+/// Install the label map used to resolve `\ref`-like commands on this thread (empty map: refs stay unresolved).
+pub fn set_labels(map: HashMap<String, String>) {
+    LABELS.with(|l| *l.borrow_mut() = map);
+}
+
+const KIND_WORDS: &[&str] = &[
+    "table",
+    "tables",
+    "tab.",
+    "tab",
+    "figure",
+    "figures",
+    "fig.",
+    "figs.",
+    "fig",
+    "section",
+    "sections",
+    "sec.",
+    "secs.",
+    "sec",
+    "appendix",
+    "appendices",
+    "eq.",
+    "eqs.",
+    "eq",
+    "eqn.",
+    "equation",
+    "equations",
+    "§",
+];
+
+/// Is the text so far ending in a word that already names the kind ("Table", "Fig.", "§", "Eq. (")?
+fn ends_with_kind(out: &str) -> bool {
+    let t = out.trim_end().trim_end_matches('(').trim_end();
+    let last = t.rsplit([' ', '\n']).next().unwrap_or("").to_lowercase();
+    KIND_WORDS.contains(&last.as_str())
+}
+
+/// Text for `\ref{keys}`: the full "Table 3" unless the text already says "Table" (then just "3"); unknown labels
+/// give a neutral "the table" (nothing when the kind word is already there).
+fn resolve_refs(keys: &str, out: &str) -> String {
+    let named = ends_with_kind(out);
+    let mut parts: Vec<String> = Vec::new();
+    let mut first_kind = String::new();
+    LABELS.with(|l| {
+        let l = l.borrow();
+        for key in keys.split(',').map(str::trim).filter(|k| !k.is_empty()) {
+            match l.get(key) {
+                Some(full) => {
+                    let (kind, num) = full.rsplit_once(' ').unwrap_or(("", full));
+                    if parts.is_empty() {
+                        first_kind = kind.to_string();
+                        parts.push(if named { num.to_string() } else { full.clone() });
+                    } else if kind == first_kind {
+                        parts.push(num.to_string());
+                    } else {
+                        parts.push(full.clone());
+                    }
+                }
+                None if named => {}
+                None => {
+                    let k = key.to_lowercase();
+                    let word = if k.starts_with("fig") {
+                        "the figure"
+                    } else if k.starts_with("tab") {
+                        "the table"
+                    } else if k.starts_with("sec") || k.starts_with("sub") || k.starts_with("app") {
+                        "the section"
+                    } else if k.starts_with("eq") {
+                        "the equation"
+                    } else {
+                        ""
+                    };
+                    if !word.is_empty() && !parts.iter().any(|p| p == word) {
+                        parts.push(word.to_string());
+                    }
+                }
+            }
+        }
+    });
+    let n = parts.len();
+    let joined = match n {
+        0 => return String::new(),
+        1 => return parts.remove(0),
+        _ => format!("{} and {}", parts[..n - 1].join(", "), parts[n - 1]),
+    };
+    // "Section 2 and 1" -> "Sections 2 and 1" when every part is a bare number after the first full one
+    match joined.split_once(' ') {
+        Some((kind, rest))
+            if !named
+                && !first_kind.is_empty()
+                && kind == first_kind
+                && rest
+                    .replace(" and ", " ")
+                    .split([' ', ','])
+                    .all(|t| !t.chars().any(char::is_lowercase)) =>
+        {
+            let plural = if kind == "Eq." {
+                "Eqs.".to_string()
+            } else {
+                format!("{kind}s")
+            };
+            format!("{plural} {rest}")
+        }
+        _ => joined,
+    }
+}
 
 /// Cleaned text of one block plus what was found inside it.
 #[derive(Default, Debug)]
@@ -225,6 +341,15 @@ fn command(s: &str, i: usize, out: &mut String, acc: &mut Inline) -> usize {
         return j1;
     }
     match name {
+        "ref" | "autoref" | "cref" | "Cref" | "eqref" | "vref" | "Vref" => {
+            let k = skip_ws(s, skip_opts(s, j1));
+            if let Some((s0, e0, a0)) = group(s, k) {
+                let r = resolve_refs(&s[s0..e0], out);
+                out.push_str(&r);
+                return a0;
+            }
+            j1
+        }
         "footnote" | "footnotetext" => {
             let k = skip_ws(s, skip_opts(s, j));
             if let Some((s0, e0, a0)) = group(s, k) {

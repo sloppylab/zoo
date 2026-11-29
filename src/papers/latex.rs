@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use tex::Files;
 
-pub const VERSION: &str = "latex-4";
+pub const VERSION: &str = "latex-5";
 const MAX_UNPACKED: u64 = 256 << 20;
 const MAX_FILE: u64 = 32 << 20;
 
@@ -206,6 +206,11 @@ fn parse_files(files: &Files, sha: String) -> Result<Doc> {
     let (abstract_raw, full) = take_abstract(&full);
     let body = body_of(&full);
 
+    // Pass 1 only collects label -> "Table 3"/"Section 4" (refs may point forward); pass 2 resolves them in the text.
+    inline::set_labels(Default::default());
+    let mut w0 = walk::Walk::new();
+    w0.run(body);
+    inline::set_labels(w0.labels);
     let mut w = walk::Walk::new();
     let abstract_text = abstract_raw.map(|r| inline::clean(&r)).filter(|i| !i.text.is_empty());
     let abstract_out = abstract_text.as_ref().map(|i| i.text.clone());
@@ -213,6 +218,7 @@ fn parse_files(files: &Files, sha: String) -> Result<Doc> {
         w.emit("abstract", ChunkKind::Abstract, a);
     }
     w.run(body);
+    inline::set_labels(Default::default());
 
     let mut bib = match bib_env {
         Some(env) => bib::parse_bbl(&env),
