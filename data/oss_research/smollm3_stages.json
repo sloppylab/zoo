@@ -1,0 +1,916 @@
+{
+ "families": [
+  {
+   "family": "SmolLM3 stage mixes",
+   "org": "Hugging Face (HuggingFaceTB)",
+   "datasets": [
+    {
+     "name": "SmolLM3 stage 1 pretraining mix (0T-8T, stable)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": 8000000000000,
+     "description": "SmolLM3 pretraining stage 1 (stable phase, 0T to 8T tokens). Blog (https://huggingface.co/blog/smollm3): 'Stage 1: Stable phase (0T -> 8T tokens) ... Web: 85% (12% multilingual) - FineWeb-Edu, DCLM, FineWeb2 and FineWeb2-HQ; Code: 12% - The Stack v2 (16 programming languages), StarCoder2 pull requests, Jupyter and Kaggle notebooks, GitHub issues, and StackExchange; Math: 3% - FineMath3+ and InfiWebMath3+'. Config: stage1_8T.yaml data_stages[0] name 'stable', 4096 seq len, dp 192 x micro-batch 3 (2.36M tokens/step), train_steps 3,200,000 in that file. Shares are the yaml dataset_weights, grouped by source family.",
+     "components": [
+      {
+       "name": "FineWeb-Edu",
+       "hf_id": "HuggingFaceFW/fineweb-edu",
+       "share_pct": 33.3,
+       "tokens": null,
+       "note": "raw nanotron weight 0.333 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: fineweb-edu 0.333 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "DCLM-Baseline",
+       "hf_id": "mlfoundations/dclm-baseline-1.0",
+       "share_pct": 37.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.37 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: dclm 0.37 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "peS2o",
+       "hf_id": "allenai/peS2o",
+       "share_pct": 2.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: pes2o 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "Wikipedia (English)",
+       "hf_id": null,
+       "share_pct": 0.1,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: wiki 0.001 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "StackExchange",
+       "hf_id": null,
+       "share_pct": 0.4,
+       "tokens": null,
+       "note": "raw nanotron weight 0.004 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: stackexchange 0.004 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "FineWeb2",
+       "hf_id": "HuggingFaceFW/fineweb-2",
+       "share_pct": 12.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.12 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: fw2-fra 0.016; fw2-spa 0.02; fw2-deu 0.022; fw2-ita 0.0105; fw2-por 0.01; fw2-cmn 0.01; fw2-rus 0.01; fw2-fas 0.003; fw2-jpn 0.00325; fw2-kor 0.00325; fw2-hin 0.00325; fw2-tha 0.00325; fw2-vie 0.00325; fw2-ell 0.00225 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "InfiWebMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: infiwebmath 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "FineMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.7,
+       "tokens": null,
+       "note": "raw nanotron weight 0.017 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: finemath 0.017 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "Stack-Edu",
+       "hf_id": "HuggingFaceTB/stack-edu",
+       "share_pct": 10.98,
+       "tokens": null,
+       "note": "raw nanotron weight 0.1098 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: stack-edu-Python 0.025; stack-edu-Java 0.013; stack-edu-JavaScript 0.013; stack-edu-C 0.007; stack-edu-Cpp 0.018; stack-edu-C-Sharp 0.006; stack-edu-PHP 0.006; stack-edu-TypeScript 0.003; stack-edu-Swift 0.001; stack-edu-SQL 0.004; stack-edu-Ruby 0.0008; stack-edu-Markdown 0.005; stack-edu-HTML 0.006; stack-edu-Rust 0.0008; stack-edu-Go 0.0005; stack-edu-Shell 0.0007 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "StarCoder2 pull requests",
+       "hf_id": null,
+       "share_pct": 0.6,
+       "tokens": null,
+       "note": "raw nanotron weight 0.006 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: pull-requests 0.006 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "Kaggle notebooks",
+       "hf_id": null,
+       "share_pct": 0.05,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0005 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: kaggle 0.0005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "Jupyter scripts",
+       "hf_id": null,
+       "share_pct": 0.55,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0055 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: jupyter-scripts 0.0055 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      },
+      {
+       "name": "GitHub issues",
+       "hf_id": null,
+       "share_pct": 0.32,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0032 of total 1 (share_pct = weight/total); stage1_8T.yaml data_stages[0] (stable) dataset_weights: github-issues 0.0032 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage1_8T.yaml)"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "name": "SmolLM3 stage 2 pretraining mix (8T-10T, stable)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": 2000000000000,
+     "description": "SmolLM3 pretraining stage 2 (stable phase, 8T to 10T tokens per the blog; the yaml file is named 8T_9T and its stage-2 block starts at step 3,450,001, about 8.1T tokens at 2.36M tokens/step). Blog (https://huggingface.co/blog/smollm3): 'Stage 2: Stable phase (8T -> 10T tokens) We introduce higher quality math and code datasets while maintaining good web coverage: Web: 75% (12% Multilingual); Code: 15% - Adding Stack-Edu; Math: 10% - Introducing FineMath4+, InfiWebMath4+, and MegaMath (including Qwen Q&A, Pro synthetic rewrites, and text-code interleaved blocks)'. Config: stage2_8T_9T.yaml data_stages[1] name 'stable stage 2'.",
+     "components": [
+      {
+       "name": "FineWeb-Edu",
+       "hf_id": "HuggingFaceFW/fineweb-edu",
+       "share_pct": 29.9985,
+       "tokens": null,
+       "note": "raw nanotron weight 0.3 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: fineweb-edu 0.3 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "DCLM-Baseline",
+       "hf_id": "mlfoundations/dclm-baseline-1.0",
+       "share_pct": 32.9984,
+       "tokens": null,
+       "note": "raw nanotron weight 0.33 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: dclm 0.33 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "peS2o",
+       "hf_id": "allenai/peS2o",
+       "share_pct": 1.5999,
+       "tokens": null,
+       "note": "raw nanotron weight 0.016 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: pes2o 0.016 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "Wikipedia (English)",
+       "hf_id": null,
+       "share_pct": 0.1,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: wiki 0.001 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "StackExchange",
+       "hf_id": null,
+       "share_pct": 0.2,
+       "tokens": null,
+       "note": "raw nanotron weight 0.002 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: stackexchange 0.002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "FineWeb2",
+       "hf_id": "HuggingFaceFW/fineweb-2",
+       "share_pct": 11.6994,
+       "tokens": null,
+       "note": "raw nanotron weight 0.117 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: fw2-fra 0.016; fw2-spa 0.02; fw2-deu 0.0232; fw2-ita 0.0105; fw2-por 0.01; fw2-cmn 0.01; fw2-rus 0.01; fw2-fas 0.002; fw2-jpn 0.00325; fw2-kor 0.00325; fw2-hin 0.00325; fw2-tha 0.00325; fw2-vie 5e-05; fw2-ell 0.00225 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "InfiWebMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: infiwebmath 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "FineMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: finemath 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "InfiWebMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: infiwebmath-4plus 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "FineMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.9999,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: finemath-4plus 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "MegaMath web-pro",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 1.9999,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: megamath-web-pro 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "MegaMath QA (Qwen)",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 0.08,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0008 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: megamath-qa-qwen 0.0008 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "MegaMath text-code block",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 1.9999,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: megamath-text-code-block 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "Stack-Edu",
+       "hf_id": "HuggingFaceTB/stack-edu",
+       "share_pct": 11.7344,
+       "tokens": null,
+       "note": "raw nanotron weight 0.11735 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: stack-edu-real-shuffled-Python 0.025; stack-edu-real-shuffled-Java 0.01725; stack-edu-real-shuffled-JavaScript 0.01625; stack-edu-real-shuffled-C 0.007; stack-edu-real-shuffled-Cpp 0.018; stack-edu-real-shuffled-C-Sharp 0.006; stack-edu-real-shuffled-PHP 0.004; stack-edu-TypeScript 0.003; stack-edu-Swift 0.001; stack-edu-real-shuffled-SQL 0.006; stack-edu-Ruby 0.0002; stack-edu-real-shuffled-Markdown 0.00611; stack-edu-HTML 0.00614; stack-edu-Rust 0.0008; stack-edu-Go 0.0005; stack-edu-Shell 0.0001 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "StarCoder2 pull requests",
+       "hf_id": null,
+       "share_pct": 1.1399,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0114 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: pull-requests 0.0114 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "Kaggle notebooks",
+       "hf_id": null,
+       "share_pct": 0.05,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0005 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: kaggle 0.0005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "Jupyter scripts",
+       "hf_id": null,
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: jupyter-scripts 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      },
+      {
+       "name": "GitHub issues",
+       "hf_id": null,
+       "share_pct": 0.4,
+       "tokens": null,
+       "note": "raw nanotron weight 0.004 of total 1.00005 (share_pct = weight/total); stage2_8T_9T.yaml data_stages[1] (stable stage 2) dataset_weights: github-issues 0.004 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage2_8T_9T.yaml)"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "name": "SmolLM3 stage 3 decay mix (10T-11.1T)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": 1100000000000,
+     "description": "SmolLM3 pretraining stage 3 (decay phase, 10T to 11.1T tokens; total pretraining 11.2T). Blog (https://huggingface.co/blog/smollm3): 'Stage 3: Decay Phase (10T -> 11.1T tokens) The final stage further upsamples math and code data. Web: 63% (12% Multilingual); Code: 24% - upsampling of high-quality code data; Math: 13% - upsampling math data and introducing instruction and reasoning datasets such as OpenMathReasoning'. Config: stage3_9T_11T.yaml data_stages[2] name 'decay' (starts step 4,198,001, about 9.9T tokens; train_steps 4,720,000, about 11.1T), linear decay to 0 in the final 10% of steps.",
+     "components": [
+      {
+       "name": "FineWeb-Edu",
+       "hf_id": "HuggingFaceFW/fineweb-edu",
+       "share_pct": 19.8876,
+       "tokens": null,
+       "note": "raw nanotron weight 0.2 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: fineweb-edu 0.2 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "DCLM-Baseline",
+       "hf_id": "mlfoundations/dclm-baseline-1.0",
+       "share_pct": 29.8315,
+       "tokens": null,
+       "note": "raw nanotron weight 0.3 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: dclm 0.3 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "peS2o",
+       "hf_id": "allenai/peS2o",
+       "share_pct": 0.1989,
+       "tokens": null,
+       "note": "raw nanotron weight 0.002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: pes2o 0.002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Wikipedia (English)",
+       "hf_id": null,
+       "share_pct": 0.0199,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: wiki 0.0002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Multilingual Wikipedia",
+       "hf_id": null,
+       "share_pct": 0.7955,
+       "tokens": null,
+       "note": "raw nanotron weight 0.008 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: multilingual_wiki 0.008 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Cosmopedia v2 (SmolLM-Corpus subset)",
+       "hf_id": "HuggingFaceTB/smollm-corpus",
+       "share_pct": 0.3978,
+       "tokens": null,
+       "note": "raw nanotron weight 0.004 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: cosmopedia2 0.004 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "StackExchange",
+       "hf_id": null,
+       "share_pct": 0.0994,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: stackexchange 0.001 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "FineWeb2",
+       "hf_id": "HuggingFaceFW/fineweb-2",
+       "share_pct": 12.3353,
+       "tokens": null,
+       "note": "raw nanotron weight 0.12405 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: fw2-fra 0.018; fw2-spa 0.022; fw2-deu 0.023; fw2-ita 0.0125; fw2-por 0.0045; fw2-cmn 0.01; fw2-rus 0.01; fw2-fas 0.009; fw2-jpn 0.0032; fw2-kor 0.0032; fw2-hin 0.0032; fw2-tha 0.0032; fw2-vie 5e-05; fw2-ell 0.0022 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "InfiWebMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1989,
+       "tokens": null,
+       "note": "raw nanotron weight 0.002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: infiwebmath 0.002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "FineMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1989,
+       "tokens": null,
+       "note": "raw nanotron weight 0.002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: finemath 0.002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "InfiWebMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.9888,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: infiwebmath-4plus 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "FineMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 2.486,
+       "tokens": null,
+       "note": "raw nanotron weight 0.025 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: finemath-4plus 0.025 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "MegaMath web-pro",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 1.3921,
+       "tokens": null,
+       "note": "raw nanotron weight 0.014 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: megamath-web-pro 0.014 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "MegaMath QA (Qwen)",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 0.1989,
+       "tokens": null,
+       "note": "raw nanotron weight 0.002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: megamath-qa-qwen 0.002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "MegaMath text-code block",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 4.9719,
+       "tokens": null,
+       "note": "raw nanotron weight 0.05 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: megamath-text-code-block 0.05 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Stack-Edu",
+       "hf_id": "HuggingFaceTB/stack-edu",
+       "share_pct": 21.0511,
+       "tokens": null,
+       "note": "raw nanotron weight 0.2117 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: stack-edu-real-shuffled-Python 0.07; stack-edu-real-shuffled-Java 0.018; stack-edu-real-shuffled-JavaScript 0.018; stack-edu-real-shuffled-C 0.008; stack-edu-real-shuffled-Cpp 0.044; stack-edu-real-shuffled-C-Sharp 0.006; stack-edu-real-shuffled-PHP 0.006; stack-edu-real-shuffled-TypeScript 0.003; stack-edu-real-shuffled-Swift 0.002; stack-edu-real-shuffled-SQL 0.013; stack-edu-real-shuffled-Ruby 0.001; stack-edu-real-shuffled-Markdown 0.005; stack-edu-HTML 0.0102; stack-edu-real-shuffled-Rust 0.001; stack-edu-real-shuffled-Go 0.0005; stack-edu-real-shuffled-Shell 0.006 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "StarCoder2 pull requests",
+       "hf_id": null,
+       "share_pct": 0.4972,
+       "tokens": null,
+       "note": "raw nanotron weight 0.005 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: pull-requests 0.005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Kaggle notebooks",
+       "hf_id": null,
+       "share_pct": 0.0597,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0006 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: kaggle 0.0006 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Jupyter scripts",
+       "hf_id": null,
+       "share_pct": 1.1933,
+       "tokens": null,
+       "note": "raw nanotron weight 0.012 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: jupyter-scripts 0.012 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "GitHub issues",
+       "hf_id": null,
+       "share_pct": 0.3978,
+       "tokens": null,
+       "note": "raw nanotron weight 0.004 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: github-issues 0.004 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "OpenMathInstruct-2",
+       "hf_id": null,
+       "share_pct": 0.4972,
+       "tokens": null,
+       "note": "raw nanotron weight 0.005 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: openmathinstruct-2 0.005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "OpenMathReasoning",
+       "hf_id": "nvidia/OpenMathReasoning",
+       "share_pct": 0.4972,
+       "tokens": null,
+       "note": "raw nanotron weight 0.005 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: openmathreasoning-4k 0.005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "OpenCodeReasoning",
+       "hf_id": "nvidia/OpenCodeReasoning",
+       "share_pct": 0.0497,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0005 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: open-codereasoning-4k 0.0005 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "natural_reasoning",
+       "hf_id": "facebook/natural_reasoning",
+       "share_pct": 0.0994,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: natural_reasoning 0.001 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND problem-solving",
+       "hf_id": null,
+       "share_pct": 0.2983,
+       "tokens": null,
+       "note": "raw nanotron weight 0.003 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: tiny-gsm-mind-problem-solving 0.003 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND 2-students",
+       "hf_id": null,
+       "share_pct": 0.2983,
+       "tokens": null,
+       "note": "raw nanotron weight 0.003 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: tiny-gsm-mind-2students 0.003 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Dolmino math synth (gsm_gsm8k)",
+       "hf_id": null,
+       "share_pct": 0.0398,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0004 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: dolmino_math_synth_gsm_gsm8k 0.0004 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      },
+      {
+       "name": "Dolmino math synth (basic)",
+       "hf_id": null,
+       "share_pct": 0.0199,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0002 of total 1.00565 (share_pct = weight/total); stage3_9T_11T.yaml data_stages[2] (decay) dataset_weights: dolmino_math_synth_basic 0.0002 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/stage3_9T_11T.yaml)"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "name": "SmolLM3 long-context mix 4k-32k (50B)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": 50000000000,
+     "description": "SmolLM3 long-context extension, first half: 4k to 32k context, RoPE theta 1.5M, 50B tokens, sequence_length 32768, train_steps 20000 in the yaml. Blog (https://huggingface.co/blog/smollm3): 'we trained SmolLM3 on an additional 100B tokens to extend its context length. We sequentially extended the context window in two stages for 50B tokens each ... Both stages upsampled math, code, and reasoning data.' Mix = decay-stage short-context data (tokenized_data/short-context) plus 10% long-context reasoning data (tokenized_data/long-context). Config: long_context_4k_to_32k.yaml data_stages[0] name 'lc stage 1'. Existing row 'Upsampled long-context mix' covers the same config.",
+     "components": [
+      {
+       "name": "FineWeb-Edu",
+       "hf_id": "HuggingFaceFW/fineweb-edu",
+       "share_pct": 12.5367,
+       "tokens": null,
+       "note": "raw nanotron weight 0.125367 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: fineweb-edu 0.125367 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "DCLM-Baseline",
+       "hf_id": "mlfoundations/dclm-baseline-1.0",
+       "share_pct": 26.8643,
+       "tokens": null,
+       "note": "raw nanotron weight 0.268643 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: dclm 0.268643 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "peS2o",
+       "hf_id": "allenai/peS2o",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: pes2o 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Wikipedia (English)",
+       "hf_id": null,
+       "share_pct": 0.0179,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0001791 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: wiki 0.0001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Multilingual Wikipedia",
+       "hf_id": null,
+       "share_pct": 0.7164,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0071638 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: mwiki 0.0071638 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Cosmopedia v2 (SmolLM-Corpus subset)",
+       "hf_id": "HuggingFaceTB/smollm-corpus",
+       "share_pct": 0.3582,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0035819 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: cosmopedia2 0.0035819 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "StackExchange",
+       "hf_id": null,
+       "share_pct": 0.0895,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0008955 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: stackexchange 0.0008955 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "FineWeb2-HQ",
+       "hf_id": "epfml/FineWeb2-HQ",
+       "share_pct": 10.2488,
+       "tokens": null,
+       "note": "raw nanotron weight 0.102488 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: fw2-hq-fra_Latn 0.0161186; fw2-hq-spa_Latn 0.0197005; fw2-hq-deu_Latn 0.020596; fw2-hq-ita_Latn 0.0111935; fw2-hq-por_Latn 0.0040297; fw2-hq-cmn_Hani 0.0089548; fw2-hq-rus_Cyrl 0.0089548; fw2-hq-arb_Arab 0.0080593; fw2-hq-jpn_Jpan 0.0028655; fw2-hq-vie_Latn 4.48e-05; fw2-hq-ell_Grek 0.0019701 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "FineWeb2",
+       "hf_id": "HuggingFaceFW/fineweb-2",
+       "share_pct": 0.8596,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0085965 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: fw2-kor_Hang 0.0028655; fw2-hin_Deva 0.0028655; fw2-tha_Thai 0.0028655 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "InfiWebMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: infiwebmath-3plus 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "FineMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: finemath-3plus 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "InfiWebMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 1.791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0179096 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: infiwebmath-4plus 0.0179096 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "FineMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 2.2387,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0223869 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: finemath-4plus 0.0223869 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "MegaMath web-pro",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 1.2537,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0125367 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-web-pro 0.0125367 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "MegaMath QA (Qwen)",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-qa-qwen 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "MegaMath text-code block",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 6.2683,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0626834 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-text-code-block 0.0626834 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Stack-Edu",
+       "hf_id": "HuggingFaceTB/stack-edu",
+       "share_pct": 20.7482,
+       "tokens": null,
+       "note": "raw nanotron weight 0.207482 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: stack-edu-real-Python 0.080593; stack-edu-real-Java 0.0161186; stack-edu-real-JavaScript 0.0161186; stack-edu-real-C 0.0071638; stack-edu-real-Cpp 0.039401; stack-edu-real-C-Sharp 0.0053729; stack-edu-real-PHP 0.0053729; stack-edu-real-TypeScript 0.0026864; stack-edu-real-Swift 0.001791; stack-edu-real-SQL 0.0116412; stack-edu-real-Ruby 0.0008955; stack-edu-real-Markdown 0.0044774; stack-edu-real-HTML 0.0091339; stack-edu-real-Rust 0.0008955; stack-edu-real-Go 0.0004477; stack-edu-real-Shell 0.0053729 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "StarCoder2 pull requests",
+       "hf_id": null,
+       "share_pct": 0.4477,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0044774 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: pull-requests 0.0044774 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Kaggle notebooks",
+       "hf_id": null,
+       "share_pct": 0.0537,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0005373 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: kaggle 0.0005373 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Jupyter scripts",
+       "hf_id": null,
+       "share_pct": 1.0746,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0107457 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: jupyter-scripts 0.0107457 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "GitHub issues",
+       "hf_id": null,
+       "share_pct": 0.3582,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0035819 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: github-issues 0.0035819 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "OpenMathInstruct-2",
+       "hf_id": null,
+       "share_pct": 2.2387,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0223869 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: openmathinstruct-2 0.0223869 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "OpenMathReasoning",
+       "hf_id": "nvidia/OpenMathReasoning",
+       "share_pct": 0.4477,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0044774 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: openmathreasoning-4k 0.0044774 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "OpenCodeReasoning",
+       "hf_id": "nvidia/OpenCodeReasoning",
+       "share_pct": 0.0448,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0004477 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: opencodereasoning-4k 0.0004477 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "natural_reasoning",
+       "hf_id": "facebook/natural_reasoning",
+       "share_pct": 0.0895,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0008955 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: natural_reasoning 0.0008955 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND problem-solving",
+       "hf_id": null,
+       "share_pct": 0.2686,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0026864 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: problem-solving 0.0026864 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND 2-students",
+       "hf_id": null,
+       "share_pct": 0.2686,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0026864 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: 2students 0.0026864 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Reasoning data 17M samples, no chat template (4k-32k)",
+       "hf_id": null,
+       "share_pct": 9.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.09 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: reasoning_nochatml_17M_4k_to_32k-correct_cpu_tok_4k_to_32k 0.09 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      },
+      {
+       "name": "Reasoning data Tulu ChatML 580k",
+       "hf_id": null,
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1 (share_pct = weight/total); long_context_4k_to_32k.yaml data_stages[0] (lc stage 1) dataset_weights: reasoning_tulu_chatml_580k_all_lengths_cpu_tok_4k_to_32k 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_4k_to_32k.yaml)"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "name": "SmolLM3 long-context mix 32k-64k (50B)",
+     "url": "https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml",
+     "kind": "pretrain",
+     "license": null,
+     "tokens": 50000000000,
+     "description": "SmolLM3 long-context extension, second half: 32k to 64k context, RoPE theta 5M, 50B tokens, sequence_length 65536, train_steps 22000 in the yaml (blog: https://huggingface.co/blog/smollm3, 'for 50B tokens each'). Mix = decay-stage short-context data plus 9% long-context reasoning data, 4% Wiki MCQ and 2% code SFT. Config: long_context_32k_to_64.yaml data_stages[0] name 'lc stage 1'.",
+     "components": [
+      {
+       "name": "FineWeb-Edu",
+       "hf_id": "HuggingFaceFW/fineweb-edu",
+       "share_pct": 15.1932,
+       "tokens": null,
+       "note": "raw nanotron weight 0.151932 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: fineweb-edu 0.151932 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "DCLM-Baseline",
+       "hf_id": "mlfoundations/dclm-baseline-1.0",
+       "share_pct": 24.6643,
+       "tokens": null,
+       "note": "raw nanotron weight 0.246643 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: dclm 0.246643 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "peS2o",
+       "hf_id": "allenai/peS2o",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: pes2o 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Wikipedia (English)",
+       "hf_id": null,
+       "share_pct": 0.0179,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0001791 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: wiki 0.0001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Multilingual Wikipedia",
+       "hf_id": null,
+       "share_pct": 0.2164,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0021638 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: mwiki 0.0021638 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Cosmopedia v2 (SmolLM-Corpus subset)",
+       "hf_id": "HuggingFaceTB/smollm-corpus",
+       "share_pct": 0.3582,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0035819 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: cosmopedia2 0.0035819 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "StackExchange",
+       "hf_id": null,
+       "share_pct": 0.0895,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0008955 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: stackexchange 0.0008955 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "FineWeb2-HQ",
+       "hf_id": "epfml/FineWeb2-HQ",
+       "share_pct": 10.0488,
+       "tokens": null,
+       "note": "raw nanotron weight 0.100488 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: fw2-hq-fra_Latn 0.0161186; fw2-hq-spa_Latn 0.0197005; fw2-hq-deu_Latn 0.020596; fw2-hq-ita_Latn 0.0111935; fw2-hq-por_Latn 0.0040297; fw2-hq-cmn_Hani 0.0089548; fw2-hq-rus_Cyrl 0.0089548; fw2-hq-arb_Arab 0.0080593; fw2-hq-jpn_Jpan 0.0018655; fw2-hq-vie_Latn 4.48e-05; fw2-hq-ell_Grek 0.0009701 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "FineWeb2",
+       "hf_id": "HuggingFaceFW/fineweb-2",
+       "share_pct": 0.7596,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0075965 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: fw2-kor_Hang 0.0018655; fw2-hin_Deva 0.0028655; fw2-tha_Thai 0.0028655 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "InfiWebMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: infiwebmath-3plus 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "FineMath 3+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: finemath-3plus 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "InfiWebMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 0.791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0079096 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: infiwebmath-4plus 0.0079096 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "FineMath 4+",
+       "hf_id": "HuggingFaceTB/finemath",
+       "share_pct": 2.2387,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0223869 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: finemath-4plus 0.0223869 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "MegaMath web-pro",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 1.0537,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0105367 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-web-pro 0.0105367 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "MegaMath QA (Qwen)",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 0.1791,
+       "tokens": null,
+       "note": "raw nanotron weight 0.001791 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-qa-qwen 0.001791 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "MegaMath text-code block",
+       "hf_id": "LLM360/MegaMath",
+       "share_pct": 4.6774,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0467739 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: megamath-text-code-block 0.0467739 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Stack-Edu",
+       "hf_id": "HuggingFaceTB/stack-edu",
+       "share_pct": 19.1573,
+       "tokens": null,
+       "note": "raw nanotron weight 0.191573 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: stack-edu-real-Python 0.0646834; stack-edu-real-Java 0.0161186; stack-edu-real-JavaScript 0.0161186; stack-edu-real-C 0.0071638; stack-edu-real-Cpp 0.039401; stack-edu-real-C-Sharp 0.0053729; stack-edu-real-PHP 0.0053729; stack-edu-real-TypeScript 0.0026864; stack-edu-real-Swift 0.001791; stack-edu-real-SQL 0.0116412; stack-edu-real-Ruby 0.0008955; stack-edu-real-Markdown 0.0044774; stack-edu-real-HTML 0.0091339; stack-edu-real-Rust 0.0008955; stack-edu-real-Go 0.0004477; stack-edu-real-Shell 0.0053729 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "StarCoder2 pull requests",
+       "hf_id": null,
+       "share_pct": 0.4477,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0044774 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: pull-requests 0.0044774 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Kaggle notebooks",
+       "hf_id": null,
+       "share_pct": 0.0537,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0005373 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: kaggle 0.0005373 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "GitHub issues",
+       "hf_id": null,
+       "share_pct": 0.1582,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0015819 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: github-issues 0.0015819 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "OpenMathInstruct-2",
+       "hf_id": null,
+       "share_pct": 2.4387,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0243869 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: openmathinstruct-2 0.0243869 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "OpenMathReasoning",
+       "hf_id": "nvidia/OpenMathReasoning",
+       "share_pct": 1.2477,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0124774 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: openmathreasoning-4k 0.0124774 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "OpenCodeReasoning",
+       "hf_id": "nvidia/OpenCodeReasoning",
+       "share_pct": 0.0448,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0004477 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: opencodereasoning 0.0004477 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "natural_reasoning",
+       "hf_id": "facebook/natural_reasoning",
+       "share_pct": 0.0895,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0008955 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: natural_reasoning 0.0008955 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND problem-solving",
+       "hf_id": null,
+       "share_pct": 0.2686,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0026864 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: problem-solving 0.0026864 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "TinyGSM-MIND 2-students",
+       "hf_id": null,
+       "share_pct": 0.2686,
+       "tokens": null,
+       "note": "raw nanotron weight 0.0026864 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: 2students 0.0026864 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Reasoning data 17M samples, no chat template (4k-32k)",
+       "hf_id": null,
+       "share_pct": 8.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.08 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: reasoning_nochatml_17M_4k_to_32k-correct-ipc_cpu_tok_4k_to_32k 0.08 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Reasoning data Tulu ChatML 580k",
+       "hf_id": null,
+       "share_pct": 1.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.01 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: reasoning_tulu_chatml_580k_all_lengths-correct_cpu_tok_4k_to_32k 0.01 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Wiki MCQ 14M",
+       "hf_id": null,
+       "share_pct": 4.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.04 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: Wiki_MCQ_final_14M 0.04 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      },
+      {
+       "name": "Code SFT Tulu+Nemotron 180k",
+       "hf_id": null,
+       "share_pct": 2.0,
+       "tokens": null,
+       "note": "raw nanotron weight 0.02 of total 1 (share_pct = weight/total); long_context_32k_to_64.yaml data_stages[0] (lc stage 1) dataset_weights: code_sft_tulu_nemotron_180k 0.02 (https://huggingface.co/datasets/HuggingFaceTB/smollm3-configs/blob/main/long_context_32k_to_64.yaml)"
+      }
+     ],
+     "pipeline": []
+    },
+    {
+     "name": "SmolLM3 reasoning mid-training mix (35B x 4 epochs)",
+     "url": "https://huggingface.co/blog/smollm3",
+     "kind": "midtrain",
+     "license": null,
+     "tokens": 35000000000,
+     "description": "SmolLM3 reasoning mid-training after long-context extension. Blog (https://huggingface.co/blog/smollm3): 'Our mid-training dataset contained 35B tokens sourced from Open Thought's OpenThoughts3-1.2M and a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1. We used the ChatML chat template and wrapped packing ... We trained the model for 4 (~140B tokens) epochs'. The blog gives no split between the two sources, so shares are null; no yaml config for this stage in smollm3-configs.",
+     "components": [
+      {
+       "name": "OpenThoughts3-1.2M",
+       "hf_id": "open-thoughts/OpenThoughts3-1.2M",
+       "share_pct": null,
+       "tokens": null,
+       "note": "blog says 'sourced from Open Thought's OpenThoughts3-1.2M'; share not published (https://huggingface.co/blog/smollm3)"
+      },
+      {
+       "name": "Llama-Nemotron-Post-Training-Dataset-v1.1 (subset, R1 reasoning traces)",
+       "hf_id": null,
+       "share_pct": null,
+       "tokens": null,
+       "note": "blog: 'a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1'; share not published (https://huggingface.co/blog/smollm3)"
+      }
+     ],
+     "pipeline": []
+    }
+   ]
+  }
+ ]
+}

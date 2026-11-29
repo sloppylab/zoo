@@ -43,7 +43,7 @@ python3 -I py/import_meta.py registry.db
 grep -v '^$' seeds/models/compare.txt | xargs python3 -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
 sqlite3 registry.db "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 python3 -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
-python3 -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json
+python3 -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/smollm3_stages.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json
 sqlite3 registry.db < sql/closed_openness.sql   # closed models: all openness components closed
 sqlite3 registry.db < sql/orgs_apply.sql        # seeds/org_aliases.csv + seeds/model_orgs.csv
 sqlite3 registry.db < sql/bench_categories_apply.sql   # seeds/bench_categories.csv
@@ -74,6 +74,7 @@ python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.
 sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
 python3 -I py/import_hf_datasets.py registry.db   # HF api/tree/size/README per dataset -> library/datasets/, fills NULL fields, components by bytes, relations, papers, domain, data_from/data_to
 python3 -I py/extract_dataset_cards.py registry.db   # cached LLM replies (library/datasets/*/extract.json) -> components, pipeline steps, lineage, size_tokens, data_from/data_to; LLM calls only with ZOO_LLM=1
+python3 -I py/apply_dataset_fixes.py registry.db   # again: hand-reviewed setfield rows win over the automatic passes above (idempotent)
 python3 -I py/import_languages.py registry.db   # claimed / trained / measured languages (seeds/languages.csv, dataset_languages.csv, bench_languages.csv); needs datasets fixed + v_eval_pick
 python3 -I py/check_evals.py registry.db
 python3 -I py/divergence.py registry.db > reports/divergence_report.txt

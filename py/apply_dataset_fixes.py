@@ -4,7 +4,9 @@ usage: python3 -I py/apply_dataset_fixes.py registry.db      run after import_da
 1. seeds/datasets_add.csv (name,hf_id,url,kind,license,description,note): insert a row unless one exists with the same hf_id (case-insensitive),
    or, for rows without hf_id, the same name. Existing rows are never changed here.
 2. seeds/dataset_fixes.csv (action,a,b,c,note): rename / merge / sethf / repoint_component / unlink_ablation; see the seed's comment lines.
-   Keys are names or hf_ids ('name:<n>' / 'hf:<id>'), never ids. A step whose target is missing or already done is skipped."""
+   Keys are names or hf_ids ('name:<n>' / 'hf:<id>'), never ids. A step whose target is missing or already done is skipped.
+   setfield: a=key, b=field (kind|domain|data_from|data_to|data_dates_how|license), c=value ('' sets NULL); note carries the source (URL + quote).
+   field 'license' sets license_raw=c and license_id by licenses.spdx_id or name (case-insensitive), creating the licenses row if absent."""
 import csv, os, sqlite3, sys
 db = sqlite3.connect(sys.argv[1], timeout=900); db.execute("PRAGMA foreign_keys=OFF")
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,12 +23,22 @@ for r in seed("datasets_add.csv"):
     lic = db.execute("SELECT id FROM licenses WHERE spdx_id=?", (r["license"],)).fetchone() if r["license"] else None
     db.execute("INSERT INTO datasets(name,hf_id,url,kind,license_id,license_raw,description) VALUES (?,?,?,?,?,?,?)",
                (r["name"], h, r["url"] or None, r["kind"] or None, lic and lic[0], r["license"] or None, r["description"] or None)); added += 1
-n = {"rename": 0, "merge": 0, "sethf": 0, "repoint": 0, "unlink": 0}
+n = {"setfield": 0, "rename": 0, "merge": 0, "sethf": 0, "repoint": 0, "unlink": 0}
 refs = [(t, c) for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
         for (_, _, tbl, c, *_x) in db.execute(f"SELECT * FROM pragma_foreign_key_list('{t}')").fetchall() if tbl == "datasets"]
 for r in seed("dataset_fixes.csv"):
     a, b, c, act = r["a"], r["b"], r["c"], r["action"]
-    if act == "rename":
+    if act == "setfield":
+        i = find(a)
+        if i is None: continue
+        if b in ("kind", "domain", "data_from", "data_to", "data_dates_how"):
+            cur = db.execute(f"UPDATE datasets SET {b}=? WHERE id=? AND {b} IS NOT ?", (c or None, i, c or None)); n["setfield"] += cur.rowcount
+        elif b == "license":
+            l = db.execute("SELECT id FROM licenses WHERE lower(spdx_id)=lower(?) OR lower(name)=lower(?) ORDER BY id LIMIT 1", (c, c)).fetchone()
+            if l is None: l = (db.execute("INSERT INTO licenses(spdx_id,name) VALUES (?,?)", (c.lower(), c)).lastrowid,)
+            cur = db.execute("UPDATE datasets SET license_raw=?, license_id=? WHERE id=? AND (license_raw IS NOT ? OR license_id IS NOT ?)", (c, l[0], i, c, l[0])); n["setfield"] += cur.rowcount
+        else: print("warn: setfield unknown field", b)
+    elif act == "rename":
         cur = db.execute("UPDATE datasets SET name=? WHERE lower(hf_id)=lower(?) AND name=?", (c, a, b)); n["rename"] += cur.rowcount
     elif act == "merge":
         keep, drop = find(a), find(b)
@@ -47,4 +59,4 @@ for r in seed("dataset_fixes.csv"):
         cur = db.execute("UPDATE dataset_quality_evals SET dataset_id=NULL WHERE dataset_label=? AND dataset_id IS NOT NULL", (a,)); n["unlink"] += cur.rowcount
     else: print("warn: unknown action", act)
 db.commit()
-print(f"dataset fixes: {added} datasets added; {n['rename']} renamed, {n['merge']} merged, {n['sethf']} hf_id set, {n['repoint']} components repointed, {n['unlink']} ablation rows unlinked")
+print(f"dataset fixes: {added} datasets added; {n['setfield']} fields set, {n['rename']} renamed, {n['merge']} merged, {n['sethf']} hf_id set, {n['repoint']} components repointed, {n['unlink']} ablation rows unlinked")
