@@ -356,7 +356,7 @@ Z.refresh=route;   /* re-render the current view */
 var SUB={models:[['models','List'],['trends','Trends'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
   datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare'],['ablations','Ablations']],
   benches:[['benches','Leaderboards'],['divergence','Source divergence']],
-  papers:[['papers','List'],['read','Read (pilot)']]};
+  papers:[['papers','List'],['read','Read (pilot)'],['pipeline','Pipeline']]};
 var SUBOF={paper:'papers',model:'models',feature:'models',dataset:'datasets',ablation:'ablations',bench:'benches'};
 function drawSub(group,name){
   var app=$('#app');if(!app)return;var s=$('#subnav');

@@ -1,8 +1,17 @@
 #!/bin/bash
-# usage: scripts/pilot/v3_batch.sh <id>...   label with v3 (2 papers in parallel, reasoning low), then resolve one by one (shared registry)
+# usage: [FORCE=1] scripts/pilot/v3_batch.sh <id>...
+# label with v3 (2 papers in parallel, reasoning low), then resolve one by one (shared registry).
+# Papers whose labels are cached (extract/paragraphs.v3.json.raw.json) are NOT relabelled (no LLM spend) unless FORCE=1.
+# Each paper is one run in data/obs.db (py/obs.py): `python3 py/obs.py status`, page #/pipeline.
 cd "$(dirname "$0")/../.."
 PY=~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python; export REASONING=low
-printf '%s\n' "$@" | xargs -P 2 -I{} sh -c "LABEL_ONLY=1 $PY scripts/pilot/label_v3.py . {} > logs/v3-label-{}.log 2>&1; echo labelled {}: \$(tail -1 logs/v3-label-{}.log | cut -c1-120)"
+export OBS_BATCH="${OBS_BATCH:-v3-batch-$(date +%Y%m%d-%H%M%S)}"
+[ -z "$OBS_RUN" ] && exec python3 -I py/obs.py run --step other --batch "$OBS_BATCH" -- "$0" "$@"   # the whole batch is one run too (exit code, heartbeat)
+raw() { echo "library/arxiv/${1%%.*}/$1/extract/paragraphs.v3.json.raw.json"; }
+TODO=(); for a in "$@"; do if [ -z "$FORCE" ] && [ -s "$(raw "$a")" ]; then echo "cached labels, skip labelling $a"; else TODO+=("$a"); fi; done
+if [ ${#TODO[@]} -gt 0 ]; then
+  printf '%s\n' "${TODO[@]}" | OBS_BATCH="$OBS_BATCH" xargs -P 2 -I{} sh -c "OBS_LOG=logs/v3-label-{}.log LABEL_ONLY=1 $PY scripts/pilot/label_v3.py . {} > logs/v3-label-{}.log 2>&1; echo labelled {}: \$(tail -1 logs/v3-label-{}.log | cut -c1-120)"
+fi
 echo LABELLED
-for a in "$@"; do REUSE=1 $PY scripts/pilot/label_v3.py . $a > logs/v3-resolve-$a.log 2>&1; echo "resolved $a: $(tail -1 logs/v3-resolve-$a.log | cut -c1-200)"; done
+for a in "$@"; do OBS_LOG=logs/v3-resolve-$a.log REUSE=1 $PY scripts/pilot/label_v3.py . $a > logs/v3-resolve-$a.log 2>&1; echo "resolved $a: $(tail -1 logs/v3-resolve-$a.log | cut -c1-200)"; done
 echo ALL-RESOLVED
