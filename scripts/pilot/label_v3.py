@@ -15,7 +15,9 @@ from tokenizers import Tokenizer
 
 ZOO, AX = sys.argv[1], sys.argv[2]
 OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ZOO, "library/arxiv", AX.split(".")[0], AX, "extract/paragraphs.v3.json")
-REG = os.path.join(ZOO, "scripts/pilot/ideas_registry.json")
+REG = os.environ.get("REG_PATH") or os.path.join(ZOO, "scripts/pilot/ideas_registry.json")
+MATCH_K = int(os.environ.get("MATCH_K", "3")); MATCH_FLOOR = float(os.environ.get("MATCH_FLOOR", "0.9"))   # candidate pre-filter for the pairwise judge
+EMB_CACHE = os.path.join(ZOO, "scripts/pilot/emb_cache.npz")
 E5 = os.path.expanduser("~/disk/sloppylab/mop/classifiers/v2/emb/e5s")
 MODEL = "deepseek-v4.1-flash"
 
@@ -26,8 +28,18 @@ sess = ort.InferenceSession(f"{E5}/onnx/model_int8.onnx", so, providers=["CPUExe
 INP = [i.name for i in sess.get_inputs()]
 
 
+import hashlib
+_EC = {}   # sha1(prefix+text) -> vector, persisted so every registry entry is embedded once
+if os.path.exists(EMB_CACHE):
+    _z = np.load(EMB_CACHE); _EC = dict(zip(_z["k"].tolist(), _z["v"]))
 def embed(texts, prefix="query: "):
     if not texts: return np.zeros((0, 384), np.float32)
+    ks = [hashlib.sha1((prefix + t).encode()).hexdigest() for t in texts]; todo = [i for i, k in enumerate(ks) if k not in _EC]
+    if todo:
+        for i, v in zip(todo, _embed_raw([texts[i] for i in todo], prefix)): _EC[ks[i]] = v
+        np.savez(EMB_CACHE, k=np.array(list(_EC)), v=np.stack(list(_EC.values())))
+    return np.stack([_EC[k] for k in ks])
+def _embed_raw(texts, prefix):
     enc = [tok.encode(prefix + t) for t in texts]; out = np.zeros((len(texts), 384), np.float32)
     for i in range(0, len(texts), 16):
         b = enc[i:i + 16]; L = max(len(e.ids) for e in b)
@@ -48,11 +60,15 @@ def first_ok(fw, text):
     a, b = norm(fw).split()[:4], norm(text).split()[:4]
     return bool(a) and a == b[:len(a)]
 SPELL = [("optimisation", "optimization"), ("normalisation", "normalization"), ("regularisation", "regularization"), ("tokeniser", "tokenizer")]
+GENERIC = {"model", "models", "method", "methods", "approach", "technique", "techniques", "framework", "algorithm", "strategy"}
 def name_key(n):
     n = (n or "").lower()
     for a, b in SPELL: n = n.replace(a, b)
     n = re.sub(r"\([^)]*\)", " ", n)            # drop "(DPO)"
-    return norm(n)
+    w = [x for x in norm(n).split() if x not in ("the", "a", "an")]
+    while len(w) > 1 and w[-1] in GENERIC: w.pop()   # "mixture of experts model" == "mixture of experts"
+    if w and len(w[-1]) > 3 and w[-1].endswith("s") and not w[-1].endswith(("ss", "us", "is")): w[-1] = w[-1][:-1]   # plural
+    return " ".join(w)
 def acronym(n):
     m = re.search(r"\(([A-Za-z0-9\-]{2,10})\)", n or "")
     return m.group(1).lower() if m else None
@@ -244,13 +260,16 @@ plinks = []
 if keys:
     EN = embed([ntext(("new", k)) for k in keys]); EA = np.vstack([EN, REMB])
     pairs = set()
-    nk = len(keys)
+    nk = len(keys); DBG = os.environ.get("DEBUG_CAND"); shown = 0
     for a, row in enumerate(EN @ EA.T):
         row[a] = -1
-        same_paper = np.argsort(-row[:nk])[:2]                   # 2 nearest among this paper's new ideas
-        other = nk + np.argsort(-row[nk:])[:2]                    # 2 nearest in the registry (other papers, seeds): reserved slots,
-        for b in list(same_paper) + list(other):                  # so a paper's own near-duplicates cannot crowd out cross-paper matches
-            b = int(b); pairs.add((a, b) if a < b or b >= nk else (b, a))
+        top = [int(b) for b in np.argsort(-row)[:MATCH_K] if row[b] >= MATCH_FLOOR]          # free local pre-filter: top-k above the floor
+        if not any(b >= nk for b in top):                                                    # keep one registry slot so a paper's own near-duplicates
+            b = nk + int(np.argmax(row[nk:]))                                                # cannot crowd out a cross-paper match
+            if row[b] >= MATCH_FLOOR: top = top[:MATCH_K - 1] + [b]
+        if DBG and a % 12 == 0 and shown < 5:
+            shown += 1; print("CAND", ntext(("new", keys[a]))[:90], "->", [(round(float(row[b]), 3), ntext(NODES[b])[:70]) for b in np.argsort(-row)[:MATCH_K]], "| kept", len(top), flush=True)
+        for b in top: pairs.add((a, b) if a < b or b >= nk else (b, a))
     pairs = sorted(pairs)
     def jbatch(ps):
         txt = "\n".join(f"{n}. A = {ntext(NODES[a])}\n   B = {ntext(NODES[b])}" for n, (a, b) in enumerate(ps))

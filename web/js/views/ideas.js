@@ -17,6 +17,15 @@ var DIR={positive:['works','var(--c2)'],negative:['does not work','var(--c4)'],n
 function dirbar(i){var t=i.dir||{};return ['positive','negative','mixed','neutral'].filter(function(k){return t[k]}).map(function(k){return '<span title="'+esc(DIR[k][0])+'" style="color:'+DIR[k][1]+';font-weight:600;margin-right:6px">'+(k==='positive'?'+':k==='negative'?'−':k==='mixed'?'±':'○')+t[k]+'</span>'}).join('')}
 function rels(o){return Object.keys(o.rels||{}).map(function(k){return (REL[k]||k)+' '+o.rels[k]}).join(', ')}
 
+function impTip(m){return 'importance '+m.score+' = evidence '+m.evidence+' ('+m.measured+' measured, '+m.asserted+' asserted, '+m.cited+' cited claims) + citations '+m.citations+' ('+n(m.citations_raw)+' cites over '+m.n_papers+' papers) + contested '+m.contested+' + mentions '+m.mentions}
+function impbar(i,max){var m=i.imp;return '<span title="'+esc(impTip(m))+'" style="display:inline-block;width:60px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle"><span style="display:block;height:8px;width:'+Math.round(60*m.score/max)+'px;background:var(--c2);border-radius:4px"></span></span> <b>'+m.score+'</b>'}
+function impbox(i){var m=i.imp;return '<section class="panel detail" style="margin-top:10px"><h3 class="h3">Importance <small>'+m.score+'; simple sum, see docs/PAPERS.md</small></h3>'+
+  '<table class="t"><tr><td>Evidence</td><td class="num">'+m.evidence+'</td><td><small>per paper, strongest claim basis: measured 1, asserted .4, cited .2, mention only .1 ('+m.measured+' measured, '+m.asserted+' asserted, '+m.cited+' cited claims)</small></td></tr>'+
+  '<tr><td>Citations</td><td class="num">'+m.citations+'</td><td><small>0.25 × Σ log(1+citations), '+n(m.citations_raw)+' citations over '+m.n_papers+' papers</small></td></tr>'+
+  '<tr><td>Contested</td><td class="num">'+m.contested+'</td><td><small>+1.5 if two papers disagree</small></td></tr>'+
+  '<tr><td>Mentions</td><td class="num">'+m.mentions+'</td><td><small>0.5 × log(1+'+n(i.mentions)+' mentions)</small></td></tr></table>'+
+  '<p style="font-size:12px;color:var(--mute)">Not scored: '+m.papers_for+' papers for, '+m.papers_against+' against, outcome balance '+(m.balance==null?'n/a':(m.balance>0?'+':'')+m.balance)+' (+1 all positive). Adoption by models is not included (no concept-to-model mapping for ideas yet).</p></section>'}
+
 function card(M,s,who){
   var i=M[s];
   return '<div style="flex:1;min-width:260px;max-width:50%"><div style="font-size:11px;color:var(--mute)">'+who+'</div><div style="font-weight:600">'+ilink(i)+' <small style="font-weight:400;color:var(--mute)">'+esc(i.status)+'</small></div>'+
@@ -43,29 +52,30 @@ function queue(el,M,S){
         .catch(function(e){row.querySelectorAll('button').forEach(function(x){x.disabled=false});row.querySelector('.msg').textContent='Not saved: '+e.message})}})})}
 
 function index(el,P){
-  P=P||{};var q=(P.q||'').toLowerCase(),st=P.status||'',sort=P.sort||'mentions',lim=+P.n||150,con=P.contested==='1';
+  P=P||{};var q=(P.q||'').toLowerCase(),st=P.status||'',sort=P.sort||'importance',lim=+P.n||150,con=P.contested==='1';
   el.innerHTML='<section class="panel detail"><div class="empty">Loading ideas…</div></section>';
   return load().then(function(d){
     var M=by(d),A=d.ideas;
     var R=A.filter(function(i){return (!st||i.status===st)&&(!con||(i.contested||[]).length)&&(!q||(i.name+' '+i.aliases.join(' ')+' '+i.definition).toLowerCase().indexOf(q)>=0)});
-    R.sort(sort==='name'?function(a,b){return a.name.localeCompare(b.name)}:sort==='claims'?function(a,b){return b.claim_papers-a.claim_papers||b.claims.length-a.claims.length||a.name.localeCompare(b.name)}:function(a,b){return b.mentions-a.mentions||b.papers.length-a.papers.length||a.name.localeCompare(b.name)});
-    function link(o){var p={q:P.q||'',status:st,sort:sort==='mentions'?'':sort,contested:con?'1':'',n:''};for(var k in o)p[k]=o[k];return Z.link('ideas','',p)}
+    R.sort(sort==='mentions'?function(a,b){return b.mentions-a.mentions||b.papers.length-a.papers.length||a.name.localeCompare(b.name)}:sort==='name'?function(a,b){return a.name.localeCompare(b.name)}:sort==='claims'?function(a,b){return b.claim_papers-a.claim_papers||b.claims.length-a.claims.length||a.name.localeCompare(b.name)}:function(a,b){return b.imp.score-a.imp.score||a.name.localeCompare(b.name)});
+    var mx=Math.max.apply(null,[0.01].concat(A.map(function(i){return i.imp.score})));
+    function link(o){var p={q:P.q||'',status:st,sort:sort==='importance'?'':sort,contested:con?'1':'',n:''};for(var k in o)p[k]=o[k];return Z.link('ideas','',p)}
     function chip(on,href,t){return '<a class="chip" href="'+esc(href)+'" aria-pressed="'+on+'" style="text-decoration:none">'+t+'</a>'}
     var cs={};A.forEach(function(i){cs[i.status]=(cs[i.status]||0)+1});
     var h='<div class="dh"><div><h2>Ideas <small style="font-weight:400;color:var(--mute)">what the papers propose and use, merged into one list</small></h2><div class="sub"><span>'+n(A.length)+' ideas</span><span>'+n(d.papers_labelled)+' papers labelled</span><span>'+n(d.claims||0)+' claims</span><span>'+d.decided+' merge decisions made</span></div></div></div>';
     h+='<div id="queue"></div>';
     h+='<section class="panel" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Status</b>'+chip(!st,link({status:''}),'All')+['seed','candidate'].map(function(s){return chip(st===s,link({status:s}),s+' <small>'+n(cs[s]||0)+'</small>')}).join('')+'</div>'+
-      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+chip(sort==='mentions',link({sort:''}),'Mentions')+chip(sort==='claims',link({sort:'claims'}),'Claims (papers)')+chip(sort==='name',link({sort:'name'}),'Name')+'</div>'+
+      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+chip(sort==='importance',link({sort:''}),'Importance')+chip(sort==='mentions',link({sort:'mentions'}),'Mentions')+chip(sort==='claims',link({sort:'claims'}),'Claims (papers)')+chip(sort==='name',link({sort:'name'}),'Name')+'</div>'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Claims</b>'+chip(!con,link({contested:''}),'All')+chip(con,link({contested:'1'}),'Papers disagree <small>'+n(A.filter(function(i){return (i.contested||[]).length}).length)+'</small>')+'</div>'+
       '<form class="chips" id="iq"><b style="font-size:12px;align-self:center;width:60px">Find</b><input name="q" value="'+esc(P.q||'')+'" placeholder="name, alias or definition" style="font:inherit;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:280px"></form></section>';
     var rows=R.slice(0,lim).map(function(i){
       var par=i.parent&&M[i.parent];
       return '<tr><td style="max-width:260px">'+ilink(i)+(i.merged.length?' <small style="color:var(--mute)" title="merged: '+esc(i.merged.map(function(m){return m.name}).join(', '))+'">+'+i.merged.length+'</small>':'')+'</td>'+
-        '<td style="max-width:520px;font-size:13px">'+short(i.definition,200)+'</td><td class="num">'+(i.mentions||'')+'</td><td class="num">'+(i.papers.length||'')+'</td><td style="white-space:nowrap">'+dirbar(i)+((i.contested||[]).length?' <span title="papers disagree" style="color:var(--c4)">⚡</span>':'')+'</td><td><small>'+(par?ilink(par):'')+'</small></td><td><small>'+esc(i.status)+'</small></td></tr>'});
-    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['Concept','Definition','>Mentions','>Papers','Claims','Parent','Status'],rows,'No ideas match.')+
+        '<td style="white-space:nowrap">'+impbar(i,mx)+'</td><td style="max-width:520px;font-size:13px">'+short(i.definition,200)+'</td><td class="num">'+(i.mentions||'')+'</td><td class="num">'+(i.papers.length||'')+'</td><td style="white-space:nowrap">'+dirbar(i)+((i.contested||[]).length?' <span title="papers disagree" style="color:var(--c4)">⚡</span>':'')+'</td><td><small>'+(par?ilink(par):'')+'</small></td><td><small>'+esc(i.status)+'</small></td></tr>'});
+    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['Concept','Importance','Definition','>Mentions','>Papers','Claims','Parent','Status'],rows,'No ideas match.')+
       (R.length>lim?'<p><a href="'+esc(link({n:String(lim+300)}))+'">Show more ('+n(R.length-lim)+' left)</a></p>':'')+
-      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Claims: + works, − does not work, ± mixed, ○ no clear effect (a claim "A vs B" counts for both, flipped for B); ⚡ = two papers disagree. Mentions = paragraph tags in the papers labelled so far (see Papers, Read), so most ideas are 0 until their papers are read. Seed = from the architecture catalogue, candidate = proposed by a paper. A merged idea keeps its mentions and takes the other name as an alias.</p></section>';
+      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Importance: hover the bar for the breakdown (evidence, citations, contested, mentions; formula in docs/PAPERS.md). Claims: + works, − does not work, ± mixed, ○ no clear effect (a claim "A vs B" counts for both, flipped for B); ⚡ = two papers disagree. Mentions = paragraph tags in the papers labelled so far (see Papers, Read), so most ideas are 0 until their papers are read. Seed = from the architecture catalogue, candidate = proposed by a paper. A merged idea keeps its mentions and takes the other name as an alias.</p></section>';
     el.innerHTML=h;
     queue(el,M,d.suggestions.slice());
     var f=el.querySelector('#iq');if(f)f.onsubmit=function(e){e.preventDefault();location.hash=link({q:f.q.value.trim(),n:''})};
@@ -86,6 +96,7 @@ function page(el,slug){
       (i.merged.length?'<p style="font-size:12px;color:var(--mute)">Merged in by your decisions: '+esc(i.merged.map(function(m){return m.name}).join(', '))+'</p>':'')+'</section>';
     if(par||i.children.length)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Place in the tree</h3>'+(par?'<p style="margin:0 0 6px">Parent: '+ilink(par)+'</p>':'')+
       (i.children.length?'<div class="chips">'+i.children.map(function(c){return '<a class="fl vchip" href="'+esc(Z.link('idea',c))+'">'+esc(M[c].name)+'</a>'}).join('')+'</div>':'')+'</section>';
+    h+=impbox(i);
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Papers <small>'+i.papers.length+'; reading view filtered to this idea</small></h3>'+
       Z.tbl(['Paper','>Mentions',''],i.papers.map(function(p){return '<tr><td>'+plink(p)+' <small class="mono" style="color:var(--mute)">'+esc(p.id)+'</small></td><td class="num">'+(p.n||'')+'</td><td>'+(p.n?'<a href="'+esc(Z.link('read',p.id,{idea:i.slug}))+'">read</a>':'')+'</td></tr>'}),'No paper yet.')+'</section>';
     if((i.claims||[]).length){

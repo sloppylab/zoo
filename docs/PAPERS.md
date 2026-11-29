@@ -342,3 +342,8 @@ idea resolution, `LABEL_ONLY=1` stops after labelling, `REASONING=low` sets the 
   FineWeb negative (worse downstream). Cost of the 5: labelling 880K in / 881K out = $0.66, matching 236K / 659K = $0.43 (pairwise
   judging is now 40% of the cost). Known gaps: synonyms left unmerged (single-dump vs individual-snapshot deduplication,
   mixture-of-experts vs mixture-of-experts-model); "disagree" also fires when the two claims measure different outcomes.
+
+## Idea importance (`py/ideas_api.py`, shown on `#/ideas`)
+`importance = evidence + citations + contested + mentions`. Evidence: per paper the strongest claim basis (measured 1, asserted .4, cited .2, mention-only .1), summed over papers.
+Citations: 0.25 * sum of log1p(citations) over the idea's papers (`papers.citations`). Contested: +1.5 if papers disagree. Mentions: 0.5 * log1p(mentions).
+Papers for/against and outcome balance are reported, not scored. Adoption by models is omitted: no concept-to-model mapping exists for ideas.

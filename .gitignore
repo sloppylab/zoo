@@ -25,3 +25,4 @@ data/catalogs/zips/
 .claude/worktrees/
 library/
 data/data_provenance
+scripts/pilot/emb_cache.npz

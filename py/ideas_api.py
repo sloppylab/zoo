@@ -3,7 +3,7 @@ Ideas: scripts/pilot/ideas_registry.json (override: $ZOO_IDEAS_REGISTRY). Mentio
 (library/arxiv/<yymm>/<id>/extract/paragraphs.v2.json, $ZOO_LIBRARY overrides the library root), chunk.label.ideas[].
 Human decisions: seeds/idea_decisions.csv (a,b,decision,decided_at), the only place they live. same = b becomes an alias of a,
 child_of = b's parent is a, different = never suggest the pair again."""
-import csv, glob, json, os, re, sqlite3, time
+import csv, glob, json, math, os, re, sqlite3, time
 
 DECISIONS = ("same", "child_of", "different")
 STOP = set("the of for model models based a an and in on to with via using by from as at is are its their into over".split())
@@ -92,6 +92,34 @@ def _claims(out, claims, top, titles):
         o["claims"].sort(key=lambda x: (x["vs"] or "~", x["direction"], x["paper"]))
 
 
+BASIS_W = {"measured": 1.0, "asserted": 0.4, "cited": 0.2}   # experiment/ablation > author assertion > citing others
+
+
+def _importance(out, cites):
+    """importance = evidence + citations + contested + mentions (all components kept in o["imp"] so the UI can show why):
+      evidence  = sum over papers with a claim of the strongest basis weight in that paper (measured 1, asserted .4, cited .2); mention-only paper .1
+      citations = 0.25 * sum over the idea's papers of log1p(citations)
+      contested = +1.5 if two papers disagree (one positive, one negative, same counterpart)
+      mentions  = 0.5 * log1p(paragraph mentions)
+    Support/against counts and outcome balance are reported, not scored. Adoption (models using it) is not included: no cheap concept->model mapping."""
+    for o in out.values():
+        ev, sup, ag = {}, set(), set()
+        for c in o["claims"]:
+            w = BASIS_W.get(c["basis"], 0.2); ev[c["paper"]] = max(ev.get(c["paper"], 0), w)
+            if c["direction"] == "positive": sup.add(c["paper"])
+            elif c["direction"] == "negative": ag.add(c["paper"])
+        ids = [p["id"] for p in o["papers"]]
+        for a in ids: ev.setdefault(a, 0.1)
+        cw = sum(math.log1p(cites.get(a) or 0) for a in ids)
+        pos, neg = o["dir"]["positive"], o["dir"]["negative"]
+        c = {"evidence": round(sum(ev.values()), 2), "citations": round(0.25 * cw, 2), "contested": 1.5 if o["contested"] else 0.0,
+             "mentions": round(0.5 * math.log1p(o["mentions"]), 2)}
+        o["imp"] = dict(c, score=round(sum(c.values()), 2), n_papers=len(ids), claim_papers=o["claim_papers"], papers_for=len(sup), papers_against=len(ag),
+                        measured=sum(1 for x in o["claims"] if x["basis"] == "measured"), asserted=sum(1 for x in o["claims"] if x["basis"] == "asserted"),
+                        cited=sum(1 for x in o["claims"] if x["basis"] == "cited"), balance=round((pos - neg) / (pos + neg), 2) if pos + neg else None,
+                        citations_raw=sum(cites.get(a) or 0 for a in ids))
+
+
 def _toks(s):
     ws = [w for w in re.findall(r"[a-z0-9]+", (s or "").lower().replace("-", " ")) if w not in STOP]
     return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in ws}
@@ -156,11 +184,12 @@ def build(root, db_path=None):
         elif d.get("decision") == "child_of": parent_set[d["b"]] = d["a"]
     decided = {frozenset((d["a"], d["b"])) for d in decs}
     ments, titles, claims = _mentions(root)
-    titles_db = {}
+    titles_db, cites = {}, {}
     if db_path and os.path.isfile(db_path):
         try:
             db = sqlite3.connect("file:%s?mode=ro" % db_path, uri=True)
             titles_db = {a: t for a, t in db.execute("select arxiv_id, title from papers where arxiv_id is not null")}
+            cites = {a: c for a, c in db.execute("select arxiv_id, citations from papers where arxiv_id is not null")}
         except Exception: pass
     out = {s: {"slug": s, "name": i["name"], "aliases": list(i["aliases"]), "definition": i.get("definition") or "", "status": i.get("status") or "candidate",
                "merged": [], "papers": set(i["papers"]), "rels": {}, "mentions": 0, "quotes": [], "pm": {}} for s, i in by.items() if s not in merged}
@@ -186,7 +215,8 @@ def build(root, db_path=None):
                        for ax in sorted(o["papers"], key=lambda a: (-o["pm"].get(a, 0), a))]
         del o["pm"]; o["quotes"] = o["quotes"][:10]
     _claims(out, claims, top, titles)
+    _importance(out, cites)
     live = [dict(by[s], aliases=out[s]["aliases"], parent=out[s]["parent"]) for s in out]
     sug = suggest(live, decided)
-    return {"ideas": sorted(out.values(), key=lambda o: (-o["mentions"], o["name"].lower())), "suggestions": sug, "decided": len(decs), "claims": len(claims),
+    return {"ideas": sorted(out.values(), key=lambda o: (-o["imp"]["score"], o["name"].lower())), "suggestions": sug, "decided": len(decs), "claims": len(claims),
             "papers_labelled": len(titles)}
