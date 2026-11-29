@@ -4,7 +4,7 @@ Read `README.md` for the project, `REGISTRY.md` for how to run + the file index.
 Older session notes (audit method, benchmark infra P0, BENCH_* docs): `backups/HANDOFF-2026-11-27-before-rewrite.md`.
 
 ## Run
-`python3 -I py/serve.py` → http://127.0.0.1:8765 (stdlib, reads `registry.db` live, page polls every 5 s; dies on reboot).
+`.venv/bin/python -I py/serve.py 8766` (Postgres `zoo`, schema `live`; needs Postgres up: see AGENTS.md Commands; reads the DB live, page polls every 5 s; dies on reboot). Until the owner switches, 8766 may still run the SQLite-era tree.
 Views: **Models** (type chips, release-date filter + sort, tabs per model), **Datasets** (`#ds<id>`), **Coverage**, **Benchmark divergence** (`#div`), **What "true OSS" means**.
 Deep links: `#m<id>` or `#m<id>:bench|data|pipe|open|train|ov`. APIs: `/api/catalog`, `/api/datasets`, `/api/divergence`, `/api/external`, `POST /api/ingest`.
 
