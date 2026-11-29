@@ -7,10 +7,14 @@ def key(n):
     n = re.sub(r"\([^)]*\)", " ", (n or "").lower()).replace("normalisation", "normalization")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", n).split())
 R = json.load(open(REG)); by = {}; redirect = {}
+from collections import Counter
+# an alias counts only when it belongs to ONE seed entry: generic aliases ("attention", "precision") must not chain merges
+AC = Counter(k for x in R if x.get("status") == "seed" for k in {key(a) for a in x.get("aliases", [])})
 for x in R:
     if x.get("status") != "seed": continue
-    ks = {key(x["name"])} | {key(a) for a in x.get("aliases", []) if len(key(a)) > 3}
-    hit = next((by[k] for k in ks if k in by), None)
+    ks = {key(x["name"])} | {key(a) for a in x.get("aliases", []) if len(key(a)) > 3 and AC[key(a)] == 1}
+    hit = next((by[k] for k in ks if k in by and (key(by[k]["name"]) in ks or key(x["name"]) == k)), None)
+    if hit is not None and hit["slug"].startswith("arch-") and x["slug"].startswith("arch-"): hit = None
     if hit is None:
         for k in ks: by[k] = x
         continue
