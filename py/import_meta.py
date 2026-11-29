@@ -9,7 +9,8 @@ db.executescript(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspa
 cols = {r[1] for r in db.execute("pragma table_info(datasets)")}
 for c, t in [("kind","TEXT"),("domain","TEXT"),("org_id","INTEGER"),("gated","INTEGER"),("downloads","INTEGER"),("likes","INTEGER"),
              ("num_rows","INTEGER"),("num_bytes","INTEGER"),("created","TEXT"),("modified","TEXT"),("size_category","TEXT"),
-             ("task_categories","TEXT"),("license_raw","TEXT"),("card_text","TEXT"),("fetch_status","TEXT")]:
+             ("task_categories","TEXT"),("license_raw","TEXT"),("card_text","TEXT"),("fetch_status","TEXT"),
+             ("data_from","TEXT"),("data_to","TEXT"),("data_dates_how","TEXT")]:
     if c not in cols: db.execute(f"alter table datasets add column {c} {t}")
 db.execute("insert or ignore into sources(name,base_url,priority,default_trust_tier) values('hf_dataset','https://huggingface.co/api/datasets',5,'C')")
 SRC = db.execute("select id from sources where name='hf_dataset'").fetchone()[0]

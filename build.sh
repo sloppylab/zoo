@@ -72,6 +72,7 @@ python3 -I py/import_data_provenance.py registry.db   # Data Provenance Initiati
 python3 -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv -> dataset_id on unlinked ablation rows
 python3 -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.py: seeds/*.csv, never deletes
 sqlite3 registry.db < sql/views/v_eval_pick.sql   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
+python3 -I py/import_hf_datasets.py registry.db   # HF api/tree/size/README per dataset -> library/datasets/, fills NULL fields, components by bytes, relations, papers, domain, data_from/data_to
 python3 -I py/import_languages.py registry.db   # claimed / trained / measured languages (seeds/languages.csv, dataset_languages.csv, bench_languages.csv); needs datasets fixed + v_eval_pick
 python3 -I py/check_evals.py registry.db
 python3 -I py/divergence.py registry.db > reports/divergence_report.txt

@@ -102,7 +102,7 @@ def build(path):
         users.setdefault(r.pop("d"), []).append(r)
     ds = {}
     for d in q("""select id,name,hf_id,url,kind,domain,modality,size_tokens,size_samples,num_rows,num_bytes,size_category,languages,task_categories,description,license_raw,
-                  (select spdx_id from licenses where id=license_id) lic,gated,downloads,likes,created,modified,(select name from organizations where id=org_id) org from datasets"""):
+                  (select spdx_id from licenses where id=license_id) lic,gated,downloads,likes,created,modified,data_from,data_to,data_dates_how,(select name from organizations where id=org_id) org from datasets"""):
         did = d["id"]; d["description"] = cut(d["description"], 600)
         d["comps"] = q("select name,child_id,share_pct,tokens,note from dataset_components where parent_id=? order by coalesce(share_pct,-1) desc, coalesce(tokens,-1) desc", (did,))
         d["part_of"] = q("select c.parent_id id,p.name,c.share_pct from dataset_components c join datasets p on p.id=c.parent_id where c.child_id=?", (did,))
