@@ -169,7 +169,7 @@ if miss:   # retry missing chunks in small groups (2 per request)
             labels.update({k: v for k, v in res.items() if k in {c["anchor"] for c in batch}})
             for c in batch: offered[c["anchor"]] = cs
 print(f"{len(CH)} chunks, {len(B)} requests, {time.time()-t0:.0f}s, failed requests {len(FAILED)}", flush=True)
-import copy; json.dump(copy.deepcopy(labels), open(RAW, "w"))
+import copy; os.makedirs(os.path.dirname(RAW), exist_ok=True); json.dump(copy.deepcopy(labels), open(RAW, "w"))
 if os.environ.get("LABEL_ONLY"): print("LABEL_ONLY: labels cached in", RAW, "| tokens", sum(u.get("prompt_tokens", 0) for u in USAGE), sum(u.get("completion_tokens", 0) for u in USAGE)); sys.exit(0)
 
 # ---------- verify ----------
