@@ -2,13 +2,15 @@
 (function(){
 var Z=window.Z,esc=Z.esc,$=Z.$,num=Z.fmt.params,link=Z.ext,dash=Z.dash,ago=Z.fmt.ago,pipeHtml=Z.pipeHtml,ageM=Z.ageM,CLS=Z.CLS;
 var DS={};
-var state={dsq:'',dskind:'train',dsuse:'',dssort:'use',dsfresh:0,ds:null};
-function keep(){return {q:state.dsq,kind:state.dskind==='train'?'':(state.dskind||'all'),use:state.dsuse,sort:state.dssort==='use'?'':state.dssort,fresh:state.dsfresh||''}}
+var state={dsq:'',dskind:'train',dsuse:'',dssort:'data',dsfresh:0,ds:null};
+function keep(){return {q:state.dsq,kind:state.dskind==='train'?'':(state.dskind||'all'),use:state.dsuse,sort:state.dssort==='data'?'':state.dssort,fresh:state.dsfresh||''}}
 var DSKIND=[['train','Training data (not eval)'],['','All kinds incl. eval'],['pretrain','Pretraining'],['midtrain','Mid-training'],['sft','SFT'],['preference','Preference'],['rl','RL'],['eval','Eval'],['tokenizer','Tokenizer']];
-function dsAgeOk(x,f){if(!f)return true;var a=ageM((x.modified||x.created||'').slice(0,10));return a!=null&&a<=f}
+function dsAgeOk(x,f){if(!f)return true;if(f===-1)return !x.data_to;var a=ageM((x.data_to||'').slice(0,10));return a!=null&&a<=f}
+function dsPeriod(x){if(!x.data_to&&!x.data_from)return null;var a=(x.data_from||'').slice(0,10),b=(x.data_to||'').slice(0,10);return a&&b&&a!==b?a+' – '+b:(b||a)}
+function dsPeriodHtml(x){var p=dsPeriod(x);return p?'<span title="'+esc(x.data_dates_how||'when the data was collected')+'"><b>'+esc(p)+'</b></span>':'<span class="mut" title="no data date recorded yet">data date unknown</span>'}
 function dsUsers(x){return x.users||[]}
 function dsView(el,arg,P){
-  state.dsq=P.q||'';state.dskind=P.kind==null?'train':(P.kind==='all'?'':P.kind);state.dsuse=P.use||'';state.dssort=P.sort||'use';state.dsfresh=+(P.fresh||0);state.ds=arg?+arg:null;
+  state.dsq=P.q||'';state.dskind=P.kind==null?'train':(P.kind==='all'?'':P.kind);state.dsuse=P.use||'';state.dssort=P.sort||'data';state.dsfresh=+(P.fresh||0);state.ds=arg?+arg:null;
   var L=Object.keys(DS).map(function(k){return DS[k]});
   var q=state.dsq.toLowerCase();
   L=L.filter(function(x){
@@ -23,17 +25,18 @@ function dsView(el,arg,P){
     if(!dsAgeOk(x,state.dsfresh))return false;
     if(q&&[x.name,x.hf_id,x.org,x.description,(x.tags||[]).join(' '),x.languages,x.lic,x.license_raw,x.domain,x.modality,(x.pipe||[]).map(function(p){return (p.t||'')+' '+(p.tool||'')}).join(' ')].join(' ').toLowerCase().indexOf(q)<0)return false;
     return true});
-  var S={use:function(x){return dsUsers(x).length},new:function(x){return x.modified||x.created||''},size:function(x){return x.size_tokens||0},dl:function(x){return x.downloads||0},q:function(x){return x.quality.length},c:function(x){return x.comps.length}}[state.dssort];
-  L.sort(function(a,b){var A=S(a),B=S(b);return typeof A==='string'?B.localeCompare(A):B-A});
+  var S={use:function(x){return dsUsers(x).length},data:function(x){return x.data_to||''},new:function(x){return x.modified||x.created||''},size:function(x){return x.size_tokens||0},dl:function(x){return x.downloads||0},q:function(x){return x.quality.length},c:function(x){return x.comps.length}}[state.dssort];
+  var ev=function(x){return x.quality.length},mu=function(x){return dsUsers(x).length},dl=function(x){return x.downloads||0};
+  L.sort(function(a,b){var A=S(a),B=S(b);var c=typeof A==='string'?B.localeCompare(A):B-A;return c||(state.dssort==='data'?ev(b)-ev(a)||mu(b)-mu(a)||dl(b)-dl(a):0)});
   var sel=state.ds&&DS[state.ds]?state.ds:(L.length?L[0].id:null);
   var f='<div class="filters"><input type="search" id="dsq" placeholder="Search name, HF id, org, tags, language" value="'+esc(state.dsq)+'" aria-label="Search datasets">'+
    '<div style="display:flex;gap:6px"><select id="dskind" style="flex:1" aria-label="Kind">'+DSKIND.map(function(k){return '<option value="'+k[0]+'"'+(state.dskind===k[0]?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select>'+
    '<select id="dsuse" style="flex:1" aria-label="Filter">'+[['','Any dataset'],['fully_open','Used by fully open models'],['any','Used by any model'],['unused','Not linked to a model'],['comps','Contents known'],['pipe','Pipeline known'],['quality','Has quality evidence']].map(function(k){return '<option value="'+k[0]+'"'+(state.dsuse===k[0]?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select></div>'+
-   '<div style="display:flex;gap:6px"><select id="dsfresh" style="flex:1" aria-label="Freshness">'+[[0,'Any update date'],[3,'Updated ≤ 3 months'],[6,'≤ 6 months'],[12,'≤ 1 year'],[24,'≤ 2 years']].map(function(k){return '<option value="'+k[0]+'"'+(state.dsfresh==k[0]?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select>'+
-   '<select id="dssort" style="flex:1" aria-label="Sort">'+[['use','Most used by models'],['new','Recently updated'],['size','Largest (tokens)'],['dl','Most downloaded'],['c','Most known contents'],['q','Most quality evidence']].map(function(k){return '<option value="'+k[0]+'"'+(state.dssort===k[0]?' selected':'')+'>Sort: '+k[1]+'</option>'}).join('')+'</select></div></div>'+
+   '<div style="display:flex;gap:6px"><select id="dsfresh" style="flex:1" aria-label="Freshness">'+[[0,'Any data date'],[3,'Data newer than 3 months'],[6,'Data newer than 6 months'],[12,'Data newer than 12 months'],[24,'Data newer than 24 months'],[-1,'Data date unknown']].map(function(k){return '<option value="'+k[0]+'"'+(state.dsfresh==k[0]?' selected':'')+'>'+k[1]+'</option>'}).join('')+'</select>'+
+   '<select id="dssort" style="flex:1" aria-label="Sort">'+[['data','Newest data'],['use','Most used by models'],['new','Recently updated (repo)'],['size','Largest (tokens)'],['dl','Most downloaded'],['c','Most known contents'],['q','Most quality evidence']].map(function(k){return '<option value="'+k[0]+'"'+(state.dssort===k[0]?' selected':'')+'>Sort: '+k[1]+'</option>'}).join('')+'</select></div></div>'+
    '<div style="color:var(--mute);font-size:12px;padding:4px 12px" title="tok = tokens in the dataset; rows = examples; models = registry models trained on it; ✓ = the registry records that evidence">'+L.length+' datasets · tok = tokens, ✓ = evidence recorded</div><div class="rows">'+
    L.map(function(x){var U=dsUsers(x),fo=U.filter(function(u){return u.cls==='fully_open'}).length;
-     return '<a class="row" tabindex="0" role="button" href="'+Z.link('dataset',x.id,keep())+'" aria-current="'+(x.id===sel)+'"><div class="t"><span class="n">'+esc(x.name)+'</span><span class="pill p-na" title="dataset kind">'+esc(x.kind||'?')+'</span>'+(x.quality.length?Z.dpickBtn(x.id):'')+'</div><div class="m"><span>'+(x.size_tokens?num(x.size_tokens)+' tok':x.num_rows?num(x.num_rows)+' rows':'')+(U.length?' · '+U.length+' models'+(fo?' ('+fo+' fully open)':''):'')+'</span><span>'+(x.comps.length?'<span title="contents (source mix) recorded">contents ✓</span> ':'')+(x.quality.length?'<span title="published ablations recorded">quality ✓</span> ':'')+(x.pipe.length?'<span title="processing pipeline recorded">pipeline ✓</span>':'')+'</span></div></a>'}).join('')+'</div>';
+     return '<a class="row" tabindex="0" role="button" href="'+Z.link('dataset',x.id,keep())+'" aria-current="'+(x.id===sel)+'"><div class="t"><span class="n">'+esc(x.name)+'</span><span class="pill p-na" title="dataset kind">'+esc(x.kind||'?')+'</span>'+(x.quality.length?Z.dpickBtn(x.id):'')+'</div><div class="m"><span>'+dsPeriodHtml(x)+' · '+(x.size_tokens?num(x.size_tokens)+' tok':x.num_rows?num(x.num_rows)+' rows':'')+(U.length?' · '+U.length+' models'+(fo?' ('+fo+' fully open)':''):'')+'</span><span>'+(x.comps.length?'<span title="contents (source mix) recorded">contents ✓</span> ':'')+(x.quality.length?'<span title="published ablations recorded">quality ✓</span> ':'')+(x.pipe.length?'<span title="processing pipeline recorded">pipeline ✓</span>':'')+'</span></div></a>'}).join('')+'</div>';
   el.innerHTML='<div class="layout"><aside class="panel list" id="list">'+f+'</aside><section class="panel detail" id="detail">'+dsDetail(DS[sel])+'</section></div>';if(Z.abl)Z.abl.fill(el);
   var upd=function(){Z.setParams(keep());dsView(el,arg,Z.params().params)};
   $('#dsq',el).oninput=function(e){state.dsq=e.target.value;var p=e.target.selectionStart;upd();var i=$('#dsq',el);i.focus();i.setSelectionRange(p,p)};
@@ -47,7 +50,7 @@ function dsDetail(x){
   var h='<div class="dh"><div><h2>'+esc(x.name)+'</h2><div class="sub">'+(x.hf_id?'<span>'+link('https://huggingface.co/datasets/'+x.hf_id,x.hf_id)+'</span>':'')+(x.org?'<span><a href="'+Z.link('datasets','',{q:x.org,kind:'all'})+'" title="Datasets mentioning this organization">'+esc(x.org)+'</a></span>':'')+'<span><a href="'+Z.link('datasets','',{kind:x.kind&&x.kind!=='?'?x.kind.replace('?',''):'all'})+'" title="All datasets of this kind">'+esc(x.kind||'kind ?')+'</a></span>'+(x.url&&!x.hf_id?'<span>'+link(x.url,'homepage')+'</span>':'')+'</div></div>'+(x.gated?'<span class="pill p-na">gated</span>':'')+(x.quality.length?Z.dpickBtn(x.id)+' <a href="'+Z.link('dcompare',x.id)+'">compare datasets</a>':'')+'</div>';
   h+='<div class="kv">'+[['License',x.lic||x.license_raw?'<a href="'+Z.link('datasets','',{q:x.lic||x.license_raw,kind:'all'})+'" title="Datasets with this license">'+esc(x.lic||x.license_raw)+'</a>':null],['Tokens',x.size_tokens!=null?num(x.size_tokens):null],['Rows / examples',x.num_rows!=null?num(x.num_rows):x.size_samples!=null?num(x.size_samples):(x.splits&&x.splits.rows?num(x.splits.rows):null)],['Size on disk',x.num_bytes?Z.fmt.bytes(x.num_bytes):(x.splits&&x.splits.bytes?Z.fmt.bytes(x.splits.bytes):null)],
      ['Languages',Z.lang?Z.lang.dsHtml(x):(x.languages?String(x.languages).slice(0,80):null)],['Domain / modality',[x.domain,x.modality].filter(Boolean).join(' · ')||null],['Task categories',x.task_categories?String(x.task_categories).slice(0,80):null],['Size bucket',x.size_category],
-     ['Created',x.created?x.created.slice(0,10)+' · '+ago(x.created.slice(0,10)):null],['Last updated',x.modified?x.modified.slice(0,10)+' · '+ago(x.modified.slice(0,10)):null],['Downloads',x.downloads!=null?Z.bigHtml(x.downloads):null],['Likes',x.likes!=null?Z.group(x.likes):null]].map(function(k){return '<div><small>'+k[0]+'</small>'+(typeof k[1]==='string'&&k[1].charAt(0)==='<'?k[1]:dash(k[1]))+'</div>'}).join('')+'</div>';
+     ['Data period',dsPeriodHtml(x)+(x.data_dates_how?' <small class="mut">'+esc(x.data_dates_how)+'</small>':'')],['Repo created',x.created?x.created.slice(0,10)+' · '+ago(x.created.slice(0,10)):null],['Repo updated',x.modified?x.modified.slice(0,10)+' · '+ago(x.modified.slice(0,10)):null],['Downloads',x.downloads!=null?Z.bigHtml(x.downloads):null],['Likes',x.likes!=null?Z.group(x.likes):null]].map(function(k){return '<div><small>'+k[0]+'</small>'+(typeof k[1]==='string'&&k[1].charAt(0)==='<'?k[1]:dash(k[1]))+'</div>'}).join('')+'</div>';
   if(x.description)h+='<p>'+esc(x.description)+'</p>';
   h+='<h3 class="h3">Ablation setups <small>where this dataset is one of the variants</small></h3><div class="ablx" data-id="'+x.id+'"><span class="mut">Loading…</span></div>';
   // quality
@@ -105,8 +108,8 @@ function simHtml(x){
   var L=simList(x);
   var h='<h3 class="h3">Similar datasets <small>'+L.length+'</small></h3>'+Z.sx('Lineage first (what it was filtered or derived from, siblings with the same source), then datasets sharing components or a paper, then the same domain and kind closest in size and date.');
   if(!L.length)return h+'<div class="empty">No related dataset found: no lineage or shared component is recorded, and no dataset has the same domain and kind.</div>';
-  return h+'<div class="tw"><table><thead><tr><th>Dataset</th><th>Why</th><th class="r">Tokens</th><th>Created</th></tr></thead><tbody>'+L.map(function(e){var o=e.x;
-    return '<tr><td><button class="dsbtn" data-ds="'+o.id+'">'+esc(o.name)+'</button></td><td>'+e.why.slice(0,3).map(esc).join('; ')+'</td><td class="r">'+(o.size_tokens!=null?num(o.size_tokens):'<span class="mut">-</span>')+'</td><td>'+esc((o.created||'').slice(0,10))+'</td></tr>'}).join('')+'</tbody></table></div>';
+  return h+'<div class="tw"><table><thead><tr><th>Dataset</th><th>Why</th><th class="r">Tokens</th><th>Data to</th></tr></thead><tbody>'+L.map(function(e){var o=e.x;
+    return '<tr><td><button class="dsbtn" data-ds="'+o.id+'">'+esc(o.name)+'</button></td><td>'+e.why.slice(0,3).map(esc).join('; ')+'</td><td class="r">'+(o.size_tokens!=null?num(o.size_tokens):'<span class="mut">-</span>')+'</td><td'+(o.data_to?' title="data date"':' title="repo created (data date unknown)"')+'>'+esc((o.data_to||o.created||'').slice(0,10))+'</td></tr>'}).join('')+'</tbody></table></div>';
 }
 function render(el,arg,P){return Z.data.datasets().then(function(d){DS=d;dsView(el,arg,P)})}
 Z.view('datasets',{title:'Datasets',nav:true,keep:true,render:render});
