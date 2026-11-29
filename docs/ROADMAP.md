@@ -54,3 +54,9 @@ tie-breaks), not the owner; commit locally always, push only with the owner's OK
 ## Where to look
 #/pipeline (stages, spend, failures) · #/stage/<id> (GOOD/RIGHT metrics) · tests/audit/REPORT.md · docs/OBSERVABILITY.md ·
 docs/PLAN_POSTGRES.md · ../mop/RECIPE_V0.md
+
+## Status 2026-11-30 (max-parallel run)
+Running in parallel: A1–A7, B2 (prompt v3.2 + re-audit), B3 (parser table recall, latex-6), B5 (Postgres leftovers, full PG
+rebuild, then registry.db moved to backups), saved topics (#/topic/digital-workers), D1 (exports + #/changes),
+D2 (lineage, data-mix, pipeline-step pages, recipe gaps C4), D3 (tokenizers, #/archdiff, adoption per period), E (catalogue fixes).
+Waiting on the owner: B1 top-100 labelling (postponed), C2 GPU for proxies, F decisions.
