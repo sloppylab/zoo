@@ -80,5 +80,8 @@ function render(el,facet0,params,rest){
       if(vs.length>1)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Other values of '+esc(label(facet,value))+'</h3><div class="chips">'+vs.map(function(v){return '<a class="fl vchip" href="'+esc(Z.featLink(facet,v))+'">'+esc(v)+' <small>'+cnt[v]+'</small></a>'}).join('')+'</div></section>'}
     el.innerHTML=h;
   })}
+/* shared with trends.js: the same detector the feature page uses, so both pages always agree */
+Z.featMatch=function(facet,value){var n=norm(facet,value);return matcher(n.facet,n.value)};
+Z.featConcepts=concepts;
 Z.view('feature',{title:'Feature',group:'models',render:function(el,arg,params,rest){return render(el,arg,params,rest)}});
 })();

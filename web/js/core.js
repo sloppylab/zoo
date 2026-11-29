@@ -353,7 +353,7 @@ Z.refresh=route;   /* re-render the current view */
 
 /* ---------- shell: nav ---------- */
 /* sub-tabs: one top tab per subject (group), its views as a second row */
-var SUB={models:[['models','List'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
+var SUB={models:[['models','List'],['trends','Trends'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
   datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare'],['ablations','Ablations']],
   benches:[['benches','Leaderboards'],['divergence','Source divergence']]};
 var SUBOF={model:'models',feature:'models',dataset:'datasets',ablation:'ablations',bench:'benches'};
