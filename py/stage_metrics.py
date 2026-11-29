@@ -202,10 +202,12 @@ def l_arxiv(ctx):
 
 # ---------------- Fetch
 def f_success(ctx):
+    """Of the linked papers a body fetch was tried for (library/ has a status.json with a fetched step), the share that got a source or PDF.
+    Linked papers never reached by the fetch queue are pending (stage page shows them), not failures."""
     L = library(ctx["root"]); linked = {a for (a,) in _q(ctx, "select arxiv_id from papers where fetch_tier='linked' and arxiv_id is not null")}
-    got = {a for a, p in L.items() if p["src"] or p["pdf"]}
-    miss = sorted(linked - got); o = _frac(len(linked & got), len(linked))
-    o.update(detail="linked papers with a source or PDF in library/ (pending ones are not yet tried or failed silently)", worst=[_paper_link(a, "linked, nothing in library/") for a in miss[:8]]); return o
+    got = {a for a, p in L.items() if p["src"] or p["pdf"]}; tried = linked & set(L); miss = sorted(tried - got); o = _frac(len(tried & got), len(tried))
+    o.update(detail="linked papers with a source or PDF in library/, of those already in library/ (%d of %d linked are not yet fetched: pending, not counted)" % (len(linked - set(L)), len(linked)),
+             worst=[_paper_link(a, "in library/, no source or PDF (404 or not yet bulk-fetched)") for a in miss[:8]]); return o
 
 
 def f_latex(ctx):

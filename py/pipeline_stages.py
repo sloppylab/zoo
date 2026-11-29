@@ -194,7 +194,7 @@ METRICS = {
   M("c_match", "good", "Id match rate", "Of papers asked, the share OpenAlex matched by id and returned a count for.", "citations_at set and citations not null", "c_match", .9, .75)],
  "link": [M("l_ax", "right", "Linked papers with an arXiv id", "Linked papers without an arXiv id can never be fetched.", "fetch_tier=linked and arxiv_id not null", "l_arxiv", .95, .8)],
  "fetch": [
-  M("f_ok", "right", "Success rate", "Share of linked papers that have a source or PDF in library/.", "linked papers vs library status.json", "f_success", .95, .8),
+  M("f_ok", "right", "Success rate", "Share of linked papers already tried that have a source or PDF in library/ (untried ones are pending, not failures).", "linked papers vs library status.json", "f_success", .95, .8),
   M("f_tex", "right", "LaTeX available", "Share of fetched papers with LaTeX source; PDF-only papers parse badly or not at all.", "status.json fetched source.tar.gz", "f_latex", .85, .7),
   M("f_fail", "good", "Failed fetch runs", "Share of fetch runs that ended in error, with the reasons.", "obs runs step=fetch status error/killed", "f_fail", .02, .1, "down")],
  "parse": [

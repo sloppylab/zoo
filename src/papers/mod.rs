@@ -120,6 +120,8 @@ enum Cmd {
         /// Print the number of papers and requests, then stop (no network).
         #[arg(long)]
         dry_run: bool,
+        /// Only these arXiv ids (default: every paper with an arXiv id).
+        ids: Vec<String>,
     },
     /// Load library/ and the existing link tables into the DB, idempotently (no network).
     Load,
@@ -197,7 +199,12 @@ pub fn run(args: Args) -> Result<()> {
             chosen.dedup();
             extract::run(&lib, &ids, limit, &chosen, extract::Mode { dry_run, rules_only })
         }
-        Cmd::Counts { limit, force, dry_run } => counts::run(&lib, limit, force, dry_run),
+        Cmd::Counts {
+            limit,
+            force,
+            dry_run,
+            ids,
+        } => counts::run(&lib, limit, force, dry_run, &ids),
         Cmd::Load => load::run(&mut db::open()?, &lib),
         Cmd::Report => report::run(&db::open_ro()?, &lib),
     }

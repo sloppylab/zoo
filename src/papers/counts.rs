@@ -209,8 +209,17 @@ impl Fetcher for Paced {
     }
 }
 
-pub fn run(lib: &Library, limit: Option<usize>, force: bool, dry_run: bool) -> Result<()> {
-    run_with(&db::open_ro()?, lib, limit, force, dry_run, &today(), &mut Paced::new())
+pub fn run(lib: &Library, limit: Option<usize>, force: bool, dry_run: bool, only: &[String]) -> Result<()> {
+    run_with(
+        &db::open_ro()?,
+        lib,
+        limit,
+        force,
+        dry_run,
+        only,
+        &today(),
+        &mut Paced::new(),
+    )
 }
 
 fn run_with(
@@ -219,12 +228,18 @@ fn run_with(
     limit: Option<usize>,
     force: bool,
     dry_run: bool,
+    only: &[String],
     today: &str,
     net: &mut dyn Fetcher,
 ) -> Result<()> {
     let ids: Vec<String> = {
         let mut st = conn.prepare("select distinct value from paper_ids where scheme='arxiv'")?;
-        st.query_map((), |r| r.get(0))?.collect::<std::result::Result<_, _>>()?
+        let all: Vec<String> = st.query_map((), |r| r.get(0))?.collect::<std::result::Result<_, _>>()?;
+        if only.is_empty() {
+            all
+        } else {
+            all.into_iter().filter(|i| only.contains(i)).collect()
+        }
     };
     let total = ids.len();
     let todo = plan(ids, &last_asked(&read_entries(lib)?), today, force, limit);
@@ -407,14 +422,14 @@ mod tests {
         let (_d, scratch, lib) = setup()?;
         let conn = scratch.conn()?;
         let mut net = Mock(Vec::new(), BATCH_JSON.to_string());
-        run_with(&conn, &lib, None, false, false, "2026-11-29", &mut net)?;
+        run_with(&conn, &lib, None, false, false, &[], "2026-11-29", &mut net)?;
         assert_eq!(net.0.len(), 1);
         assert!(
             net.0[0]
                 .contains("filter=doi:10.48550/arXiv.1706.03762|10.48550/arXiv.2402.14905|10.48550/arXiv.9999.00001")
         );
         // within 7 days: nothing to ask
-        run_with(&conn, &lib, None, false, false, "2026-12-01", &mut net)?;
+        run_with(&conn, &lib, None, false, false, &[], "2026-12-01", &mut net)?;
         assert_eq!(net.0.len(), 1);
         // the file of the old quick script is ignored
         std::fs::write(cache_dir(&lib).join("counts-old.jsonl"), "not json\n")?;
@@ -441,9 +456,9 @@ mod tests {
         let c3: Option<String> = conn.query_row("select citations_at from papers where id=3", (), |r| r.get(0))?;
         assert_eq!(c3, None);
         // dry run sends nothing; after 8 days the papers are asked again
-        run_with(&conn, &lib, None, false, true, "2026-12-07", &mut net)?;
+        run_with(&conn, &lib, None, false, true, &[], "2026-12-07", &mut net)?;
         assert_eq!(net.0.len(), 1);
-        run_with(&conn, &lib, None, false, false, "2026-12-07", &mut net)?;
+        run_with(&conn, &lib, None, false, false, &[], "2026-12-07", &mut net)?;
         assert_eq!(net.0.len(), 2);
         Ok(())
     }

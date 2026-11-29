@@ -241,7 +241,8 @@ def backfill(root=ROOT, c=None, log=print):
     # label logs (LABEL_ONLY): tokens line; failures show as error runs
     for lg in glob.glob(os.path.join(root, "logs", "v3-label-*.log")) + glob.glob(os.path.join(root, "logs", "v3-resolve-*.log")):
         base = os.path.basename(lg); step = "label" if "-label-" in base else "resolve"; ax = base[len("v3-" + step + "-"):-4]
-        if step == "resolve" and os.path.exists(os.path.join(lib, ax.split(".")[0], ax, "extract", "paragraphs.v3.json")): continue   # the extract file is richer
+        if step == "resolve" and os.path.exists(os.path.join(lib, ax.split(".")[0], ax, "extract", "paragraphs.v3.json")):   # the extract file is richer; a stale run made from a log that was still being written is dropped
+            c.execute("delete from runs where key=? and status='error'", ("log:" + base,)); continue
         txt = open(lg, errors="replace").read()
         if not txt.strip(): continue
         if time.time() - mt(lg) < DEAD_AFTER_S: continue   # probably still being written; next backfill picks it up
