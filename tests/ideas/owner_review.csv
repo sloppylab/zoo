@@ -1,0 +1,26 @@
+a_slug,b_slug,a_name,b_name,my_label,uncertainty,note
+agent-failure-mode-categorization,coding-agent-failure-mode-taxonomy,agent failure mode categorization,coding-agent failure-mode taxonomy,same,2.0,[judged-diff] same
+expert-authored-benchmark-tasks,expert-authored-benchmark-task-construction,expert-authored benchmark tasks,expert-authored benchmark task construction,same,2.0,[unmerged] same
+patch-edit-statistics,patch-edit-statistics-comparison,patch edit statistics,patch edit statistics comparison,same,2.0,[unmerged] same
+auxiliary-load-balancing-loss,auxiliary-loss-based-load-balancing,auxiliary load-balancing loss,Auxiliary-loss-based load balancing,same,1.5,[kf] same aux-loss balancing
+agentic-software-engineering-benchmark-evaluatio,agentic-software-engineering-evaluation,agentic software engineering benchmark evaluation,agentic software engineering evaluation,same,1.0,[unmerged] same
+code-as-action-agent,code-as-action,code-as-action agent,code-as-action,same,1.0,"[unmerged] agent vs technique, same idea"
+codebase-keyword-search,code-search-for-relevant-symbols,codebase keyword search,code search for relevant symbols,same,1.0,[unmerged] same
+colleague-messaging-for-requirement-elicitation,information-gathering-through-simulated-colleagu,colleague messaging for requirement elicitation,information gathering through simulated colleagues,same,1.0,[unmerged] same
+containerized-execution-environment-setup,containerized-task-execution,containerized execution environment setup,containerized task execution,different,1.0,[judged-diff] building environments vs running in them
+execution-environment-construction,automated-execution-environment-construction,execution environment construction,automated execution environment construction,same,1.0,[unmerged] same
+few-shot-evaluation,few-shot-benchmark-evaluation,Few-shot evaluation,few-shot benchmark evaluation,same,1.0,[unmerged] same
+fp8,mixed-precision-training-with-fp32-gradient-accu,FP8 weights or training,Mixed-precision training with fp32 gradient accumulation,different,1.0,[near] fp8 formats vs bf16 with fp32 accumulation
+human-in-the-loop-evaluation,human-in-the-loop-agent-evaluation,human-in-the-loop evaluation,human-in-the-loop agent evaluation,same,1.0,[unmerged] agent is implicit
+human-interaction-agent-evaluation,human-agent-interaction-evaluation,human-interaction agent evaluation,human-agent interaction evaluation,same,1.0,"[unmerged] word order, same"
+knowledge-distillation-fine-tuning-of-base-model,knowledge-distillation-from-a-teacher-llm,Knowledge distillation fine-tuning of base models,Knowledge distillation from a teacher LLM,same,1.0,[unmerged] same
+llm-as-a-judge-evaluation,llm-as-generative-reward-model,LLM-as-a-judge evaluation,LLM-as-generative-reward-model,different,1.0,[judged-diff] evaluation vs training signal
+local-dependency-installation-and-build,autonomous-dependency-installation,local dependency installation and build,autonomous dependency installation,different,1.0,[judged-diff] benchmark builder vs agent behaviour
+long-context-model-selection,long-context-model-selection-for-agents,long-context model selection,long-context model selection for agents,same,1.0,[unmerged] same
+open-source-repository-grounded-task-constructio,benchmark-construction-pipeline-for-repository-l,open-source repository-grounded task construction,benchmark-construction pipeline for repository-level project tasks,different,1.0,"[judged-diff] related, not the same"
+partial-versus-complete-task-success,agent-task-success-and-partial-completion-scorin,partial versus complete task success,agent task success and partial completion scoring,same,1.0,[unmerged] same
+pr-based-task-collection,repository-level-issue-resolution-benchmark,PR-based task collection,repository-level issue resolution benchmark,different,1.0,[judged-diff] method vs artifact
+reinforcement-learning-for-reasoning,reinforcement-learning-for-reasoning-elicitation,reinforcement learning for reasoning,reinforcement learning for reasoning elicitation,same,1.0,[unmerged] same
+repository-level-software-engineering-tasks,repository-level-software-engineering,repository-level software engineering tasks,repository-level software engineering,same,1.0,[unmerged] same
+requirement-rich-task-specification,executable-requirement-specification,requirement-rich task specification,executable requirement specification,different,1.0,[judged-diff] text requirements vs runnable checks
+reward-modeling,model-based-reward-modeling,reward modeling,model-based reward modeling,same,1.0,[unmerged] same

@@ -1,0 +1,122 @@
+a_slug,b_slug,a_name,b_name,relation,source,note
+single-dump-deduplication,individual-snapshot-deduplication,single-dump deduplication,individual-snapshot deduplication,same,known-failure,"[kf] per-dump vs per-snapshot MinHash dedup, one idea"
+mixture-of-experts,mixture-of-experts-model,Mixture of experts (MoE),Mixture-of-experts model,same,known-failure,[kf] plain wording variant (trailing 'model')
+per-crawl-deduplication,individual-snapshot-deduplication,Per-crawl deduplication,individual-snapshot deduplication,same,known-failure,[kf] a crawl is a snapshot; both dedup each snapshot alone
+individual-minhash-deduplication,individual-snapshot-deduplication,individual MinHash deduplication,individual-snapshot deduplication,child_of,known-failure,[kf] MinHash applied per snapshot is one way of per-snapshot dedup
+single-dump-deduplication,global-deduplication,single-dump deduplication,global deduplication,different,known-failure,[kf] opposite scopes: within one dump vs across all dumps
+deduplication,data-deduplication,deduplication,data deduplication,same,known-failure,"[kf] generic name, same corpus-dedup idea"
+global-deduplication,data-deduplication,global deduplication,data deduplication,child_of,known-failure,[kf] global is one scope of dedup
+exact-deduplication,fuzzy-deduplication,Exact deduplication,Fuzzy deduplication,different,known-failure,[kf] sibling methods
+minhash-deduplication,fuzzy-deduplication,MinHash deduplication,Fuzzy deduplication,child_of,known-failure,[kf] MinHash is a fuzzy dedup method
+web-deduplication,deduplication,Web deduplication,deduplication,child_of,known-failure,[kf] dedup applied to web text
+moe-feed-forward-layer,mixture-of-experts,MoE feed-forward layer,Mixture of experts (MoE),child_of,known-failure,[kf] layer type used by MoE
+auxiliary-loss-free-load-balancing,auxiliary-loss-based-load-balancing,Auxiliary-loss-free load balancing,Auxiliary-loss-based load balancing,different,known-failure,"[kf] alternative strategies, opposite on the aux loss"
+auxiliary-load-balancing-loss,auxiliary-loss-based-load-balancing,auxiliary load-balancing loss,Auxiliary-loss-based load balancing,same,known-failure,[kf] same aux-loss balancing
+cosine-learning-rate-scheduler,learning-rate-scheduler,cosine learning rate scheduler,learning rate scheduler,child_of,known-failure,[kf] cosine is one schedule
+dense-retrieval,dense-retrieval,dense retrieval,embedding-based retrieval,same,agent,[judged-same] same
+code-localization,code-localization,code localization,bug localization,same,agent,[judged-same] finding the code to change; same task
+code-localization,code-localization,code localization,fault localization,same,agent,[judged-same] fault localization is the classic name
+bits-per-byte-evaluation,bits-per-byte-evaluation,Bits-per-byte evaluation,bits-per-byte metric,same,agent,"[judged-same] metric vs evaluation, same"
+rule-based-reward-model,rule-based-reward-model,rule-based reward model,Verifiable rule-based rewards,same,agent,[judged-same] same
+pass-1-code-generation-evaluation,pass-1-code-generation-evaluation,pass@1 code-generation evaluation,complete task pass rate,different,agent,[judged-same] over-merge: a task pass rate over all tests is not the sampling pass@1 estimator
+pass-1-code-generation-evaluation,pass-1-code-generation-evaluation,pass@1 code-generation evaluation,strict all-test-node pass rate,different,agent,"[judged-same] over-merge: strictness of the test criterion, not pass@1"
+pass-1-code-generation-evaluation,pass-1-code-generation-evaluation,pass@1 code-generation evaluation,pass@1 accuracy,same,agent,[judged-same] same metric
+repository-level-code-evaluation,repository-level-code-evaluation,repository-level code evaluation,Repository-level coding benchmark,same,agent,[judged-same] same
+repository-level-code-evaluation,repository-level-code-evaluation,repository-level code evaluation,Issue-resolution code evaluation,child_of,agent,[judged-same] issue resolution is one kind of repo-level evaluation
+agent-trajectory-analysis,agent-trajectory-analysis,agent trajectory analysis,qualitative analysis of agent rollouts,same,agent,[judged-same] same
+distillation-of-reasoning-into-smaller-models,distillation-of-reasoning-into-smaller-models,distillation of reasoning into smaller models,Reasoning distillation,same,agent,[judged-same] same
+reinforcement-learning-for-reasoning,reinforcement-learning-for-reasoning,reinforcement learning for reasoning,reasoning-oriented reinforcement learning,same,agent,[judged-same] same
+per-repository-performance-breakdown,per-repository-performance-breakdown,per-repository performance breakdown,per-repository resolution rate analysis,same,agent,[judged-same] same
+issue-tag-categorization,issue-tag-categorization,issue tag categorization,issue label taxonomy analysis,same,agent,[judged-same] same
+dense-model,dense-model,Dense model,dense models,same,agent,[judged-same] plural
+arenahard,arenahard,ArenaHard,Arena-Hard,same,agent,[judged-same] spelling
+prompted-interactive-clarification-baseline,prompted-interactive-clarification-baseline,prompted interactive clarification baseline,forced clarification prompting,same,agent,[judged-same] same
+multimodal-software-engineering-evaluation,multimodal-software-engineering-evaluation,Multimodal software engineering evaluation,multi-modal agent evaluation,child_of,agent,[judged-same] SWE is a narrower domain than agents in general
+cosine-learning-rate-scheduler,cosine-learning-rate-scheduler,cosine learning rate scheduler,Cosine learning rate decay,same,agent,[judged-same] same
+code-generation,code-generation,code generation,AI code production,same,agent,[judged-same] vague but same
+requirement-tracking-across-the-task-lifecycle,requirement-tracking-across-the-task-lifecycle,requirement tracking across the task lifecycle,requirement-level state tracking,same,agent,[judged-same] same capability
+instruction-following-evaluation-with-verifiable,instruction-following-evaluation-with-verifiable,instruction-following evaluation with verifiable instructions,verifiable instruction-following evaluation,same,agent,[judged-same] word order
+human-interaction-agent-evaluation,human-agent-interaction-evaluation,human-interaction agent evaluation,human-agent interaction evaluation,same,agent,"[unmerged] word order, same"
+human-in-the-loop-evaluation,human-in-the-loop-agent-evaluation,human-in-the-loop evaluation,human-in-the-loop agent evaluation,same,agent,[unmerged] agent is implicit
+claude-3-5-sonnet,claude-sonnet-3-5-1022,Claude-3.5-Sonnet,Claude-Sonnet-3.5-1022,child_of,agent,[unmerged] a dated snapshot of the model
+public-swe-bench-pro,swe-bench-pro,public SWE-Bench Pro,SWE-Bench Pro,child_of,agent,[unmerged] public subset
+sandboxed-code-execution,sandboxed-code-execution-for-agents,sandboxed code execution,sandboxed code execution for agents,same,agent,[unmerged] same
+sandboxed-execution-environment,sandboxed-agent-execution-environment,sandboxed execution environment,sandboxed agent execution environment,same,agent,[unmerged] same
+sandboxed-offline-execution-environment,sandboxed-execution-environment,sandboxed offline execution environment,sandboxed execution environment,child_of,agent,[unmerged] offline variant
+execution-environment-construction,automated-execution-environment-construction,execution environment construction,automated execution environment construction,same,agent,[unmerged] same
+curated-lightweight-benchmark-subset,curated-benchmark-subset,curated lightweight benchmark subset,curated benchmark subset,same,agent,[unmerged] same
+few-shot-evaluation,few-shot-benchmark-evaluation,Few-shot evaluation,few-shot benchmark evaluation,same,agent,[unmerged] same
+learning-based-automated-program-repair,automated-program-repair,learning-based automated program repair,automated program repair,child_of,agent,[unmerged] learned repair is one kind of APR
+llm-based-automated-program-repair,learning-based-automated-program-repair,LLM-based automated program repair,learning-based automated program repair,child_of,agent,[unmerged] LLM is one learned approach
+agent-failure-taxonomy,agent-trajectory-failure-taxonomy,agent failure taxonomy,agent trajectory failure taxonomy,same,agent,[unmerged] same
+patch-edit-statistics,patch-edit-statistics-comparison,patch edit statistics,patch edit statistics comparison,same,agent,[unmerged] same
+scaling-law-fitting,empirical-scaling-law-fitting,Scaling law fitting,empirical scaling-law fitting,same,agent,[unmerged] same
+agentic-software-engineering,agentic-software-engineering-systems,agentic software engineering,agentic software engineering systems,same,agent,[unmerged] same
+reinforcement-learning-for-reasoning,reinforcement-learning-for-reasoning-elicitation,reinforcement learning for reasoning,reinforcement learning for reasoning elicitation,same,agent,[unmerged] same
+long-context-model-selection,long-context-model-selection-for-agents,long-context model selection,long-context model selection for agents,same,agent,[unmerged] same
+agent-trajectory-analysis,agent-trajectory-length-analysis,agent trajectory analysis,agent trajectory length analysis,child_of,agent,[unmerged] length is one analysis
+code-as-action-agent,code-as-action,code-as-action agent,code-as-action,same,agent,"[unmerged] agent vs technique, same idea"
+task-instance-construction-from-pull-requests,pr-based-task-collection,Task instance construction from pull requests,PR-based task collection,same,agent,[unmerged] same SWE-bench-style PR mining
+codebase-keyword-search,code-search-for-relevant-symbols,codebase keyword search,code search for relevant symbols,same,agent,[unmerged] same
+knowledge-distillation-fine-tuning-of-base-model,knowledge-distillation-from-a-teacher-llm,Knowledge distillation fine-tuning of base models,Knowledge distillation from a teacher LLM,same,agent,[unmerged] same
+edit-command-with-file-viewer,agent-file-editing-tool,edit command with file viewer,Agent file editing tool,child_of,agent,[unmerged] one concrete editing tool design
+colleague-messaging-for-requirement-elicitation,information-gathering-through-simulated-colleagu,colleague messaging for requirement elicitation,information gathering through simulated colleagues,same,agent,[unmerged] same
+reward-modeling,model-based-reward-modeling,reward modeling,model-based reward modeling,same,agent,[unmerged] same
+partial-versus-complete-task-success,agent-task-success-and-partial-completion-scorin,partial versus complete task success,agent task success and partial completion scoring,same,agent,[unmerged] same
+fail-to-pass-test-validation,fail-to-pass-test-union-validation,Fail-to-pass test validation,fail-to-pass test union validation,child_of,agent,[unmerged] union variant
+expert-authored-benchmark-tasks,expert-authored-benchmark-task-construction,expert-authored benchmark tasks,expert-authored benchmark task construction,same,agent,[unmerged] same
+repository-level-software-engineering-tasks,repository-level-software-engineering,repository-level software engineering tasks,repository-level software engineering,same,agent,[unmerged] same
+agentic-software-engineering-benchmark-evaluatio,agentic-software-engineering-evaluation,agentic software engineering benchmark evaluation,agentic software engineering evaluation,same,agent,[unmerged] same
+llm-as-a-judge-evaluation,llm-as-a-judge-pairwise-evaluation,LLM-as-a-judge evaluation,LLM-as-a-judge pairwise evaluation,child_of,agent,[unmerged] pairwise is one judging protocol
+sandboxed-interactive-agent-evaluation,interactive-agent-evaluation,sandboxed interactive agent evaluation,interactive agent evaluation,child_of,agent,[unmerged] sandboxed variant
+long-chain-of-thought-distillation,distillation-of-reasoning-into-smaller-models,Long chain-of-thought distillation,distillation of reasoning into smaller models,child_of,agent,[unmerged] long-CoT is the form of reasoning distilled
+grpo,large-scale-reinforcement-learning,GRPO (group relative policy optimization),Large-scale reinforcement learning,child_of,agent,[unmerged] GRPO is the RL algorithm used
+zero-shot-chain-of-thought,chain-of-thought-prompting,Zero-shot chain-of-thought,Chain-of-thought prompting,child_of,agent,[unmerged] variant
+partial-rope,rope,Partial rotary embedding,Rotary position embedding,child_of,agent,[unmerged] variant
+rmsnorm,pre-norm-rmsnorm,RMS normalisation,Pre-Norm RMSNorm,different,agent,[near] norm op vs placement of the norm; related but different ideas
+multi-agent-scaffolding-with-tailored-per-agent-,fixed-system-prompt-across-tasks,multi-agent scaffolding with tailored per-agent prompts,fixed system prompt across tasks,different,agent,[judged-diff] opposite designs
+open-source-repository-grounded-task-constructio,benchmark-construction-pipeline-for-repository-l,open-source repository-grounded task construction,benchmark-construction pipeline for repository-level project tasks,different,agent,"[judged-diff] related, not the same"
+user-simulator,human-in-the-loop-agent-evaluation,user simulator,human-in-the-loop agent evaluation,different,agent,[judged-diff] component vs evaluation setup
+inter-agent-colleague-messaging,social-interaction-tasks,inter-agent colleague messaging,social-interaction tasks,different,agent,[judged-diff] capability vs task type
+containerized-execution-environment-setup,containerized-task-execution,containerized execution environment setup,containerized task execution,different,agent,[judged-diff] building environments vs running in them
+tool-output-history-truncation,agent-tool-output-truncation,tool-output history truncation,agent tool output truncation,different,agent,[judged-diff] history window vs capping results of a tool
+test-based-issue-reproduction-and-verification,execution-based-reproduction-test-validation,test-based issue reproduction and verification,execution-based reproduction test validation,different,agent,[judged-diff] writing repro tests vs validating them
+pr-based-task-collection,repository-level-issue-resolution-benchmark,PR-based task collection,repository-level issue resolution benchmark,different,agent,[judged-diff] method vs artifact
+self-supervised-next-token-pretraining,pretraining-token-budget,Self-supervised next-token pretraining,pretraining token budget,different,agent,[judged-diff] method vs budget
+solution-free-provisioned-execution-image,sandboxed-code-execution-for-agents,solution-free provisioned execution image,sandboxed code execution for agents,different,agent,[judged-diff] build-time image vs runtime sandbox
+majority-voting-over-llm-judges,llm-fallback-after-deterministic-keyword-matchin,majority voting over LLM judges,LLM fallback after deterministic keyword matching,different,agent,[judged-diff] distinct judge protocols
+multimodal-code-generation,code-as-action,multimodal code generation,code-as-action,different,agent,[judged-diff] unrelated
+requirement-rich-task-specification,executable-requirement-specification,requirement-rich task specification,executable requirement specification,different,agent,[judged-diff] text requirements vs runnable checks
+clarification-query-scheduling-across-execution-,grounded-user-agent-clarification,clarification query scheduling across execution stages,grounded user-agent clarification,different,agent,[judged-diff] scheduling vs simulator
+local-dependency-installation-and-build,autonomous-dependency-installation,local dependency installation and build,autonomous dependency installation,different,agent,[judged-diff] benchmark builder vs agent behaviour
+llm-as-a-judge-evaluation,llm-as-generative-reward-model,LLM-as-a-judge evaluation,LLM-as-generative-reward-model,different,agent,[judged-diff] evaluation vs training signal
+supervised-fine-tuning,supervised-fine-tuning-trajectory,supervised fine-tuning,Supervised fine-tuning trajectory,different,agent,[judged-diff] method vs data item
+long-chain-of-thought-reasoning,long-chain-of-thought-models,long chain-of-thought reasoning,long chain-of-thought models,same,agent,[judged-diff] technique vs the models that use it; same notion
+agent-failure-mode-categorization,coding-agent-failure-mode-taxonomy,agent failure mode categorization,coding-agent failure-mode taxonomy,same,agent,[judged-diff] same
+grouped-query-attention,multi-head-latent-attention,Grouped-query attention,Multi-head latent attention,different,agent,[near] sibling KV-cache-saving attention variants
+direct-preference-optimization,grpo,direct preference optimization,GRPO (group relative policy optimization),different,agent,[near] different algorithms
+bm25-retrieval,embedding-based-file-retrieval,BM25 retrieval,embedding-based file retrieval,different,agent,[near] sibling retrievers
+fp8,mixed-precision-training-with-fp32-gradient-accu,FP8 weights or training,Mixed-precision training with fp32 gradient accumulation,different,agent,[near] fp8 formats vs bf16 with fp32 accumulation
+document-packing,matched-training-set-size-comparison,document packing,matched training-set-size comparison,different,agent,[near] unrelated
+majority-voting-test-time-scaling,majority-vote-annotation-aggregation,majority voting test-time scaling,majority-vote annotation aggregation,different,agent,"[near] same word, different use"
+production-code-counting-convention,patch-edit-statistics,production-code counting convention,patch edit statistics,child_of,agent,[near] a convention inside patch statistics
+pre-norm-rmsnorm,gradient-clipping,Pre-Norm RMSNorm,gradient clipping,different,agent,[near] unrelated
+sentencepiece-tokenization,image-verbalization,SentencePiece tokenization,image verbalization,different,agent,[near] unrelated
+continuous-batching,asynchronous-rule-based-reward-computation,Continuous batching,Asynchronous rule-based reward computation,different,agent,[near] unrelated
+adamw-optimizer,learning-based-automated-program-repair,AdamW optimizer,learning-based automated program repair,different,agent,[near] unrelated
+auxiliary-loss-free-load-balancing,auxiliary-load-balancing-loss,Auxiliary-loss-free load balancing,auxiliary load-balancing loss,different,agent,[near] opposite strategies
+zero-shot-evaluation,zero-shot-agent-evaluation,zero-shot evaluation,zero-shot agent evaluation,child_of,agent,[near] agent flavour
+code-generation-evaluation,static-code-generation-evaluation,Code generation evaluation,static code generation evaluation,child_of,agent,[near] static flavour
+open-source-model-release,open-source-benchmark-release,open-source model release,open-source benchmark release,different,agent,[near] models vs benchmarks
+swe-bench,swe-bench-infrastructure,SWE-bench,SWE-bench infrastructure,different,agent,[near] benchmark vs its tooling
+exact-deduplication,line-level-deduplication,Exact deduplication,Line-level deduplication,different,agent,[near] different granularity and method
+expert-forecast-baseline,reproduction-before-localization-workflow,expert-forecast baseline,reproduction-before-localization workflow,different,agent,"[random] random pair, sim=0.82"
+tf-idf-threshold-filtering,codeact-agent-architecture,TF-IDF threshold filtering,CodeAct agent architecture,different,agent,"[random] random pair, sim=0.81"
+codeact-agent-architecture,learning-rate-schedule-token-count-matching,CodeAct agent architecture,Learning-rate schedule–token count matching,different,agent,"[random] random pair, sim=0.82"
+command-registration-via-file-path-lists,data-ablation,command registration via file-path lists,data ablation,different,agent,"[random] random pair, sim=0.82"
+autonomous-agent-decision-planning,punctuation-tolerant-tag-boundary-matching,autonomous agent decision planning,punctuation-tolerant tag boundary matching,different,agent,"[random] random pair, sim=0.82"
+open-source-repository-selection-criteria,reproduction-script-debugging-workflow,open-source repository selection criteria,Reproduction-script debugging workflow,different,agent,"[random] random pair, sim=0.82"
+fault-tolerant-api-fetch-wrapper,workplace-agent-benchmarking,fault-tolerant API fetch wrapper,workplace-agent benchmarking,different,agent,"[random] random pair, sim=0.82"
+power-law-scaling-fit,source-free-implementation,Power-law scaling fit,source-free implementation,different,agent,"[random] random pair, sim=0.82"
+social-interaction-tasks,line-numbered-file-viewer-with-truncation,social-interaction tasks,line-numbered file viewer with truncation,different,agent,"[random] random pair, sim=0.81"
+power-law-scaling-fit,requirement-authority-assessment,Power-law scaling fit,requirement authority assessment,different,agent,"[random] random pair, sim=0.82"

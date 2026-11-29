@@ -16,7 +16,9 @@ from tokenizers import Tokenizer
 ZOO, AX = sys.argv[1], sys.argv[2]
 OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ZOO, "library/arxiv", AX.split(".")[0], AX, "extract/paragraphs.v3.json")
 REG = os.environ.get("REG_PATH") or os.path.join(ZOO, "scripts/pilot/ideas_registry.json")
-MATCH_K = int(os.environ.get("MATCH_K", "3")); MATCH_FLOOR = float(os.environ.get("MATCH_FLOOR", "0.9"))   # candidate pre-filter for the pairwise judge
+MATCH_K = int(os.environ.get("MATCH_K", "4")); MATCH_FLOOR = float(os.environ.get("MATCH_FLOOR", "0.85"))   # candidate pre-filter for the pairwise judge (measured on tests/ideas/gold_pairs.csv by eval_linking.py)
+LEX_JACCARD = float(os.environ.get("LEX_JACCARD", "0.5"))   # plus every node whose name shares >= this fraction of content words
+JUDGE_LOG = os.path.join(ZOO, "scripts/pilot/judge_log.jsonl")   # every pairwise decision, so eval_linking.py can score the judge without calling it
 EMB_CACHE = os.path.join(ZOO, "scripts/pilot/emb_cache.npz")
 E5 = os.path.expanduser("~/disk/sloppylab/mop/classifiers/v2/emb/e5s")
 MODEL = "deepseek-v4.1-flash"
@@ -69,6 +71,15 @@ def name_key(n):
     while len(w) > 1 and w[-1] in GENERIC: w.pop()   # "mixture of experts model" == "mixture of experts"
     if w and len(w[-1]) > 3 and w[-1].endswith("s") and not w[-1].endswith(("ss", "us", "is")): w[-1] = w[-1][:-1]   # plural
     return " ".join(w)
+STOPW = {"the", "a", "an", "of", "for", "and", "in", "to", "with", "via", "by", "on", "based"}
+def _stem(t): return t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith(("ss", "us", "is")) else t
+def toks(n):
+    """content words of a name: lower-case, spelling unified, plural-free, without stop words and generic words ("model", "method", ...)"""
+    n = (n or "").lower()
+    for a, b in SPELL: n = n.replace(a, b)
+    n = re.sub(r"\([^)]*\)", " ", n)
+    return frozenset(_stem(t) for t in norm(n).split() if t not in STOPW and t not in GENERIC)
+def match_key(n): return " ".join(sorted(toks(n))) or name_key(n)   # order-free: "human-agent interaction" == "human interaction agent"
 def acronym(n):
     m = re.search(r"\(([A-Za-z0-9\-]{2,10})\)", n or "")
     return m.group(1).lower() if m else None
@@ -97,7 +108,7 @@ def by_key():
     K = {}
     for x in REGISTRY:
         for n in [x["name"], x["slug"].replace("-", " ")] + x.get("aliases", []):
-            if name_key(n): K.setdefault(name_key(n), x["slug"])
+            if match_key(n): K.setdefault(match_key(n), x["slug"])
         a = acronym(x["name"])
         if a: K.setdefault(a, x["slug"])
     return K
@@ -105,14 +116,18 @@ def by_key():
 # ---------- LLM ----------
 env = dict(l.strip().split("=", 1) for l in open(os.path.join(ZOO, "secrets/env")) if "=" in l and not l.startswith("#"))
 KEY, SESSION = env["OPENCODE_GO_API_KEY"], str(uuid.uuid4()); USAGE = []; FAILED = []
+sys.path.insert(0, os.path.join(ZOO, "py")); import obs   # pipeline observability: run per paper, LLM spend vs caps (data/obs.db, docs/OBSERVABILITY.md)
+RUN = obs.Run("label" if os.environ.get("LABEL_ONLY") or not os.environ.get("REUSE") else "resolve", item=AX, version="v3", batch=os.environ.get("OBS_BATCH"),
+              params={"cmd": ("LABEL_ONLY=1 " if os.environ.get("LABEL_ONLY") else "REUSE=1 " if os.environ.get("REUSE") else "") + "scripts/pilot/label_v3.py . " + AX, "model": MODEL, "reasoning": os.environ.get("REASONING")})
+RUN.finish_at_exit()
 def llm(system, user, max_tokens=16000, **extra):
     req = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "max_tokens": max_tokens, "temperature": 0.1, **extra}
-    err = None
+    err = None; obs.check_budget((len(system) + len(user)) / 3.5 * 0.15e-6 + 8000 * 0.6e-6)   # raises BudgetExceeded (not retried) before a call that would cross a cap
     for _ in range(3):
         try:
             r = urllib.request.urlopen(urllib.request.Request("https://opencode.ai/zen/go/v1/chat/completions", json.dumps(req).encode(),
                 {"content-type": "application/json", "authorization": "Bearer " + KEY, "x-opencode-session": SESSION, "user-agent": "zoo-paper-extract/0.2"}), timeout=600)
-            j = json.load(r); USAGE.append(j.get("usage", {})); t = j["choices"][0]["message"].get("content") or ""
+            j = json.load(r); USAGE.append(j.get("usage", {})); u = USAGE[-1]; obs.llm(MODEL, u.get("prompt_tokens", 0), u.get("completion_tokens", 0), usd=(u.get("opencode") or {}).get("list_cost")); t = j["choices"][0]["message"].get("content") or ""
             fin = j["choices"][0].get("finish_reason")
             if "{" not in t: raise ValueError(f"no JSON in reply (finish={fin}, {len(t)} chars, usage={j.get('usage')})")
             return json.loads(t[t.find("{"): t.rfind("}") + 1])
@@ -198,7 +213,7 @@ if miss:   # retry missing chunks in small groups (2 per request)
             for c in batch: offered[c["anchor"]] = cs
 print(f"{len(CH)} chunks, {len(B)} requests, {time.time()-t0:.0f}s, failed requests {len(FAILED)}", flush=True)
 import copy; os.makedirs(os.path.dirname(RAW), exist_ok=True); json.dump(copy.deepcopy(labels), open(RAW, "w"))
-if os.environ.get("LABEL_ONLY"): print("LABEL_ONLY: labels cached in", RAW, "| tokens", sum(u.get("prompt_tokens", 0) for u in USAGE), sum(u.get("completion_tokens", 0) for u in USAGE)); sys.exit(0)
+if os.environ.get("LABEL_ONLY"): RUN.metrics({"chunks": len(CH), "requests": len(B), "failed_requests": len(FAILED), "seconds": time.time() - t0}); RUN.end(); print("LABEL_ONLY: labels cached in", RAW, "| tokens", sum(u.get("prompt_tokens", 0) for u in USAGE), sum(u.get("completion_tokens", 0) for u in USAGE)); sys.exit(0)
 
 # ---------- verify ----------
 stats = {"chunks": len(CH), "labelled": 0, "aligned": 0, "summary_quote_ok": 0, "ideas_in": 0, "ideas_kept": 0, "claims_in": 0, "claims_kept": 0}
@@ -240,14 +255,14 @@ for c in CH:
     for i in targets(labels.get(c["anchor"]) or {}):
         ref = i.get("ref") or "NEW"
         if ref != "NEW" and ref in slugs: i["slug"], i["how"] = ref, "picked"; continue
-        k = name_key(i.get("name")); a = acronym(i.get("name"))
+        k = match_key(i.get("name")); a = acronym(i.get("name"))
         if k in K or (a and a in K): i["slug"], i["how"] = K.get(k) or K[a], "name match"; continue
         new.append((c["anchor"], i))
 # Resolve NEW ideas by pairwise judging: candidates = 4 nearest neighbours (symmetric e5) among the registry and this paper's other
 # new ideas; an LLM judges 12 pairs per request (reasoning low): same | child_of | parent_of | different. "same" pairs are joined
 # (union-find, chains merge), child_of/parent_of become parent links. Embeddings only propose pairs, they never decide.
 groups = {}
-for anc, i in new: groups.setdefault(name_key(i.get("name")), []).append(i)
+for anc, i in new: groups.setdefault(match_key(i.get("name")), []).append(i)
 keys = [k for k in groups if k]; reps = {k: next((i for i in groups[k] if i.get("definition")), groups[k][0]) for k in keys}
 judge = []
 NODES = [("new", k) for k in keys] + [("reg", x["slug"]) for x in REGISTRY]
@@ -260,6 +275,9 @@ plinks = []
 if keys:
     EN = embed([ntext(("new", k)) for k in keys]); EA = np.vstack([EN, REMB])
     pairs = set()
+    TK = [toks(ntext(n).split(":")[0]) for n in NODES]; INV = {}      # lexical neighbours: inverted index word -> nodes
+    for j, t in enumerate(TK):
+        for w in t: INV.setdefault(w, []).append(j)
     nk = len(keys); DBG = os.environ.get("DEBUG_CAND"); shown = 0
     for a, row in enumerate(EN @ EA.T):
         row[a] = -1
@@ -267,6 +285,10 @@ if keys:
         if not any(b >= nk for b in top):                                                    # keep one registry slot so a paper's own near-duplicates
             b = nk + int(np.argmax(row[nk:]))                                                # cannot crowd out a cross-paper match
             if row[b] >= MATCH_FLOOR: top = top[:MATCH_K - 1] + [b]
+        lex = {}
+        for w in TK[a]:
+            for j in INV.get(w, []): lex[j] = lex.get(j, 0) + 1
+        top += [j for j, m in lex.items() if j != a and j not in top and m / len(TK[a] | TK[j]) >= LEX_JACCARD]
         if DBG and a % 12 == 0 and shown < 5:
             shown += 1; print("CAND", ntext(("new", keys[a]))[:90], "->", [(round(float(row[b]), 3), ntext(NODES[b])[:70]) for b in np.argsort(-row)[:MATCH_K]], "| kept", len(top), flush=True)
         for b in top: pairs.add((a, b) if a < b or b >= nk else (b, a))
@@ -281,6 +303,8 @@ if keys:
     batches = [pairs[i:i + 12] for i in range(0, len(pairs), 12)]
     with cf.ThreadPoolExecutor(4) as ex:
         for out in ex.map(jbatch, batches): judge += out
+    with open(JUDGE_LOG, "a") as jl:
+        for (a, b), rel in judge: jl.write(json.dumps({"paper": AX, "a": ntext(NODES[a]), "b": ntext(NODES[b]), "rel": rel}) + "\n")
     for (a, b), rel in judge:
         na, nb = NODES[a], NODES[b]
         if rel == "same":
@@ -335,3 +359,5 @@ out = {"paper": AX, "title": d["title"], "version": "v3", "model": MODEL, "stats
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(out, open(OUT, "w"), indent=1)
 print(json.dumps(stats), "| new ideas", added, "judged", len(judge), "| missing", len(out["missing"]),
       "| tokens", sum(u.get("prompt_tokens", 0) for u in USAGE), sum(u.get("completion_tokens", 0) for u in USAGE))
+_m = {k: v / max(1, stats["claims_in"] if k == "claims_kept" else stats["ideas_in"] if k == "ideas_kept" else stats["chunks"]) * 100 for k, v in stats.items() if k in ("aligned", "summary_quote_ok", "claims_kept", "ideas_kept")}
+RUN.metrics(dict(stats, new_ideas=added, judged=len(judge), missing=len(out["missing"]), aligned_pct=_m["aligned"], quote_ok_pct=_m["summary_quote_ok"], claims_kept_pct=_m["claims_kept"], ideas_kept_pct=_m["ideas_kept"])); RUN.end()
