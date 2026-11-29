@@ -9,7 +9,7 @@ import os, sys, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB_URL") or pgdb.DSN; os.environ["ZOO_DB_URL"] = DB + ("&" if "?" in DB else "?") + "options=-csearch_path%3D" + (os.environ.get("ZOO_SCHEMA") or "live") + ",public"; RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_catalog, papers_api, ideas_api, obs_api, search_client, recipe_api
+sys.path.insert(0, HERE); import export_api, changes_api, export_catalog, papers_api, ideas_api, results_api, graph_api, obs_api, search_client, recipe_api, open_api, topics_api
 _lock2 = threading.Lock(); _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 _kc = None
 def dbkey():
@@ -185,6 +185,14 @@ class H(BaseHTTPRequestHandler):
         if self.path == "/api/idea-decision":  # {a, b, decision: same|child_of|different} -> seeds/idea_decisions.csv
             try:
                 j = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 10_000)))
+            if p == "/api/graph":  # idea graph (py/graph_api.py): overview, or ?slug= one idea's papers + their models/datasets/benchmarks; the Rust serve must port it
+                qs = parse_qs(urlparse(self.path).query); sl = (qs.get("slug") or [""])[0]
+                r = graph_api.neighbours(ROOT, DB, sl) if sl else graph_api.overview(ROOT, DB, (qs.get("n") or ["2000"])[0])
+                return self._send(200, json.dumps(r, separators=(",", ":"))) if r else self._send(404, '{"error":"no such idea"}')
+            if p == "/api/idea-results":  # structured results (numbers) of one idea (py/results_api.py); ?slug=
+                return self._send(200, json.dumps(results_api.for_idea(ROOT, DB, (parse_qs(urlparse(self.path).query).get("slug") or [""])[0]), separators=(",", ":")))
+            if p == "/api/idea-evidence":  # per idea: results count, median gain, % better (py/results_api.py)
+                return self._send(200, json.dumps(results_api.all_summary(ROOT, DB), separators=(",", ":")))
                 ok, err = ideas_api.save_decision(ROOT, j.get("a"), j.get("b"), j.get("decision"))
                 return self._send(200 if ok else 400, json.dumps({"ok": ok, "error": err}))
             except Exception as e: return self._send(400, json.dumps({"error": str(e)}))
