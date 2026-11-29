@@ -77,3 +77,11 @@ CREATE TABLE IF NOT EXISTS paper_sources (paper_id INTEGER NOT NULL REFERENCES p
   first_seen TEXT NOT NULL,    -- YYYY-MM-DD
   detail TEXT,                 -- source-specific JSON or text (HF upvotes, arXiv categories, "ref_of:<id>", venue and year)
   PRIMARY KEY (paper_id, source));
+
+-- Citation counts (zoo paper counts, OpenAlex works by arXiv DOI 10.48550/arXiv.<id>). papers.citations = total cited_by_count.
+ALTER TABLE papers ADD COLUMN fwci REAL;               -- OpenAlex field-weighted citation impact (1.0 = field average)
+ALTER TABLE papers ADD COLUMN cite_pct REAL;           -- OpenAlex citation_normalized_percentile.value (0..1)
+ALTER TABLE papers ADD COLUMN citations_at TEXT;       -- YYYY-MM-DD the counts were fetched
+CREATE TABLE IF NOT EXISTS paper_citation_years (paper_id INTEGER NOT NULL REFERENCES papers ON DELETE CASCADE,
+  year INTEGER NOT NULL, n INTEGER NOT NULL,           -- citations received in that calendar year (OpenAlex counts_by_year)
+  PRIMARY KEY (paper_id, year));
