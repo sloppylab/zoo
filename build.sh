@@ -70,6 +70,7 @@ $PY -I py/import_helm.py registry.db
 $PY -I py/import_papers.py registry.db
 $ZOO paper discover   # arXiv ids from the DB and checked-in files (no network)
 $ZOO paper load       # library/ + model_papers/dataset_papers -> paper_links (library is filled by update.sh: paper fetch)
+$PY -I scripts/load_idea_results.py   # library/**/extract/results.v1.json -> idea_results (numbers per idea; scripts/extract_results.py fills the files, Haiku, no network here)
 $PY -I py/fill_dataset_meta.py registry.db
 $PY -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
 $PY -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv + seeds/dataset_fixes.csv: missing corpora, renames, merges
@@ -85,6 +86,9 @@ $PY -I py/import_hf_datasets.py registry.db   # HF api/tree/size/README per data
 $PY -I py/extract_dataset_cards.py registry.db   # cached LLM replies (library/datasets/*/extract.json) -> components, pipeline steps, lineage, size_tokens, data_from/data_to; LLM calls only with ZOO_LLM=1
 $PY -I py/apply_dataset_fixes.py registry.db   # again: hand-reviewed setfield rows win over the automatic passes above (idempotent)
 $PY -I py/import_languages.py registry.db   # claimed / trained / measured languages (seeds/languages.csv, dataset_languages.csv, bench_languages.csv); needs datasets fixed + v_eval_pick
+$PY -I py/import_model_specs.py apply   # seeds/model_specs.csv: fit/architecture specs of open-weights models from HF config (before physics/derive)
+$PY -I py/import_card_datasets.py apply   # seeds/model_dataset_links.csv: HF model-card `datasets:` -> model_datasets (needs datasets imported)
+$PY -I py/import_knowledge_cutoff.py apply   # seeds/knowledge_cutoffs.csv -> models.knowledge_cutoff (empty only)
 $PY -I py/check_evals.py registry.db
 $PY -I py/divergence.py registry.db > reports/divergence_report.txt
 $ZOO fetch-files               # tokenizer/generation/preprocessor config, chat template, safetensors index: KBs (tokenizer.json only with --big, on wifi)
