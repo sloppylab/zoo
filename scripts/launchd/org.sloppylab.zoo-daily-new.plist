@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily what is new feed (scripts/daily_new.sh). Installed by scripts/install-daily-new.sh, which fills in ZOO_DIR.
+     launchd runs a missed slot when the Mac wakes. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.sloppylab.zoo-daily-new</string>
+  <key>ProgramArguments</key><array><string>/bin/sh</string><string>ZOO_DIR/scripts/daily_new.sh</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>ZOO_DIR/logs/launchd-daily-new.log</string>
+  <key>StandardErrorPath</key><string>ZOO_DIR/logs/launchd-daily-new.log</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

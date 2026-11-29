@@ -7,6 +7,8 @@ import os, re, json, glob, time, subprocess
 STAGES = [
     dict(id="index", name="Index", what="arXiv metadata (CS, stat.ML) into the papers table: title, abstract, categories.", inp="Kaggle arXiv dump / Atom API", out="papers rows",
          tool="zoo paper discover --source arxiv", after=[], probe="index", done_link=["papers", {}]),
+    dict(id="ingest_new", name="Ingest new", what="Daily: new arXiv CS/stat.ML papers and HF daily upvotes into papers, vectors for them, then the what's-new ranking (#/new).", inp="arXiv API listing, HF daily papers", out="papers rows, vectors, reports/new_feed.json",
+         tool="scripts/daily_new.sh", after=["index"], probe="ingest_new", step="ingest", done_link=["new", {}]),
     dict(id="counts", name="Citations", what="OpenAlex citation counts, FWCI and percentile per paper.", inp="papers with arXiv id", out="citations, fwci, cite_pct",
          tool="zoo paper counts", after=["index"], probe="counts", done_link=["papers", {"sort": "total"}]),
     dict(id="link", name="Link", what="Tie papers to models, datasets and benchmarks; linked papers get priority for download.", inp="papers + registry links", out="fetch_tier = linked",
@@ -102,6 +104,10 @@ def build(root, db, c, now=None):
     lastc = q1("select max(citations_at) from papers"); lastc = lastc[0] if lastc else None
     chunk_p = (q1("select count(distinct paper_id) from paper_chunks") or (None,))[0]
     P["index"] = dict(done=tot, note="%s with an arXiv id" % ("{:,}".format(na) if na else "?"))
+    nf = os.path.join(root, "reports", "new_feed.json"); nfd = {}
+    try: nfd = json.load(open(nf))
+    except Exception: pass
+    P["ingest_new"] = dict(done=nfd.get("n"), last=os.path.getmtime(nf) if nfd else None, note=("window %s to %s; %s with vectors; %s builder-cited papers give the author track record" % (nfd.get("since"), nfd.get("until"), nfd.get("with_vec"), nfd.get("builder_cited"))) if nfd else "feed not built yet: run scripts/daily_new.sh")
     P["counts"] = dict(done=nc, pending=(na - nc) if na is not None and nc is not None else None, last=_ts(lastc), note="re-asked after 7 days")
     P["link"] = dict(done=nl, note="the rest is count_only (metadata and citations, no download)")
     P["fetch"] = dict(done=L["fetched"], pending=max(0, (nl or 0) - L["fetched"]), last=L["last_fetch"] or None, note="pending = linked papers not yet in library/")
@@ -168,6 +174,7 @@ def M(id, kind, name, defn, how, fn, green=None, amber=None, dir="up", fmt="pct"
 STAGES_BY_ID = {s["id"]: s for s in STAGES}
 
 LOOKS = {
+    "ingest_new": "The newest papers are at most 3 days old (the arXiv API lags about 2), have vectors, and the week's top list names real signals, not noise.",
     "index": "Every arXiv CS / stat.ML paper of the last years is present once, with an abstract, and the newest paper is days old.",
     "counts": "Every paper we care about has a citation count that is less than a month old.",
     "link": "Papers that a model, dataset or benchmark card points to are all marked linked and carry an arXiv id.",
@@ -225,6 +232,7 @@ METRICS = {
   M("r_nd", "right", "Near-duplicate concepts in one paper", "Share of a paper's concepts that are lexical variants of another concept of the same paper (fragmentation).", "slug token Jaccard within a paper", "r_neardup", .1, .25, "down"),
   M("r_dep", "right", "Parent-chain depth", "Longest parent chain; deep chains are over-splitting.", "ideas_registry.json parent", "r_depth", 4, 7, "down", "num"),
   M("r_x", "right", "Cross-paper concepts", "Share of concepts that occur in 2+ papers: the graph only exists through these.", "v3 labels slug -> papers", "r_cross", .3, .15),
+  M("r_xr", "right", "Cross-paper concepts, rolled up", "Same share when a broader concept counts the papers of its narrower concepts.", "v3 labels + parent links", "r_cross_rolled", .4, .2),
   M("r_one", "right", "Single-paper concepts", "Share of concepts in one paper only (complement of the above).", "v3 labels", "r_single", None, None, "down"),
   M("r_kn", "right", "Known end-task", "SWE-CoWork 2611.20218 and TheAgentCompany 2412.14161 must share a concept (simulated colleagues).", "v3 labels of both papers", "r_known", 1, 1, "up", "text")],
  "search_embed": [

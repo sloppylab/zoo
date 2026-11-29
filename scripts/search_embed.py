@@ -70,6 +70,22 @@ if __name__ == "__main__":
         axs = {a for r in csv.DictReader(open(f"{ZOO}/tests/search/gold.csv")) for a in r["expected"].split()}
         ids = [r[0] for a in axs for r in db.execute("select id from papers where arxiv_id=?", (a,))]
         v = embed(tok, sess, fetch(db, ids)); np.save(f"{IDX}/ids.900.npy", np.array(ids, np.int64)); np.save(f"{IDX}/vec.900.npy", q8(v)); print(len(ids), "gold papers")
+    elif cmd == "new":   # incremental: papers of the last N days (default 14, by published date) that have no vector yet -> chunks 910.. (9xx are not counted by the pipeline page), loaded into pgvector
+        import glob, re
+        days = int(sys.argv[2]) if len(sys.argv) > 2 else 14; T = sm.MODELS[MODEL]["table"]; os.makedirs(IDX, exist_ok=True)
+        have = set()
+        for f in glob.glob(f"{IDX}/ids.*.npy"): have.update(np.load(f).tolist())
+        try: have.update(r[0] for r in db.execute(f"select paper_id from {T}"))
+        except Exception: pass
+        mx = db.execute("select max(published) from papers").fetchone()[0][:10]
+        ids = [r[0] for r in db.execute("select id from papers where published >= to_char(?::date - ?::int, 'YYYY-MM-DD') and abstract is not null and abstract<>'' and (primary_category like 'cs.%' or primary_category='stat.ML') order by id desc", (mx, days)) if r[0] not in have]
+        print(len(ids), "new papers without a vector", flush=True)
+        if ids:
+            ks = [int(re.search(r"vec\.(\d+)", f).group(1)) for f in glob.glob(f"{IDX}/vec.9[1-9]?.npy")]; k = max(ks + [909]) + 1; ids = np.array(ids, np.int64)
+            for s in range(0, len(ids), CH):
+                part = ids[s:s + CH]; v = embed(tok, sess, fetch(db, part.tolist()))
+                np.save(f"{IDX}/ids.{k:03d}.npy", part); np.save(f"{IDX}/vec.{k:03d}.npy.tmp.npy", q8(v)); os.rename(f"{IDX}/vec.{k:03d}.npy.tmp.npy", f"{IDX}/vec.{k:03d}.npy"); k += 1
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pg_load_vectors; pg_load_vectors.load(model=MODEL)
     else:
         os.makedirs(IDX, exist_ok=True); of = f"{IDX}/order.npy"
         if not os.path.exists(of):

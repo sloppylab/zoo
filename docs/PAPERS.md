@@ -394,3 +394,23 @@ Numbers, 2026-11-29, with only 20,085 papers embedded (newest 20k + the 92 gold 
 | hybrid | 0.299 | 0.433 | 0.353 |
 
 Word search finds none of the 20 paraphrase queries (only the 5 exact-title / id ones count for it).
+
+### Search bake-off (2026-11-29, `scripts/search_bakeoff.py`, recorded in obs suite `search-bakeoff`)
+Corpus: the 92 gold papers + 20,000 random papers; 21 gold queries without exact-title/id ones. hyb = RRF with the word list; +x = Haiku expansion; +t = title-phrase list.
+
+| model | dim | papers/s | sem R@10 | hyb R@10 | hyb+x R@10 | hyb+x+t R@10 / R@50 / MRR | "Digital workers" rank (hyb+x+t) |
+|---|---|---|---|---|---|---|---|
+| e5-small int8 (old) | 384 | 15 | .179 | .189 | .313 | .452 / .610 / .546 | 25 |
+| bge-small-en-v1.5 | 384 | 32 | .265 | .285 | .507 | .605 / .883 / .717 | 6 |
+gte-small, gte-base and e5-base were not finished (the first gte-small run was wrong: its tokenizer.json pads every input to 128 tokens, fixed by `no_padding()`); the base models would embed 2-3x slower.
+
+## What's new feed (`#/new`, `scripts/daily_new.sh`)
+Daily, metadata only, no LLM: `zoo paper discover --source hf-daily` and `--source arxiv` (arXiv API listing of cs.AI/LG/CL/CV/NE/IR/RO/MA + stat.ML, one
+`submittedDate` window per day, from the newest `published` minus 2 days because the API lags about 2 days; 3 s between requests, no contact data sent;
+raw pages cached in `library/_discovery/`), then `scripts/search_embed.py new 14` (vectors with the default model for papers that have none, chunks 910+,
+loaded into pgvector), then `py/new_feed.py` (ranking). Every step runs under `py/obs.py run --step ingest`; the page `#/pipeline` shows the stage "Ingest new".
+- **Score** (0-100, no citations): authors' track record 30 (builder-cited papers they wrote: `fetch_tier=linked` or tied to a model; names from `paper_authors` and the Atom of
+  `library/`), HF upvotes 25 (log, saturates at 100), links 20 (code/HF repo in the abstract .4, release wording .2, a registry model or benchmark named .4), closeness to the papers of the
+  30 top-importance ideas 25 (cosine, scaled within the week). Each part that fired is a chip on the page. Org track record is not scored: arXiv listings carry no affiliations.
+- **Output**: `reports/new_feed.json` (read by `GET /api/new`), `reports/new_digest_<YYYY-Www>.md` (weekly digest), both gitignored. Clusters: k-means (k=10) over the top 400 vectors, named by title words.
+- **Schedule**: `scripts/daily_new.sh` by hand, or daily 07:30 via launchd: `scripts/install-daily-new.sh` (not installed by default; `--remove` uninstalls). Log: `logs/daily-new-<date>.log`.
