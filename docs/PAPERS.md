@@ -305,3 +305,28 @@ CS papers per year (by last version): 2019 52K, 2020 67K, 2021 76K, 2022 80K, 20
 - Decision so far: keep the full set as metadata only; fetch bodies for linked papers and for what extraction shows it
   needs. If a full CS corpus is ever wanted: source only, convert to text, delete archives as you go (tens of GB), on an
   external drive.
+
+## Paragraph labels and the idea graph (pilot, 2026-11-29)
+
+Goal (owner): every chunk of a significant paper classified and linked, so ideas can be followed across papers and over time.
+Scripts: `scripts/pilot/label_v2.py` (current), `scripts/pilot/label_paragraphs.py` (v1, kept for comparison). Run with mop's
+classifier venv (onnxruntime, tokenizers, numpy): `~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/pilot/label_v2.py <zoo> <arxiv>`.
+Output `library/arxiv/<yymm>/<id>/extract/paragraphs.v2.json` (+ `.raw.json` cache of the LLM labels; `REUSE=1` re-runs only the
+idea resolution, `LABEL_ONLY=1` stops after labelling, `REASONING=low` sets the labelling reasoning effort). Viewer: `#/read/<arxiv>`
+(v1/v2 switch), ideas: `#/ideas`, `#/idea/<slug>`; merge decisions persist in `seeds/idea_decisions.csv`.
+
+- **Labelling (v2)**: one section per request (<= 4000 chars); per chunk: type (fixed list), plain summary, verbatim quote, weight 0-3,
+  entities (benchmarks, datasets, models, hardware), <= 3 ideas (transferable techniques / design choices / methods / findings, not
+  benchmarks or numbers) with relation and quote, evidence with quote, explicit intra-paper links. Checks: first words echoed
+  (alignment), quotes found verbatim (normalised), unverified ideas/evidence dropped, summary-vs-chunk embedding similarity stored.
+- **Accuracy** (hand check, 20 random chunks of 2401.02954): v1 13/20 (batches of 14K chars drift between chunks and fill gaps with
+  outside knowledge), v2 20/20.
+- **Cost**: OpenCode Go list price for deepseek-v4.1-flash, fitted from extract files: $0.15 / 1M in, $0.60 / 1M out. v2 on
+  2401.02954 (168 chunks): 174K in, 208K out = $0.15, most of the output is reasoning.
+- **Idea resolution**: the registry (`scripts/pilot/ideas_registry.json`, seeded from `seeds/ideas.csv` + `seeds/arch_concepts.csv`)
+  grows with candidates. e5-small similarity is NOT usable as a threshold (unrelated short names score 0.82-0.90); it only proposes
+  the 4 nearest neighbours per new idea; an LLM judges pairs (12 per request, reasoning low): same / child_of / parent_of /
+  different; "same" joins via union-find, child/parent become parent links. Grouping 135 ideas in one request fails (flash spends all
+  16K output tokens reasoning); with reasoning disabled it is fast but groups unrelated ideas. Pairwise + reasoning low is the compromise.
+- **Selection** of significant papers: `#/papers` (24-month citations, builder citations, young-and-fast); top-100 list built from
+  those three, language-model papers only.

@@ -89,8 +89,8 @@ def by_key():
 # ---------- LLM ----------
 env = dict(l.strip().split("=", 1) for l in open(os.path.join(ZOO, "secrets/env")) if "=" in l and not l.startswith("#"))
 KEY, SESSION = env["OPENCODE_GO_API_KEY"], str(uuid.uuid4()); USAGE = []; FAILED = []
-def llm(system, user, max_tokens=16000):
-    req = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "max_tokens": max_tokens, "temperature": 0.1}
+def llm(system, user, max_tokens=16000, **extra):
+    req = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "max_tokens": max_tokens, "temperature": 0.1, **extra}
     err = None
     for _ in range(3):
         try:
@@ -148,7 +148,7 @@ def label(batch):
     user = (f"Paper: {d['title']}\nOther anchors in the paper (for links): {', '.join(ANCH)}\n\nCANDIDATE IDEAS (slug: name: definition):\n" +
             "\n".join(f"- {x['slug']}: {x['name']}" + (f": {x['definition'][:160]}" if x.get("definition") else "") for x in cands) +
             f"\n\nSECTION: {batch[0].get('section') or 'front matter'}\n\n" + "\n\n".join(f"[{c['anchor']}] ({c['kind']})\n{ctext(c)}" for c in batch))
-    res = llm(SYS, user).get("chunks", [])
+    res = llm(SYS, user, **({"reasoning_effort": os.environ["REASONING"]} if os.environ.get("REASONING") else {})).get("chunks", [])
     return {o.get("anchor"): o for o in res}, [x["slug"] for x in cands]
 
 t0 = time.time()
@@ -202,62 +202,66 @@ for c in CH:
         k = name_key(i.get("name")); a = acronym(i.get("name"))
         if k in K or (a and a in K): i["slug"], i["how"] = K.get(k) or K[a], "name match"; continue
         new.append((c["anchor"], i))
-# 1) group this paper's NEW ideas that are the same idea (LLM, one request), 2) match each group to the registry:
-#    the 5 nearest registry ideas by embedding are only CANDIDATES; an LLM judge decides (same / variant_of / child_of / parent_of / none).
+# Resolve NEW ideas by pairwise judging: candidates = 4 nearest neighbours (symmetric e5) among the registry and this paper's other
+# new ideas; an LLM judges 12 pairs per request (reasoning low): same | child_of | parent_of | different. "same" pairs are joined
+# (union-find, chains merge), child_of/parent_of become parent links. Embeddings only propose pairs, they never decide.
 groups = {}
 for anc, i in new: groups.setdefault(name_key(i.get("name")), []).append(i)
-keys = [k for k in groups if k]
-reps = {k: groups[k][0] for k in keys}
-if len(keys) > 1:
-    lst = "\n".join(f"{n}. {reps[k]['name']}: {reps[k].get('definition','')}" for n, k in enumerate(keys))
-    res = llm("These research ideas come from one paper. Ideas that are the SAME idea under different wording get the same group number "
-              "(e.g. 'multi-step LR schedule' and 'multi-step learning rate scheduler'; 'SFT then DPO pipeline' and 'DPO stage after SFT'). "
-              "Related-but-different ideas get different numbers. Return ONLY JSON {\"g\":[group number for idea 0, for idea 1, ...]} "
-              f"with exactly {len(keys)} integers, then {{\"names\":{{\"<group number>\":\"canonical short general name\"}}}} inside the same object.", lst, 16000)
-    g = res.get("g") or []; names = res.get("names") or {}
-    if len(g) == len(keys):
-        head = {}
-        for k, gi in zip(keys, g):
-            if gi in head and head[gi] != k: groups[head[gi]] += groups.pop(k)
-            else: head.setdefault(gi, k)
-        for gi, k in head.items():
-            nm = names.get(str(gi))
-            if nm and k in groups: reps[k] = dict(reps[k], name=nm)
-    else:
-        print(f"  grouping: got {len(g)} numbers for {len(keys)} ideas; skipped", flush=True)
-    keys = [k for k in keys if k in groups]
-    print(f"  grouping: {len(keys)} groups", flush=True)
-JUDGE = []
+keys = [k for k in groups if k]; reps = {k: groups[k][0] for k in keys}
+judge = []
+NODES = [("new", k) for k in keys] + [("reg", x["slug"]) for x in REGISTRY]
+def ntext(n): return (reps[n[1]]["name"] + ": " + (reps[n[1]].get("definition") or "")) if n[0] == "new" else rtext(slugs[n[1]])
+parent = {n: n for n in NODES}
+def find(n):
+    while parent[n] != n: parent[n] = parent[parent[n]]; n = parent[n]
+    return n
+plinks = []
 if keys:
-    E = embed([reps[k]["name"] + ": " + (reps[k].get("definition") or "") for k in keys])
-    sims = E @ REMB.T
-    cand = {k: [REGISTRY[j] for j in np.argsort(-row)[:5]] for k, row in zip(keys, sims)}
-    for s in range(0, len(keys), 20):
-        part = keys[s:s + 20]
-        txt = "\n\n".join(f"{n}. NEW: {reps[k]['name']}: {reps[k].get('definition','')}\n" + "\n".join(f"   - {x['slug']}: {x['name']}" + (f": {x['definition'][:140]}" if x.get('definition') else '') for x in cand[k]) for n, k in enumerate(part))
-        res = llm("For each NEW research idea, decide its relation to the listed existing ideas. Return ONLY JSON {\"answers\":[{\"n\":..,\"slug\":existing slug or null,"
-                  "\"relation\":\"same|variant_of|child_of|parent_of|none\"}]}. same = one idea under two names. variant_of = a modified version. "
-                  "child_of = NEW is a narrower case of the existing idea. parent_of = NEW is broader. none = unrelated to all listed. Pick the single best existing idea.", txt, 16000)
-        for a in res.get("answers", []):
-            n = a.get("n")
-            if isinstance(n, int) and 0 <= n < len(part):
-                k = part[n]; sl = a.get("slug") if a.get("slug") in slugs else None
-                reps[k]["_judge"] = (a.get("relation") or "none", sl); JUDGE.append((reps[k]["name"], a.get("relation"), sl))
-judge = JUDGE
-added = 0
+    EN = embed([ntext(("new", k)) for k in keys]); EA = np.vstack([EN, REMB])
+    pairs = set()
+    for a, row in enumerate(EN @ EA.T):
+        row[a] = -1
+        for b in np.argsort(-row)[:4]: pairs.add((a, int(b)) if a < b or b >= len(keys) else (int(b), a))
+    pairs = sorted(pairs)
+    def jbatch(ps):
+        txt = "\n".join(f"{n}. A = {ntext(NODES[a])}\n   B = {ntext(NODES[b])}" for n, (a, b) in enumerate(ps))
+        res = llm("For each pair of research ideas decide the relation. Return ONLY JSON {\"r\":[...]} with one word per pair in order: "
+                  "same (one idea, different wording) | child_of (A is a narrower case or variant of B) | parent_of (A is broader than B) | different.",
+                  txt, 8000, reasoning_effort="low")
+        r = res.get("r") or []
+        return list(zip(ps, r)) if len(r) == len(ps) else []
+    batches = [pairs[i:i + 12] for i in range(0, len(pairs), 12)]
+    with cf.ThreadPoolExecutor(4) as ex:
+        for out in ex.map(jbatch, batches): judge += out
+    for (a, b), rel in judge:
+        na, nb = NODES[a], NODES[b]
+        if rel == "same":
+            ra, rb = find(na), find(nb)
+            if ra != rb:   # registry node wins as root so new ideas join existing ones
+                if ra[0] == "reg": parent[rb] = ra
+                else: parent[ra] = rb
+        elif rel in ("child_of", "parent_of"): plinks.append((na, nb) if rel == "child_of" else (nb, na))
+    print(f"  judged {len(judge)} of {len(pairs)} pairs: " + ", ".join(f"{r} {sum(1 for _, x in judge if x == r)}" for r in ("same", "child_of", "parent_of", "different")), flush=True)
+added = 0; root_slug = {}
 for k in keys:
-    g = reps[k]; rel, near = g.get("_judge", ("none", None))
-    if rel == "same" and near:
-        target, how = near, "judge: same as " + near
-        slugs[near].setdefault("aliases", []).extend(sorted({i.get("name") for i in groups[k]} | {g["name"]}))
+    r = find(("new", k))
+    if r[0] == "reg":
+        target = r[1]; how = "judge: same as " + target
+        slugs[target].setdefault("aliases", []).extend(sorted({i.get("name") for i in groups[k]}))
     else:
-        base = re.sub(r"[^a-z0-9]+", "-", name_key(g["name"])).strip("-")[:48] or "idea"; target = base; n = 2
-        while target in slugs: target = f"{base}-{n}"; n += 1
-        x = {"slug": target, "name": g["name"], "aliases": sorted({i.get("name") for i in groups[k]} - {g["name"]}), "definition": g.get("definition", ""), "status": "candidate",
-             "papers": [AX], "parent": near if rel in ("child_of", "variant_of") else None, "relation": rel if rel != "none" else None, "related": near}
-        REGISTRY.append(x); slugs[target] = x; added += 1
-        how = "new" + (f" ({rel.replace('_', ' ')} {near})" if near and rel not in ("none", None) else "")
+        if r not in root_slug:
+            g = reps[r[1]]; base = re.sub(r"[^a-z0-9]+", "-", name_key(g["name"])).strip("-")[:48] or "idea"; s = base; n = 2
+            while s in slugs: s = f"{base}-{n}"; n += 1
+            slugs[s] = {"slug": s, "name": g["name"], "aliases": [], "definition": g.get("definition", ""), "status": "candidate", "papers": [AX], "parent": None}
+            REGISTRY.append(slugs[s]); root_slug[r] = s; added += 1
+        target = root_slug[r]; how = "new" if r == ("new", k) else "merged with " + target
+        if r != ("new", k): slugs[target]["aliases"].extend(sorted({i.get("name") for i in groups[k]}))
     for i in groups[k]: i["slug"], i["how"] = target, how
+def node_slug(n):
+    r = find(n); return r[1] if r[0] == "reg" else root_slug.get(r)
+for c, p in plinks:
+    cs, ps = node_slug(c), node_slug(p)
+    if cs and ps and cs != ps and slugs[cs].get("status") == "candidate" and not slugs[cs].get("parent"): slugs[cs]["parent"] = ps
 for c in CH:
     for i in (labels.get(c["anchor"]) or {}).get("ideas", []):
         i.setdefault("slug", "?"); x = slugs.get(i["slug"]); i["canon"] = x["name"] if x else i.get("name")
