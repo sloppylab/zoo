@@ -220,9 +220,13 @@ plinks = []
 if keys:
     EN = embed([ntext(("new", k)) for k in keys]); EA = np.vstack([EN, REMB])
     pairs = set()
+    nk = len(keys)
     for a, row in enumerate(EN @ EA.T):
         row[a] = -1
-        for b in np.argsort(-row)[:4]: pairs.add((a, int(b)) if a < b or b >= len(keys) else (int(b), a))
+        same_paper = np.argsort(-row[:nk])[:3]                   # 3 nearest among this paper's new ideas
+        other = nk + np.argsort(-row[nk:])[:3]                    # 3 nearest in the registry (other papers, seeds): reserved slots,
+        for b in list(same_paper) + list(other):                  # so a paper's own near-duplicates cannot crowd out cross-paper matches
+            b = int(b); pairs.add((a, b) if a < b or b >= nk else (b, a))
     pairs = sorted(pairs)
     def jbatch(ps):
         txt = "\n".join(f"{n}. A = {ntext(NODES[a])}\n   B = {ntext(NODES[b])}" for n, (a, b) in enumerate(ps))
