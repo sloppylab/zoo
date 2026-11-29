@@ -69,6 +69,7 @@ function render(el,facet0,params,rest){
     if(!mt)h+='<div class="note">The registry has no detector for this feature, so no models are listed. Planned in docs/PLAN.md task 2.4 (feature ontology from configs, tensors and code).</div>';
     else{h+=hit.length?chart(hit,withCfg)+'<div style="font-size:12px;color:var(--mute)">Bars: models released per month that have this feature. First seen: '+esc(hit[hit.length-1].slug)+(hit[hit.length-1].rel?' ('+esc(hit[hit.length-1].rel)+')':'')+'.</div>':'<div class="empty">No catalog model has this value.</div>'}
     h+='</section>';
+    if(mt&&row&&Z.adopt)h+='<section class="panel detail" id="adopt-half" style="margin-top:10px"><h3 class="h3">Adoption per half-year <small>share of new open models</small></h3><div class="empty">Loading…</div></section>';
     if(hit.length){
       var cmp=hit.slice(0,6).map(function(m){return m.slug});
       h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Models <small>'+hit.length+', newest first</small></h3><p style="margin:0 0 8px"><a href="'+esc(Z.link('compare',cmp.join(',')))+'">Compare the '+cmp.length+' newest</a> · <a href="'+esc(FA.href(facet,value,{merge:false}))+'">Filter models list</a>'+(hit.length>40?' · <small>showing 40</small>':'')+'</p>'+
@@ -79,6 +80,7 @@ function render(el,facet0,params,rest){
       var vs=Object.keys(cnt).sort(function(x,y){return cnt[y]-cnt[x]});
       if(vs.length>1)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Other values of '+esc(label(facet,value))+'</h3><div class="chips">'+vs.map(function(v){return '<a class="fl vchip" href="'+esc(Z.featLink(facet,v))+'">'+esc(v)+' <small>'+cnt[v]+'</small></a>'}).join('')+'</div></section>'}
     el.innerHTML=h;
+    var ah=el.querySelector('#adopt-half');if(ah)Z.adopt.one(row,'half').then(function(x){if(x)ah.innerHTML='<h3 class="h3">Adoption per half-year <small>share of new open models</small></h3>'+Z.adopt.panel(x,x.PD)})
   })}
 /* shared with trends.js: the same detector the feature page uses, so both pages always agree */
 Z.featMatch=function(facet,value){var n=norm(facet,value);return matcher(n.facet,n.value)};
