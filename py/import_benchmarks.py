@@ -318,6 +318,7 @@ def import_openrouter(R):
     for mid, repo in repos:
         if not getattr(R, "full", False) and R.db.execute("SELECT 1 FROM api_offerings WHERE model_id=? LIMIT 1", (mid,)).fetchone():
             continue                                  # already imported; --full to refresh prices
+        R.db.execute("DELETE FROM api_prices WHERE offering_id IN (SELECT id FROM api_offerings WHERE model_id=?)", (mid,))   # FKs come after the build: cascade by hand
         R.db.execute("DELETE FROM api_offerings WHERE model_id=?", (mid,))
         for m in by_hf.get(repo.lower(), []):
             mode = "batch" if m["id"].endswith(":batch") else "standard"

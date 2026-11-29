@@ -52,5 +52,9 @@ for mid, slug, rid, payload in db.execute(q, (f"%{flt}%",)).fetchall():
             i = j; continue
         i += 1
     total += n; print(f"{slug}: {n}") if n or flt else None
-db.execute("DELETE FROM benchmarks WHERE id NOT IN (SELECT benchmark_id FROM eval_results) AND id NOT IN (SELECT benchmark_id FROM benchmark_aliases) AND id>=420")
+# FKs are only added after the build (pg_swap.sh), so ON DELETE CASCADE has not fired yet: delete the child rows ourselves
+_gone = "SELECT id FROM benchmarks WHERE id NOT IN (SELECT benchmark_id FROM eval_results WHERE benchmark_id IS NOT NULL) AND id NOT IN (SELECT benchmark_id FROM benchmark_aliases WHERE benchmark_id IS NOT NULL) AND id>=420"
+for t in ("benchmark_info", "benchmark_links", "benchmark_run_methods", "benchmark_specs", "benchmark_datasets", "benchmark_languages"):
+    db.execute(f"DELETE FROM {t} WHERE benchmark_id IN ({_gone})")
+db.execute(f"DELETE FROM benchmarks WHERE id IN ({_gone})")
 db.commit(); print("total", total)

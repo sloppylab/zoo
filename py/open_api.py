@@ -86,7 +86,7 @@ def _sentences(t, k=2):
 
 
 def learn(root, path, key, n=25):
-    papers_api.list_page(path, root, key); rows = papers_api._LC["rows"]; H = papers_api._have(root); CY = time.localtime().tm_year
+    rows = papers_api.learn_rows(path, root, key); H = papers_api._have(root); CY = time.localtime().tm_year
     c24 = lambda p: ((p["by"].get(CY) or p["by"].get(str(CY)) or 0) + (p["by"].get(CY - 1) or p["by"].get(str(CY - 1)) or 0))
     cand = {p["id"]: p for p in rows if p["ax"] and p["k"] != "benchmark" and ((H.get(p["ax"]) or {}).get("l") or p["b"] >= 5 or c24(p) >= 800)}
     done = read_set(root); db = _db(path); ids = sorted(cand)

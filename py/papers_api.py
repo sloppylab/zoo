@@ -177,6 +177,23 @@ def word_ids(db, q, k=100):
 WORD_W = float(os.environ.get("ZOO_WORD_W", "0.5"))   # weight of the word list in hybrid fusion (meaning list = 1)
 
 
+PHRASE_W = float(os.environ.get("ZOO_PHRASE_W", "0.5"))   # weight of the expanded-phrase list
+_EXPANDING = set()
+
+
+def expansion(q):
+    """Cached LLM expansion of a short query (py/search_expand.py, Claude Haiku via the subscription CLI, about 8 s): returns it when cached; otherwise
+    starts it in the background (once per query) and returns None, so this search is plain and the next identical one is expanded.
+    ZOO_EXPAND=0 turns it off; whole-title and arXiv-id queries are not expanded."""
+    q = " ".join((q or "").split())
+    if os.environ.get("ZOO_EXPAND", "1") == "0" or ID_Q.match(q) or len(q.split()) > 12: return None
+    import search_expand, threading
+    x = search_expand.expand(q, live=False)
+    if x is None and q not in _EXPANDING:
+        _EXPANDING.add(q); threading.Thread(target=search_expand.expand, args=(q,), daemon=True).start()
+    return x
+
+
 def rrf(lists, k=60, weights=None):
     """Weighted reciprocal rank fusion of ranked id lists: score = sum w/(k+rank)."""
     sc = {}
@@ -219,14 +236,21 @@ def exact_title_ids(db, q):
 def rank(db, q, mode="hybrid", sem=None, k=100):
     """Ranked paper ids for a query. mode word: FTS only; semantic: vectors only; hybrid: RRF of both (falls back to word when `sem` is None
     or fails). `sem(q, k)` -> [(paper_id, score)]. A bare arXiv id (optionally arXiv:-prefixed) puts that paper first. Returns (ids, mode used)."""
-    lists, used = [], "word"
+    lists, used, ws, x = [], "word", [], None
     if mode in ("semantic", "hybrid") and sem:
+        x = expansion(q)
         try:
-            h = sem(q, k)
-            if h: lists.append([i for i, _ in h]); used = "semantic" if mode == "semantic" else "hybrid"
+            h = sem(q, k, x["descriptions"]) if x and x.get("descriptions") else sem(q, k)
+            if h: lists.append([i for i, _ in h]); ws.append(1); used = "semantic" if mode == "semantic" else "hybrid"
         except Exception: pass
-    if mode != "semantic" or not lists: lists.append(word_ids(db, q, k))
-    ids = dedupe(db, rrf(lists, weights=[1, WORD_W]) if len(lists) > 1 else lists[0])
+    if mode != "semantic" or not lists: lists.append(word_ids(db, q, k)); ws.append(WORD_W)
+    if x and x.get("phrases") and mode == "hybrid":   # title-phrase boost: papers whose title/abstract contain an expanded synonym phrase, in the order of the phrases
+        ph = []
+        for p in x["phrases"]:
+            for i in word_ids(db, '"%s"' % p.replace('"', "") if " " in p.strip() else p, 100):
+                if i not in ph: ph.append(i)
+        if ph: lists.append(ph); ws.append(PHRASE_W)
+    ids = dedupe(db, rrf(lists, weights=ws) if len(lists) > 1 else lists[0])
     first = exact_title_ids(db, q)
     if first: ids = first + [i for i in ids if i not in first]
     m = ID_Q.match((q or "").strip())
@@ -262,23 +286,90 @@ def search(path, root, q, limit=300, sem=None, mode="hybrid"):
     return {"q": q, "fts": fq, "total": len(out), "papers": out, "mode": used}
 
 
-# ---- server-side paged list (GET /api/papers?k=&w=&sort=&have=&ax=&n=): the 1.07M-row list stays in memory, the browser gets one page ----
+# ---- server-side paged list (GET /api/papers?k=&w=&sort=&have=&ax=&n=): paged SQL; only the ~25k papers that have counts or links are held in memory ----
 import heapq, threading, time as _time
-_LC = {"key": None, "rows": None, "meta": None, "rank": None, "byax": None, "pages": {}, "lib": (0, None)}
+_LC = {"key": None, "rows": None, "meta": None, "rank": None, "ctx": None, "nonres": None, "pages": {}, "lib": (0, None)}
 _LL = threading.Lock()
+_COLS = "id, arxiv_id, title, year, citations, fwci, cite_pct, hf_upvotes, fetch_tier, published"
+# titles that can be a "model report" or "survey" (superset of REPORT / survey in kind(); kind() decides). Each term on its own so Postgres can use
+# papers_title_trgm (substring terms) and papers_title_lower (prefix terms): one OR-ed regex scan of 1M titles takes 25 s.
+_T_SUB = ["technical report", "tech report", "herd of models", "model card", ": (open|efficient)[^:]*(foundation|language) models", "survey", "review of"]
+# (prefix terms use `~ ^x`: the shim turns LIKE into ILIKE, which cannot use papers_title_lower)
+_T_PRE = ["gpt", "llama", "qwen", "gemma", "mistral", "mixtral", "phi", "olmo", "deepseek", "glm", "kimi", "falcon", "yi", "baichuan", "internlm", "minicpm", "smollm"]
+_YEAR_SQL = ("coalesce(case when arxiv_id ~ '^[0-9]{2}(0[1-9]|1[0-2])\\.[0-9]{4,5}$' then 2000 + substr(arxiv_id,1,2)::int end, nullif(year,0), "
+             "case when substr(published,1,4) ~ '^[0-9]+$' then substr(published,1,4)::int end)")
+
+
+def _mk(r, ctx):
+    pid, ax, t, y, c, fw, pct, up, tier, pub = r
+    k = kind(pid in ctx["tech"] or bool(ctx["models"].get(pid)), bool(ax and ax.lower() in ctx["bench_ax"]), bool(ctx["dsets"].get(pid)), t or "")
+    return {"id": pid, "ax": ax, "t": t, "y": first_year(ax) or y or (int(pub[:4]) if pub and pub[:4].isdigit() else None), "c": c, "fw": fw, "pct": pct,
+            "up": up, "tier": tier, "b": ctx["builder"].get(pid, 0), "m": ctx["models"].get(pid, 0), "d": ctx["dsets"].get(pid, 0), "k": k, "by": ctx["yrs"].get(pid) or {}}
+
+
+def _fetch(db, ctx, where, args=()):
+    return [_mk(r, ctx) for r in db.execute(f"select {_COLS} from papers where {where} order by id", args)]
 
 
 def _loaded(path, key):
     with _LL:
         if _LC["key"] == key and _LC["rows"] is not None: return
-    d = build_list(path)
-    rows = d["papers"]; cnt = {}
+    db = _db(path)
+    tech = {r[0] for r in db.execute("select distinct paper_id from model_papers where role='tech_report'")}
+    builder = {}
+    if tech:
+        q = "select cited_id, count(distinct citing_id) from citations where cited_id is not null and citing_id in (%s) group by 1" % ",".join(map(str, tech))
+        builder = dict(db.execute(q).fetchall())
+    models = dict(db.execute("select paper_id, count(*) from model_papers where role in ('tech_report','introduces') group by 1").fetchall())
+    dsets = dict(db.execute("select paper_id, count(*) from dataset_papers group by 1").fetchall())
+    bench_ax = {r[0].lower() for r in db.execute("select arxiv_id from benchmark_info where arxiv_id is not null and arxiv_id<>''")}
+    ctx = {"tech": tech, "builder": builder, "models": models, "dsets": dsets, "bench_ax": bench_ax, "yrs": _years(db)}
+    ids = set(tech) | set(models) | set(dsets) | set(builder) | {r[0] for r in db.execute("select id from papers where citations is not null")}
+    if bench_ax: ids |= {r[0] for r in db.execute("select id from papers where lower(arxiv_id) = any(?)", (sorted(bench_ax),))}
+    for t in _T_SUB: ids |= {r[0] for r in db.execute("select id from papers where title ~* ?", (t,))}
+    for t in _T_PRE: ids |= {r[0] for r in db.execute("select id from papers where lower(title) ~ ?", ("^" + t,))}
+    rows = []
+    ids = sorted(ids)
+    for i in range(0, len(ids), 20000): rows += _fetch(db, ctx, "id = any(?)", (ids[i:i + 20000],))
+    indexed, with_counts, linked = db.execute("select count(*), count(citations), count(*) filter (where fetch_tier='linked') from papers").fetchone()
+    cnt = {}
     for p in rows: cnt[p["k"]] = cnt.get(p["k"], 0) + 1
+    cnt["research"] = cnt.get("research", 0) + indexed - len(rows)   # everything not fetched is plain research
     with _LL:
-        _LC.update(key=key, rows=rows, rank=[p for p in rows if p["c"] is not None or p["b"]], pages={},
-                   byax={(p["ax"] or "").lower(): p for p in rows if p["ax"]},
-                   meta={"tech_reports": d["tech_reports"], "with_counts": d["with_counts"], "indexed": len(rows), "kinds": cnt,
-                         "linked": sum(1 for p in rows if p["tier"] == "linked")})
+        _LC.update(key=key, ctx=ctx, rows=rows, rank=[p for p in rows if p["c"] is not None or p["b"]], pages={},
+                   nonres={p["id"] for p in rows if p["k"] != "research"},
+                   meta={"tech_reports": len(tech), "with_counts": with_counts, "indexed": indexed, "kinds": cnt, "linked": linked})
+
+
+def _by_ax(path, axs):
+    """Newest paper row per lower-cased arXiv id (ids missing from the registry are skipped)."""
+    axs = sorted({a.lower() for a in axs if a})
+    if not axs: return {}
+    db = _db(path); ctx = _LC["ctx"]; out = {}
+    for i in range(0, len(axs), 20000):
+        for r in db.execute(f"select {_COLS} from papers where lower(arxiv_id) = any(?) order by id", (axs[i:i + 20000],)): out[r[1].lower()] = _mk(r, ctx)
+    return out
+
+
+def learn_rows(path, root, key):
+    """Rows open_api.learn can pick from: papers with counts or links, plus library papers (labelled ones count)."""
+    _loaded(path, key); H = _have(root)
+    known = {p["id"]: p for p in _LC["rows"]}
+    for p in _by_ax(path, [a for a, h in H.items() if h.get("l")]).values(): known.setdefault(p["id"], p)
+    return list(known.values())
+
+
+def _new_page(path, k, n):
+    """Top n of ALL papers for sort=new (year, then citations), optionally one kind, straight from SQL."""
+    db = _db(path); ctx = _LC["ctx"]; nonres = _LC["nonres"]
+    if k and k != "research":
+        pool = [p for p in _LC["rows"] if p["k"] == k]
+        return heapq.nlargest(n, pool, key=lambda p: (p["y"] or 0) * 1e7 + (p["c"] or 0))
+    lim = n + len(nonres) if k == "research" else n
+    q = f"select {_COLS} from papers order by coalesce({_YEAR_SQL},0)::bigint * 10000000 + coalesce(citations,0) desc, id limit {lim}"
+    ps = [_mk(r, ctx) for r in db.execute(q)]
+    if k == "research": ps = [p for p in ps if p["k"] == "research"]
+    return ps[:n]
 
 
 def _have(root):
@@ -316,18 +407,22 @@ def list_page(path, root, key, k="", w=24, sort="now", have="", ax="", n=100):
             "fwci": lambda p: (p["fw"] or 0) if (p["c"] or 0) >= 20 else 0, "new": lambda p: (p["y"] or 0) * 1e7 + (p["c"] or 0)}
     kf = keys.get(sort, keys["now"])
     isax = bool(ax)
-    if isax: pool = [p for p in [_LC["byax"].get(ax.lower())] if p]
-    elif have in ("f", "p", "l"): pool = [_LC["byax"][a] for a, h in H.items() if h.get(have) and a.lower() in _LC["byax"]]
-    elif have == "linked": pool = [p for p in rows if p["tier"] == "linked"]
-    elif sort == "new": pool = rows
+    big = False   # pool is every paper (total from the kind counts, rows from SQL)
+    if isax: pool = list(_by_ax(path, [ax]).values())
+    elif have in ("f", "p", "l"):
+        byax = _by_ax(path, [a for a, h in H.items() if h.get(have)])
+        pool = [byax[a.lower()] for a, h in H.items() if h.get(have) and a.lower() in byax]
+    elif have == "linked": pool = _fetch(_db(path), _LC["ctx"], "fetch_tier='linked'")
+    elif sort == "new": big = True
     else: pool = _LC["rank"]
-    if k: pool = [p for p in pool if p["k"] == k]
-    top = heapq.nlargest(n, pool, key=kf) if not isax else pool
+    if not big and k: pool = [p for p in pool if p["k"] == k]
+    if big: top = _new_page(path, k, n); total = meta["kinds"].get(k, 0) if k else meta["indexed"]
+    else: top = heapq.nlargest(n, pool, key=kf) if not isax else pool; total = len(pool)
     out = []
     for p in top:
         r = {f: p[f] for f in ("id", "ax", "t", "y", "c", "fw", "tier", "b", "k", "by")}; r["h"] = H.get(p["ax"]) or {}; out.append(r)
     hc = {"linked": meta["linked"], "f": sum(1 for h in H.values() if h.get("f")), "p": sum(1 for h in H.values() if h.get("p")), "l": sum(1 for h in H.values() if h.get("l"))}
-    res = json.dumps({"papers": out, "total": len(pool), "tech_reports": meta["tech_reports"], "with_counts": meta["with_counts"], "indexed": meta["indexed"],
+    res = json.dumps({"papers": out, "total": total, "tech_reports": meta["tech_reports"], "with_counts": meta["with_counts"], "indexed": meta["indexed"],
                       "kinds": meta["kinds"], "have": hc}, separators=(",", ":"))
     with _LL: _LC["pages"][pk] = (_time.time(), res)
     return res

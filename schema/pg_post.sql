@@ -119,7 +119,12 @@ CREATE INDEX paper_chunks_tsv ON paper_chunks USING gin (tsv);
 -- Fuzzy lookup on short names.
 CREATE INDEX models_name_trgm ON models USING gin (name gin_trgm_ops);
 CREATE INDEX models_slug_trgm ON models USING gin (slug gin_trgm_ops);
+-- /api/papers cold start (py/papers_api.py _loaded): kind candidates by title substring / prefix, library lookups by lower(arxiv_id).
+CREATE INDEX papers_title_trgm ON papers USING gin (title gin_trgm_ops);
+CREATE INDEX papers_title_lower ON papers (lower(title) text_pattern_ops);
+CREATE INDEX papers_arxiv_lower ON papers (lower(arxiv_id));
 
+-- Other models (py/search_models.py): paper_vec_<model> + <table>_loaded are created on demand by scripts/pg_load_vectors.py <model>.
 -- Meaning search: e5-small vectors (data/search_index/*.npy dequantized, loaded by scripts/pg_load_vectors.py).
 CREATE TABLE IF NOT EXISTS paper_vec (paper_id bigint PRIMARY KEY, emb halfvec(384) NOT NULL);
 CREATE INDEX IF NOT EXISTS paper_vec_hnsw ON paper_vec USING hnsw (emb halfvec_cosine_ops) WITH (m = 16, ef_construction = 64);

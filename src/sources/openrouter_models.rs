@@ -428,7 +428,12 @@ pub fn write(conn: &mut Connection, models: &[ApiModel]) -> Result<Stats> {
             ],
         )?;
 
-        tx.execute("DELETE FROM api_offerings WHERE model_id=?", [model_id])?; // api_prices cascade
+        // FKs are added after the build (pg_swap.sh), so the cascade has not fired yet: delete the prices ourselves
+        tx.execute(
+            "DELETE FROM api_prices WHERE offering_id IN (SELECT id FROM api_offerings WHERE model_id=?)",
+            [model_id],
+        )?;
+        tx.execute("DELETE FROM api_offerings WHERE model_id=?", [model_id])?;
         for o in &m.offerings {
             let ins_oid = tx
                 .prepare_cached(
