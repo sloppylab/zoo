@@ -112,7 +112,7 @@ impl<'a> Writer<'a> {
             )?;
         }
         self.c.execute(
-            "delete from field_provenance where id not in (select min(id) from field_provenance group by entity, entity_id, field, method, source_id, value)",
+            "delete from field_provenance where id not in (select min(id) from field_provenance group by entity, entity_id, field, method, source_id, value::text)",
             (),
         )?;
         Ok(())

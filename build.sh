@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the zoo database from scratch in Postgres: new schema build_<ts> -> imports -> derive -> swap to `live` atomically (docs/PLAN_POSTGRES.md sec. 5)
+# Rebuild the zoo database from scratch in Postgres: transient schema build -> imports -> derive -> swap to `live` atomically (docs/PLAN_POSTGRES.md sec. 5)
 # Needs: Postgres on ZOO_DB_URL (default postgresql://rumata@localhost:5433/zoo), zoo/.venv (psycopg). Importers read ZOO_SCHEMA; the registry.db path argument is ignored.
 set -e
 cd "$(dirname "$0")"
@@ -8,9 +8,10 @@ mkdir -p reports logs
 cargo build -q --release
 export PATH=/opt/homebrew/opt/postgresql@18/bin:$PATH ZOO_DB_URL="${ZOO_DB_URL:-postgresql://rumata@localhost:5433/zoo}"
 PY=.venv/bin/python
-export ZOO_SCHEMA=build_$(date +%Y%m%d_%H%M%S)
+export ZOO_SCHEMA=build   # one scratch schema, rebuilt from zero each run; swapped into `live` at the end (docs/PLAN_POSTGRES.md "One database")
 psql "$ZOO_DB_URL" -q -v ON_ERROR_STOP=1 -f schema/pg_init.sql 2>&1 | grep -v NOTICE || true
-psql "$ZOO_DB_URL" -q -v ON_ERROR_STOP=1 -c "CREATE SCHEMA $ZOO_SCHEMA" -c "SET search_path=$ZOO_SCHEMA,public" -f schema/pg.sql
+psql "$ZOO_DB_URL" -q -v ON_ERROR_STOP=1 -c "DROP SCHEMA IF EXISTS $ZOO_SCHEMA CASCADE" -c "CREATE SCHEMA $ZOO_SCHEMA" -c "SET search_path=$ZOO_SCHEMA,public" -f schema/pg.sql
+(echo "SET search_path=$ZOO_SCHEMA,public;"; cat sql/seed_registry.sql) | psql "$ZOO_DB_URL" -q -v ON_ERROR_STOP=1   # seed rows the SQLite schema carried (sources, param_definitions, ...): was `zoo init`
 export ZOO_DB_URL="$ZOO_DB_URL?options=-csearch_path%3D$ZOO_SCHEMA,public"   # the Rust binary reads the connection (and schema) from here
 ZOO="$(cargo metadata --format-version 1 --no-deps | python3 -Ic 'import json,sys; print(json.load(sys.stdin)["target_directory"])')/release/zoo"
 $PY -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4.1-Flash --slug deepseek-v4.1-flash

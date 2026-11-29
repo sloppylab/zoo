@@ -2,6 +2,8 @@
 
 Status 2026-11-29: Postgres 18 + pgvector 0.8.7 running (port 5433, db `zoo`, schema `live`). Schema in `schema/*.sql`; Python side ported (`py/pgdb.py` shim, all importers/serve/obs/search); build via `build.sh` (build_<ts> + `scripts/pg_swap.sh`) or `scripts/pg_bulk_from_sqlite.sh` (pgloader from registry.db). Rust port in progress elsewhere. Importers are not run end to end on PG yet (network); SQL literals are checked by `scripts/pg_sqlcheck.py`. The text below is the original plan (it said PG 17).
 
+**Rule (owner, 2026-11-30): one database `zoo`, only schemas `live` and `obs`.** `build.sh` fills a transient schema `build` (importers are separate processes, so one transaction cannot span them) and `scripts/pg_swap.sh` swaps it into `live` in ONE transaction that also drops the old schema; a failed build leaves `live` untouched. Tests (`src/dbtest.rs`) use `test_<pid>_<n>` schemas (child processes need to see them, so they cannot sit in a rolled-back transaction) dropped on `Drop`, with a retry per table and a sweep of dead-pid leftovers. The change feed (`change_*`) lives in `live` and is carried over by the swap like `paper_vec`.
+
 ## 0. Facts found
 
 - `postgresql@17` 17.11_1 is already installed in Homebrew, and `psql` and `pg_ctl` are on PATH. I did not confirm that pgvector is present. Check with `brew list pgvector`.
@@ -109,7 +111,7 @@ Add `py/pgdb.py`, a shim that gives sqlite3-like `connect()`, `execute`, `execut
 
 Build into a new schema and swap, instead of migrations.
 
-1. `CREATE SCHEMA build_<ts>`. The importers use `search_path=build_<ts>`.
+1. `CREATE SCHEMA build`. The importers use `search_path=build`.
 2. Run the schema, imports and derive steps. Create the GIN, HNSW and trigram indexes at the end.
 3. Run `ANALYZE`, then sanity count checks.
 4. Swap atomically in one transaction: `ALTER SCHEMA live RENAME TO old_<ts>; ALTER SCHEMA build_<ts> RENAME TO live;`. Then `DROP SCHEMA old_<ts> CASCADE`, keeping one previous schema for rollback.

@@ -350,7 +350,7 @@ fn load_turns_verified_spec_facts_into_unselected_paper_provenance() -> Result<(
     )?;
     assert_eq!(v, "31");
     assert!(
-        raw.contains("Layers | 31") && raw.contains("\"anchor\": \"T1\""),
+        raw.contains("Layers | 31") && raw.contains("\"anchor\":\"T1\""),
         "{raw}"
     );
     assert!((conf - 0.9).abs() < 1e-9);

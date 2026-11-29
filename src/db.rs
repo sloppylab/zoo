@@ -613,7 +613,14 @@ pub struct Connection {
 impl Connection {
     pub fn open_url(url: &str) -> std::result::Result<Self, postgres::Error> {
         let cfg = postgres::Config::from_str(url)?;
-        let client = cfg.connect(NoTls)?;
+        let mut client = cfg.connect(NoTls)?;
+        // Like py/pgdb.py: without an explicit search_path in the URL, read the schema `ZOO_SCHEMA` names (default `live`).
+        if cfg.get_options().is_none() {
+            let schema = std::env::var("ZOO_SCHEMA").unwrap_or_else(|_| "live".to_string());
+            if schema.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+                client.batch_execute(&format!("SET search_path = {schema}, public"))?;
+            }
+        }
         Ok(Connection {
             client: RefCell::new(client),
             cache: RefCell::new(HashMap::new()),

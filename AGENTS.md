@@ -2,7 +2,7 @@
 
 Sloppy Lab's registry of every model, dataset and benchmark: HF configs and safetensors headers, licenses, a true-openness
 grade, hardware, prices, and benchmark results from many published sources with where they disagree. Output: the Postgres database `zoo`, schema `live`
-(rebuilt into `build_<ts>` and swapped by `build.sh`; plan and status: [`docs/PLAN_POSTGRES.md`](docs/PLAN_POSTGRES.md)) and the live catalogue (`py/serve.py` + `web/index.html`, http://127.0.0.1:8765).
+(**one database `zoo`, only schemas `live` and `obs`**: `build.sh` rebuilds into a transient schema `build` and swaps it into `live` in one transaction, dropping the old one; tests use transient `test_<pid>_<n>` schemas that are always dropped; never leave other schemas behind; plan and status: [`docs/PLAN_POSTGRES.md`](docs/PLAN_POSTGRES.md)) and the live catalogue (`py/serve.py` + `web/index.html`, http://127.0.0.1:8765).
 
 **Now: port from Python to one Rust binary `zoo`.** Brief: [`docs/RUST_PORT.md`](docs/RUST_PORT.md). Progress:
 [`docs/PORT_STATUS.md`](docs/PORT_STATUS.md). Data state: [`docs/HANDOFF.md`](docs/HANDOFF.md). File index: [`docs/REGISTRY.md`](docs/REGISTRY.md).
@@ -39,7 +39,7 @@ grade, hardware, prices, and benchmark results from many published sources with 
 ## Commands
 - Postgres 18 (port 5433, db `zoo`, user rumata, trust auth): `pg_ctl -D ~/backups/loppylab/pg18 -l ~/backups/loppylab/pg18/server.log start` (binaries in `/opt/homebrew/opt/postgresql@18/bin`). `ZOO_DB_URL` overrides the DSN, `ZOO_SCHEMA` the schema (default `live`).
 - Python needs `zoo/.venv` (psycopg; the venv lives in `~/backups/loppylab/zoo/.venv`): `.venv/bin/python -I py/serve.py 8766`. `py/pgdb.py` is the sqlite3-like shim all Python uses. `scripts/pg_sqlcheck.py` PREPAREs every SQL literal, `scripts/pg_parity.py` compares two servers.
-- Vectors: `scripts/pg_load_vectors.py` (incremental, after `scripts/search_embed.py`).
+- Vectors: `ZOO_SEARCH_MODEL=bge-small scripts/search_embed.py run priority` (mop's venv; resumable; loads each chunk via `scripts/pg_load_vectors.py <model>`). Models: `py/search_models.py`. Query expansion: `py/search_expand.py` (Claude subscription CLI, never the API key).
 - `make check`: the gate (rustfmt, clippy `-D warnings`, tests). Run it before every commit and before saying "done".
 - `make test T=<name>`: run only the test you wrote or changed. Report the real output.
 - `make parity A=py.db B=rs.db T="<tables>"`: row-level diff of two databases.

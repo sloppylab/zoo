@@ -33,6 +33,7 @@ impl Scratch {
         let schema = format!("test_{}_{}", std::process::id(), N.fetch_add(1, Ordering::SeqCst));
         let base = db::url();
         let admin = Connection::open_url(&base).context("connect to Postgres (ZOO_DB_URL)")?;
+        sweep_dead(&admin);
         admin.execute_batch(&format!("CREATE SCHEMA {schema}"))?;
         let sep = if base.contains('?') { '&' } else { '?' };
         let url = format!("{base}{sep}options=-csearch_path%3D{schema},public");
@@ -46,10 +47,55 @@ impl Scratch {
 
 impl Drop for Scratch {
     fn drop(&mut self) {
-        let _ = self
-            .admin
-            .execute_batch(&format!("DROP SCHEMA IF EXISTS {} CASCADE", self.schema));
+        drop_schema(&self.admin, &self.schema);
     }
+}
+
+/// `DROP SCHEMA ... CASCADE` takes a lock per table and can fail on the lock table (`max_locks_per_transaction`), which used to leak the schema
+/// silently: on failure drop the tables one statement at a time, then the schema.
+fn drop_schema(admin: &Connection, schema: &str) {
+    if admin
+        .execute_batch(&format!("DROP SCHEMA IF EXISTS {schema} CASCADE"))
+        .is_ok()
+    {
+        return;
+    }
+    let tables: Vec<String> = admin
+        .prepare("select tablename from pg_tables where schemaname = ?")
+        .and_then(|mut st| {
+            st.query_map([schema], |r| r.get::<_, String>(0))
+                .map(|it| it.flatten().collect())
+        })
+        .unwrap_or_default();
+    for t in tables {
+        let _ = admin.execute_batch(&format!("DROP TABLE IF EXISTS {schema}.\"{t}\" CASCADE"));
+    }
+    let _ = admin.execute_batch(&format!("DROP SCHEMA IF EXISTS {schema} CASCADE"));
+}
+
+/// Once per process: drops `test_<pid>_<n>` schemas whose test process is gone (killed, timed out, aborted: `Drop` never ran).
+fn sweep_dead(admin: &Connection) {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let names: Vec<String> = admin
+            .prepare("select nspname from pg_namespace where nspname ~ '^test_[0-9]+_[0-9]+$'")
+            .and_then(|mut st| {
+                st.query_map((), |r| r.get::<_, String>(0))
+                    .map(|it| it.flatten().collect())
+            })
+            .unwrap_or_default();
+        for n in names {
+            let pid = n.split('_').nth(1).unwrap_or("0");
+            let alive = std::process::Command::new("kill")
+                .args(["-0", pid])
+                .stderr(std::process::Stdio::null())
+                .status()
+                .is_ok_and(|s| s.success());
+            if !alive {
+                drop_schema(admin, &n);
+            }
+        }
+    });
 }
 
 /// After rows were inserted with explicit ids: moves every identity sequence past the largest id (schema/pg_seq.sql).
