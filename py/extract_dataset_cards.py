@@ -152,7 +152,8 @@ def main():
         if os.path.exists(cp):
             c = json.load(open(cp))
             if c.get("sha") == sha and "_error" not in c["reply"]: return did, c
-        if not live or budget.spent >= budget.cap: return did, None
+        if not live or budget.spent >= budget.cap:   # no LLM: a cached reply is applied even when the source text changed since (quotes are re-verified against the current text)
+            return did, (json.load(open(cp)) if os.path.exists(cp) and "_error" not in json.load(open(cp))["reply"] else None)
         reply, usage = llm(u, key, session, budget)
         c = {"sha": sha, "model": MODEL, "usage": usage, "reply": reply}
         if "_error" not in reply: json.dump(c, open(cp, "w"), ensure_ascii=False)
@@ -178,9 +179,16 @@ def main():
     db.execute("DELETE FROM field_provenance WHERE entity='datasets' AND source_id=?", (S,))
     db.execute("DELETE FROM dataset_components WHERE source_id=?", (S,)); db.execute("DELETE FROM pipeline_steps WHERE source_id=?", (S,))
 
+    import csv   # seeds/dataset_aliases.csv: parent names as written in cards -> hf:<id> / name:<n> (hand-checked)
+    alias = {r["alias"].strip().lower(): r["target"] for r in csv.DictReader(l for l in open(os.path.join(ROOT, "seeds", "dataset_aliases.csv")) if not l.startswith("#"))} \
+        if os.path.exists(os.path.join(ROOT, "seeds", "dataset_aliases.csv")) else {}
     def resolve(n):
         n = (n or "").strip()
         if not n: return None
+        if n.lower() in alias:
+            k, v = alias[n.lower()].split(":", 1)
+            r = db.execute("SELECT id FROM datasets WHERE lower(hf_id)=lower(?)" if k == "hf" else "SELECT id FROM datasets WHERE name=?", (v,)).fetchall()
+            if len(r) == 1: return r[0][0]
         r = db.execute("SELECT id FROM datasets WHERE lower(hf_id)=lower(?) OR lower(name)=lower(?)", (n, n)).fetchall()
         if not r and "/" not in n:
             r = db.execute("SELECT id FROM datasets WHERE lower(name)=lower(?) OR lower(hf_id) LIKE '%/'||lower(?)", (n, n)).fetchall()
@@ -196,7 +204,7 @@ def main():
         v = it["value"]
         if fld == "size_tokens": v = as_int(v)
         if v in (None, ""): return False
-        if not db.execute(f"UPDATE datasets SET {fld}=? WHERE id=? AND ({fld} IS NULL OR {fld}='')", (v, did)).rowcount: return False
+        if not db.execute(f"UPDATE datasets SET {fld}=? WHERE id=? AND ({fld} IS NULL" + ("" if fld == "size_tokens" else f" OR {fld}=''") + ")", (v, did)).rowcount: return False
         prov(did, fld, v, {"quote": it["quote"], "src": it.get("src") or "card"}); cnt[fld] += 1; return True
 
     for did, c in results.items():

@@ -1,0 +1,87 @@
+# Names of parent datasets as written in HF cards (lineage lines read by py/extract_dataset_cards.py) -> registry dataset. alias is matched case-insensitively.
+# target = hf:<hf_id> or name:<name> (a datasets_add.csv stub or an existing row). source = the child card where the name was read (the verbatim quote is in library/datasets/<child>/extract.json).
+alias,target,source
+Common Crawl,name:Common Crawl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+CommonCrawl,name:Common Crawl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Commoncrawl,name:Common Crawl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+CommonCrawl snapshots,name:Common Crawl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Creative Commons Common Crawl,name:Common Crawl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Wikipedia,name:Wikipedia,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+wikimedia/Wikipedia,name:Wikipedia,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+wikimedia/wikipedia,name:Wikipedia,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+English Wikipedia,name:Wikipedia,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Wikipedia (Wikimedia Enterprise HTML dumps),name:Wikipedia,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+arXiv,name:arXiv,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+ArXiv,name:arXiv,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+GitHub,name:GitHub (public repositories),HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+GitHub repositories,name:GitHub (public repositories),HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+StackExchange,name:Stack Exchange,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Stack Exchange,name:Stack Exchange,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Stack Exchange Dump,name:Stack Exchange,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Math StackExchange,name:Stack Exchange,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Wikidata,name:Wikidata,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Europarl v7,name:Europarl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Europarl v10,name:Europarl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+EuroParl,name:Europarl,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+YouTube,name:YouTube,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Software Heritage graph dataset,name:Software Heritage,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Open Assistant 2,hf:OpenAssistant/oasst2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Open Assistant 1,hf:OpenAssistant/oasst1,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+WildChat,hf:allenai/WildChat,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MADLAD-400,hf:allenai/MADLAD-400,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+HPLT,name:HPLT,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+IFEval,hf:google/IFEval,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+IFEval dataset,hf:google/IFEval,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MMMU,hf:MMMU/MMMU,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+LIMA,hf:GAIR/lima,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Pile of Law,hf:pile-of-law/pile-of-law,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+UltraChat,hf:openbmb/UltraChat,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+SlimPajama,hf:cerebras/SlimPajama-627B,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+ShareGPT,hf:RyokoAI/ShareGPT52K,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Pile,hf:EleutherAI/pile,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+OpenWebMath,hf:open-web-math/open-web-math,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MegaMath,hf:LLM360/MegaMath,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+InfiMM-WebMath-40B,hf:Infi-MM/InfiMM-WebMath-40B,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Tulu3 SFT Mixture,hf:allenai/tulu-3-sft-mixture,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Tulu 3,hf:allenai/tulu-3-sft-mixture,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Stack-V2,hf:bigcode/the-stack-v2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Stack V2,hf:bigcode/the-stack-v2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+the-stack-v2,hf:bigcode/the-stack-v2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+the-stack-v2-train-full-ids,hf:bigcode/the-stack-v2-train-full-ids,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FineWeb2-HQ,hf:epfml/FineWeb2-HQ,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FineWeb-edu,hf:HuggingFaceFW/fineweb-edu,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FineWeb-Edu,hf:HuggingFaceFW/fineweb-edu,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FineWebEdu,hf:HuggingFaceFW/fineweb-edu,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FineWeb2,hf:HuggingFaceFW/fineweb-2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+RedPajama-Data-v2,hf:togethercomputer/RedPajama-Data-V2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+RedPajama,hf:togethercomputer/RedPajama-Data-1T,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+togethercomputer/RedPajama-Data-1T,hf:togethercomputer/RedPajama-Data-1T,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FLAN v2,hf:ai2-adapt-dev/flan_v2_converted,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+FLAN v2 via ai2-adapt-dev/flan_v2_converted,hf:ai2-adapt-dev/flan_v2_converted,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+TableGPT,hf:LipengCS/Table-GPT,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Nemotron-Post-Training-Dataset-v1,hf:nvidia/Nemotron-Post-Training-Dataset-v1,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+TxT360,hf:LLM360/TxT360,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MegaWika,hf:hltcoe/megawika,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+UltraFeedback,hf:openbmb/UltraFeedback,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Nemotron-Math-v2,hf:nvidia/Nemotron-Math-v2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Nemotron-Math-Proofs-v1,hf:nvidia/Nemotron-Math-Proofs-v1,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+NVIDIA Nemotron-SFT-Agentic-v2,hf:nvidia/Nemotron-SFT-Agentic-v2,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Terminal-Bench 2.0,hf:harborframework/terminal-bench-2.0,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+harbor-framework/terminal-bench-2-1,hf:harborframework/terminal-bench-2.1,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+harbor-framework/terminal-bench,hf:harborframework/terminal-bench,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+harbor-framework/terminal-bench-science,hf:harborframework/terminal-bench-science,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+DAPO-Math,hf:BytedTsinghua-SIA/DAPO-Math-17k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+DAPO-Math-17k,hf:BytedTsinghua-SIA/DAPO-Math-17k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+PERSONA HUB,hf:proj-persona/PersonaHub,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+OpenHermes2.5,hf:teknium/OpenHermes-2.5,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+self-oss-instruct-sc2-exec-filter-50k,hf:bigcode/self-oss-instruct-sc2-exec-filter-50k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+SystemChat-2.0,hf:cognitivecomputations/SystemChat-2.0,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+LongAlign-10k,hf:THUDM/LongAlign-10k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+everyday-conversations-llama3.1-2k,hf:HuggingFaceTB/everyday-conversations-llama3.1-2k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+apigen-function-calling,hf:argilla/apigen-function-calling,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+Explore_Instruct_Rewriting_32k,hf:Wanfq/Explore_Instruct_Rewriting_32k,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+AICC,hf:opendatalab/AICC,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MC_TEST,hf:sagnikrayc/mctest,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+CohereLabs/aya_dataset,hf:CohereForAI/aya_dataset,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+MATH,hf:hendrycks/competition_math,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
+hendrycks/math,hf:hendrycks/competition_math,HF dataset cards (lineage quotes in library/datasets/*/extract.json); target from registry/upstream page
