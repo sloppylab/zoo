@@ -247,8 +247,8 @@ if keys:
     nk = len(keys)
     for a, row in enumerate(EN @ EA.T):
         row[a] = -1
-        same_paper = np.argsort(-row[:nk])[:3]                   # 3 nearest among this paper's new ideas
-        other = nk + np.argsort(-row[nk:])[:3]                    # 3 nearest in the registry (other papers, seeds): reserved slots,
+        same_paper = np.argsort(-row[:nk])[:2]                   # 2 nearest among this paper's new ideas
+        other = nk + np.argsort(-row[nk:])[:2]                    # 2 nearest in the registry (other papers, seeds): reserved slots,
         for b in list(same_paper) + list(other):                  # so a paper's own near-duplicates cannot crowd out cross-paper matches
             b = int(b); pairs.add((a, b) if a < b or b >= nk else (b, a))
     pairs = sorted(pairs)
