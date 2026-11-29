@@ -45,27 +45,51 @@ def _library(root):
 
 
 def _chunks(path):
-    """Idea mentions of one labels file, cached by mtime: (title, [(slug, rel, quote, anchor)])."""
+    """Idea mentions and claims of one labels file, cached by mtime: (title, [(slug, rel, quote, anchor)], [claim dicts])."""
     st = os.stat(path); c = _label_cache.get(path)
     if c and c[0] == st.st_mtime_ns: return c[1]
     try: d = json.load(open(path, encoding="utf-8"))
     except Exception: d = {}
     out = [(i.get("slug"), i.get("rel") or "", i.get("quote") or "", ch.get("anchor") or "")
            for ch in d.get("chunks") or [] for i in ((ch.get("label") or {}).get("ideas") or []) if i.get("slug")]
-    res = (d.get("title") or "", out); _label_cache[path] = (st.st_mtime_ns, res)
+    cl = [dict(k, anchor=ch.get("anchor") or "") for ch in d.get("chunks") or [] for k in ((ch.get("label") or {}).get("claims") or []) if k.get("about_slug")]
+    res = (d.get("title") or "", out, cl); _label_cache[path] = (st.st_mtime_ns, res)
     return res
 
 
 def _mentions(root):
-    """({slug: {paper: [(rel, quote, anchor)]}}, {paper: title}). One file per paper, newest labelling version wins."""
-    out, titles, seen = {}, {}, set()
-    for name in ("v2", "v1", "pilot"):
+    """({slug: {paper: [(rel, quote, anchor)]}}, {paper: title}, [claims with "paper"]). One file per paper, newest labelling version wins."""
+    out, titles, seen, claims = {}, {}, set(), []
+    for name in ("v3", "v2", "v1", "pilot"):
         for f in sorted(glob.glob(os.path.join(_library(root), "arxiv", "*", "*", "extract", "paragraphs.%s.json" % name))):
             ax = f.split(os.sep)[-3]
             if ax in seen: continue
-            seen.add(ax); title, ms = _chunks(f); titles[ax] = title
+            seen.add(ax); title, ms, cl = _chunks(f); titles[ax] = title; claims += [dict(k, paper=ax) for k in cl]
             for slug, rel, quote, anchor in ms: out.setdefault(slug, {}).setdefault(ax, []).append((rel, quote, anchor))
-    return out, titles
+    return out, titles, claims
+
+
+FLIP = {"positive": "negative", "negative": "positive"}
+
+
+def _claims(out, claims, top, titles):
+    """Attach claims to concepts. A claim "A vs B: positive" is listed on A as is and on B flipped ("B vs A: negative").
+    Per concept: counts by direction and the counterparts where papers disagree (one paper positive, another negative)."""
+    for o in out.values(): o["claims"] = []
+    for k in claims:
+        a = top(k.get("about_slug")); b = top(k.get("vs_slug")) if k.get("vs_slug") else None
+        base = {"paper": k["paper"], "claim": k.get("claim") or "", "outcome": k.get("outcome") or "", "conditions": k.get("conditions"),
+                "basis": k.get("basis") or "", "numbers": k.get("numbers") or [], "quote": k.get("quote") or "", "anchor": k.get("anchor")}
+        if a in out: out[a]["claims"].append(dict(base, vs=b if b in out else None, vs_name=k.get("vs") if b not in out else None, direction=k.get("direction") or "neutral", side="about"))
+        if b in out and b != a: out[b]["claims"].append(dict(base, vs=a if a in out else None, direction=FLIP.get(k.get("direction"), k.get("direction") or "neutral"), side="vs"))
+    for o in out.values():
+        c = o["claims"]; o["dir"] = {d: sum(1 for x in c if x["direction"] == d) for d in ("positive", "negative", "neutral", "mixed")}
+        by = {}
+        for x in c: by.setdefault(x["vs"] or "", {}).setdefault(x["direction"], set()).add(x["paper"])
+        o["contested"] = [{"vs": v or None, "positive": sorted(d.get("positive", ())), "negative": sorted(d.get("negative", ()))}
+                          for v, d in by.items() if any(p != q for p in d.get("positive", ()) for q in d.get("negative", ()))]
+        o["claim_papers"] = len({x["paper"] for x in c})
+        o["claims"].sort(key=lambda x: (x["vs"] or "~", x["direction"], x["paper"]))
 
 
 def _toks(s):
@@ -131,7 +155,7 @@ def build(root, db_path=None):
             if top(d["a"]) != top(d["b"]): merged[top(d["b"])] = top(d["a"])
         elif d.get("decision") == "child_of": parent_set[d["b"]] = d["a"]
     decided = {frozenset((d["a"], d["b"])) for d in decs}
-    ments, titles = _mentions(root)
+    ments, titles, claims = _mentions(root)
     titles_db = {}
     if db_path and os.path.isfile(db_path):
         try:
@@ -161,7 +185,8 @@ def build(root, db_path=None):
         o["papers"] = [{"id": ax, "title": titles_db.get(ax) or titles.get(ax) or "", "n": o["pm"].get(ax, 0)}
                        for ax in sorted(o["papers"], key=lambda a: (-o["pm"].get(a, 0), a))]
         del o["pm"]; o["quotes"] = o["quotes"][:10]
+    _claims(out, claims, top, titles)
     live = [dict(by[s], aliases=out[s]["aliases"], parent=out[s]["parent"]) for s in out]
     sug = suggest(live, decided)
-    return {"ideas": sorted(out.values(), key=lambda o: (-o["mentions"], o["name"].lower())), "suggestions": sug, "decided": len(decs),
+    return {"ideas": sorted(out.values(), key=lambda o: (-o["mentions"], o["name"].lower())), "suggestions": sug, "decided": len(decs), "claims": len(claims),
             "papers_labelled": len(titles)}

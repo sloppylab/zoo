@@ -100,11 +100,11 @@ def pdf_path(root, ax):
 
 
 def labels(root, ax, v=""):
-    """Paragraph labels of one paper: library/arxiv/<yymm>/<id>/extract/paragraphs.<v>.json (v2 default: scripts/pilot/label_v2.py;
-    v1: scripts/pilot/label_paragraphs.py). Falls back to the older file when the asked version is missing."""
+    """Paragraph labels of one paper: library/arxiv/<yymm>/<id>/extract/paragraphs.<v>.json (v3 default: scripts/pilot/label_v3.py,
+    concepts + claims; v2: label_v2.py; v1: label_paragraphs.py). Falls back to the older file when the asked version is missing."""
     if not ax or not ARXIV.match(ax) or "/" in ax: return None
     d = os.path.join(root, "library", "arxiv", ax.split(".")[0], ax, "extract")
-    for name in ([f"paragraphs.{v}.json"] if v in ("v1", "v2") else []) + ["paragraphs.v2.json", "paragraphs.v1.json", "paragraphs.pilot.json"]:
+    for name in ([f"paragraphs.{v}.json"] if v in ("v1", "v2", "v3") else []) + ["paragraphs.v3.json", "paragraphs.v2.json", "paragraphs.v1.json", "paragraphs.pilot.json"]:
         f = os.path.join(d, name)
         if os.path.isfile(f): return open(f, "rb").read()
     return None

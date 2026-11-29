@@ -333,3 +333,12 @@ idea resolution, `LABEL_ONLY=1` stops after labelling, `REASONING=low` sets the 
   16K output tokens reasoning); with reasoning disabled it is fast but groups unrelated ideas. Pairwise + reasoning low is the compromise.
 - **Selection** of significant papers: `#/papers` (24-month citations, builder citations, young-and-fast); top-100 list built from
   those three, language-model papers only.
+- **v3: concepts and claims** (`scripts/pilot/label_v3.py`, chain `scripts/pilot/v3_chain.sh`, output `paragraphs.v3.json`): concepts
+  are coarse (survey-heading level; paper settings go into `variant`), findings are claims `{claim, about, vs, direction
+  positive|negative|neutral|mixed, outcome, conditions, basis measured|cited|asserted, numbers, quote}`; about/vs resolve through the
+  same registry machinery. `py/ideas_api.py` lists claims per concept (a claim "A vs B" also appears on B, flipped) and flags
+  concepts where two papers disagree. 5 pilot papers: 882 claims (98% quotes verified), 726 concepts, 48 in more than one paper.
+  FineWeb's dedup collapsed into a few concepts, and global deduplication is flagged: DeepSeek LLM positive (more duplicates removed),
+  FineWeb negative (worse downstream). Cost of the 5: labelling 880K in / 881K out = $0.66, matching 236K / 659K = $0.43 (pairwise
+  judging is now 40% of the cost). Known gaps: synonyms left unmerged (single-dump vs individual-snapshot deduplication,
+  mixture-of-experts vs mixture-of-experts-model); "disagree" also fires when the two claims measure different outcomes.

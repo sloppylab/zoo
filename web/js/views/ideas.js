@@ -13,6 +13,8 @@ function by(D){var m={};D.ideas.forEach(function(i){m[i.slug]=i});return m}
 function ilink(i){return '<a href="'+esc(Z.link('idea',i.slug))+'">'+esc(i.name)+'</a>'}
 function plink(p){return '<a href="'+esc(Z.link('paper',p.id))+'">'+esc(p.title||p.id)+'</a>'}
 function short(s,k){s=s||'';return s.length>k?esc(s.slice(0,k-1))+'…':esc(s)}
+var DIR={positive:['works','var(--c2)'],negative:['does not work','var(--c4)'],neutral:['no clear effect','var(--mute)'],mixed:['mixed','var(--c3)']};
+function dirbar(i){var t=i.dir||{};return ['positive','negative','mixed','neutral'].filter(function(k){return t[k]}).map(function(k){return '<span title="'+esc(DIR[k][0])+'" style="color:'+DIR[k][1]+';font-weight:600;margin-right:6px">'+(k==='positive'?'+':k==='negative'?'−':k==='mixed'?'±':'○')+t[k]+'</span>'}).join('')}
 function rels(o){return Object.keys(o.rels||{}).map(function(k){return (REL[k]||k)+' '+o.rels[k]}).join(', ')}
 
 function card(M,s,who){
@@ -41,28 +43,29 @@ function queue(el,M,S){
         .catch(function(e){row.querySelectorAll('button').forEach(function(x){x.disabled=false});row.querySelector('.msg').textContent='Not saved: '+e.message})}})})}
 
 function index(el,P){
-  P=P||{};var q=(P.q||'').toLowerCase(),st=P.status||'',sort=P.sort||'mentions',lim=+P.n||150;
+  P=P||{};var q=(P.q||'').toLowerCase(),st=P.status||'',sort=P.sort||'mentions',lim=+P.n||150,con=P.contested==='1';
   el.innerHTML='<section class="panel detail"><div class="empty">Loading ideas…</div></section>';
   return load().then(function(d){
     var M=by(d),A=d.ideas;
-    var R=A.filter(function(i){return (!st||i.status===st)&&(!q||(i.name+' '+i.aliases.join(' ')+' '+i.definition).toLowerCase().indexOf(q)>=0)});
-    R.sort(sort==='name'?function(a,b){return a.name.localeCompare(b.name)}:function(a,b){return b.mentions-a.mentions||b.papers.length-a.papers.length||a.name.localeCompare(b.name)});
-    function link(o){var p={q:P.q||'',status:st,sort:sort==='mentions'?'':sort,n:''};for(var k in o)p[k]=o[k];return Z.link('ideas','',p)}
+    var R=A.filter(function(i){return (!st||i.status===st)&&(!con||(i.contested||[]).length)&&(!q||(i.name+' '+i.aliases.join(' ')+' '+i.definition).toLowerCase().indexOf(q)>=0)});
+    R.sort(sort==='name'?function(a,b){return a.name.localeCompare(b.name)}:sort==='claims'?function(a,b){return b.claim_papers-a.claim_papers||b.claims.length-a.claims.length||a.name.localeCompare(b.name)}:function(a,b){return b.mentions-a.mentions||b.papers.length-a.papers.length||a.name.localeCompare(b.name)});
+    function link(o){var p={q:P.q||'',status:st,sort:sort==='mentions'?'':sort,contested:con?'1':'',n:''};for(var k in o)p[k]=o[k];return Z.link('ideas','',p)}
     function chip(on,href,t){return '<a class="chip" href="'+esc(href)+'" aria-pressed="'+on+'" style="text-decoration:none">'+t+'</a>'}
     var cs={};A.forEach(function(i){cs[i.status]=(cs[i.status]||0)+1});
-    var h='<div class="dh"><div><h2>Ideas <small style="font-weight:400;color:var(--mute)">what the papers propose and use, merged into one list</small></h2><div class="sub"><span>'+n(A.length)+' ideas</span><span>'+n(d.papers_labelled)+' papers labelled</span><span>'+d.decided+' merge decisions made</span></div></div></div>';
+    var h='<div class="dh"><div><h2>Ideas <small style="font-weight:400;color:var(--mute)">what the papers propose and use, merged into one list</small></h2><div class="sub"><span>'+n(A.length)+' ideas</span><span>'+n(d.papers_labelled)+' papers labelled</span><span>'+n(d.claims||0)+' claims</span><span>'+d.decided+' merge decisions made</span></div></div></div>';
     h+='<div id="queue"></div>';
     h+='<section class="panel" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">'+
       '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Status</b>'+chip(!st,link({status:''}),'All')+['seed','candidate'].map(function(s){return chip(st===s,link({status:s}),s+' <small>'+n(cs[s]||0)+'</small>')}).join('')+'</div>'+
-      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+chip(sort==='mentions',link({sort:''}),'Mentions')+chip(sort==='name',link({sort:'name'}),'Name')+'</div>'+
+      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Sort</b>'+chip(sort==='mentions',link({sort:''}),'Mentions')+chip(sort==='claims',link({sort:'claims'}),'Claims (papers)')+chip(sort==='name',link({sort:'name'}),'Name')+'</div>'+
+      '<div class="chips"><b style="font-size:12px;align-self:center;width:60px">Claims</b>'+chip(!con,link({contested:''}),'All')+chip(con,link({contested:'1'}),'Papers disagree <small>'+n(A.filter(function(i){return (i.contested||[]).length}).length)+'</small>')+'</div>'+
       '<form class="chips" id="iq"><b style="font-size:12px;align-self:center;width:60px">Find</b><input name="q" value="'+esc(P.q||'')+'" placeholder="name, alias or definition" style="font:inherit;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:280px"></form></section>';
     var rows=R.slice(0,lim).map(function(i){
       var par=i.parent&&M[i.parent];
       return '<tr><td style="max-width:260px">'+ilink(i)+(i.merged.length?' <small style="color:var(--mute)" title="merged: '+esc(i.merged.map(function(m){return m.name}).join(', '))+'">+'+i.merged.length+'</small>':'')+'</td>'+
-        '<td style="max-width:520px;font-size:13px">'+short(i.definition,200)+'</td><td class="num">'+(i.mentions||'')+'</td><td class="num">'+(i.papers.length||'')+'</td><td><small>'+(par?ilink(par):'')+'</small></td><td><small>'+esc(i.status)+'</small></td></tr>'});
-    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['Idea','Definition','>Mentions','>Papers','Parent','Status'],rows,'No ideas match.')+
+        '<td style="max-width:520px;font-size:13px">'+short(i.definition,200)+'</td><td class="num">'+(i.mentions||'')+'</td><td class="num">'+(i.papers.length||'')+'</td><td style="white-space:nowrap">'+dirbar(i)+((i.contested||[]).length?' <span title="papers disagree" style="color:var(--c4)">⚡</span>':'')+'</td><td><small>'+(par?ilink(par):'')+'</small></td><td><small>'+esc(i.status)+'</small></td></tr>'});
+    h+='<section class="panel" style="margin-top:10px">'+Z.tbl(['Concept','Definition','>Mentions','>Papers','Claims','Parent','Status'],rows,'No ideas match.')+
       (R.length>lim?'<p><a href="'+esc(link({n:String(lim+300)}))+'">Show more ('+n(R.length-lim)+' left)</a></p>':'')+
-      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Mentions = paragraph tags in the papers labelled so far (see Papers, Read), so most ideas are 0 until their papers are read. Seed = from the architecture catalogue, candidate = proposed by a paper. A merged idea keeps its mentions and takes the other name as an alias.</p></section>';
+      '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Claims: + works, − does not work, ± mixed, ○ no clear effect (a claim "A vs B" counts for both, flipped for B); ⚡ = two papers disagree. Mentions = paragraph tags in the papers labelled so far (see Papers, Read), so most ideas are 0 until their papers are read. Seed = from the architecture catalogue, candidate = proposed by a paper. A merged idea keeps its mentions and takes the other name as an alias.</p></section>';
     el.innerHTML=h;
     queue(el,M,d.suggestions.slice());
     var f=el.querySelector('#iq');if(f)f.onsubmit=function(e){e.preventDefault();location.hash=link({q:f.q.value.trim(),n:''})};
@@ -85,6 +88,18 @@ function page(el,slug){
       (i.children.length?'<div class="chips">'+i.children.map(function(c){return '<a class="fl vchip" href="'+esc(Z.link('idea',c))+'">'+esc(M[c].name)+'</a>'}).join('')+'</div>':'')+'</section>';
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Papers <small>'+i.papers.length+'; reading view filtered to this idea</small></h3>'+
       Z.tbl(['Paper','>Mentions',''],i.papers.map(function(p){return '<tr><td>'+plink(p)+' <small class="mono" style="color:var(--mute)">'+esc(p.id)+'</small></td><td class="num">'+(p.n||'')+'</td><td>'+(p.n?'<a href="'+esc(Z.link('read',p.id,{idea:i.slug}))+'">read</a>':'')+'</td></tr>'}),'No paper yet.')+'</section>';
+    if((i.claims||[]).length){
+      var G={};i.claims.forEach(function(c){(G[c.vs||'']=G[c.vs||'']||[]).push(c)});
+      var keys=Object.keys(G).sort(function(a,b){return a===''?1:b===''?-1:G[b].length-G[a].length});
+      var con={};(i.contested||[]).forEach(function(c){con[c.vs||'']=c});
+      var pt={};i.papers.forEach(function(p){pt[p.id]=p.title});
+      h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">What works and what does not <small>'+i.claims.length+' claims from '+i.claim_papers+' papers '+dirbar(i)+'</small></h3>'+
+        keys.map(function(k){var vs=k&&M[k];
+          return '<h4 style="margin:12px 0 4px">'+(k?'vs '+(vs?ilink(vs):esc(k)):'On its own')+' <small style="font-weight:400">'+G[k].length+'</small>'+(con[k]?' <span style="color:var(--c4);font-weight:400;font-size:12px">⚡ papers disagree</span>':'')+'</h4>'+
+            G[k].map(function(c){var dd=DIR[c.direction]||DIR.neutral;
+              return '<div style="font-size:13px;margin:4px 0;padding-left:8px;border-left:3px solid '+dd[1]+';max-width:110ch"><b style="color:'+dd[1]+'">'+dd[0]+'</b>'+(c.outcome?' <span style="color:var(--mute)">on '+esc(c.outcome)+'</span>':'')+': '+esc(c.claim)+
+                (c.side==='vs'?' <small style="color:var(--mute)">(stated from the other side)</small>':'')+
+                '<div style="font-size:12px;color:var(--mute)">'+esc(c.basis)+(c.conditions?' · '+esc(c.conditions):'')+' · <a href="'+esc(Z.link('read',c.paper,{idea:i.slug}))+'">'+short(pt[c.paper]||c.paper,60)+'</a> · “'+short(c.quote,160)+'”</div></div>'}).join('')}).join('')+'</section>'}
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Quotes <small>first '+i.quotes.length+' of '+n(i.mentions)+'</small></h3>'+
       (i.quotes.length?i.quotes.map(function(x){return '<blockquote style="margin:8px 0;padding-left:10px;border-left:3px solid var(--line);max-width:100ch;font-size:13px">“'+esc(x.quote)+'”<div style="font-size:12px;color:var(--mute)">'+esc(REL[x.rel]||x.rel)+' · <a href="'+esc(Z.link('read',x.paper,{idea:i.slug}))+'">'+esc(x.paper)+'</a></div></blockquote>'}).join(''):'<div class="empty">No labelled paragraph mentions this idea yet.</div>')+'</section>';
     el.innerHTML=h;
