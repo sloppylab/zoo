@@ -1,0 +1,173 @@
+{"id": "parse-00", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-02", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-03", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-07", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-09", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-11", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-12", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-16", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-17", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-18", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-19", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-21", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-26", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-28", "stage": "parse", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "parse-01", "stage": "parse", "verdict": "partly", "error_type": "role_fallback_other", "note": "3.6 Pipeline Validation got role other; it validates the pipeline on tasks (eval/data)", "unsure": true}
+{"id": "parse-04", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'Some trajectories can be seen in and.' (two \\S~\\ref dropped); raw $\\tau$ math left"}
+{"id": "parse-05", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'As shown in Figure, DeepSeek-R1...' ref dropped"}
+{"id": "parse-06", "stage": "parse", "verdict": "wrong", "error_type": "appendix_not_detected", "note": "Section 14 prompt box is in the appendix (sections 7-15 follow Conclusion) but role=other, not appendix-*"}
+{"id": "parse-08", "stage": "parse", "verdict": "partly", "error_type": "role_keyword_overreach", "note": "3.3 Benchmark Statistics -> eval; it is data/benchmark construction", "unsure": true}
+{"id": "parse-10", "stage": "parse", "verdict": "wrong", "error_type": "role_keyword_overreach", "note": "3.2 'Approach 2: IsoFLOP profiles' -> architecture (word 'approach'); it is scaling-law analysis; footnotes also dropped", "unsure": true}
+{"id": "parse-13", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'In, we briefly discuss' (\\autoref dropped)"}
+{"id": "parse-14", "stage": "parse", "verdict": "partly", "error_type": "verbatim_split", "note": "verbatim listing cut into one-line pseudo-paragraphs (u6p95), indentation lost, role eval for a code dump", "unsure": true}
+{"id": "parse-15", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'Table)' ref dropped in '; Table)'"}
+{"id": "parse-20", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'Each row in Table grounds a verdict tag from Figure in' two refs dropped"}
+{"id": "parse-22", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'Appendix further validates' ref dropped"}
+{"id": "parse-23", "stage": "parse", "verdict": "partly", "error_type": "dropped_ref", "note": "'More details ... are in Appendix.' ref dropped"}
+{"id": "parse-24", "stage": "parse", "verdict": "partly", "error_type": "table_header", "note": "2-row header: columns lists only the first row (Discrimi. twice), 'Unsafe/Rej.' row is data", "unsure": true}
+{"id": "parse-25", "stage": "parse", "verdict": "partly", "error_type": "role_keyword_overreach", "note": "B Full Corpus Statistics -> appendix-eval; corpus stats are appendix-data", "unsure": true}
+{"id": "parse-27", "stage": "parse", "verdict": "wrong", "error_type": "table_caption_as_header", "note": "longtable caption inside tabularx became the header (columns[0] = caption); real header row repeated as data row (\\endfirsthead/\\endhead)"}
+{"id": "parse-29", "stage": "parse", "verdict": "partly", "error_type": "math_residue", "note": "cell text '$\\mathbf{.004}$' not stripped; bold flag lost"}
+{"id": "label-02", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-05", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-07", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-09", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-11", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-13", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-15", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-18", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-20", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-22", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-24", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-25", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-27", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-28", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-30", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-31", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-35", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-36", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-38", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-39", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-40", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-41", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-42", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-44", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-45", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-46", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-47", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-48", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-49", "stage": "label", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "label-00", "stage": "label", "verdict": "partly", "error_type": "weak_concept", "note": "caption only; 'agentic coding scaffold' is a named system, not an idea"}
+{"id": "label-01", "stage": "label", "verdict": "partly", "error_type": "junk_chunk_labelled", "note": "tool output text; variant 'third window in same file' not in the chunk"}
+{"id": "label-03", "stage": "label", "verdict": "partly", "error_type": "generic_concept", "note": "'Tool use' from a function-signature line of a prompt"}
+{"id": "label-04", "stage": "label", "verdict": "wrong", "error_type": "hypothesis_as_finding", "note": "'Future studies should examine whether ...' stored as claims (affects cognitive load; interfaces mitigate) with direction negative/positive", "unsure": true}
+{"id": "label-06", "stage": "label", "verdict": "partly", "error_type": "junk_concept", "note": "'severity instruction' = prompt placeholder, not an idea"}
+{"id": "label-08", "stage": "label", "verdict": "partly", "error_type": "wrong_about", "note": "finding is about agent scaffolds vs model; about=agent-computer-interface (SWE-agent), not the cited finding"}
+{"id": "label-10", "stage": "label", "verdict": "partly", "error_type": "vs_not_supported", "note": "vs 'complete initial disclosure' is not compared in the data; data compares high vs low recovery models", "unsure": true}
+{"id": "label-12", "stage": "label", "verdict": "partly", "error_type": "junk_chunk_labelled", "note": "'Exit due to cost limit' is a trajectory log line labelled as a measured finding"}
+{"id": "label-14", "stage": "label", "verdict": "partly", "error_type": "overclaim", "note": "'matters more than' vs source 'matters beyond'; outcome 'F2P pass rate' not in text; hedged 'exploratory' lost", "unsure": true}
+{"id": "label-16", "stage": "label", "verdict": "partly", "error_type": "method_as_finding", "note": "'preserves the information' is design intent, not evidence; basis asserted", "unsure": true}
+{"id": "label-17", "stage": "label", "verdict": "partly", "error_type": "wrong_vs", "note": "vs pass@1 code-generation evaluation; text compares F2P with Pass rate (full contract)"}
+{"id": "label-19", "stage": "label", "verdict": "partly", "error_type": "definition_as_finding", "note": "dataset field definition ('reverting this patch is the solution') stored as a positive claim with invented outcome"}
+{"id": "label-21", "stage": "label", "verdict": "wrong", "error_type": "prompt_text_as_claim", "note": "agent-instruction prompt turned into claims 'avoids false credit vs string matching', 'keeps scores comparable'; neither is stated", "unsure": true}
+{"id": "label-23", "stage": "label", "verdict": "partly", "error_type": "wrong_direction_about", "note": "finding is 'agents fail root-cause'; stored as positive claim about root-cause analysis; 'measured' for qualitative remark", "unsure": true}
+{"id": "label-26", "stage": "label", "verdict": "partly", "error_type": "basis_overstated", "note": "third claim generalises one anecdote to 'sometimes ... inconsistent'; basis measured", "unsure": true}
+{"id": "label-29", "stage": "label", "verdict": "partly", "error_type": "background_as_claim", "note": "intro background (SOTA rose 3%->43%) attached to concept 'unit-test-based bug fixing', basis asserted not cited", "unsure": true}
+{"id": "label-32", "stage": "label", "verdict": "partly", "error_type": "method_as_finding", "note": "three 'claims' restate how Agentless works; 'can select patches that fix the issue' is not stated; about slug for claim 3 not in concepts"}
+{"id": "label-33", "stage": "label", "verdict": "partly", "error_type": "basis_overstated", "note": "'agents could help developers' stored as measured; about concept not among extracted concepts"}
+{"id": "label-34", "stage": "label", "verdict": "wrong", "error_type": "concept_from_context", "note": "'unified GPU deadline admission control' is not in the chunk (one sentence about decision D4); taken from neighbouring text", "unsure": true}
+{"id": "label-37", "stage": "label", "verdict": "partly", "error_type": "overgeneralised", "note": "'improves for every strategy' false in Divergent class (CodeAct -3.8, P&E -5.7); claim 3 direction 'mixed' but gains are positive", "unsure": true}
+{"id": "label-43", "stage": "label", "verdict": "partly", "error_type": "junk_chunk_labelled", "note": "file listing output labelled as concept; also '.add' spacing lost (from.add import)"}
+{"id": "label-45-parse", "stage": "parse_extra", "verdict": "wrong", "error_type": "latex_leak", "note": "concept list empty is right; BUT chunk text carries raw LaTeX (\\end{Verbatim}, \\begin{agentbox}) = parse leak"}
+{"id": "link-m00", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m02", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m03", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m04", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m05", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m06", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m07", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m09", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m11", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m12", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m13", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m14", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m16", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m18", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m19", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-m01", "stage": "link", "verdict": "partly", "error_type": "over_merge_child", "note": "severity-level controlled obfuscation is a narrower case of underspecification generation"}
+{"id": "link-m08", "stage": "link", "verdict": "partly", "error_type": "over_merge_child", "note": "severity-stratified injection vs generic controllable underspecification"}
+{"id": "link-m10", "stage": "link", "verdict": "partly", "error_type": "over_merge_child", "note": "tool for asking vs the clarification behaviour itself", "unsure": true}
+{"id": "link-m15", "stage": "link", "verdict": "wrong", "error_type": "over_merge_different", "note": "many backbones vs one shared scaffold/single bash tool: different ideas", "unsure": true}
+{"id": "link-m17", "stage": "link", "verdict": "partly", "error_type": "over_merge_child", "note": "severity-level obfuscation vs controllable underspecification"}
+{"id": "link-n01", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n02", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n03", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n04", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n05", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n06", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n07", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n08", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n09", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n10", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n12", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n13", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n14", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n15", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n16", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n17", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n18", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n19", "stage": "link", "verdict": "ok", "error_type": "", "note": ""}
+{"id": "link-n00", "stage": "link", "verdict": "wrong", "error_type": "missed_merge", "note": "safety content taxonomy vs safety evaluation taxonomy: same idea in two papers, not merged", "unsure": true}
+{"id": "link-n11", "stage": "link", "verdict": "partly", "error_type": "missed_child", "note": "cumulative request-field ablation is a case of controlled input-information ablation; no parent link", "unsure": true}
+{"id": "dis-flag-00", "stage": "disagree", "verdict": "wrong", "error_type": "false_disagree", "note": "concept too coarse (the benchmark); outcome 'issue resolution rate' matched loosely; claims measure different things"}
+{"id": "dis-flag-01", "stage": "disagree", "verdict": "wrong", "error_type": "false_disagree", "note": "negative=test validity/cheating, positive=R1 uses tests for auto-judging; different outcomes"}
+{"id": "dis-flag-02", "stage": "disagree", "verdict": "wrong", "error_type": "direction_error", "note": "2504.02605 claim 'fail to locate issues more often than they succeed' labelled positive; all papers agree localisation is a bottleneck", "unsure": true}
+{"id": "dis-flag-03", "stage": "disagree", "verdict": "wrong", "error_type": "false_disagree", "note": "26.2% on SWE-Lancer vs 43% on SWE-bench Lite are different benchmarks; third claim is about usability"}
+{"id": "dis-flag-04", "stage": "disagree", "verdict": "wrong", "error_type": "false_disagree", "note": "validity of hidden tests vs suitability of benchmarks lacking them; direction flip, not the same outcome", "unsure": true}
+{"id": "dis-flag-05", "stage": "disagree", "verdict": "wrong", "error_type": "direction_error", "note": "'full benchmark is costly' (motivation) labelled negative on the subset concept vs subset positive: not a disagreement", "unsure": true}
+{"id": "dis-rand-00", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-01", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-02", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-03", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-04", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-05", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-06", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-07", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-08", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "dis-rand-09", "stage": "disagree", "verdict": "ok", "error_type": "", "note": "pair is not a disagreement and is not flagged"}
+{"id": "gold-02", "stage": "gold", "verdict": "ok", "error_type": "", "note": "direction only: snapshot is the narrower; judge and agent agree it is hierarchical"}
+{"id": "gold-10", "stage": "gold", "verdict": "ok", "error_type": "", "note": "hierarchical agrees with agent (direction only)"}
+{"id": "gold-17", "stage": "gold", "verdict": "ok", "error_type": "", "note": "variant, agrees (direction only)"}
+{"id": "gold-20", "stage": "gold", "verdict": "ok", "error_type": "", "note": "judging protocol is narrower, agrees (direction only)"}
+{"id": "gold-33", "stage": "gold", "verdict": "ok", "error_type": "", "note": "flavour variant, agrees (direction only)"}
+{"id": "gold-34", "stage": "gold", "verdict": "ok", "error_type": "", "note": "flavour variant, agrees (direction only)"}
+{"id": "gold-12", "stage": "gold", "verdict": "ok", "error_type": "", "note": "child_of is defensible (keyword vs keyword-or-symbol); agent 'same' too strong", "unsure": true}
+{"id": "gold-21", "stage": "gold", "verdict": "ok", "error_type": "", "note": "defs differ: sandbox commands vs NPC chat; judge 'different' defensible", "unsure": true}
+{"id": "gold-00", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-03", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-04", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-05", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-06", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-07", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-08", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-09", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-11", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-13", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-14", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-15", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-16", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-18", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-19", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-31", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)"}
+{"id": "gold-01", "stage": "gold", "verdict": "wrong", "error_type": "judge_downgrades_same", "note": "same up to the word 'agent'; defs differ slightly human vs simulated user", "unsure": true}
+{"id": "gold-22", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "related but different ideas; judge links as parent/child", "unsure": true}
+{"id": "gold-23", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "related but different ideas; judge links as parent/child", "unsure": true}
+{"id": "gold-25", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "related but different ideas; judge links as parent/child", "unsure": true}
+{"id": "gold-29", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "related but different ideas; judge links as parent/child", "unsure": true}
+{"id": "gold-24", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-26", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-27", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-28", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-30", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-32", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}
+{"id": "gold-35", "stage": "gold", "verdict": "wrong", "error_type": "judge_overlinks_different", "note": "different (component vs setup, method vs artifact, op vs data item); judge links as parent/child"}

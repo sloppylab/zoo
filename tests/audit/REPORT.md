@@ -1,0 +1,67 @@
+# Pipeline audit, 2026-11-29 (judge: Sonnet, tie-break pending)
+
+Reproduce: `~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/audit/sample.py` (seed 2026, read-only) builds `tests/audit/packets/*.jsonl`;
+verdicts in `verdicts_sonnet.jsonl` (built by `scripts/audit/verdicts_sonnet_build.py`); `python3 -I scripts/audit/report.py` prints the tables and writes `disputed.jsonl`.
+Scope note: the library holds **32** papers with `paragraphs.v3.json` (5535 chunks, 3658 concepts), not 54; the sample is drawn from those 32.
+Parse sample = 24 uniform non-table chunks + 6 uniform tables (tables are over-represented on purpose). Label sample = 42 chunks with labels + 8 long eval/data chunks with no claims.
+"wrong" = unusable as is; "partly" = usable but a defect a reader or a downstream rule would trip on. Small n: read the CIs, not the point estimates.
+
+## Rates (Wilson 95%)
+| Stage | n | wrong | wrong + partly |
+|---|---|---|---|
+| Parse (text, role, table) | 30 | 3 = 10% (3-26) | 16 = 53% (36-70) |
+| Label (concepts + claims) | 50 | 3 = 6% (2-16) | 21 = 42% (29-56) |
+| Link (20 merged + 20 near-not-merged) | 40 | 2 = 5% (1-17) | 7 = 18% (9-32) |
+| - merged pairs only | 20 | 1 = 5% | 5 = 25% (11-47) |
+| - near, not merged | 20 | 1 = 5% | 2 = 10% |
+| Disagree: pairs the pipeline FLAGS | 6 | 6 = 100% false (61-100) | same |
+| Disagree: 10 random claim pairs | 10 | 0 | 0 (all correctly not flagged; uninformative, base rate is near 0) |
+| Gold rows where judge != agent label | 36 | judge wrong in 28 = 78% (62-88) | I side with the agent label in 28, with the judge in 8 (6 of them direction-only) |
+
+The gold number is conditional on disagreement (selected rows), not a judge error rate. Section-level role check on 70 random (paper, heading, role) triples, informal: about 10 wrong (~14%).
+
+## Error types (count in sample, example)
+**Parse (16 of 30 affected)**
+1. `dropped_ref` x7: `\ref`, `\autoref`, `\S~\ref` are removed, leaving "Some trajectories can be seen in and." (2406.12045 s4.2p1), "As shown in Figure, ..." (2501.12948). One cause, a quarter of all chunks with a reference.
+2. Role by keyword x5: "3.2 Approach 2: IsoFLOP profiles" -> architecture (2203.15556, word "approach"); "3.3 Benchmark Statistics" -> eval; "B Full Corpus Statistics" -> appendix-eval; 3.6 "Pipeline Validation" -> other. Section sample: "5.2 Designing for ... AI Agents" -> architecture, "3.1.1 Repository Selection" -> eval, "Introduction" -> training (2607.21217), "3.3.1 Single-Turn Setting" -> training.
+3. Appendix not detected x1 (but systematic for that paper): 2607.21217 sections 7-15 (prompts) are after the Conclusion and get `other`, not `appendix-*`.
+4. Tables x3: longtable caption inside `tabularx` became the header (`columns[0]` = caption) and the real header row is repeated as a data row (2607.07946 U4); 2-row header, `columns` keeps only row 1 (2501.12948 U2); `$\mathbf{.004}$` left in a cell, bold flag lost (2608.27831 T10).
+5. Verbatim/code listings are cut into one-line "paragraphs" (2405.15793 u6p95, 95 chunks in one listing), raw `\end{Verbatim}\begin{agentbox}` leaks into chunk text (2405.15793 u4p79, found in the label sample), footnotes dropped.
+
+**Label (21 of 50 affected)**
+1. Junk chunk gets a concept or a "measured" claim (6): tool output, log line "Exit due to cost limit", prompt placeholder `{severity_instruction}`, "Tool use" from a function signature.
+2. Not-a-finding stored as a claim (7): future work as finding (2610.33588 s5.2p3 "Future studies should examine whether ... affects cognitive load" -> negative claim), agent prompt as claim (2611.03551 sJp17), method description (2407.01489 s3.3.2: "can select patches that fix the issue"), dataset definition (2504.21798 sA.1p6), background (2410.03859 intro).
+3. Wrong target/direction/vs (5): about=agent-computer-interface for a finding about scaffolds; "agents fail root cause" stored as positive claim about root-cause analysis; vs "pass@1" when the text says "Pass rate".
+4. Overclaim / basis (5): "improves for every strategy" while two cells are negative (2602.10525 T11); anecdote -> `measured`; "could help" -> `measured`.
+5. Concept invented from neighbouring text (1): "unified GPU deadline admission control" from one sentence about decision D4.
+Missed important claims: 0 of 8 long no-claim chunks. Recall is not the problem; precision and framing are. 29 of 50 fully correct.
+
+**Link**
+1. Over-merge of a narrower case into the parent (4 of 20 merged): "severity-level controlled obfuscation" and "severity-stratified injection" both merged into `underspecification-variant-generation`; "interactive clarification tool" into "interactive clarification". One hard wrong: "multi-backbone agent evaluation" + "shared scaffold and single bash tool" in one slug.
+2. Missed merge / parent (2 of 20 near): "safety content taxonomy" vs "safety evaluation taxonomy" (same idea, two slugs); cumulative request-field ablation has no parent link to controlled input-information ablation.
+3. 17 of 20 near pairs are easy negatives. The shortlist is generating mostly useless candidates (cost), yet it still misses 2.
+4. Judge (gold sample): downgrades true "same" to parent_of/child_of because of qualifier words ("for agents", "model-based", word order): 17 of 36. Links different ideas as parent/child (component vs setup, method vs artifact, norm op vs placement): 11 of 36. The gold file's child_of direction is inconsistent (a is the parent in rows 02,10,17,20,33,34, the child in others); direction is not reliable in either gold or judge output.
+
+**Disagree**: 0 of 6 flagged concepts is a real disagreement. Causes: concept too coarse (`unit-test-based bug fixing` is just the benchmark), loose outcome match ("issue resolution rate" across SWE-Lancer vs SWE-bench Lite), motivation sentences labelled with a direction (a "full benchmark is costly" sentence is negative on the subset concept), and one direction error ("fail to locate more often than succeed" labelled positive).
+
+## Fixes, ranked by expected impact per dollar
+| # | Fix | Where | Cost | Expect |
+|---|---|---|---|---|
+| 1 | Resolve `\ref/\autoref/\cref/\S~\ref` to "Table 3"/"Figure 2"/"Section 4" via the label->anchor map (T3/F2 already exist); when unknown emit a neutral token ("the figure") | `src/papers/latex/inline.rs` (macro strip) | code only, no LLM | removes the largest parse defect (7/30); also makes LLM prompts and quotes cleaner |
+| 2 | Role rules: drop `approach`, `design`, `selection`, `configuration`, `setting` as architecture/training/eval keywords; make keywords match only the head noun; add `statistics`/`benchmark construction` -> data; after the Conclusion, numbered sections whose heading is "Prompt..."/"Example..." -> appendix; fall back to parent role, not `other`, for a numbered subsection | `src/papers/latex/role.rs` rule table (+ tests) | code only | ~14% of section roles wrong now; roles also steer which claims count as eval vs method |
+| 3 | Label prompt: add three rules and a check field. (a) A claim needs a result in the chunk; future work, "should examine whether", prompts/instructions, definitions and method descriptions give no claim. (b) basis: `measured` only with a number or table cell in the quote; qualitative remark = `asserted`; "could/may" = no claim. (c) Tool output, logs, placeholders, code dumps: return no concepts. (d) every claim's `vs` must appear in the chunk. | `SYS` in `scripts/pilot/label_v3.py` | 0 extra calls (prompt only; +~200 input tokens per request) | targets 14 of 21 label defects; cheapest quality gain |
+| 4 | Pre-filter chunks before the LLM: skip `kind=para` shorter than ~80 chars that are fragments, verbatim/tool-output blocks (merge a verbatim listing into one chunk in the parser), prompt-appendix sections (`appendix` role with "Prompt" in the heading) | parser (`walk.rs`/`inline.rs`) + `ctext()` in `label_v3.py` | saves money (fewer calls) | removes ~6/50 junk labels and part of the token bill |
+| 5 | Disagree rule: require same outcome AND both claims `basis=measured` AND same benchmark/dataset in `conditions`; ignore claims whose quote is motivation/related work (role `intro`/`related`); require `about` slug to be a concept with >= 2 papers measuring it; drop concepts whose name is a benchmark | `py/ideas_api.py` `_contested` (Rust port: same function) | code only | false-flag rate 100% -> expect near 0; keeps "disagree" credible in the UI |
+| 6 | Judge prompt: say explicitly that qualifier words that do not change the technique ("for agents", "model-based", "empirical", word order, "analysis") mean `same`; add 4-6 few-shot pairs from this audit (gold-03/05/08/15 same; gold-24/26/35 different); say child_of means the child changes a design parameter, not the context. Keep reasoning low | judge prompt in `scripts/pilot/label_v3.py` (and the `--rejudge` variants in `eval_linking.py`) | +~1K tokens per 12-pair request, about +10% judge cost | 17 of 36 downgrades and part of the 11 over-links; re-measure with `eval_linking.py --rejudge` (about $0.02) before adopting |
+| 7 | Fix child direction: store `child_of` as (child, parent) once; normalise gold rows; make judge output explicit "a_is_narrower" instead of `parent_of/child_of` | `label_v3.py` judge schema, `tests/ideas/gold_pairs.csv`, `eval_linking.py` | small | removes a silent source of wrong parent links |
+| 8 | Do not merge a candidate into a slug when the new name adds a severity/level/tool/setting qualifier the target's definition lacks; make it a child. One cheap check after "same": ask the judge "does A add a qualifier?" only for pairs whose word sets differ by >= 1 content word | merge step of `label_v3.py` | +1 small call for the subset | cuts over-merge (4 of 20) |
+| 9 | Tables: header = first rows until the first data-like row, skipping a caption/`\caption` row inside `tabularx`/longtable; drop repeated `\endhead`/`\endfirsthead` rows; keep `\mathbf{}` -> bold; join all header rows into `columns` | `src/papers/latex/table.rs` (+ `table_tests.rs` cases from 2607.07946 U4, 2501.12948 U2) | code only | 3/6 tables had a defect |
+| 10 | Shortlist: restrict to k=2 above 0.88 or lexical Jaccard >= 0.6 and skip pairs whose slugs are both already linked to the same parent | `candidates`/`shortlist` in `label_v3.py` | saves judge calls (17/20 near candidates were easy negatives) | recall on 2 misses needs a lexical rule on "taxonomy"-type heads, not more k |
+
+Order to do: 1, 2, 5, 9 (code only, no LLM) then 3, 4 (prompt and filter, free or cheaper) then 6-8 with one `--rejudge` run to confirm.
+
+## Caveats
+- One judge (Sonnet), one pass; role and "partly" calls are judgemental (22 of 30 disputed cases are the borderline ones). The Opus tie-break set is `disputed.jsonl` (30 items, full packets).
+- Link sample "merged" excludes trivially different spellings (case, plural, order); including them would lower the merged error rate.
+- The near-not-merged pool (9058 candidates) is dominated by easy negatives; 20 random draws cannot estimate the missed-merge rate precisely (2 of 20, CI 3-30%).
+- Original (pre-resolution) concept names come from `paragraphs.v3.json.raw.json`, matched by quote.

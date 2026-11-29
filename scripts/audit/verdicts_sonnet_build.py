@@ -1,0 +1,82 @@
+import json
+V=[]
+def v(i,verdict,et="",note="",unsure=False,stage=None):
+    V.append({"id":i,"stage":stage or i.split("-")[0],"verdict":verdict,"error_type":et,"note":note,**({"unsure":True} if unsure else {})})
+P=lambda n:f"parse-{n:02d}"
+for n in [0,2,3,7,9,11,12,16,17,18,19,21,26,28]: v(P(n),"ok")
+v(P(1),"partly","role_fallback_other","3.6 Pipeline Validation got role other; it validates the pipeline on tasks (eval/data)",True)
+v(P(4),"partly","dropped_ref","'Some trajectories can be seen in and.' (two \\S~\\ref dropped); raw $\\tau$ math left")
+v(P(5),"partly","dropped_ref","'As shown in Figure, DeepSeek-R1...' ref dropped")
+v(P(6),"wrong","appendix_not_detected","Section 14 prompt box is in the appendix (sections 7-15 follow Conclusion) but role=other, not appendix-*")
+v(P(8),"partly","role_keyword_overreach","3.3 Benchmark Statistics -> eval; it is data/benchmark construction",True)
+v(P(10),"wrong","role_keyword_overreach","3.2 'Approach 2: IsoFLOP profiles' -> architecture (word 'approach'); it is scaling-law analysis; footnotes also dropped",True)
+v(P(13),"partly","dropped_ref","'In, we briefly discuss' (\\autoref dropped)")
+v(P(14),"partly","verbatim_split","verbatim listing cut into one-line pseudo-paragraphs (u6p95), indentation lost, role eval for a code dump",True)
+v(P(15),"partly","dropped_ref","'Table)' ref dropped in '; Table)'")
+v(P(20),"partly","dropped_ref","'Each row in Table grounds a verdict tag from Figure in' two refs dropped")
+v(P(22),"partly","dropped_ref","'Appendix further validates' ref dropped")
+v(P(23),"partly","dropped_ref","'More details ... are in Appendix.' ref dropped")
+v(P(24),"partly","table_header","2-row header: columns lists only the first row (Discrimi. twice), 'Unsafe/Rej.' row is data",True)
+v(P(25),"partly","role_keyword_overreach","B Full Corpus Statistics -> appendix-eval; corpus stats are appendix-data",True)
+v(P(27),"wrong","table_caption_as_header","longtable caption inside tabularx became the header (columns[0] = caption); real header row repeated as data row (\\endfirsthead/\\endhead)")
+v(P(29),"partly","math_residue","cell text '$\\mathbf{.004}$' not stripped; bold flag lost")
+L=lambda n:f"label-{n:02d}"
+for n in [2,5,7,9,11,13,15,18,20,22,24,25,27,28,30,31,35,36,38,39,40,41,42,44,45,46,47,48,49]: v(L(n),"ok")
+v(L(0),"partly","weak_concept","caption only; 'agentic coding scaffold' is a named system, not an idea")
+v(L(1),"partly","junk_chunk_labelled","tool output text; variant 'third window in same file' not in the chunk")
+v(L(3),"partly","generic_concept","'Tool use' from a function-signature line of a prompt")
+v(L(4),"wrong","hypothesis_as_finding","'Future studies should examine whether ...' stored as claims (affects cognitive load; interfaces mitigate) with direction negative/positive",True)
+v(L(6),"partly","junk_concept","'severity instruction' = prompt placeholder, not an idea")
+v(L(8),"partly","wrong_about","finding is about agent scaffolds vs model; about=agent-computer-interface (SWE-agent), not the cited finding")
+v(L(10),"partly","vs_not_supported","vs 'complete initial disclosure' is not compared in the data; data compares high vs low recovery models",True)
+v(L(12),"partly","junk_chunk_labelled","'Exit due to cost limit' is a trajectory log line labelled as a measured finding")
+v(L(14),"partly","overclaim","'matters more than' vs source 'matters beyond'; outcome 'F2P pass rate' not in text; hedged 'exploratory' lost",True)
+v(L(16),"partly","method_as_finding","'preserves the information' is design intent, not evidence; basis asserted",True)
+v(L(17),"partly","wrong_vs","vs pass@1 code-generation evaluation; text compares F2P with Pass rate (full contract)")
+v(L(19),"partly","definition_as_finding","dataset field definition ('reverting this patch is the solution') stored as a positive claim with invented outcome")
+v(L(21),"wrong","prompt_text_as_claim","agent-instruction prompt turned into claims 'avoids false credit vs string matching', 'keeps scores comparable'; neither is stated",True)
+v(L(23),"partly","wrong_direction_about","finding is 'agents fail root-cause'; stored as positive claim about root-cause analysis; 'measured' for qualitative remark",True)
+v(L(26),"partly","basis_overstated","third claim generalises one anecdote to 'sometimes ... inconsistent'; basis measured",True)
+v(L(29),"partly","background_as_claim","intro background (SOTA rose 3%->43%) attached to concept 'unit-test-based bug fixing', basis asserted not cited",True)
+v(L(32),"partly","method_as_finding","three 'claims' restate how Agentless works; 'can select patches that fix the issue' is not stated; about slug for claim 3 not in concepts")
+v(L(33),"partly","basis_overstated","'agents could help developers' stored as measured; about concept not among extracted concepts")
+v(L(34),"wrong","concept_from_context","'unified GPU deadline admission control' is not in the chunk (one sentence about decision D4); taken from neighbouring text",True)
+v(L(37),"partly","overgeneralised","'improves for every strategy' false in Divergent class (CodeAct -3.8, P&E -5.7); claim 3 direction 'mixed' but gains are positive",True)
+v(L(43),"partly","junk_chunk_labelled","file listing output labelled as concept; also '.add' spacing lost (from.add import)")
+# parse leak seen in label sample
+v("label-45-parse","wrong","latex_leak","concept list empty is right; BUT chunk text carries raw LaTeX (\\end{Verbatim}, \\begin{agentbox}) = parse leak",stage="parse_extra")
+K=lambda n:f"link-m{n:02d}"
+for n in [0,2,3,4,5,6,7,9,11,12,13,14,16,18,19]: v(K(n),"ok",stage="link")
+v(K(1),"partly","over_merge_child","severity-level controlled obfuscation is a narrower case of underspecification generation",stage="link")
+v(K(8),"partly","over_merge_child","severity-stratified injection vs generic controllable underspecification",stage="link")
+v(K(10),"partly","over_merge_child","tool for asking vs the clarification behaviour itself",stage="link",unsure=True)
+v(K(15),"wrong","over_merge_different","many backbones vs one shared scaffold/single bash tool: different ideas",stage="link",unsure=True)
+v(K(17),"partly","over_merge_child","severity-level obfuscation vs controllable underspecification",stage="link")
+N=lambda n:f"link-n{n:02d}"
+for n in list(range(20)):
+    if n in (0,11): continue
+    v(N(n),"ok",stage="link")
+v(N(0),"wrong","missed_merge","safety content taxonomy vs safety evaluation taxonomy: same idea in two papers, not merged",stage="link",unsure=True)
+v(N(11),"partly","missed_child","cumulative request-field ablation is a case of controlled input-information ablation; no parent link",stage="link",unsure=True)
+D=lambda s:f"dis-flag-{s:02d}"
+v(D(0),"wrong","false_disagree","concept too coarse (the benchmark); outcome 'issue resolution rate' matched loosely; claims measure different things",stage="disagree")
+v(D(1),"wrong","false_disagree","negative=test validity/cheating, positive=R1 uses tests for auto-judging; different outcomes",stage="disagree")
+v(D(2),"wrong","direction_error","2504.02605 claim 'fail to locate issues more often than they succeed' labelled positive; all papers agree localisation is a bottleneck",stage="disagree",unsure=True)
+v(D(3),"wrong","false_disagree","26.2% on SWE-Lancer vs 43% on SWE-bench Lite are different benchmarks; third claim is about usability",stage="disagree")
+v(D(4),"wrong","false_disagree","validity of hidden tests vs suitability of benchmarks lacking them; direction flip, not the same outcome",stage="disagree",unsure=True)
+v(D(5),"wrong","direction_error","'full benchmark is costly' (motivation) labelled negative on the subset concept vs subset positive: not a disagreement",stage="disagree",unsure=True)
+for n in range(10): v(f"dis-rand-{n:02d}","ok","","pair is not a disagreement and is not flagged",stage="disagree")
+G=lambda n:f"gold-{n:02d}"
+okg={2:"direction only: snapshot is the narrower; judge and agent agree it is hierarchical",10:"hierarchical agrees with agent (direction only)",17:"variant, agrees (direction only)",20:"judging protocol is narrower, agrees (direction only)",33:"flavour variant, agrees (direction only)",34:"flavour variant, agrees (direction only)"}
+for n,t in okg.items(): v(G(n),"ok","",t,stage="gold")
+v(G(12),"ok","","child_of is defensible (keyword vs keyword-or-symbol); agent 'same' too strong",stage="gold",unsure=True)
+v(G(21),"ok","","defs differ: sandbox commands vs NPC chat; judge 'different' defensible",stage="gold",unsure=True)
+same_down=[0,3,4,5,6,7,8,9,11,13,14,15,16,18,19,31]
+for n in same_down: v(G(n),"wrong","judge_downgrades_same","true same; judge said parent/child because of a qualifier word ('for agents', 'model-based', word order)",stage="gold")
+v(G(1),"wrong","judge_downgrades_same","same up to the word 'agent'; defs differ slightly human vs simulated user",stage="gold",unsure=True)
+for n in [22,23,25,29]: v(G(n),"wrong","judge_overlinks_different","related but different ideas; judge links as parent/child",stage="gold",unsure=True)
+for n in [24,26,27,28,30,32,35]: v(G(n),"wrong","judge_overlinks_different","different (component vs setup, method vs artifact, op vs data item); judge links as parent/child",stage="gold")
+assert len({x["id"] for x in V})==len(V),len(V)
+with open("tests/audit/verdicts_sonnet.jsonl","w") as f:
+    for x in V: f.write(json.dumps(x,ensure_ascii=False)+"\n")
+print(len(V))
