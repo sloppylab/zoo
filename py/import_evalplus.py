@@ -30,7 +30,7 @@ for label, d in data.items():
         if row: bid = row[0]
         else: bid = R.bench(SRC, name, name, default_metric="pass@1", category="coding")
         db.execute("INSERT OR IGNORE INTO benchmark_aliases VALUES (?,?,?)", (sid, k, bid))
-        R.add(model_id=mid, benchmark_id=bid, metric="pass@1", value=v / 100, value_pct=v, harness="EvalPlus (greedy)", n_shot=0,
+        R.add(model_id=mid, benchmark_id=bid, metric="pass@1", value=round(v / 100, 6), value_pct=v, harness="EvalPlus (greedy)", n_shot=0,
               source_kind="leaderboard", trust_tier="B", source_id=sid, origin="EvalPlus leaderboard", url="https://evalplus.github.io/leaderboard.html",
               raw_model_label=label, notes=f"prompted={d.get('prompted')}; open-data={d.get('open-data')}", raw_import_id=raw)
         n += 1; models.add(mid)
