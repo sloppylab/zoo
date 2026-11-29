@@ -1,6 +1,7 @@
 """JSON for the pipeline page (#/pipeline): summary() for /api/obs and one_run() for /api/obs/run?id=. Reads data/obs.db (py/obs.py); stdlib only."""
-import os, json, time, glob, sqlite3
-import obs
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, json, time, glob, pgdb
+import obs, pipeline_stages
 
 QUALITY = {"parse": ["chunks", "tables", "other_share"], "label": ["aligned_pct", "quote_ok_pct", "claims_kept_pct"], "resolve": ["judged", "new_ideas", "ideas_kept_pct"]}
 
@@ -16,7 +17,7 @@ def funnel(root, dbpath):
         if has_p and not (raw or res): stuck_l.append(ax)
         if raw and not res: stuck_r.append(ax)
     try:
-        db = sqlite3.connect("file:%s?mode=ro" % dbpath, uri=True); idx = db.execute("select count(*) from papers").fetchone()[0]; db.close()
+        db = pgdb.connect("file:%s?mode=ro" % dbpath, uri=True); idx = db.execute("select count(*) from papers").fetchone()[0]; db.close()
     except Exception: idx = None
     return {"indexed": idx, "downloaded": f, "parsed": p, "labelled": l, "resolved": r, "parsed_not_labelled": sorted(stuck_l)[:60], "labelled_not_resolved": sorted(stuck_r)[:60]}
 
@@ -43,7 +44,7 @@ def summary(root, dbpath, c=None):
     for o in rows("status in ('error','killed') and ended>?", (now - 14 * 86400,), 200):
         later = c.execute("select 1 from runs where item=? and status='ok' and started>? and (step=? or (?='label' and step='resolve')) limit 1", (o["item"], o["started"], o["step"], o["step"])).fetchone()
         if not later: failed.append(o)
-    recent = rows("status in ('ok','error','killed') and host!='backfill'", (), 30)
+    recent = rows("status in ('ok','error','killed')", (), 400)   # incl. backfilled history: the chip counts cover it too
     b = obs.budget(now, c)
     dd = {}   # per local day, grouped in Python so the SQL stays engine-neutral
     for ts, u in c.execute("select ts, usd from llm_calls where ts>?", (now - 14 * 86400,)):
@@ -58,8 +59,11 @@ def summary(root, dbpath, c=None):
             qual[step + "." + k] = [{"run": i, "ax": it, "ts": ts, "ver": v, "v": val} for i, it, ts, v, val in c.execute(q, (k,) + sts)]
     evals = [{"ts": ts, "suite": su, "method": me, "metric": mt, "v": v, "git": g} for ts, su, me, mt, v, g in c.execute("select ts,suite,method,metric,value,git from evals order by ts")]
     runs_n = {s: n for s, n in c.execute("select step, count(*) from runs group by 1")}
+    try:
+        db = pgdb.connect("file:%s?mode=ro" % dbpath, uri=True); stages = pipeline_stages.build(root, db, c, now); db.close()
+    except Exception as e: stages = {"now": now, "stages": [], "error": str(e)}
     return {"now": now, "budget": b, "funnel": funnel(root, dbpath), "running": running, "failed": failed, "recent": recent, "daily": daily, "by_step": steps,
-            "quality": qual, "quality_keys": QUALITY, "evals": evals, "runs": runs_n}
+            "stages": stages, "quality": qual, "quality_keys": QUALITY, "evals": evals, "runs": runs_n}
 
 
 def one_run(root, rid, c=None):

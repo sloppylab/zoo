@@ -1,5 +1,5 @@
 /* pipeline.js: observability of the paper/data pipeline. Route: #/pipeline?step=<s>&status=<ok|error|killed>
-   Data: GET /api/obs (funnel, live and failed runs, LLM spend vs the owner caps, quality per step, eval scores; py/obs_api.py, data/obs.db),
+   Data: GET /api/obs (stage map, live and failed runs, LLM spend vs the owner caps, quality per step, eval scores; py/obs_api.py, data/obs.db),
    GET /api/obs/run?id= (one run: metrics, log tail, re-run command). Every number links to the papers it counts or to the run behind it. */
 (function(){
 'use strict';
@@ -35,15 +35,44 @@ function stepBar(S){
   return '<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px">'+S.map(function(x,i){return '<a href="'+esc(Z.link('pipeline','',{step:x.step}))+'" title="'+x.step+': '+usd(x.usd)+', '+nf(x.calls)+' calls" style="width:'+(100*x.usd/tot).toFixed(2)+'%;background:'+VCOL[i%VCOL.length]+'"></a>'}).join('')+'</div>'+
     '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px">'+S.map(function(x,i){return '<a href="'+esc(Z.link('pipeline','',{step:x.step}))+'" style="text-decoration:none;color:var(--ink)"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+VCOL[i%VCOL.length]+'"></i> '+x.step+' <b>'+usd(x.usd)+'</b> <small style="color:var(--mute)">'+nf(x.calls)+' calls</small></a>'}).join('')+'</div>'}
 
-/* ---- (a) funnel: bar width is log-scaled (indexed is ~10^6, labelled ~10^1) */
-function funnel(F){
-  var st=[['Indexed',F.indexed,pl({}),'arXiv CS + stat.ML, title and abstract'],['Downloaded',F.downloaded,pl({have:'f',sort:'new'}),'LaTeX source or PDF in library/'],['Parsed',F.parsed,pl({have:'p',sort:'new'}),'sections, tables, roles'],
-    ['Labelled',F.labelled,'#labelled','labels cached (LLM done, not necessarily resolved)'],['Resolved',F.resolved,pl({have:'l',sort:'new'}),'ideas and claims merged into the registry (v3 file)']];
-  var lm=Math.log10(Math.max(10,F.indexed||10));
-  return st.map(function(s,i){var w=Math.max(2,100*Math.log10(Math.max(1,s[1]||1))/lm),prev=i?st[i-1][1]:null;
-    return '<div style="display:flex;align-items:center;gap:10px;margin:5px 0"><div style="width:96px;font-size:13px">'+s[0]+'</div><div style="flex:1;background:var(--soft);border-radius:5px;height:22px" title="'+esc(s[3])+'"><div style="width:'+w.toFixed(1)+'%;height:100%;border-radius:5px;background:var(--c1);opacity:'+(1-i*0.12)+'"></div></div>'+
-      '<a href="'+esc(s[2])+'" style="width:84px;text-align:right;font-family:var(--font-mono);font-weight:600">'+nf(s[1])+'</a><small style="width:150px;color:var(--mute)">'+(prev&&s[1]!=null?(100*s[1]/prev).toFixed(prev>1e4?3:1)+'% of previous':'')+'</small></div>'}).join('')+
-    '<p style="font-size:12px;color:var(--mute);margin:6px 0 0">Bar length is logarithmic. Click a number for those papers.</p>'}
+/* ---- (a) stage map: spec in py/pipeline_stages.py (D.stages.stages); one card per stage, arrows from `after`, laid out by depth */
+var SCOL={'ok':'var(--c2)','running':'var(--c1)','stalled':'var(--c3)','failing':'var(--c4)','not started':'var(--mute)'};
+var PENDL={fetch:{have:'linked'},parse:{have:'f'},load:{have:'p'},label:{have:'p'},resolve:{have:'l'}};
+function depths(S){var d={},by={};S.forEach(function(x){by[x.id]=x});function g(x){if(d[x.id]!=null)return d[x.id];return d[x.id]=x.after.length?1+Math.max.apply(null,x.after.map(function(a){return by[a]?g(by[a]):0})):0}S.forEach(g);return d}
+function lk(spec,txt){return spec?'<a href="'+esc(Z.link(spec[0],'',spec[1]))+'">'+txt+'</a>':txt}
+function card(x,now,names){
+  var col=SCOL[x.status]||'var(--mute)',num=function(lab,v,link,c){return '<div style="min-width:0"><div style="font-size:11px;color:var(--mute)">'+lab+'</div><div style="font-family:var(--font-mono);font-weight:600;color:'+(c||'inherit')+'">'+lk(link,v==null?'-':nf(v))+'</div></div>'}.bind(null);
+  var pl_=x.pending!=null&&PENDL[x.id]?['papers',PENDL[x.id]]:null,fl_=x.step?['pipeline',{step:x.step,status:'error'}]:null;
+  var h='<div class="scard" data-id="'+x.id+'" style="border:1px solid var(--line);border-left:4px solid '+col+';border-radius:8px;background:var(--panel);padding:7px 8px;font-size:11.5px;line-height:1.35;overflow-wrap:anywhere;min-width:0">'+
+   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><b style="font-size:14px">'+esc(x.name)+'</b><span style="color:'+col+';font-weight:600;white-space:nowrap">'+(x.running?'&#9654; ':'')+esc(x.status)+'</span></div>'+
+   '<div style="margin:3px 0">'+esc(x.what)+'</div>'+
+   '<div style="color:var(--mute)">'+esc(x.inp)+' &rarr; <span style="color:var(--ink)">'+esc(x.out)+'</span></div>'+
+   '<div style="margin:3px 0"><code style="font-size:11px;user-select:all;word-break:break-all">'+esc(x.tool)+'</code>'+(x.version?' <span class="vchip">'+esc(x.version)+'</span>':'')+'</div>'+
+   '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:5px 0">'+num('done',x.done,x.done_link)+num('pending',x.pending,pl_,x.pending?'var(--c3)':'')+num('failed',x.failed,fl_,x.failed?'var(--c4)':'')+'</div>';
+  if(x.progress!=null||x.running){var f=x.progress!=null?Math.min(1,x.progress):0;
+    h+='<div role="img" aria-label="progress '+Math.round(f*100)+'%" style="height:8px;border-radius:4px;background:var(--soft);overflow:hidden"><div style="width:'+(f*100).toFixed(1)+'%;height:100%;background:var(--c1)"></div></div><div style="color:var(--mute)">'+(x.progress!=null?(f*100).toFixed(1)+'% of '+nf(x.total):'running')+(x.eta?' · ETA '+(x.eta<5400?Math.round(x.eta/60)+' min':x.eta<172800?(x.eta/3600).toFixed(1)+' h':(x.eta/86400).toFixed(1)+' d'):'')+'</div>'}
+  h+='<div style="color:var(--mute)">last run: '+(x.last?ago(x.last,now)+' ago':'unknown')+(x.cost?' · cost <b style="color:var(--ink)">'+usd(x.cost.usd)+'</b> ('+usd(x.cost.usd7)+' in 7 d, '+nf(x.cost.calls)+' calls)':'')+'</div>';
+  if(x.audit)h+='<div style="margin-top:3px"><span class="vchip" style="background:var(--soft)">'+esc(x.audit)+'</span></div>';
+  (x.quality||[]).forEach(function(q){h+='<div style="color:var(--mute)">'+esc(q[0])+' <b style="color:var(--ink)">'+esc(q[1])+'</b></div>'});
+  if(x.note)h+='<div style="color:var(--mute);font-style:italic">'+esc(x.note)+'</div>';
+  if(x.pending_ids&&x.pending_ids.length)h+='<div style="margin-top:3px">next: '+x.pending_ids.slice(0,4).map(function(a){return '<a href="'+esc(Z.link('paper',a))+'">'+esc(a)+'</a>'}).join(' ')+'</div>';
+  if(x.after.length)h+='<div class="sfrom" style="color:var(--mute);margin-top:3px">after: '+x.after.map(function(a){return esc(names[a]||a)}).join(', ')+'</div>';
+  return h+'</div>'}
+function stageMap(SM,now){
+  var S=SM.stages||[];if(!S.length)return '<div class="empty">Stage spec unavailable'+(SM.error?': '+esc(SM.error):'')+'.</div>';
+  var d=depths(S),n=Math.max.apply(null,Object.keys(d).map(function(k){return d[k]}))+1,names={};S.forEach(function(x){names[x.id]=x.name});
+  var cols='';for(var i=0;i<n;i++)cols+='<div class="scol" style="display:flex;flex-direction:column;gap:12px;justify-content:center">'+S.filter(function(x){return d[x.id]===i}).map(function(x){return card(x,now,names)}).join('')+'</div>';
+  var leg='<div style="font-size:11px;color:var(--mute);margin-top:6px">'+Object.keys(SCOL).map(function(k){return '<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+SCOL[k]+'"></i> '+k}).join(' &nbsp; ')+' &nbsp; · arrows follow the data; click a number for its papers or failed runs. Stages are declared in py/pipeline_stages.py.</div>';
+  return '<div class="smapw" style="overflow-x:auto"><div class="smap" style="position:relative;display:grid;grid-template-columns:repeat('+n+',minmax(160px,1fr));column-gap:24px;min-width:'+(n*184)+'px">'+cols+'<svg class="sarr" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible" aria-hidden="true"></svg></div></div>'+leg}
+function arrows(el,S){
+  var m=el.querySelector('.smap');if(!m)return;var svg=m.querySelector('.sarr'),wide=window.innerWidth>760;svg.innerHTML='';
+  if(!wide){m.style.display='flex';m.style.flexDirection='column';m.style.minWidth='0';m.style.columnGap='0';m.style.width='100%';m.querySelectorAll('.scol').forEach(function(c){c.style.gap='10px';c.style.minWidth='0';c.style.width='100%'});m.style.gap='10px';return}
+  m.style.display='grid';m.style.flexDirection='';
+  var R=m.getBoundingClientRect(),P={};m.querySelectorAll('.scard').forEach(function(c){var r=c.getBoundingClientRect();P[c.dataset.id]={l:r.left-R.left,r:r.right-R.left,y:r.top-R.top+Math.min(22,r.height/2)}});
+  var h='<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--mute)"/></marker></defs>';
+  S.forEach(function(x){x.after.forEach(function(a){var f=P[a],t=P[x.id];if(!f||!t)return;var far=Math.abs(t.l-f.r)>60;var dx=Math.max(14,(t.l-f.r)/2);
+    h+='<path d="M'+f.r+','+f.y+' C'+(f.r+dx)+','+f.y+' '+(t.l-dx)+','+t.y+' '+(t.l-2)+','+t.y+'" fill="none" style="stroke:var(--mute)" stroke-width="1.5"'+(far?' stroke-dasharray="4 3" opacity=".7"':'')+' marker-end="url(#ah)"/>'})});
+  svg.innerHTML=h}
 function idChips(ids,empty){return ids.length?ids.map(function(a){return '<a class="chip" style="text-decoration:none" href="'+esc(Z.link('paper',a))+'">'+esc(a)+'</a>'}).join(' '):'<span style="color:var(--mute)">'+empty+'</span>'}
 
 /* ---- (b) runs */
@@ -101,14 +130,13 @@ function evals(E){
 function render(el,arg,P){
   P=P||{};el.innerHTML='<section class="panel detail"><div class="empty">Loading pipeline state…</div></section>';
   return fetch('api/obs').then(function(r){if(!r.ok)throw new Error('api/obs '+r.status);return r.json()}).then(function(D){
-    var now=D.now,B=D.budget,F=D.funnel,fs=P.step||'',fst=P.status||'';
+    var now=D.now,B=D.budget,fs=P.step||'',fst=P.status||'';
     var h='<div class="dh"><div><h2>Pipeline <small style="font-weight:400;color:var(--mute)">what ran, what failed, what it cost</small></h2><div class="sub"><span>'+nf(Object.keys(D.runs).reduce(function(a,k){return a+D.runs[k]},0))+' runs recorded in data/obs.db</span></div></div></div>';
+    h+=panel('Stage map','what each stage does, what it has done and what is waiting; one card per stage, declared in py/pipeline_stages.py',stageMap(D.stages,now));
     h+=panel('Live runs',D.running.length+' running',D.running.length?D.running.map(function(r){return runRow(r,now,true)}).join(''):'<div class="empty">Nothing running. A run is "running" while its heartbeat is under 3 minutes old.</div>');
     h+=panel('Failed or killed','last 14 days, not fixed by a later successful run of the same paper and step',D.failed.length?D.failed.map(function(r){return runRow(r,now,false)}).join(''):'<div class="empty">No unresolved failures.</div>');
     h+=panel('LLM spend','OpenCode Go list price, caps from the owner: rolling 5 hours and 7 days','<div style="display:flex;gap:24px;flex-wrap:wrap">'+gauge('Last 5 hours',B.h5,B.caps.h5,'')+gauge('Last 7 days',B.d7,B.caps.d7,'')+'</div>'+
       '<h4 style="margin:14px 0 4px;font-size:13px">Per day</h4>'+dailyChart(D.daily,now)+'<h4 style="margin:12px 0 6px;font-size:13px">Per step, last 7 days</h4>'+stepBar(D.by_step));
-    h+=panel('Funnel','how far the papers got',funnel(F)+'<div style="margin-top:8px;font-size:12px"><b>Parsed, not labelled</b> ('+nf(F.parsed-F.labelled>0?F.parsed-F.labelled:F.parsed_not_labelled.length)+'): '+idChips(F.parsed_not_labelled.slice(0,25),'none')+'</div>'+
-      '<div id="labelled" style="margin-top:6px;font-size:12px"><b>Labelled, not resolved</b> ('+F.labelled_not_resolved.length+'): '+idChips(F.labelled_not_resolved,'none')+'</div>');
     h+='<h3 class="h3" style="margin-top:18px">Quality <small>one dot per paper, coloured by version; ringed dots are the worst 5% (click a dot for the paper, a listed id for the reading view)</small></h3>';
     ['parse','label','resolve'].forEach(function(st){h+='<section class="panel" style="margin-top:10px;padding:10px 12px"><h4 style="margin:0 0 6px;font-size:14px;text-transform:capitalize">'+st+'</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">'+
       D.quality_keys[st].map(function(k){var kk=st+'.'+k;return '<div><b style="font-size:12px">'+esc(QT[kk][0])+'</b>'+strip(kk,D.quality[kk]||[])+'</div>'}).join('')+'</div></section>'});
@@ -116,8 +144,9 @@ function render(el,arg,P){
     var R=D.recent.filter(function(r){return (!fs||r.step===fs)&&(!fst||r.status===fst)});
     var chips='<div class="chips" style="margin-bottom:6px">'+[['','All steps']].concat(STEPS.filter(function(s){return D.runs[s]}).map(function(s){return [s,s]})).map(function(x){return '<a class="chip" style="text-decoration:none" aria-pressed="'+(fs===x[0])+'" href="'+esc(Z.link('pipeline','',{step:x[0],status:fst}))+'">'+x[1]+(x[0]?' <small>'+nf(D.runs[x[0]])+'</small>':'')+'</a>'}).join('')+
       ['ok','error','killed'].map(function(s){return '<a class="chip" style="text-decoration:none" aria-pressed="'+(fst===s)+'" href="'+esc(Z.link('pipeline','',{step:fs,status:fst===s?'':s}))+'">'+s+'</a>'}).join('')+'</div>';
-    h+=panel('Recent runs','instrumented runs only (history imported from logs and library files is in the charts above)',chips+(R.length?R.map(function(r){return runRow(r,now,false)}).join(''):'<div class="empty">No runs match.</div>'));
+    h+=panel('Recent runs','newest 400 runs, including history imported from logs and library files; click a row for the log',chips+(R.length?R.slice(0,60).map(function(r){return runRow(r,now,false)}).join(''):'<div class="empty">No runs match.</div>'));
     el.innerHTML=h;
+    var SS=(D.stages&&D.stages.stages)||[],redraw=function(){if(!document.body.contains(el)){window.removeEventListener('resize',redraw);return}arrows(el,SS)};redraw();window.addEventListener('resize',redraw);setTimeout(redraw,300);
     el.onclick=function(e){var cb=e.target.closest('[data-copy]');if(cb){e.stopPropagation();try{navigator.clipboard.writeText(cb.dataset.copy);cb.textContent='copied'}catch(x){}return}
       if(e.target.closest('a,pre,code'))return;var row=e.target.closest('.orow');if(row)runDetail(row.querySelector('.odet'),row.dataset.run)};
     el.querySelectorAll('.orow').forEach(function(row){if(row.parentNode&&row.querySelector('.vchip')&&D.failed.length&&P.open===row.dataset.run)runDetail(row.querySelector('.odet'),row.dataset.run)});
