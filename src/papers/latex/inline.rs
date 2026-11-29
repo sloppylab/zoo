@@ -40,12 +40,20 @@ const KIND_WORDS: &[&str] = &[
     "equation",
     "equations",
     "§",
+    "algorithm",
+    "algorithms",
+    "alg.",
 ];
 
 /// Is the text so far ending in a word that already names the kind ("Table", "Fig.", "§", "Eq. (")?
 fn ends_with_kind(out: &str) -> bool {
     let t = out.trim_end().trim_end_matches('(').trim_end();
-    let last = t.rsplit([' ', '\n']).next().unwrap_or("").to_lowercase();
+    let last = t
+        .rsplit([' ', '\n', '\u{a0}'])
+        .next()
+        .unwrap_or("")
+        .trim_start_matches(['(', '['])
+        .to_lowercase();
     KIND_WORDS.contains(&last.as_str())
 }
 

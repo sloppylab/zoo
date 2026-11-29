@@ -222,6 +222,7 @@ pub fn run(lib: &Library, limit: Option<usize>, force: bool, dry_run: bool, only
     )
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run_with(
     conn: &Connection,
     lib: &Library,

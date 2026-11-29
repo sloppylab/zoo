@@ -7,7 +7,7 @@ import pgdb
 
 _mem = {}
 HAS_LATEX = re.compile(r"\\begin\{(?:tabular\*?|tabularx|longtable|tabulary|tabu)\}")
-DANGLING = re.compile(r"\b(?:in|see|and|from|of|to)\s+(?:and\s+)?[.,;)]|\b(?:Figure|Figures|Fig\.?|Table|Tables|Section|Sections|Appendix|Eq\.|Equation|Algorithm)\s*(?:[.,;)]|and\b)")
+DANGLING = re.compile(r"\b(?:in|see|and|from|of|to)\s+(?:and\s+)?[.,;)]|\b(?:Figure|Figures|Table|Tables|Section|Sections|Eq\.|Equation|Algorithm)\s*(?:[.,;)]|and\b)|\bFig\.?\s*[,;)]|\bFig\.\s*[.]|\b(?:Fig\.|Figure|Table|Section)\s+(?:Figure|Table|Section|Appendix)\s+\d")
 STOP = {"for", "of", "and", "the", "in", "with", "based", "llm", "model", "models", "using", "via", "on", "to", "a"}
 
 
@@ -47,14 +47,54 @@ def _save_persist(root, d):
     except OSError: pass
 
 
-def tex_tables(path):
-    """Number of tabular-like environments in all .tex of a source archive (comments stripped); None when unreadable."""
+TAB_ENV = r"(?:tabular\*?|tabularx|longtable\*?|tabulary|xltabular|supertabular|NiceTabular\*?|tabu|longtabu|tblr|longtblr|talltblr)"
+TAB_TOK = re.compile(r"\\(begin|end)\{(" + TAB_ENV + r"|(?:figure|wrapfigure|sidewaysfigure|subfigure)\*?)\}")
+INPUT = re.compile(r"\\(?:input|include|subfile)\s*(?:\{([^{}]*)\}|([^\s{}\\]+))")
+
+
+def _tex_resolve(files, frm, arg):
+    arg = arg.strip()
+    while True:
+        d = frm.rsplit("/", 1)[0] if "/" in frm else ""
+        for base in ("", d):
+            n = os.path.normpath(base + "/" + arg if base else arg).lstrip("./")
+            for c in (n, n + ".tex"):
+                if c in files: return c
+        m = re.match(r"\\[A-Za-z]+\s*", arg)
+        if not m: return None
+        arg = arg[m.end():]
+
+
+def tex_tables(path, main=None):
+    """Number of outermost tabular-like environments (tabular, tabularx, longtable, tabu, tblr, ...) in the files reachable from the main .tex through
+    input/include (all .tex when main is unknown or missing), comments stripped; None when unreadable."""
     try:
-        n = 0
+        files = {}
         with tarfile.open(path) as t:
             for m in t:
                 if m.isfile() and m.name.endswith(".tex") and m.size < 8_000_000:
-                    s = t.extractfile(m).read().decode("utf-8", "replace"); n += len(HAS_LATEX.findall(re.sub(r"(?m)(?<!\\)%.*$", "", s)))
+                    files[os.path.normpath(m.name).lstrip("./")] = re.sub(r"(?m)(?<!\\)%.*$", "", t.extractfile(m).read().decode("utf-8", "replace"))
+        root = os.path.normpath(main).lstrip("./") if main else None
+        if root in files:
+            seen, todo = set(), [root]
+            while todo:
+                f = todo.pop()
+                if f in seen: continue
+                seen.add(f)
+                for m in INPUT.finditer(files[f]):
+                    k = _tex_resolve(files, f, m.group(1) or m.group(2))
+                    if k: todo.append(k)
+            use = [files[f] for f in seen]
+        else: use = list(files.values())
+        n = 0
+        for txt in use:
+            depth = fig = 0
+            for m in TAB_TOK.finditer(txt):
+                if "figure" in m.group(2): fig = max(0, fig + (1 if m.group(1) == "begin" else -1))  # tabulars in a figure lay out images
+                elif m.group(1) == "begin":
+                    if depth == 0 and not fig: n += 1
+                    depth += 1
+                else: depth = max(0, depth - 1)
         return n
     except Exception: return None
 
@@ -77,9 +117,10 @@ def library(root):
                 o["parsed"] = dict(ver=D.get("version") or o["ver"], chunks=len(ch), tables=sum(c.get("kind") == "table" for c in ch), paras=len(paras),
                                    other=sum(c.get("role") == "other" for c in paras), dangling=sum(bool(DANGLING.search(c.get("text") or "")) for c in ch if c.get("kind") != "table"), mtime=os.path.getmtime(doc))
                 if o["src"] and o["sha"]:
-                    if o["sha"] not in tabs:
-                        src = glob.glob(os.path.join(d, "v*", "source.tar.gz")); tabs[o["sha"]] = tex_tables(src[-1]) if src else None
-                    o["parsed"]["tex_tables"] = tabs[o["sha"]]
+                    k = "t3:" + o["sha"]
+                    if k not in tabs:
+                        src = glob.glob(os.path.join(d, "v*", "source.tar.gz")); tabs[k] = tex_tables(src[-1], D.get("main_tex")) if src else None
+                    o["parsed"]["tex_tables"] = tabs[k]
             v3 = os.path.join(d, "extract", "paragraphs.v3.json")
             if os.path.isfile(v3):
                 try: L = json.load(open(v3))
@@ -250,7 +291,7 @@ def p_table_recall(ctx):
     ser = []
     for v in sorted({r[3] for r in rows}): ser.append([v or "?", rec([r for r in rows if r[3] == v])])
     worst = sorted(now, key=lambda r: r[2] - r[1])[:8]
-    return dict(value=rec(now), n=sum(r[1] for r in now), series=[s for s in ser if s[1] is not None], detail="current parser %s: %d papers, %d tabular environments in source (approximate: counts every .tex in the archive, comments stripped)" % (cur, len(now), sum(r[1] for r in now)),
+    return dict(value=rec(now), n=sum(r[1] for r in now), series=[s for s in ser if s[1] is not None], detail="current parser %s: %d papers, %d tabular environments in source (outermost tabular-like environments in the .tex files reachable from the main file, comments stripped)" % (cur, len(now), sum(r[1] for r in now)),
                 worst=[_paper_link(a, "%d table chunks for %d tabular envs" % (c, e)) for a, e, c, v in worst if c < e])
 
 

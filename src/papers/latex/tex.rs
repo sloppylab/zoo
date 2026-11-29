@@ -211,8 +211,24 @@ fn iffalse_end(s: &str, from: usize) -> Option<((usize, usize), Option<usize>)> 
     None
 }
 
+/// Like [`resolve_path`], but an argument that starts with a path macro (`\input{\root sec/intro}`) is retried
+/// without it.
 fn resolve(files: &Files, from: &str, arg: &str) -> Option<String> {
-    let arg = arg.trim();
+    let mut arg = arg.trim();
+    loop {
+        if let Some(k) = resolve_path(files, from, arg) {
+            return Some(k);
+        }
+        let rest = arg.strip_prefix('\\')?;
+        let n = rest.find(|c: char| !c.is_ascii_alphabetic()).unwrap_or(rest.len());
+        if n == 0 {
+            return None;
+        }
+        arg = rest[n..].trim_start();
+    }
+}
+
+fn resolve_path(files: &Files, from: &str, arg: &str) -> Option<String> {
     let dir = from.rsplit_once('/').map_or("", |x| x.0);
     for base in ["", dir] {
         let joined = if base.is_empty() {
@@ -268,10 +284,29 @@ fn inline_rec(files: &Files, key: &str, stack: &mut Vec<String>) -> String {
         out.push_str(&text[i..i + p]);
         let at = i + p;
         match cmd_at(&text, at) {
-            Some((name @ ("input" | "include" | "subfile"), after)) => {
-                let g = group(&text, skip_ws(&text, after));
-                if let Some((s0, e0, a0)) = g {
-                    if let Some(k) = resolve(files, key, &text[s0..e0]) {
+            Some((name @ ("input" | "include" | "subfile" | "import" | "subimport"), after)) => {
+                let mut g = group(&text, skip_ws(&text, after));
+                let mut arg = g.map(|(s0, e0, _)| text[s0..e0].to_string());
+                if matches!(name, "import" | "subimport") {
+                    // \import{dir/}{file}
+                    g = g.and_then(|(_, _, a0)| group(&text, skip_ws(&text, a0)));
+                    arg = arg
+                        .zip(g)
+                        .map(|(d, (s1, e1, _))| format!("{}/{}", d.trim_end_matches('/'), &text[s1..e1]));
+                }
+                if g.is_none() && matches!(name, "input" | "include") {
+                    // \input file.tex (no braces): the name runs to whitespace or a backslash
+                    let st = skip_ws(&text, after);
+                    let en = text[st..]
+                        .find(|c: char| c.is_whitespace() || matches!(c, '\\' | '{' | '}'))
+                        .map_or(text.len(), |p| st + p);
+                    if en > st {
+                        g = Some((st, en, en));
+                        arg = Some(text[st..en].to_string());
+                    }
+                }
+                if let (Some((_, _, a0)), Some(arg)) = (g, arg) {
+                    if let Some(k) = resolve(files, key, &arg) {
                         let sep = if name == "include" { "\n\n" } else { "\n" };
                         out.push_str(sep);
                         out.push_str(&inline_rec(files, &k, stack));

@@ -168,3 +168,97 @@ fn numbers_parse_with_units_spreads_and_marks() {
     assert_eq!(number("--"), None);
     assert_eq!(number(""), None);
 }
+
+fn table_anchors(d: &Doc) -> Vec<&str> {
+    d.chunks
+        .iter()
+        .filter(|c| c.kind == ChunkKind::Table)
+        .map(|c| c.anchor.as_str())
+        .collect()
+}
+
+#[test]
+fn captionof_above_and_below_a_tabular() {
+    let d = doc_of(
+        r"\begin{center}
+\captionof{table}{Above.}\label{tab:a}
+\begin{tabular}{lc}\toprule M & S \\ \midrule A & 1 \\ \bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{lc}\toprule M & S \\ \midrule B & 2 \\ \bottomrule\end{tabular}
+\captionof{table}{Below.}
+\end{center}
+See Table~\ref{tab:a}.",
+    );
+    assert_eq!(table_anchors(&d), ["T1", "T2"]);
+    assert_eq!(chunk(&d, "T1").caption.as_deref(), Some("Above."));
+    assert_eq!(chunk(&d, "T2").caption.as_deref(), Some("Below."));
+    assert!(d.chunks.iter().any(|c| c.text.contains("See Table 1.")));
+}
+
+#[test]
+fn tables_in_minipage_subtable_and_wraptable() {
+    let d = doc_of(
+        r"\begin{table}
+\begin{minipage}{0.5\textwidth}
+\begin{tabular}{lc} A & 1 \\ B & 2 \\ \end{tabular}
+\caption{Left.}\label{tab:l}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\begin{tabular}{lc} C & 3 \\ D & 4 \\ \end{tabular}
+\end{minipage}
+\end{table}
+\begin{wraptable}{r}{5cm}
+\caption{Wrapped.}\label{tab:w}
+\begin{tabular}{lc} E & 5 \\ F & 6 \\ \end{tabular}
+\end{wraptable}
+\begin{sidewaystable}
+\caption{Sideways.}
+\begin{subtable}{.5\textwidth}\begin{tabular}{lc} G & 7 \\ \end{tabular}\caption{Sub.}\end{subtable}
+\end{sidewaystable}
+Tables~\ref{tab:l} and \ref{tab:w}.",
+    );
+    assert!(table_anchors(&d).len() >= 4, "{:?}", table_anchors(&d));
+    assert_eq!(chunk(&d, "T2").caption.as_deref(), Some("Wrapped."));
+    let dump: Vec<_> = d.chunks.iter().map(|c| (&c.anchor, &c.text)).collect();
+    assert!(
+        d.chunks.iter().any(|c| c.text.contains("Tables 1 and Table 2.")),
+        "{dump:?}"
+    );
+}
+
+#[test]
+fn tabu_and_tblr_are_tables() {
+    let d = doc_of(
+        r"\begin{table}\caption{Tabu.}
+\begin{tabu} to \textwidth {X X}
+\toprule Model & Score \\ \midrule A & 1.5 \\ \bottomrule
+\end{tabu}
+\end{table}
+\begin{table}\caption{Tblr.}
+\begin{tblr}{colspec={ll}, hlines}
+Model & Score \\ B & 2.5 \\
+\end{tblr}
+\end{table}
+\begin{tblr}{ll}
+C & 3 \\
+\end{tblr}",
+    );
+    assert_eq!(table_anchors(&d), ["T1", "T2", "U1"]);
+    assert_eq!(chunk(&d, "T1").table.as_ref().unwrap().rows[0][0].text, "A");
+    assert_eq!(chunk(&d, "T2").table.as_ref().unwrap().rows[0][1].text, "2.5");
+}
+
+#[test]
+fn refs_after_parenthesised_kind_word_and_algorithm_labels() {
+    let d = doc_of(
+        r"\begin{figure}\caption{A.}\label{fig:a}\end{figure}
+\begin{algorithm}\caption{Alg.}\label{alg:x}\end{algorithm}
+Seen (Fig.~\ref{fig:a}b) and Algorithm~\ref{alg:x}.",
+    );
+    let dump: Vec<_> = d.chunks.iter().map(|c| (&c.anchor, &c.text)).collect();
+    assert!(
+        d.chunks.iter().any(|c| c.text == "Seen (Fig. 1b) and Algorithm 1."),
+        "{dump:?}"
+    );
+}

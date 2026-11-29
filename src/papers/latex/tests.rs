@@ -33,7 +33,7 @@ fn chunk<'a>(d: &'a Doc, anchor: &str) -> &'a Chunk {
 fn single_gzipped_tex() {
     let tex = "\\documentclass{article}\n\\title{A \\emph{Fine} Paper}\n\\begin{document}\n\\begin{abstract}\nWe study 50\\% of things~here \\cite{k1}.\n\\end{abstract}\n\\section{Intro}\nHello \\textbf{world}, see \\url{https://example.org/x_y}. % comment\n\nSecond para.\n\\end{document}\n";
     let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
-    assert_eq!(d.version, "latex-5");
+    assert_eq!(d.version, "latex-6");
     assert_eq!(d.input_sha.len(), 64);
     assert_eq!(d.title.as_deref(), Some("A Fine Paper"));
     assert_eq!(chunk(&d, "abstract").text, "We study 50% of things here.");
@@ -177,4 +177,20 @@ fn refs_resolve_to_numbers_including_forward_refs() {
         "{}",
         chunk(&d, "sAp1").text
     );
+}
+
+#[test]
+fn input_without_braces_and_with_path_macro() {
+    let main = "\\documentclass{article}\n\\begin{document}\n\\section{A}\n\\input intro.tex\n\\input{\\root sec/two}\n\\end{document}\n";
+    let tar = tar_gz(&[
+        ("main.tex", main),
+        ("intro.tex", "First para.\n"),
+        (
+            "sec/two.tex",
+            "\\begin{tabular}{ll} a & 1 \\\\ b & 2 \\\\ \\end{tabular}\n",
+        ),
+    ]);
+    let d = parse_eprint(&tar).unwrap();
+    assert!(d.chunks.iter().any(|c| c.text == "First para."));
+    assert!(d.chunks.iter().any(|c| c.kind == ChunkKind::Table));
 }

@@ -133,6 +133,11 @@ const TABULAR: &[&str] = &[
     "NiceTabular",
     "NiceTabular*",
     "NiceTabularX",
+    "tabu",
+    "longtabu",
+    "tblr",
+    "longtblr",
+    "talltblr",
 ];
 
 pub fn is_tabular(name: &str) -> bool {
@@ -182,11 +187,20 @@ pub fn find_tabulars(s: &str) -> Vec<TabEnv> {
 
 /// Skip `[pos]` and the column spec group(s) after `\begin{name}`.
 fn body_start(s: &str, a0: usize, name: &str) -> usize {
+    let mut k = skip_opts(s, a0);
+    if matches!(name, "tabu" | "longtabu") {
+        // `\begin{tabu} to 0.9\textwidth {X X}` / `spread 2pt`: skip the width up to the column spec
+        let rest = s[k..].trim_start();
+        if (rest.starts_with("to ") || rest.starts_with("to\\") || rest.starts_with("spread"))
+            && let Some(p) = s[k..].find('{')
+        {
+            k += p;
+        }
+    }
     let groups = match name {
         "tabularx" | "tabular*" | "tabulary" | "longtable*" | "xltabular" | "NiceTabular*" | "NiceTabularX" => 2,
         _ => 1,
     };
-    let mut k = skip_opts(s, a0);
     for _ in 0..groups {
         match group(s, skip_ws(s, k)) {
             Some((_, _, a)) => k = skip_opts(s, a),

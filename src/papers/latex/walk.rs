@@ -33,6 +33,7 @@ pub struct Walk {
     /// "Section 4.1" of the current numbered heading.
     secref: Option<String>,
     neq: u32,
+    nalg: u32,
     /// "Table 3" of a `\captionof` just emitted: a `\label` right after it names that float.
     pending_cap: Option<String>,
 }
@@ -75,6 +76,14 @@ fn skipped_env(base: &str) -> bool {
             | "tabularx"
             | "tabulary"
             | "longtable"
+            | "xltabular"
+            | "supertabular"
+            | "NiceTabular"
+            | "tabu"
+            | "longtabu"
+            | "tblr"
+            | "longtblr"
+            | "talltblr"
             | "array"
             | "tikzpicture"
             | "verbatim"
@@ -371,6 +380,54 @@ impl Walk {
         }
     }
 
+    /// `\captionof{table}{..}` next to a tabular outside a float: the tabular is the caption's table. Looks ahead
+    /// (caption above the tabular), else back at an uncaptioned table just emitted (caption below). Returns where
+    /// the walk resumes.
+    fn captioned_tabular(&mut self, s: &str, raw_cap: &str, after: usize) -> Option<usize> {
+        let tail = &s[after..];
+        let ahead = table::find_tabulars(tail).into_iter().next().filter(|t| {
+            let gap = &tail[..t.start];
+            gap.len() < 600 && !gap.contains("\\caption") && !gap.contains("\n\n")
+        });
+        if let Some(t) = ahead {
+            self.flush();
+            self.ntab += 1;
+            let anchor = format!("T{}", self.ntab);
+            for (_, k) in labels_in(&tail[..t.start]) {
+                self.labels.insert(k, format!("Table {}", self.ntab));
+            }
+            self.pending_cap = Some(format!("Table {}", self.ntab));
+            let (tab, extras) = table::parse(&tail[t.body.0..t.body.1], &t.name);
+            self.emit_table(&anchor, Some(clean(raw_cap)), tab, extras);
+            return Some(after + t.end);
+        }
+        if !self.raw.trim().is_empty() {
+            return None;
+        }
+        let last = self.chunks.last()?;
+        if last.kind != ChunkKind::Table || !last.anchor.starts_with('U') || last.caption.is_some() {
+            return None;
+        }
+        let old = self.chunks.pop()?;
+        let tab = old.table?;
+        self.nuntab -= 1;
+        self.ntab += 1;
+        let anchor = format!("T{}", self.ntab);
+        for c in &mut self.cites {
+            if c.anchor == old.anchor {
+                c.anchor = anchor.clone();
+            }
+        }
+        for u in &mut self.urls {
+            if u.anchor == old.anchor {
+                u.anchor = anchor.clone();
+            }
+        }
+        self.emit_table(&anchor, Some(clean(raw_cap)), tab, Inline::default());
+        self.pending_cap = Some(format!("Table {}", self.ntab));
+        Some(after)
+    }
+
     fn uncaptioned(&mut self, s: &str, t: &TabEnv) {
         let (tab, extras) = table::parse(&s[t.body.0..t.body.1], &t.name);
         self.nuntab += 1;
@@ -499,6 +556,11 @@ impl Walk {
                 if let Some((s0, e0, a0)) = group(s, skip_ws(s, j1)) {
                     let kind = if s[s0..e0].contains("figure") { 'F' } else { 'T' };
                     if let Some((c0, c1, a1)) = group(s, skip_ws(s, skip_opts(s, a0))) {
+                        if kind == 'T'
+                            && let Some(end) = self.captioned_tabular(s, &s[c0..c1], a1)
+                        {
+                            return end;
+                        }
                         self.caption(kind, &s[c0..c1]);
                         let (w, n) = if kind == 'F' {
                             ("Figure", self.nfig)
@@ -588,11 +650,18 @@ impl Walk {
                 None if table::is_tabular(en) => {
                     self.flush();
                     let whole = &s[at..ae];
-                    if en.starts_with("longtable") {
+                    if en.starts_with("long") || en == "xltabular" {
                         self.float(whole, 'T');
                     } else if let Some(t) = table::find_tabulars(whole).first() {
                         self.uncaptioned(whole, t);
                     }
+                }
+                None if base == "algorithm" => {
+                    self.nalg += 1;
+                    for (_, k) in labels_in(&s[a0..ie]) {
+                        self.labels.insert(k, format!("Algorithm {}", self.nalg));
+                    }
+                    self.raw.push(' ');
                 }
                 None => {
                     self.equation(en, &s[a0..ie]);
