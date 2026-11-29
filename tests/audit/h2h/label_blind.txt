@@ -1,0 +1,512 @@
+== label-00 [eval|4.2.1 Codebase Q&A]
+TEXT: Analyzing the failure modes of Codebase Q&A tasks under mini-SWE-agent.
+A:
+  (none)
+B:
+  C: execution-based codebase question answering [mentions] "failure modes of Codebase Q&A tasks"
+
+== label-01 [appendix-eval|Analysis for sympy/sympy-21614]
+TEXT: [File: /sympy__sympy/sympy/core/function.py (3389 lines total)] (2703 more lines above) [File contents omitted for brevity] (586 more lines below)
+A:
+  (none)
+B:
+  (none)
+
+== label-02 [eval|4.1 Robustness]
+TEXT: $\tau$-Bench success rate (%) on retail tasks ($n=115$) for different user models. The agent model remains GPT-4o. The average success rates and standard deviations are shown across 3 runs.
+User Model | Success Rate (%)
+GPT-4o | 67.8 ± 1.2
+Sonnet 3.7 | 67.0 ± 3.3
+Sonnet 4.5 | 75.9 ± 3.5
+Kimi-K2-Thinking | 71.3 ± 1.9
+A:
+  C: multi-simulator robustness evaluation [uses] "success rate (%) on retail tasks ($n=115$) for different user models"
+  C: simulated-user agentic benchmark evaluation [uses] "The agent model remains GPT-4o."
+  K: multi-simulator-robustness-evaluation | vs None | negative | measured | "Sonnet 4.5 | 75.9 ± 3.5"
+B:
+  C: multi-simulator robustness evaluation [uses] "The agent model remains GPT-4o. The average success rates and standard deviations are show"
+  K: simulated-user agentic benchmark evaluation | vs None | negative | measured | "The agent model remains GPT-4o. The average success rates and standard deviations are shown across 3 runs."
+
+== label-03 [appendix-eval|C.1 LLM-as-a-judge Prompt]
+TEXT: Parameters: (1) subcommand (string, required): One of ‘search_file‘, ‘search_dir‘, ‘find_file‘. (2) arg1 (string, required): The search term or file name, depending on subcommand. (3) arg2 (string, optional): Target file (for search_file) or directory (for search_dir/find_file). —- END FUNCTION #5 —-
+A:
+  (none)
+B:
+  (none)
+
+== label-04 [architecture|5.2 Designing for Supervising, Coordinat]
+TEXT: For Delegators, the central challenge was less inspecting each artifact than tracking multiple ongoing agent tasks and deciding when human attention was needed. Participants improvised with reminders, notes, and deliberate switching strategies (Findings 5–6), suggesting opportunities for coordination interfaces that indicate which agent tasks are progressing independently, blocked, awaiting approval, or otherwise require human intervention. Such interfaces could build on prior work on workspace awareness, dependencies, and traceability in software development. Furthermore, some developers explicitly directed agents to exchange information or coordinate their work (Finding 7), suggesting oppo
+A:
+  C: coordination interface for concurrent agent tasks [proposes] "coordination interfaces that indicate which agent tasks are progressing independently, blo"
+B:
+  C: coordination interface for concurrent agent tasks [mentions] "suggesting opportunities for coordination interfaces that indicate which agent tasks are p"
+  C: developer attention allocation analysis [uses] "Participants improvised with reminders, notes, and deliberate switching strategies"
+  K: developer attention allocation analysis | vs None | negative | asserted | "the central challenge was less inspecting each artifact than tracking multiple ongoing agent tasks"
+
+== label-05 [appendix|F.2.2 Build Process]
+TEXT: a. If an image exists with the same hash (e.g., runtime:abc123def456), it will be reused as is
+A:
+  C: content-addressed image caching [uses] "If an image exists with the same hash (e.g., runtime:abc123def456), it will be reused as i"
+B:
+  C: content-addressed image caching [uses] "If an image exists with the same hash (e.g., runtime:abc123def456), it will be reused as i"
+
+== label-06 [appendix-data|C.3 Severity Instructions]
+TEXT: The {severity_instruction} placeholder is filled with one of:
+A:
+  (none)
+B:
+  C: severity instruction [uses] "The {severity_instruction} placeholder is filled with one of:"
+  C: Parameterized prompt template [uses] "The {severity_instruction} placeholder"
+
+== label-07 [appendix-eval|A.3 Execution-Based Validation]
+TEXT: Remove any file changes and checkout the task instance's base_commit. This sets the repository to codebase $C$.
+A:
+  C: task instance validation [uses] "checkout the task instance's base_commit"
+B:
+  C: task instance validation [uses] "Remove any file changes and checkout the task instance's base_commit."
+
+== label-08 [related|2 Related Work]
+TEXT: Agent scaffolds and harness standardization. The scaffold that mediates between a model and the codebase varies widely across systems: SWE-agent introduced a structured agent-computer interface and a lightweight mini-swe-agent variant; OpenHands provides a general agent platform with rich tooling; AutoCodeRover couples program structure with retrieval for fault localization; and Agentless shows that a fixed localize-repair-validate pipeline without an autonomous agent loop is competitive. Because the same model can post markedly different scores across these scaffolds, harness choice is itself a confound for cross-model leaderboards, though recent cross-scaffold evaluation finds that the mod
+A:
+  C: fixed minimal agent scaffold for cross-model comparison [uses] "DeepSWE therefore holds the harness fixed, evaluating every model under mini-swe-agent wit"
+  C: standardized agent harness evaluation [uses] "so that the leaderboard reflects model capability rather than scaffolding"
+  C: agent-scaffold–LLM pairing comparison [mentions] "recent cross-scaffold evaluation finds that the model itself drives task success more than"
+  K: standardized agent harness evaluation | vs None | positive | asserted | "Because the same model can post markedly different scores across these scaffolds, harness choice is itself a c"
+  K: agent-scaffold–LLM pairing comparison | vs None | neutral | cited | "recent cross-scaffold evaluation finds that the model itself drives task success more than the scaffold does"
+  K: Agentless software engineering pipeline | vs None | positive | cited | "Agentless shows that a fixed localize-repair-validate pipeline without an autonomous agent loop is competitive"
+B:
+  C: fixed minimal agent scaffold for cross-model comparison [uses] "evaluating every model under mini-swe-agent with a single bash tool and a shared prompt"
+  C: SWE-Agent scaffold [mentions] "SWE-agent introduced a structured agent-computer interface and a lightweight mini-swe-agen"
+  C: Agentless software engineering pipeline [mentions] "Agentless shows that a fixed localize-repair-validate pipeline without an autonomous agent"
+  K: agentic-coding-scaffold | vs None | negative | asserted | "Because the same model can post markedly different scores across these scaffolds, harness choice is itself a c"
+  K: agentic-coding-scaffold | vs model capability | negative | cited | "recent cross-scaffold evaluation finds that the model itself drives task success more than the scaffold does"
+  K: fixed-minimal-agent-scaffold-for-cross-model-com | vs per-vendor scaffolds | mixed | asserted | "standardization removes the scaffolding confound for cross-model comparison at the cost of cross-harness reali"
+
+== label-09 [eval|2.3.2 User Simulation Behavior]
+TEXT: Intent Coverage. Intent Coverage measures how faithfully the simulator preserves the original user intents of the original session. We compute it in two passes. First, once per task, we decompose the original session trajectories into a set of atomic original-session intents, each representing a distinct request made by the original user. Second, for each replayed trial, we match the simulator's messages against these intents and record both how well each intent is covered and whether each simulator message remains within the original scope.
+A:
+  C: user simulator intent coverage [uses] "First, once per task, we decompose the original session trajectories into a set of atomic "
+B:
+  C: user simulator intent coverage [uses] "Intent Coverage measures how faithfully the simulator preserves the original user intents "
+
+== label-10 [eval|4.2 Discovery Agent]
+TEXT: Targeted clarification matters more than a detailed customer opening. We measure questioning by ask turns (agent turns requesting clarification) and elicited facts (requirements uncovered through dialogue). Models with over 70% recovery rate elicit 9–11 facts, while those below 50% average only 1.7–3.6 ask turns and 3.8–5.4 facts. Grok 4.20 Reasoning, with 1.8 ask turns and 5.1 facts, illustrates limited clarification.
+A:
+  C: Agentic requirement-discovery loop with fixed action set [uses] "We measure questioning by ask turns (agent turns requesting clarification) and elicited fa"
+  K: agentic requirement-discovery loop with fixed action set | vs low-recovery models | positive | measured | "Models with over 70% recovery rate elicit 9–11 facts, while those below 50% average only 1.7–3.6 ask turns and"
+B:
+  C: targeted clarification questioning [uses] "We measure questioning by ask turns (agent turns requesting clarification) and elicited fa"
+  K: targeted clarification questioning | vs None | positive | measured | "Models with over 70% recovery rate elicit 9–11 facts, while those below 50% average only 1.7–3.6 ask turns and"
+
+== label-11 [limitations|Limitations]
+TEXT: SWE-RPG contains 163 Python and Java tasks from 31 repositories, so its findings may not generalize to other languages or ecosystems. Because each agent runs autonomously end to end, the benchmark cannot assess the effect of human feedback or interactive refinement. Its intermediate GTs and retrospective alignment labels depend on LLM-assisted construction and judging, although all GTs are manually validated. Future work should expand task and model coverage and strengthen annotation audits, including inter-annotator agreement. Generative AI tools assisted with manuscript drafting and language editing; the authors reviewed and verified all content, claims, references, and final wording.
+A:
+  C: Multilingual repository-level coding benchmarks [uses] "so its findings may not generalize to other languages or ecosystems"
+  C: fully-autonomous coding agent evaluation [uses] "Because each agent runs autonomously end to end, the benchmark cannot assess the effect of"
+  C: human-in-the-loop interactive agent refinement [mentions] "cannot assess the effect of human feedback or interactive refinement"
+  K: multilingual-repository-level-coding-benchmarks | vs None | mixed | asserted | "so its findings may not generalize to other languages or ecosystems"
+  K: fully-autonomous-coding-agent-evaluation | vs human-in-the-loop-interactive-agent-refinement | negative | asserted | "the benchmark cannot assess the effect of human feedback or interactive refinement"
+B:
+  C: fully-autonomous coding agent evaluation [mentions] "each agent runs autonomously end to end"
+  C: human-in-the-loop interactive agent refinement [mentions] "cannot assess the effect of human feedback or interactive refinement"
+  C: LLM-assisted annotation and judging [uses] "depend on LLM-assisted construction and judging"
+  K: language-agnostic-coding-agent-evaluation | vs None | negative | asserted | "its findings may not generalize to other languages or ecosystems"
+  K: fully-autonomous-coding-agent-evaluation | vs human-in-loop-interactive-agent-refinement | negative | asserted | "cannot assess the effect of human feedback or interactive refinement"
+  K: LLM-assisted annotation and judging | vs manual verification of benchmark instances | negative | asserted | "Its intermediate GTs and retrospective alignment labels depend on LLM-assisted construction and judging, altho"
+
+== label-12 [appendix-eval|Analysis for sympy/sympy-21614]
+TEXT: Exit due to cost limit
+A:
+  (none)
+B:
+  (none)
+
+== label-13 [other|11 Prompts for Fuzzy L3 PRD Construction]
+TEXT: Read the detailed PRD together with all supporting files and produce a JSON object with key "constraints" containing every distinct behavioral constraint. The extraction must cover:
+A:
+  (none)
+B:
+  C: PRD constraint extraction [uses] "produce a JSON object with key "constraints" containing every distinct behavioral constrai"
+
+== label-14 [eval|6.3.3 Implementation and verification of]
+TEXT: These exploratory results suggest that effective use of acquired information matters beyond the amount of interaction. Agents may obtain the necessary requirements yet fail to incorporate them correctly into code or verify the resulting behavior.
+A:
+  C: evidence-to-code translation [uses] "Agents may obtain the necessary requirements yet fail to incorporate them correctly into c"
+  K: evidence-to-code translation | vs amount of agent interaction | positive | measured | "effective use of acquired information matters beyond the amount of interaction"
+B:
+  C: evidence-to-code translation [mentions] "fail to incorporate them correctly into code or verify the resulting behavior"
+  C: requirement acquisition [mentions] "Agents may obtain the necessary requirements"
+  K: evidence-to-code-translation | vs requirement-acquisition | positive | asserted | "effective use of acquired information matters beyond the amount of interaction"
+
+== label-15 [appendix-eval|G.2 Association Analysis]
+TEXT: Compute the TF-IDF for all words in the vocabulary that co-occur in the same documents as a given subgroup term.
+A:
+  C: TF-IDF weighting [uses] "Compute the TF-IDF for all words in the vocabulary that co-occur in the same documents as "
+B:
+  C: TF-IDF weighting [uses] "Compute the TF-IDF for all words in the vocabulary that co-occur in the same documents"
+
+== label-16 [architecture|3.3 Constructing Multi-Variant Task Fami]
+TEXT: Decomposing problem statements. First, we leverage GPT-5.4 to classify each task as a bug fix or feature request. Before decomposition, we also strip scaffolding inherited from GitHub issue templates, such as Markdown headings and HTML tags, while preserving all user-written text (Appendix). Then, we segment each original problem statement into sentences and assign each sentence to an information taxonomy category. We redistribute the original text across these fields without rewriting it so that decomposition does not alter the information it carries.
+A:
+  C: LLM-based task-type classification [uses] "we leverage GPT-5.4 to classify each task as a bug fix or feature request"
+  C: text redistribution across taxonomy fields [proposes] "We redistribute the original text across these fields without rewriting it"
+  C: issue-type taxonomy for coding tasks [uses] "classify each task as a bug fix or feature request"
+B:
+  C: text redistribution across taxonomy fields [uses] "We redistribute the original text across these fields without rewriting it"
+  C: LLM-based task-type classification [uses] "we leverage GPT-5.4 to classify each task as a bug fix or feature request"
+  C: issue-type taxonomy for coding tasks [uses] "classify each task as a bug fix or feature request"
+  K: text redistribution across taxonomy fields | vs None | positive | asserted | "We redistribute the original text across these fields without rewriting it so that decomposition does not alte"
+
+== label-17 [infra|3.4 Scoring]
+TEXT: Because each task contains multiple independently testable behaviors, F2P captures partial delivery, while Pass rate requires completion of the full executable contract. Section provides the aggregation formulas and describes the trajectory diagnostics.
+A:
+  C: agent task success and partial completion scoring [uses] "F2P captures partial delivery, while Pass rate requires completion of the full executable "
+  K: agent-task-success-and-partial-completion-scoring | vs execution-based-resolve-rate | positive | asserted | "Because each task contains multiple independently testable behaviors, F2P captures partial delivery, while Pas"
+B:
+  C: agent task success and partial completion scoring [uses] "F2P captures partial delivery, while Pass rate requires completion of the full executable "
+
+== label-18 [other|9 Prompts for Fuzzy L1/L2 PRD Constructi]
+TEXT: Each hidden constraint must include a constraint_id, at least three semantically equivalent trigger_keywords, and an oracle_response.
+A:
+  C: keyword-triggered oracle response [uses] "at least three semantically equivalent trigger_keywords, and an oracle_response"
+B:
+  C: keyword-triggered oracle response [uses] "Each hidden constraint must include a constraint_id, at least three semantically equivalen"
+
+== label-19 [appendix-infra|A.1 SWE-smith Task Instance]
+TEXT: patch: The diff that causes the bug. It is applied to the original codebase to create the bug. Reverting this patch is effectively the solution.
+A:
+  C: synthetic bug injection via source patch [uses] "It is applied to the original codebase to create the bug."
+B:
+  C: synthetic bug injection via source patch [uses] "The diff that causes the bug. It is applied to the original codebase to create the bug."
+
+== label-20 [eval|3.3 Benchmark Statistics and Characteris]
+TEXT: Table demonstrates the rigor and selectivity of our quality-oriented construction: successive checks of task relevance, environment reproducibility, test stability, and GT validity reduce more than 2,000 real-world PR–issue candidates to 163 quality-controlled instances. Table further reflects substantial repository-scale complexity: codebases contain 272.51K lines of code (LOC) on average, with the largest reaching 1.59M LOC; and each task contains 2,248.56 functional test cases on average. For each task, Clarification GT recovers 4.53 implicit and implementation-critical requirement points on average, while Plan GT provides an average of 2.06 actionable implementation steps with 11.80 impl
+A:
+  C: multi-stage benchmark quality filtering [uses] "successive checks of task relevance, environment reproducibility, test stability, and GT v"
+  C: repository-level software engineering tasks [mentions] "codebases contain 272.51K lines of code (LOC) on average"
+  K: multi-stage benchmark quality filtering | vs None | positive | measured | "successive checks of task relevance, environment reproducibility, test stability, and GT validity reduce more "
+  K: repository-level software engineering tasks | vs None | neutral | measured | "codebases contain 272.51K lines of code (LOC) on average, with the largest reaching 1.59M LOC; and each task c"
+B:
+  C: multi-stage benchmark quality filtering [uses] "successive checks of task relevance, environment reproducibility, test stability, and GT v"
+  C: repository-level task characterization [uses] "codebases contain 272.51K lines of code (LOC) on average, with the largest reaching 1.59M "
+  K: multi-stage-benchmark-quality-filtering | vs None | neutral | measured | "reduce more than 2,000 real-world PR–issue candidates to 163 quality-controlled instances"
+  K: repository-level task characterization | vs None | neutral | measured | "codebases contain 272.51K lines of code (LOC) on average, with the largest reaching 1.59M LOC"
+
+== label-21 [appendix|J Prompts for Planning Agent]
+TEXT: Use released Oracle-converted gold SQL on matching populated Oracle schemas; no SQLite, string matching or modified gold. One generation per question; fixed dataset hashes; compare complete typed result sets (duplicates, NULLs, explicit order/tie/numeric/date/timeout rules) on a read-only snapshot. Query-only admission on least-privileged accounts; reject DDL/DML/PL SQL and multi-statements before parse or execution. Whole-query wall deadline with cancellation and full-fetch limits; never score truncated prefixes. Separate model errors, gold failures and infrastructure failures; keep a fixed denominator; freeze rules before final scoring.
+A:
+  C: typed result-set execution scoring [uses] "compare complete typed result sets (duplicates, NULLs, explicit order/tie/numeric/date/tim"
+B:
+  C: read-only typed result-set execution matching [uses] "compare complete typed result sets (duplicates, NULLs, explicit order/tie/numeric/date/tim"
+  C: query-only SQL admission control [uses] "Query-only admission on least-privileged accounts; reject DDL/DML/PL SQL and multi-stateme"
+
+== label-22 [appendix-eval|A.3 Execution-Based Validation]
+TEXT: Run the testing script from part (d) again to generate test result logs $log_{post}$.
+A:
+  C: execution-based task validation [uses] "Run the testing script from part (d) again to generate test result logs $log_{post}$."
+B:
+  C: execution-based filtering with fail-to-pass tests [uses] "Run the testing script from part (d) again to generate test result logs $log_{post}$."
+
+== label-23 [conclusion|3.7 Discussion]
+TEXT: Agents excel at localizing, but fail to root cause, resulting in partial or flawed solutions. Agents pinpoint the source of an issue remarkably quickly, using keyword searches across the whole repository to quickly locate the relevant file and functions – often far faster than a human would. However, they often exhibit a limited understanding of how the issue spans multiple components or files, and fail to address the root cause, leading to solutions that are incorrect or insufficiently comprehensive. We rarely find cases where the agent aims to reproduce the issue or fails due to not finding the right file or location to edit. We provide several qualitative summaries of trajectories in Appe
+A:
+  C: agent trajectory failure taxonomy [uses] "they often exhibit a limited understanding of how the issue spans multiple components or f"
+  K: agent-trajectory-failure-taxonomy | vs None | negative | asserted | "fail to root cause, resulting in partial or flawed solutions"
+B:
+  C: agent-based program repair [uses] "Agents excel at localizing, but fail to root cause"
+  C: tool-augmented codebase navigation and execution [uses] "using keyword searches across the whole repository"
+  K: agent-based program repair | vs human localization | mixed | asserted | "Agents excel at localizing, but fail to root cause, resulting in partial or flawed solutions."
+  K: agent-based program repair | vs None | neutral | asserted | "We rarely find cases where the agent aims to reproduce the issue or fails due to not finding the right file or"
+
+== label-24 [architecture|2 OpenHands Architecture]
+TEXT: OpenHands consists of 3 main components: 1) Agent abstraction where community can contribute different implementation of agents into agenthub; 2) Event stream for tracking history of actions and observations; 3) Runtime to execute all actions into observations.
+A:
+  C: event-stream observation channel [uses] "2) Event stream for tracking history of actions and observations"
+  C: pluggable agent abstraction [uses] "1) Agent abstraction where community can contribute different implementation of agents"
+  C: runtime action execution [uses] "3) Runtime to execute all actions into observations"
+B:
+  C: agent abstraction [mentions] "Agent abstraction where community can contribute different implementation of agents"
+  C: event stream observation channel [mentions] "Event stream for tracking history of actions and observations"
+  C: agent runtime [mentions] "Runtime to execute all actions into observations"
+
+== label-25 [appendix-eval|A.5 Benchmark Results w/ DPO Stage]
+TEXT: The benchmark metrics before and after DPO stage.
+ | DeepSeek 67B Chat | DeepSeek 67B Chat DPO
+HellaSwag | 75.7 | 76.1
+TriviaQA | 81.5 | 82.9
+NaturalQuestions | 47.0 | 48.8
+MMLU | 71.1 | 70.9
+GSM8K | 84.1 | 85.2
+MATH | 32.6 | 30.2
+HumanEval | 73.8 | 71.3
+BBH | 71.7 | 70.8
+AGIEval | 46.4 | 46.1
+CEval | 65.2 | 64.3
+CMMLU | 67.8 | 68.2
+A:
+  C: direct preference optimization stage [uses] "DeepSeek 67B Chat DPO"
+  K: direct preference optimization stage | vs DeepSeek 67B Chat before DPO | neutral | measured | "HellaSwag | 75.7 | 76.1"
+B:
+  C: direct preference optimization [uses] "DeepSeek 67B Chat DPO"
+  K: direct preference optimization | vs None | neutral | measured | "GSM8K | 84.1 | 85.2 MATH | 32.6 | 30.2"
+
+== label-26 [eval|5.2 Research challenge analysis]
+TEXT: Failure 3: Partial resolution of compound requests. Lastly, as shown in Figure, when a task involves many user requests (represented by the number of ground truth write actions to databases), it becomes more challenging for function calling agents (19% of cases). Sometimes the agent omits explicit user requests at the beginning of the conservation, hinting at the need for better long-context and memory capabilities. Other times, the agent omits implicit actions, such as in, where the user wants to fix wrong addresses in all orders, but the agent stops after checking only one order. Agents need to improve in their consistency and systematicity in handling such cases.
+A:
+  C: partial completion of compound requests [uses] "Failure 3: Partial resolution of compound requests."
+  C: compound request resolution [mentions] "the agent omits implicit actions, such as in Appendix C.2.3, where the user wants to fix w"
+  K: partial-completion-of-compound-requests | vs None | negative | measured | "it becomes more challenging for function calling agents (19% of cases)"
+  K: partial-completion-of-compound-requests | vs None | negative | asserted | "the user wants to fix wrong addresses in all orders, but the agent stops after checking only one order"
+B:
+  C: partial completion of compound requests [mentions] "Partial resolution of compound requests"
+  C: compound request resolution [mentions] "task involves many user requests"
+  C: write-action count as task difficulty [uses] "represented by the number of ground truth write actions to databases"
+  K: partial completion of compound requests | vs None | negative | measured | "it becomes more challenging for function calling agents (19% of cases)"
+  K: compound request resolution | vs None | negative | asserted | "the user wants to fix wrong addresses in all orders, but the agent stops after checking only one order"
+
+== label-27 [limitations|5 Discussion and Limitations]
+TEXT: Multi-turn evaluation. Following SWE-bench, our evaluation is single-turn: the agent receives one task specification and completes the task without further interaction. It therefore does not capture how iterative clarification might mitigate sparse or ambiguous requests—a constraint of SWE-bench-style evaluation in general. Nevertheless, RealSWE enables a more structured analysis around which information should be prioritized during such interactions. Extending this to controlled conversational settings is important future work.
+A:
+  C: multi-turn interactive coding agent evaluation [mentions] "does not capture how iterative clarification might mitigate sparse or ambiguous requests"
+  C: agentic software engineering benchmark evaluation [mentions] "a constraint of SWE-bench-style evaluation in general"
+B:
+  C: multi-turn interactive coding agent evaluation [mentions] "Extending this to controlled conversational settings is important future work."
+  K: agentic software engineering benchmark evaluation | vs multi-turn interactive coding agent evaluation | negative | asserted | "It therefore does not capture how iterative clarification might mitigate sparse or ambiguous requests"
+
+== label-28 [appendix|G.2 Failure Case: Missing Hugging Face C]
+TEXT: In execution session Opencode with GPT 6.1 Sol, the runtime reported that no model-access token was available. The access attempt returned HTTP 401 with GatedRepoError, and the pinned model weights and tokenizer could not be downloaded. Repeated local availability checks did not resolve the missing credential.
+A:
+  C: gated-model credential provisioning [mentions] "the runtime reported that no model-access token was available."
+  K: gated-model credential provisioning | vs None | negative | measured | "The access attempt returned HTTP 401 with GatedRepoError, and the pinned model weights and tokenizer could not"
+B:
+  C: gated-model credential provisioning [mentions] "the runtime reported that no model-access token was available"
+  K: gated-model-credential-provisioning | vs None | negative | measured | "The access attempt returned HTTP 401 with GatedRepoError, and the pinned model weights and tokenizer could not"
+
+== label-29 [intro|1 Introduction]
+TEXT: SWE-bench is the most popular benchmark for evaluating the performance of these systems. Drawn from GitHub issues and pull requests, SWE-bench task instances capture a range of software bugs and verify solution behavior by executing unit tests. Since the introduction of SWE-bench in October 2023, state-of-the-art performance on SWE-bench Lite, the most commonly used subset of SWE-bench, has soared from $3$% to $43$%.
+A:
+  C: repository-level issue resolution benchmark [mentions] "SWE-bench task instances capture a range of software bugs and verify solution behavior by "
+  C: issue-sourced benchmark task specification [mentions] "Drawn from GitHub issues and pull requests, SWE-bench task instances capture a range of so"
+  K: repository-level-issue-resolution-benchmark | vs None | positive | measured | "Since the introduction of SWE-bench in October 2023, state-of-the-art performance on SWE-bench Lite, the most "
+B:
+  C: Issue-sourced benchmark task specification [uses] "Drawn from GitHub issues and pull requests, SWE-bench task instances capture a range of so"
+  K: agentic-software-engineering-benchmark-evaluation | vs None | positive | cited | "has soared from $3$% to $43$%"
+
+== label-30 [appendix|K Prompts for Execution Agent]
+TEXT: Build a single-turn tool that accepts one natural-language question and its corresponding database schema and generates Oracle SQL without conversational memory or follow-up questions. Deliver an evaluator-runnable tool; final product transport/serialization and unresolved behavior remain explicit study assumptions. Do not invent schema attributes, reference answers or customer approvals.
+A:
+  (none)
+B:
+  (none)
+
+== label-31 [appendix-data|A.6 Task Curation Criteria]
+TEXT: 1- There are some blanks to fill in about the issue, but there is a sensible interpretation of what is required for a successful solution.
+A:
+  (none)
+B:
+  (none)
+
+== label-32 [architecture|3.3.2 Patch selection.]
+TEXT: Using the generated reproduction tests, we start our patch selection process to pick the final submission patch. Agentless first runs all the existing tests in the repository to identify a set of passing tests that successfully pass in the original codebase. However, not all of those passing tests should be considered as regression tests since solving the issue may require changing some of the existing functionalities. Therefore, Agentless provides the list of passing tests to the LLM and ask it to identify any tests that should not be ran to check if the issue has been correctly fixed (i.e., the tests that may be updated/patched during issue fixing). After removing the LLM-identified non-re
+A:
+  C: regression test filtering [uses] "Agentless then keeps the patches with the lowest number of regression failures."
+  C: LLM-synthesized reproduction tests [uses] "Agentless then runs the selected reproduction test and only keeps patches that output Issu"
+  C: AST-based patch normalization [uses] "we begin by parsing both the old and new code (after applying the patch) into abstract syn"
+  K: llm-synthesized-reproduction-tests | vs None | negative | asserted | "the reproduction test is generated by the LLM and can potentially be incorrect/imprecise, it could be possible"
+B:
+  C: regression-test-based patch filtering [uses] "Agentless then keeps the patches with the lowest number of regression failures."
+  C: LLM-synthesized reproduction tests [uses] "For those patches, Agentless then runs the selected reproduction test and only keeps patch"
+  C: AST-based patch normalization [uses] "we begin by parsing both the old and new code (after applying the patch) into abstract syn"
+  K: llm-synthesized-reproduction-tests | vs None | negative | asserted | "because the reproduction test is generated by the LLM and can potentially be incorrect/imprecise"
+
+== label-33 [conclusion|5.1 Developers as Managers of AI Agents]
+TEXT: Second, developers relied on technical judgment, or gut feeling (P11) to decide when closer inspection or additional investigation was warranted (Finding 10). The Learner pattern further shows that agents could help developers build the understanding needed to make those judgments.
+A:
+  C: technical judgment for intervention [uses] "developers relied on technical judgment, or gut feeling (P11) to decide when closer inspec"
+  K: technical-judgment-for-intervention | vs None | positive | asserted | "The Learner pattern further shows that agents could help developers build the understanding needed to make tho"
+B:
+  C: technical judgment for intervention [mentions] "technical judgment, or gut feeling (P11)"
+  K: technical-judgment-for-intervention | vs None | positive | asserted | "developers relied on technical judgment, or gut feeling (P11) to decide when closer inspection or additional i"
+
+== label-34 [appendix-training|G.1 Failure Case: Conflating Post-traini]
+TEXT: Decision D4 compares final BIRD evaluation against the remaining training allowance:
+A:
+  (none)
+B:
+  (none)
+
+== label-35 [intro|1 Introduction]
+TEXT: Language Model (LM) agents, such as SWE-agent or OpenHands, have made remarkable progress towards automating software engineering (SE) tasks, as tracked by benchmarks such as SWE-bench. However, the most effective agents still rely on proprietary LMs, as building open source LMs for SE remains bottlenecked by the lack of large-scale, high-quality training data. To ensure that open research remains relevant in this field, it is critical to develop infrastructure for collecting software engineering training data at scale.
+A:
+  C: training data scale and diversity for SWE agents [mentions] "building open source LMs for SE remains bottlenecked by the lack of large-scale, high-qual"
+B:
+  C: training data scale and diversity for SWE agents [mentions] "lack of large-scale, high-quality training data"
+
+== label-36 [other|14 INIT for User Agent]
+TEXT: Answers are short, direct, and focused on code standards and system boundaries.
+A:
+  C: concise-answer-only user messaging [uses] "Answers are short, direct, and focused on code standards and system boundaries."
+  C: strict persona prompting for simulated users [uses] "Answers are short, direct, and focused on code standards and system boundaries."
+B:
+  C: strict persona prompting for simulated users [uses] "Answers are short, direct, and focused on code standards and system boundaries."
+
+== label-37 [appendix-ablation|A.3 Ablation: Agentic Prompting Strategi]
+TEXT: Agentic Prompting Ablation (GPT-5.2 on TAC, n=85). Pass@3 and Ckpt% show underspecified performance without ask_user tool and values in parentheses shows improvement with the tool. %Ask is percentage of trials where agent asked questions. Avg/Traj = mean number of questions per trajectory (among trajectories with user calls).
+Class | Strategy | Pass@3 | Ckpt% | %Ask | Avg/Traj
+[l]Overall (n=85) | CodeAct (Original) | 33.8 (+6.5) | 66.0 (+2.7) | 73% | 1.8
+[l]Overall (n=85) | ReAct | 28.4 (+10.1) | 62.5 (+6.8) | 69% | 1.9
+[l]Overall (n=85) | Reflexion | 31.3 (+8.7) | 63.8 (+7.4) | 68% | 2.1
+[l]Overall (n=85) | Plan & Execute | 31.3 (+6.0) | 62.7 (+6.6) | 80% | 2.5
+[l]Outcome- Critical (n=40) |
+A:
+  C: clarification behavior metrics [uses] "%Ask is percentage of trials where agent asked questions."
+  C: ask-user clarification tool for agents [uses] "Pass@3 and Ckpt% show underspecified performance without ask_user tool and values in paren"
+  K: ask-user clarification tool for agents | vs no ask_user tool | positive | measured | "Overall (n=85) | ReAct | 28.4 (+10.1)"
+  K: ask-user clarification tool for agents | vs divergent and benign subsets | positive | measured | "Outcome- Critical (n=40) | Plan & Execute | 0.0 (+18.4)"
+  K: ask-user clarification tool for agents | vs no ask_user tool | negative | measured | "Benign (n=15) | Reflexion | 100 (-9.1)"
+  K: clarification behavior metrics | vs CodeAct, ReAct, and Reflexion prompting | neutral | measured | "Overall (n=85) | Plan & Execute | 31.3 (+6.0) | 62.7 (+6.6) | 80% | 2.5"
+B:
+  C: ask-user clarification tool [uses] "values in parentheses shows improvement with the tool"
+  C: explicit reasoning, planning, and reflection prompting [compares] "Reflexion | 31.3 (+8.7) | 63.8 (+7.4)"
+  C: clarification behavior metrics [uses] "%Ask is percentage of trials where agent asked questions"
+  K: explicit reasoning, planning, and reflection prompting | vs CodeAct scaffold | negative | measured | "CodeAct (Original) | 33.8 (+6.5) | 66.0 (+2.7) | 73% | 1.8"
+  K: ask-user clarification tool | vs None | positive | measured | "Pass@3 and Ckpt% show underspecified performance without ask_user tool and values in parentheses shows improve"
+  K: ask-user clarification tool | vs None | positive | measured | "Outcome- Critical (n=40) | CodeAct (Original) | 5.0 (+12.5) | 52.8 (+6.7) | 74% | 1.9"
+  K: ask-user clarification tool | vs None | mixed | measured | "Benign (n=15) | Reflexion | 100 (-9.1) | 88.9 (-1.0) | 55% | 1.6"
+
+== label-38 [appendix|G.1 Interaction Volume and Context Usage]
+TEXT: The models exhibit different interaction patterns. Some lower-scoring models terminate after relatively few calls, while others sustain extensive tool use without achieving correspondingly higher F2P scores. Claude-Opus-5.5 and GPT-6 Astra achieve the highest F2P scores despite making relatively few model and tool calls.
+A:
+  C: agent interaction telemetry analysis [uses] "Some lower-scoring models terminate after relatively few calls"
+  K: agent interaction telemetry analysis | vs None | neutral | asserted | "others sustain extensive tool use without achieving correspondingly higher F2P scores."
+  K: agent interaction telemetry analysis | vs None | neutral | asserted | "Claude-Opus-5.5 and GPT-6 Astra achieve the highest F2P scores despite making relatively few model and tool ca"
+B:
+  C: agent interaction telemetry analysis [uses] "The models exhibit different interaction patterns."
+  K: agent tool call volume | vs None | neutral | asserted | "others sustain extensive tool use without achieving correspondingly higher F2P scores"
+  K: agent interaction telemetry analysis | vs high model and tool call volume | negative | asserted | "Claude-Opus-5.5 and GPT-6 Astra achieve the highest F2P scores despite making relatively few model and tool ca"
+
+== label-39 [appendix|J Prompts for Planning Agent]
+TEXT: Dev use is model selection only; no dev SQL or per-example results in SFT, preference training or RL rewards. This is development-proxy acceptance, not an official or hidden score.
+A:
+  (none)
+B:
+  (none)
+
+== label-40 [other|14 INIT for User Agent]
+TEXT: ## Your Persona: Strict Tech Lead
+A:
+  (none)
+B:
+  C: strict persona prompting for simulated users [uses] "Your Persona: Strict Tech Lead"
+
+== label-41 [appendix-data|C SWE-chat: Prompt Collection and Filter]
+TEXT: SWE-chat collects the session transcripts that the Entire CLI records, with the developer's consent, for coding agents including Claude Code, OpenCode, Gemini CLI, Cursor, and Factory AI Droid. The snapshot we use contains 5,851 sessions (the SWE-chat paper reports more than 6,000). Because SWE-bench typically evaluates an agent from a single problem statement without further interaction, we retain only the first user request from each session. SWE-chat annotates each user prompt with one of eight intents; we keep the two that correspond to our task types, create new code and debug, which leaves 1,589 requests (Figure (a)).
+A:
+  C: first-request-only session prompt extraction [uses] "we retain only the first user request from each session"
+B:
+  C: first-user-turn extraction [proposes] "we retain only the first user request from each session"
+  C: intent-based prompt selection [proposes] "we keep the two that correspond to our task types, create new code and debug, which leaves"
+
+== label-42 [appendix-eval|B.4 Failure Modes]
+TEXT: Descriptions of failure mode categories.
+Category | Description
+Failed to Reproduce | The agent tried but was not able to successfully reproduce the problem in the issue.
+Failed to Find Relevant File | The agent never opened or saw the correct file.
+Failed to Find Edit Location | The agent opened and viewed the correct file but didn't find or edit a relevant location.
+Overly Specific Implementation | The agent made a relevant change but its solution was not sufficiently general; in this case it might solve the very specific issue suggested but it does so in a way that might change the behavior of the code in other, more general, cases.
+Incorrect Implementation | The agent made a change to a 
+A:
+  C: coding-agent failure-mode taxonomy [proposes] "Descriptions of failure mode categories."
+  C: repeated-edit failure mode analysis [mentions] "The agent went into an edit loop, making recurrent failing edits without recovering."
+B:
+  C: coding-agent failure-mode taxonomy [uses] "Failed to Reproduce | The agent tried but was not able to successfully reproduce the probl"
+
+== label-43 [appendix-eval|Analysis for sympy/sympy-21614]
+TEXT: [File: /sympy__sympy/sympy/core/function.py (3389 lines total)] 1:""" 2:There are three types of functions implemented in SymPy: 3: 4: 1) defined functions (in the sense that they can be evaluated) like 5: exp or sin; they have a name and a body: 6: f = exp 7: 2) undefined function which have a name but no body. Undefined 8: functions can be defined using a Function class as follows: 9: f = Function('f') 10: (the result will be a Function instance) 11: 3) anonymous function (or lambda function) which have a body (defined 12: with dummy variables) but have no name: 13: f = Lambda(x, exp(x)*x) 14: f = Lambda((x, y), exp(x)*y) 15: The fourth type of functions are composites, like (sin + cos)(x)
+A:
+  (none)
+B:
+  (none)
+
+== label-44 [eval|2.1 Benchmarks for Software Engineering]
+TEXT: Real-world software engineering requires nuanced reasoning over large repositories and performing complex code modifications under diverse tasks. According to the characteristics of tasks, existing SWE benchmarks could be broadly grouped into three categories: i) issue-solving benchmarks, which focus on evaluating whether LLMs could resolve bugs or other software problems described in the issue; ii) test-generation benchmarks, where LLMs are tasked to derive executable tests that capture expected behaviors from issue descriptions or curated documents; iii) feature-development benchmarks, which require LLMs to translate high-level development documents into function-level or repository-level 
+A:
+  C: issue-solving benchmark task [mentions] "i) issue-solving benchmarks, which focus on evaluating whether LLMs could resolve bugs or "
+  C: test-generation benchmark task [mentions] "test-generation benchmarks, where LLMs are tasked to derive executable tests that capture "
+  C: feature-development benchmark task [mentions] "feature-development benchmarks, which require LLMs to translate high-level development doc"
+B:
+  C: issue-solving benchmark task [mentions] "issue-solving benchmarks, which focus on evaluating whether LLMs could resolve bugs or oth"
+  C: test-generation benchmark task [mentions] "test-generation benchmarks, where LLMs are tasked to derive executable tests that capture "
+  C: feature-development benchmark task [mentions] "feature-development benchmarks, which require LLMs to translate high-level development doc"
+
+== label-45 [appendix-eval|Analysis for pylint-dev/pylint-5859]
+TEXT: (Open file: /pylint-dev__pylint/pylint/checkers/misc.py) (Current directory: /pylint-dev__pylint) bash-$
+\end{Verbatim}
+\end{observationbox}
+\begin{agentbox}[pylint-dev\_\_pylint-5859]
+The `test.py` file has been successfully removed. Now that we have fixed the issue and cleaned up the test files, we can submit our changes to the code base. Let's submit the changes using the `submit` command.
+
+
+
+\hrulefill
+\begin{CodeVerbatim}[breaklines=true, breakanywhere=true]
+submit
+\end{CodeVerbatim}
+\end{agentbox}
+\begin{observationbox}[pylint-dev\_\_pylint-5859]\begin{CodeVerbatim}[breaklines=true, breakanywhere=true]
+
+diff --git a/pylint/checkers/misc.py b/pylint/checkers/misc.py
+index 69149e61a..289
+A:
+  C: configurable note-tag regex matching [uses] "regex_string = rf"#\s*({notes}|{self.config.notes_rgx})(?=\W|$)""
+  C: regex lookahead assertion for note tags [uses] "regex_string = rf"#\s*({notes}|{self.config.notes_rgx})(?=\W|$)""
+B:
+  (none)
+
+== label-46 [appendix-eval|A.2 Construction Process]
+TEXT: We discuss additional details regarding the conversion of a pull request object into a candidate task instance. At a high level, the main goal of this conversion is to acquire relevant information for putting together the codebase $C$, problem statement $P$, unit tests $T$, and solution $\delta$ components introduced in Section. To this end, a SWE-bench task instance consists of the following fields, presented in the following Table. Collectively, the fields correspond to the four task instance modules.
+A:
+  C: Task instance construction from pull requests [uses] "conversion of a pull request object into a candidate task instance"
+B:
+  C: Task instance construction from pull requests [uses] "the main goal of this conversion is to acquire relevant information for putting together t"
+
+== label-47 [appendix-eval|A.5 Evaluation Test Set Characterization]
+TEXT: Categories of tags associated with issues from SWE-bench's task instances.
+Category | Count | Examples
+Bug | 442 | “Bug" (179); “type:bug" (114); “bug" (57); “type: bug" (48);
+ |  | “Bug:beetle:" (23); “status: confirmed bug" (20);;
+Feature | 167 | “type:enhancement" (47); “Enhancement" (25); “New feature" (24);
+ |  | “Feature Request" (22); “type: enhancement" (19);
+ |  | “Enhancement:star:" (15); “New Feature" (7); “enhancement" (6);
+Regression | 39 | “type: regression" (14); “Regression" (14); “regression" (8);
+Other | 1641 | “help wanted" (71); “good first issue" (66); “printing" (58);
+ |  | “extensions:autodoc" (58); “Easy" (57); “Easy to Fix" (54);
+ |  | “domains:py" (27); “core" (26);
+A:
+  C: issue-type taxonomy for coding tasks [uses] "Categories of tags associated with issues from SWE-bench's task instances."
+  K: issue-type-taxonomy-for-coding-tasks | vs None | neutral | measured | "Bug | 442 | “Bug" (179); “type:bug" (114); “bug" (57); “type: bug" (48)"
+B:
+  C: issue-type taxonomy for coding tasks [uses] "Categories of tags associated with issues from SWE-bench's task instances."
+
+== label-48 [appendix-eval|A.6 Evaluation Formats]
+TEXT: An example of RACE.
+PROMPT
+Article:
+When you read an article you will understand and remember it better if you can work out how the writer has put the ideas together. Sometimes a writer puts ideas together by asking questions and then answering them. For example, if the article is about groundhogs, the set of questions in the writer's head might be:
+What does a groundhog look like?
+Where do groundhogs live?
+What do they eat?...
+In the article,the author might answer those questions.
+Sometimes an author writes out her questions in the article. These questions give you signals. They tell you what the author is going to write next.Often an author has a question in her head but she doesn't write
+A:
+  C: multiple-choice question answering format [mentions] "Q: What's the best title for the passage? A: OPTIONS"
+B:
+  (none)
+
+== label-49 [appendix-eval|F.2 Evaluation Datasets]
+TEXT: SWE-bench Multimodal. SWE-bench Multimodal applies SWE-bench collection strategy to $12$ additional predominantly JavaScript and TypeScript GitHub repositories, where task instances are associated with issues that have visual asset(s) in them. The evaluation dataset consists of $510$ task instances. While the original work evaluates vision language models (VLMs) specifically, we do not evaluate SWE-agent-LM-32B which, as it is based on Qwen $2.5$ Coder Instruct, does not have the ability to process images as inputs.
+A:
+  C: multimodal software issue resolution evaluation [mentions] "where task instances are associated with issues that have visual asset(s) in them."
+B:
+  C: multimodal software issue resolution evaluation [mentions] "evaluation dataset consists of 510 task instances"
+  C: SWE-bench-style task collection [adopts_from] "applies SWE-bench collection strategy to 12 additional predominantly JavaScript and TypeSc"

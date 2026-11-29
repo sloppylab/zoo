@@ -1,0 +1,3466 @@
+{
+ "label-00": {
+  "anchor": "F11",
+  "label": {
+   "anchor": "F11",
+   "first_words": "Analyzing the failure modes of Codebase",
+   "type": "result",
+   "summary": "Figure analyzes the failure modes of Codebase Q&A tasks for agents running under the mini-SWE-agent scaffold.",
+   "quote": "Analyzing the failure modes of Codebase Q&A tasks under mini-SWE-agent.",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "mini-SWE-agent"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "execution-based-codebase-question-answering",
+     "name": "execution-based codebase question answering",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "failure modes of Codebase Q&A tasks"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 6526
+ },
+ "_usage": [
+  {
+   "prompt_tokens": 3325,
+   "completion_tokens": 3201,
+   "total_tokens": 6526,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1370
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00241935,
+    "allowance": 0.00145161,
+    "tokens": {
+     "input": 3325,
+     "output": 3201,
+     "reasoning": 1370,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 6210,
+   "completion_tokens": 4490,
+   "total_tokens": 10700,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3368
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0036255,
+    "allowance": 0.0021753,
+    "tokens": {
+     "input": 6210,
+     "output": 4490,
+     "reasoning": 3368,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 6395,
+   "completion_tokens": 1492,
+   "total_tokens": 7887,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00185445,
+    "allowance": 0.00111267,
+    "tokens": {
+     "input": 6395,
+     "output": 1492,
+     "reasoning": 0,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5958,
+   "completion_tokens": 3565,
+   "total_tokens": 9523,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2257
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0030327,
+    "allowance": 0.00181962,
+    "tokens": {
+     "input": 5958,
+     "output": 3565,
+     "reasoning": 2257,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 6293,
+   "completion_tokens": 2077,
+   "total_tokens": 8370,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1742
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00219015,
+    "allowance": 0.00131409,
+    "tokens": {
+     "input": 6293,
+     "output": 2077,
+     "reasoning": 1742,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 6367,
+   "completion_tokens": 8435,
+   "total_tokens": 14802,
+   "prompt_tokens_details": {
+    "cached_tokens": 4480
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6699
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00535749,
+    "allowance": 0.00321449,
+    "tokens": {
+     "input": 1887,
+     "output": 8435,
+     "reasoning": 6699,
+     "cache_read": 4480,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3103,
+   "completion_tokens": 3900,
+   "total_tokens": 7003,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2071
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00280545,
+    "allowance": 0.00168327,
+    "tokens": {
+     "input": 3103,
+     "output": 3900,
+     "reasoning": 2071,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3939,
+   "completion_tokens": 4310,
+   "total_tokens": 8249,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2453
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00317685,
+    "allowance": 0.00190611,
+    "tokens": {
+     "input": 3939,
+     "output": 4310,
+     "reasoning": 2453,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3439,
+   "completion_tokens": 1060,
+   "total_tokens": 4499,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 9
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00115185,
+    "allowance": 0.00069111,
+    "tokens": {
+     "input": 3439,
+     "output": 1060,
+     "reasoning": 9,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3246,
+   "completion_tokens": 3086,
+   "total_tokens": 6332,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1184
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00205626,
+    "allowance": 0.00123376,
+    "tokens": {
+     "input": 1326,
+     "output": 3086,
+     "reasoning": 1184,
+     "cache_read": 1920,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3590,
+   "completion_tokens": 8645,
+   "total_tokens": 12235,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6056
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0057255,
+    "allowance": 0.0034353,
+    "tokens": {
+     "input": 3590,
+     "output": 8645,
+     "reasoning": 6056,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3164,
+   "completion_tokens": 3210,
+   "total_tokens": 6374,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2586
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00208073,
+    "allowance": 0.00124844,
+    "tokens": {
+     "input": 988,
+     "output": 3210,
+     "reasoning": 2586,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 2694,
+   "completion_tokens": 266,
+   "total_tokens": 2960,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 80
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0005637,
+    "allowance": 0.00033822,
+    "tokens": {
+     "input": 2694,
+     "output": 266,
+     "reasoning": 80,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3873,
+   "completion_tokens": 4778,
+   "total_tokens": 8651,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3354
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00312788,
+    "allowance": 0.00187673,
+    "tokens": {
+     "input": 1697,
+     "output": 4778,
+     "reasoning": 3354,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4065,
+   "completion_tokens": 15770,
+   "total_tokens": 19835,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12935
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.01007175,
+    "allowance": 0.00604305,
+    "tokens": {
+     "input": 4065,
+     "output": 15770,
+     "reasoning": 12935,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3838,
+   "completion_tokens": 4782,
+   "total_tokens": 8620,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4110
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0034449,
+    "allowance": 0.00206694,
+    "tokens": {
+     "input": 3838,
+     "output": 4782,
+     "reasoning": 4110,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4119,
+   "completion_tokens": 5089,
+   "total_tokens": 9208,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3037
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00335138,
+    "allowance": 0.00201083,
+    "tokens": {
+     "input": 1943,
+     "output": 5089,
+     "reasoning": 3037,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3342,
+   "completion_tokens": 4392,
+   "total_tokens": 7734,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3193
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0031365,
+    "allowance": 0.0018819,
+    "tokens": {
+     "input": 3342,
+     "output": 4392,
+     "reasoning": 3193,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3113,
+   "completion_tokens": 3172,
+   "total_tokens": 6285,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1909
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00220081,
+    "allowance": 0.00132048,
+    "tokens": {
+     "input": 1961,
+     "output": 3172,
+     "reasoning": 1909,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5555,
+   "completion_tokens": 6268,
+   "total_tokens": 11823,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3191
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00459405,
+    "allowance": 0.00275643,
+    "tokens": {
+     "input": 5555,
+     "output": 6268,
+     "reasoning": 3191,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5358,
+   "completion_tokens": 15233,
+   "total_tokens": 20591,
+   "prompt_tokens_details": {
+    "cached_tokens": 3456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12514
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00943547,
+    "allowance": 0.00566128,
+    "tokens": {
+     "input": 1902,
+     "output": 15233,
+     "reasoning": 12514,
+     "cache_read": 3456,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5173,
+   "completion_tokens": 6196,
+   "total_tokens": 11369,
+   "prompt_tokens_details": {
+    "cached_tokens": 3456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2295
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00398552,
+    "allowance": 0.00239131,
+    "tokens": {
+     "input": 1717,
+     "output": 6196,
+     "reasoning": 2295,
+     "cache_read": 3456,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5179,
+   "completion_tokens": 3129,
+   "total_tokens": 8308,
+   "prompt_tokens_details": {
+    "cached_tokens": 3456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2117
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00214622,
+    "allowance": 0.00128773,
+    "tokens": {
+     "input": 1723,
+     "output": 3129,
+     "reasoning": 2117,
+     "cache_read": 3456,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 5539,
+   "completion_tokens": 6898,
+   "total_tokens": 12437,
+   "prompt_tokens_details": {
+    "cached_tokens": 3456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2314
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00446162,
+    "allowance": 0.00267697,
+    "tokens": {
+     "input": 2083,
+     "output": 6898,
+     "reasoning": 2314,
+     "cache_read": 3456,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 2473,
+   "completion_tokens": 2089,
+   "total_tokens": 4562,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1482
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00162435,
+    "allowance": 0.00097461,
+    "tokens": {
+     "input": 2473,
+     "output": 2089,
+     "reasoning": 1482,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 2607,
+   "completion_tokens": 3433,
+   "total_tokens": 6040,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2878
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00222506,
+    "allowance": 0.00133503,
+    "tokens": {
+     "input": 1071,
+     "output": 3433,
+     "reasoning": 2878,
+     "cache_read": 1536,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4179,
+   "completion_tokens": 3200,
+   "total_tokens": 7379,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1444
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00237751,
+    "allowance": 0.0014265,
+    "tokens": {
+     "input": 3027,
+     "output": 3200,
+     "reasoning": 1444,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4219,
+   "completion_tokens": 3852,
+   "total_tokens": 8071,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1727
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00277471,
+    "allowance": 0.00166482,
+    "tokens": {
+     "input": 3067,
+     "output": 3852,
+     "reasoning": 1727,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4430,
+   "completion_tokens": 11708,
+   "total_tokens": 16138,
+   "prompt_tokens_details": {
+    "cached_tokens": 2816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8765
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00727535,
+    "allowance": 0.00436521,
+    "tokens": {
+     "input": 1614,
+     "output": 11708,
+     "reasoning": 8765,
+     "cache_read": 2816,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3358,
+   "completion_tokens": 1664,
+   "total_tokens": 5022,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 38
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0015021,
+    "allowance": 0.00090126,
+    "tokens": {
+     "input": 3358,
+     "output": 1664,
+     "reasoning": 38,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3166,
+   "completion_tokens": 1874,
+   "total_tokens": 5040,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1258
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00127943,
+    "allowance": 0.00076766,
+    "tokens": {
+     "input": 990,
+     "output": 1874,
+     "reasoning": 1258,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3420,
+   "completion_tokens": 3306,
+   "total_tokens": 6726,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1831
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00217673,
+    "allowance": 0.00130604,
+    "tokens": {
+     "input": 1244,
+     "output": 3306,
+     "reasoning": 1831,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 2852,
+   "completion_tokens": 2269,
+   "total_tokens": 5121,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1222
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0017892,
+    "allowance": 0.00107352,
+    "tokens": {
+     "input": 2852,
+     "output": 2269,
+     "reasoning": 1222,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3293,
+   "completion_tokens": 2173,
+   "total_tokens": 5466,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 916
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00179775,
+    "allowance": 0.00107865,
+    "tokens": {
+     "input": 3293,
+     "output": 2173,
+     "reasoning": 916,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3164,
+   "completion_tokens": 5070,
+   "total_tokens": 8234,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4373
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00323436,
+    "allowance": 0.00194062,
+    "tokens": {
+     "input": 1244,
+     "output": 5070,
+     "reasoning": 4373,
+     "cache_read": 1920,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3346,
+   "completion_tokens": 3301,
+   "total_tokens": 6647,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1918
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00220026,
+    "allowance": 0.00132016,
+    "tokens": {
+     "input": 1426,
+     "output": 3301,
+     "reasoning": 1918,
+     "cache_read": 1920,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4328,
+   "completion_tokens": 10857,
+   "total_tokens": 15185,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8716
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00699406,
+    "allowance": 0.00419643,
+    "tokens": {
+     "input": 3176,
+     "output": 10857,
+     "reasoning": 8716,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4595,
+   "completion_tokens": 16000,
+   "total_tokens": 20595,
+   "prompt_tokens_details": {
+    "cached_tokens": 2816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13124
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0098753,
+    "allowance": 0.00592518,
+    "tokens": {
+     "input": 1779,
+     "output": 16000,
+     "reasoning": 13124,
+     "cache_read": 2816,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4595,
+   "completion_tokens": 4541,
+   "total_tokens": 9136,
+   "prompt_tokens_details": {
+    "cached_tokens": 4480
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1783
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00275529,
+    "allowance": 0.00165317,
+    "tokens": {
+     "input": 115,
+     "output": 4541,
+     "reasoning": 1783,
+     "cache_read": 4480,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4849,
+   "completion_tokens": 4273,
+   "total_tokens": 9122,
+   "prompt_tokens_details": {
+    "cached_tokens": 2816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1851
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0028772,
+    "allowance": 0.00172632,
+    "tokens": {
+     "input": 2033,
+     "output": 4273,
+     "reasoning": 1851,
+     "cache_read": 2816,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3858,
+   "completion_tokens": 7384,
+   "total_tokens": 11242,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5604
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0050091,
+    "allowance": 0.00300546,
+    "tokens": {
+     "input": 3858,
+     "output": 7384,
+     "reasoning": 5604,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4374,
+   "completion_tokens": 9130,
+   "total_tokens": 13504,
+   "prompt_tokens_details": {
+    "cached_tokens": 2560
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6109
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00575778,
+    "allowance": 0.00345467,
+    "tokens": {
+     "input": 1814,
+     "output": 9130,
+     "reasoning": 6109,
+     "cache_read": 2560,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3232,
+   "completion_tokens": 2075,
+   "total_tokens": 5307,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1259
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0017298,
+    "allowance": 0.00103788,
+    "tokens": {
+     "input": 3232,
+     "output": 2075,
+     "reasoning": 1259,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3873,
+   "completion_tokens": 1808,
+   "total_tokens": 5681,
+   "prompt_tokens_details": {
+    "cached_tokens": 2176
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1421
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00134588,
+    "allowance": 0.00080753,
+    "tokens": {
+     "input": 1697,
+     "output": 1808,
+     "reasoning": 1421,
+     "cache_read": 2176,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3027,
+   "completion_tokens": 9251,
+   "total_tokens": 12278,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7823
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00583531,
+    "allowance": 0.00350118,
+    "tokens": {
+     "input": 1875,
+     "output": 9251,
+     "reasoning": 7823,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 4256,
+   "completion_tokens": 12002,
+   "total_tokens": 16258,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10106
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0078396,
+    "allowance": 0.00470376,
+    "tokens": {
+     "input": 4256,
+     "output": 12002,
+     "reasoning": 10106,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3141,
+   "completion_tokens": 3556,
+   "total_tokens": 6697,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2726
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.00243541,
+    "allowance": 0.00146124,
+    "tokens": {
+     "input": 1989,
+     "output": 3556,
+     "reasoning": 2726,
+     "cache_read": 1152,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  },
+  {
+   "prompt_tokens": 3242,
+   "completion_tokens": 1590,
+   "total_tokens": 4832,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1083
+   },
+   "cost": 0,
+   "opencode": {
+    "billing_source": "go",
+    "list_cost": 0.0014403,
+    "allowance": 0.00086418,
+    "tokens": {
+     "input": 3242,
+     "output": 1590,
+     "reasoning": 1083,
+     "cache_read": 0,
+     "cache_write_5m": 0,
+     "cache_write_1h": 0
+    }
+   }
+  }
+ ],
+ "_prompt": "v3.1-68df1dbd",
+ "label-01": {
+  "anchor": "u5p79",
+  "label": {
+   "anchor": "u5p79",
+   "first_words": "[File: /sympy__sympy/sympy/core/function.py (3389",
+   "type": "other",
+   "summary": "Observation shows function.py has 3389 total lines; 2703 above and 586 below are omitted.",
+   "quote": "[File: /sympy__sympy/sympy/core/function.py (3389 lines total)] (2703 more lines above) [File contents omitted for brevity] (586 more lines below)",
+   "weight": 0,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "SymPy"
+    }
+   ],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 10700
+ },
+ "label-12": {
+  "anchor": "u5p91",
+  "label": {
+   "anchor": "u5p91",
+   "first_words": "Exit due to cost limit",
+   "type": "other",
+   "summary": "The agent run terminates because it hit a cost limit.",
+   "quote": "Exit due to cost limit",
+   "weight": 1,
+   "entities": [],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 18587
+ },
+ "label-42": {
+  "anchor": "T9",
+  "label": {
+   "anchor": "T9",
+   "first_words": "Descriptions of failure mode categories.",
+   "type": "other",
+   "summary": "Table lists the failure categories used to label unresolved trajectories, from failure to reproduce or locate the file to overly specific or incorrect implementations, budget exhaustion and edit loops.",
+   "quote": "The agent made a relevant change but its solution was not sufficiently general",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "coding-agent-failure-mode-taxonomy",
+     "name": "coding-agent failure-mode taxonomy",
+     "definition": null,
+     "variant": "eight categories: failed to reproduce, failed to find relevant file, failed to find edit location, overly specific implementation, incorrect implementation, ran out of budget, failed edit recovery, gave up prematurely, other",
+     "rel": "proposes",
+     "quote": "Descriptions of failure mode categories."
+    },
+    {
+     "ref": "repeated-edit-failure-mode-analysis",
+     "name": "repeated-edit failure mode analysis",
+     "definition": null,
+     "variant": "labeled Failed Edit Recovery",
+     "rel": "mentions",
+     "quote": "The agent went into an edit loop, making recurrent failing edits without recovering."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 28110
+ },
+ "label-43": {
+  "anchor": "u5p37",
+  "label": {
+   "anchor": "u5p37",
+   "first_words": "[File: /sympy__sympy/sympy/core/function.py (3389 lines total)]",
+   "type": "other",
+   "summary": "Tool output shows the start of sympy/core/function.py: module docstring, imports, and helper _coeff_isneg.",
+   "quote": "There are three types of functions implemented in SymPy: 1) defined functions (in the sense that they can be evaluated)",
+   "weight": 0,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "sympy"
+    },
+    {
+     "kind": "software",
+     "name": "mpmath"
+    }
+   ],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 36480
+ },
+ "label-45": {
+  "anchor": "u4p79",
+  "label": {
+   "anchor": "u4p79",
+   "first_words": "(Open file: /pylint-dev__pylint/pylint/checkers/misc.py) (Current directory:",
+   "type": "other",
+   "summary": "After confirming test.py removal, agent submits changes; the diff replaces the note-tag regex word boundary with a lookahead assertion.",
+   "quote": "The `test.py` file has been successfully removed. Now that we have fixed the issue and cleaned up the test files, we can submit our changes to the code base.",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "pylint"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "configurable-note-tag-regex-matching",
+     "name": "configurable note-tag regex matching",
+     "variant": "notes and notes_rgx alternation compiled into _fixme_pattern",
+     "rel": "uses",
+     "quote": "regex_string = rf\"#\\s*({notes}|{self.config.notes_rgx})(?=\\W|$)\""
+    },
+    {
+     "ref": "regex-lookahead-assertion-for-note-tags",
+     "name": "regex lookahead assertion for note tags",
+     "variant": "(?=\\W|$)",
+     "rel": "uses",
+     "quote": "regex_string = rf\"#\\s*({notes}|{self.config.notes_rgx})(?=\\W|$)\""
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 51282
+ },
+ "label-02": {
+  "anchor": "T1",
+  "label": {
+   "anchor": "T1",
+   "first_words": "$\\tau$-Bench success rate (%) on",
+   "type": "result",
+   "summary": "With GPT-4o as agent on 115 τ-Bench retail tasks over 3 runs, success is 67.8±1.2 (GPT-4o user), 67.0±3.3 (Sonnet 3.7), 75.9±3.5 (Sonnet 4.5), 71.3±1.9 (Kimi-K2-Thinking).",
+   "quote": "The average success rates and standard deviations are shown across 3 runs.",
+   "weight": 3,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "τ-Bench retail"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-4o"
+    },
+    {
+     "kind": "model",
+     "name": "Sonnet 3.7"
+    },
+    {
+     "kind": "model",
+     "name": "Sonnet 4.5"
+    },
+    {
+     "kind": "model",
+     "name": "Kimi-K2-Thinking"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "multi-simulator-robustness-evaluation",
+     "name": "multi-simulator robustness evaluation",
+     "definition": null,
+     "variant": "four user models, GPT-4o agent, 115 retail tasks, 3 runs",
+     "rel": "uses",
+     "quote": "success rate (%) on retail tasks ($n=115$) for different user models"
+    },
+    {
+     "ref": "simulated-user-agentic-benchmark-evaluation",
+     "name": "simulated-user agentic benchmark evaluation",
+     "definition": null,
+     "variant": null,
+     "rel": "uses",
+     "quote": "The agent model remains GPT-4o."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Agent success rate on a retail agentic benchmark spans about 9 percentage points (67.0 to 75.9) solely from the choice of user-simulation model.",
+     "about": "multi-simulator-robustness-evaluation",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "stability of agent success rate",
+     "conditions": "τ-Bench retail, n=115, GPT-4o agent, 3 runs",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "success rate (%)",
+       "value": "75.9",
+       "baseline": "67.0"
+      },
+      {
+       "metric": "success rate (%)",
+       "value": "67.8",
+       "baseline": null
+      },
+      {
+       "metric": "success rate (%)",
+       "value": "71.3",
+       "baseline": null
+      },
+      {
+       "metric": "success rate (%)",
+       "value": "67.0",
+       "baseline": null
+      }
+     ],
+     "quote": "Sonnet 4.5 | 75.9 ± 3.5"
+    }
+   ],
+   "links": []
+  },
+  "usage": 7003
+ },
+ "label-03": {
+  "anchor": "sC.1p13",
+  "label": {
+   "anchor": "sC.1p13",
+   "first_words": "Parameters: (1) subcommand (string, required): One",
+   "type": "other",
+   "summary": "Lists function #5 parameters: required subcommand (search_file, search_dir, find_file), required search term or file name, and optional target.",
+   "quote": "(1) subcommand (string, required): One of ‘search_file‘, ‘search_dir‘, ‘find_file‘. (2) arg1 (string, required)",
+   "weight": 0,
+   "entities": [],
+   "concepts": [],
+   "claims": []
+  },
+  "usage": 8249
+ },
+ "label-04": {
+  "anchor": "s5.2p3",
+  "label": {
+   "anchor": "s5.2p3",
+   "first_words": "For Delegators, the central challenge",
+   "type": "design_choice",
+   "summary": "Delegators needed to track multiple agent tasks and know when attention was required; coordination interfaces could show progress, blocking, dependencies, and information flow.",
+   "quote": "coordination interfaces that indicate which agent tasks are progressing independently, blocked, awaiting approval, or otherwise require human intervention",
+   "weight": 3,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "coordination-interface-for-concurrent-agent-task",
+     "name": "coordination interface for concurrent agent tasks",
+     "definition": null,
+     "variant": null,
+     "rel": "proposes",
+     "quote": "coordination interfaces that indicate which agent tasks are progressing independently, blocked, awaiting approval"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "s5.2p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 4499
+ },
+ "label-33": {
+  "anchor": "s5.1p4",
+  "label": {
+   "anchor": "s5.1p4",
+   "first_words": "Second, developers relied on technical",
+   "type": "finding",
+   "summary": "Developers used technical judgment, or gut feeling, to decide when closer inspection or investigation was warranted; Learner-pattern agents helped build that understanding.",
+   "quote": "developers relied on technical judgment, or gut feeling (P11) to decide when closer inspection or additional investigation was warranted",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "technical-judgment-for-intervention",
+     "name": "technical judgment for intervention",
+     "definition": null,
+     "variant": "gut feeling for deciding when to inspect",
+     "rel": "mentions",
+     "quote": "technical judgment, or gut feeling (P11)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Developers use technical judgment or gut feeling to decide when closer inspection or additional investigation of coding-agent work is warranted.",
+     "about": "technical-judgment-for-intervention",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "deciding when to inspect agent work",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "developers relied on technical judgment, or gut feeling (P11) to decide when closer inspection or additional investigation was warranted"
+    }
+   ]
+  },
+  "usage": 10831
+ },
+ "label-05": {
+  "anchor": "sF.2.2p12",
+  "label": {
+   "anchor": "sF.2.2p12",
+   "first_words": "a. If an image exists with",
+   "type": "method",
+   "summary": "An image with the same hash is reused unchanged.",
+   "quote": "If an image exists with the same hash (e.g., runtime:abc123def456), it will be reused as is",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "content-addressed-image-caching",
+     "name": "content-addressed image caching",
+     "variant": null,
+     "rel": "uses",
+     "quote": "If an image exists with the same hash (e.g., runtime:abc123def456), it will be reused as is"
+    }
+   ],
+   "claims": []
+  },
+  "usage": 12235
+ },
+ "label-24": {
+  "anchor": "F2",
+  "label": {
+   "anchor": "F2",
+   "first_words": "OpenHands consists of 3 main",
+   "type": "design_choice",
+   "summary": "OpenHands has three main components: agent abstraction, an event stream for action-observation history, and a runtime that executes actions into observations.",
+   "quote": "2) Event stream for tracking history of actions and observations; 3) Runtime to execute all actions into observations",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "OpenHands"
+    },
+    {
+     "kind": "software",
+     "name": "agenthub"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "agent abstraction",
+     "definition": "A modular interface that lets different agent implementations be plugged into a shared platform.",
+     "variant": null,
+     "rel": "mentions",
+     "quote": "Agent abstraction where community can contribute different implementation of agents"
+    },
+    {
+     "ref": "event-stream-observation-channel",
+     "name": "event stream observation channel",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "Event stream for tracking history of actions and observations"
+    },
+    {
+     "ref": "NEW",
+     "name": "agent runtime",
+     "definition": "A component that executes agent actions and returns the resulting observations.",
+     "variant": null,
+     "rel": "mentions",
+     "quote": "Runtime to execute all actions into observations"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "s2.1p1",
+     "rel": "details"
+    },
+    {
+     "to": "s3p1",
+     "rel": "details"
+    },
+    {
+     "to": "s2.2p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 18609
+ },
+ "label-06": {
+  "anchor": "sC.3p1",
+  "label": {
+   "anchor": "sC.3p1",
+   "first_words": "The {severity_instruction} placeholder is filled",
+   "type": "method",
+   "summary": "The severity_instruction placeholder in the prompt template is filled with one of a set of values.",
+   "quote": "The {severity_instruction} placeholder is filled with one of:",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "severity-instruction",
+     "name": "severity instruction",
+     "definition": null,
+     "variant": "placeholder filled with one of a list of values",
+     "rel": "uses",
+     "quote": "The {severity_instruction} placeholder is filled with one of:"
+    },
+    {
+     "ref": "parameterized-prompt-template",
+     "name": "Parameterized prompt template",
+     "definition": null,
+     "variant": "placeholder for severity instruction",
+     "rel": "uses",
+     "quote": "The {severity_instruction} placeholder"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 2960
+ },
+ "label-37": {
+  "anchor": "T11",
+  "label": {
+   "anchor": "T11",
+   "first_words": "Agentic Prompting Ablation (GPT-5.2 on",
+   "type": "result",
+   "summary": "On GPT-5.2/TAC (n=85), CodeAct original leads overall Pass@3 at 33.8; ask_user improves all strategies; outcome-critical tasks stay near zero without clarification.",
+   "quote": "Pass@3 and Ckpt% show underspecified performance without ask_user tool and values in parentheses shows improvement with the tool.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "TheAgentCompany"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-5.2"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "ask-user clarification tool",
+     "definition": "A tool that lets an agent pause and ask the user clarifying questions during task execution.",
+     "variant": "measured as parenthetical Pass@3 gain over no-tool runs",
+     "rel": "uses",
+     "quote": "values in parentheses shows improvement with the tool"
+    },
+    {
+     "ref": "NEW",
+     "name": "explicit reasoning, planning, and reflection prompting",
+     "definition": "Prompting an agent to explicitly reason, devise a plan, or reflect before acting, as an alternative to a plain code-action scaffold.",
+     "variant": "ReAct, Reflexion, and Plan & Execute versus CodeAct original",
+     "rel": "compares",
+     "quote": "Reflexion | 31.3 (+8.7) | 63.8 (+7.4)"
+    },
+    {
+     "ref": "clarification-behavior-metric",
+     "name": "clarification behavior metrics",
+     "definition": "Metrics quantifying how often and how productively an agent asks clarifying questions, such as ask rate, questions per trajectory, and gain per question.",
+     "variant": "%Ask and questions per trajectory among trajectories with user calls",
+     "rel": "uses",
+     "quote": "%Ask is percentage of trials where agent asked questions"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Explicit reasoning, reflection, or planning prompting strategies do not outperform a plain CodeAct scaffold on overall pass@3 under underspecification.",
+     "about": "explicit reasoning, planning, and reflection prompting",
+     "vs": "CodeAct scaffold",
+     "direction": "negative",
+     "outcome": "pass@3 on underspecified tasks",
+     "conditions": "GPT-5.2 on TheAgentCompany, n=85",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "CodeAct Pass@3",
+       "value": "33.8",
+       "baseline": null
+      },
+      {
+       "metric": "ReAct Pass@3",
+       "value": "28.4",
+       "baseline": "33.8"
+      },
+      {
+       "metric": "Reflexion Pass@3",
+       "value": "31.3",
+       "baseline": "33.8"
+      },
+      {
+       "metric": "Plan & Execute Pass@3",
+       "value": "31.3",
+       "baseline": "33.8"
+      }
+     ],
+     "quote": "CodeAct (Original) | 33.8 (+6.5) | 66.0 (+2.7) | 73% | 1.8"
+    },
+    {
+     "claim": "Equipping the agent with an ask_user clarification tool increases pass@3 for all tested prompting strategies.",
+     "about": "ask-user clarification tool",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "pass@3",
+     "conditions": "GPT-5.2 on TheAgentCompany, n=85",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "CodeAct Pass@3 gain",
+       "value": "+6.5",
+       "baseline": null
+      },
+      {
+       "metric": "ReAct Pass@3 gain",
+       "value": "+10.1",
+       "baseline": null
+      },
+      {
+       "metric": "Reflexion Pass@3 gain",
+       "value": "+8.7",
+       "baseline": null
+      },
+      {
+       "metric": "Plan & Execute Pass@3 gain",
+       "value": "+6.0",
+       "baseline": null
+      }
+     ],
+     "quote": "Pass@3 and Ckpt% show underspecified performance without ask_user tool and values in parentheses shows improvement with the tool."
+    },
+    {
+     "claim": "On outcome-critical underspecified tasks, pass@3 remains near zero without clarification and ask_user yields 12–18 point gains.",
+     "about": "ask-user clarification tool",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "pass@3 on outcome-critical tasks",
+     "conditions": "Outcome-Critical subset n=40, GPT-5.2",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "CodeAct outcome-critical Pass@3",
+       "value": "5.0",
+       "baseline": null
+      },
+      {
+       "metric": "CodeAct gain",
+       "value": "+12.5",
+       "baseline": null
+      },
+      {
+       "metric": "Reflexion gain",
+       "value": "+17.9",
+       "baseline": null
+      },
+      {
+       "metric": "Plan & Execute gain",
+       "value": "+18.4",
+       "baseline": null
+      }
+     ],
+     "quote": "Outcome- Critical (n=40) | CodeAct (Original) | 5.0 (+12.5) | 52.8 (+6.7) | 74% | 1.9"
+    },
+    {
+     "claim": "On benign tasks, Reflexion and Plan & Execute reach 100 pass@3 without clarification, but adding ask_user reduces pass@3 by 9.1 points.",
+     "about": "ask-user clarification tool",
+     "vs": null,
+     "direction": "mixed",
+     "outcome": "pass@3 on benign tasks",
+     "conditions": "Benign subset n=15, GPT-5.2",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "Reflexion Pass@3",
+       "value": "100",
+       "baseline": null
+      },
+      {
+       "metric": "Reflexion with ask_user",
+       "value": "-9.1",
+       "baseline": "100"
+      },
+      {
+       "metric": "Plan & Execute Pass@3",
+       "value": "100",
+       "baseline": null
+      },
+      {
+       "metric": "Plan & Execute with ask_user",
+       "value": "-9.1",
+       "baseline": "100"
+      }
+     ],
+     "quote": "Benign (n=15) | Reflexion | 100 (-9.1) | 88.9 (-1.0) | 55% | 1.6"
+    }
+   ],
+   "links": []
+  },
+  "usage": 11611
+ },
+ "label-07": {
+  "anchor": "sA.3p7",
+  "label": {
+   "anchor": "sA.3p7",
+   "first_words": "Remove any file changes and",
+   "type": "method",
+   "summary": "File changes are removed and the task instance's base_commit is checked out, setting the repository to codebase C.",
+   "quote": "Remove any file changes and checkout the task instance's base_commit. This sets the repository to codebase $C$.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "task-instance-validation",
+     "name": "task instance validation",
+     "variant": "reset repository to each task instance's base_commit",
+     "rel": "uses",
+     "quote": "checkout the task instance's base_commit"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 19835
+ },
+ "label-22": {
+  "anchor": "sA.3p12",
+  "label": {
+   "anchor": "sA.3p12",
+   "first_words": "Run the testing script from",
+   "type": "method",
+   "summary": "The testing script is run again to generate post-patch test logs.",
+   "quote": "Run the testing script from part (d) again to generate test result logs $log_{post}$.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "execution-based-task-validation",
+     "name": "execution-based task validation",
+     "variant": "post-patch test run",
+     "rel": "uses",
+     "quote": "Run the testing script from part (d) again to generate test result logs $log_{post}$."
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "sA.3p10",
+     "rel": "uses_result_of"
+    }
+   ]
+  },
+  "usage": 19835
+ },
+ "label-46": {
+  "anchor": "sA.2p1",
+  "label": {
+   "anchor": "sA.2p1",
+   "first_words": "We discuss additional details regarding",
+   "type": "method",
+   "summary": "Converting a pull request into a task instance gathers codebase, problem statement, unit tests, and solution fields listed in Table 8.",
+   "quote": "the main goal of this conversion is to acquire relevant information for putting together the codebase $C$, problem statement $P$, unit tests $T$, and solution $\\delta$ components",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "task-instance-construction-from-pull-requests",
+     "name": "Task instance construction from pull requests",
+     "variant": "fields grouped into four modules: codebase, problem statement, unit tests, and solution",
+     "rel": "uses",
+     "quote": "conversion of a pull request object into a candidate task instance"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "s2p1",
+     "rel": "details"
+    },
+    {
+     "to": "T8",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 28455
+ },
+ "label-47": {
+  "anchor": "T12",
+  "label": {
+   "anchor": "T12",
+   "first_words": "Categories of tags associated with",
+   "type": "result",
+   "summary": "Tag category counts: 442 bug, 167 feature, 39 regression, and 1641 other tags out of 2289 total issue tags.",
+   "quote": "Categories of tags associated with issues from SWE-bench's task instances.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "SWE-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "issue-type-taxonomy-for-coding-tasks",
+     "name": "issue-type taxonomy for coding tasks",
+     "definition": "Labeling benchmark tasks by the kind of change requested, e.g. bug fix vs feature request, to characterize task composition.",
+     "variant": "tag categories Bug, Feature, Regression, Other",
+     "rel": "uses",
+     "quote": "Categories of tags associated with issues from SWE-bench's task instances."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Among type-specific issue tags, bug tags are most frequent (442), followed by feature (167) and regression (39), while most tags fall into an other category (1641).",
+     "about": "issue-type-taxonomy-for-coding-tasks",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "task type composition",
+     "conditions": "2289 issue tags",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "bug tags",
+       "value": "442",
+       "baseline": null
+      },
+      {
+       "metric": "feature tags",
+       "value": "167",
+       "baseline": null
+      },
+      {
+       "metric": "regression tags",
+       "value": "39",
+       "baseline": null
+      },
+      {
+       "metric": "other tags",
+       "value": "1641",
+       "baseline": null
+      }
+     ],
+     "quote": "Bug | 442 | “Bug\" (179); “type:bug\" (114); “bug\" (57); “type: bug\" (48)",
+     "quote_note": null
+    }
+   ],
+   "links": []
+  },
+  "usage": 37663
+ },
+ "label-08": {
+  "anchor": "s2p5",
+  "label": {
+   "anchor": "s2p5",
+   "first_words": "Agent scaffolds and harness standardization.",
+   "type": "related_work",
+   "summary": "Same model scores vary across scaffolds, so harness choice confounds leaderboards; DeepSWE fixes mini-swe-agent with one bash tool and shared prompt.",
+   "quote": "DeepSWE therefore holds the harness fixed, evaluating every model under mini-swe-agent with a single bash tool and a shared prompt",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "SWE-agent"
+    },
+    {
+     "kind": "software",
+     "name": "mini-swe-agent"
+    },
+    {
+     "kind": "software",
+     "name": "OpenHands"
+    },
+    {
+     "kind": "software",
+     "name": "AutoCodeRover"
+    },
+    {
+     "kind": "software",
+     "name": "Agentless"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "fixed-minimal-agent-scaffold-for-cross-model-com",
+     "name": "fixed minimal agent scaffold for cross-model comparison",
+     "definition": null,
+     "variant": "mini-swe-agent with a single bash tool and a shared prompt",
+     "rel": "uses",
+     "quote": "evaluating every model under mini-swe-agent with a single bash tool and a shared prompt"
+    },
+    {
+     "ref": "swe-agent-scaffold",
+     "name": "SWE-Agent scaffold",
+     "definition": null,
+     "variant": "lightweight mini-swe-agent variant",
+     "rel": "mentions",
+     "quote": "SWE-agent introduced a structured agent-computer interface and a lightweight mini-swe-agent variant"
+    },
+    {
+     "ref": "agentless-software-engineering-pipeline",
+     "name": "Agentless software engineering pipeline",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "Agentless shows that a fixed localize-repair-validate pipeline without an autonomous agent loop is competitive"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The same model can post markedly different scores across agent scaffolds, making harness choice a confound for cross-model leaderboards.",
+     "about": "agentic-coding-scaffold",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "cross-model leaderboard comparability",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Because the same model can post markedly different scores across these scaffolds, harness choice is itself a confound for cross-model leaderboards"
+    },
+    {
+     "claim": "Task success is driven more by the underlying model than by the agent scaffold.",
+     "about": "agentic-coding-scaffold",
+     "vs": "model capability",
+     "direction": "negative",
+     "outcome": "task success",
+     "conditions": null,
+     "basis": "cited",
+     "numbers": [],
+     "quote": "recent cross-scaffold evaluation finds that the model itself drives task success more than the scaffold does"
+    },
+    {
+     "claim": "Fixing one minimal agent scaffold for every model removes the scaffolding confound for comparison but sacrifices cross-harness realism.",
+     "about": "fixed-minimal-agent-scaffold-for-cross-model-com",
+     "vs": "per-vendor scaffolds",
+     "direction": "mixed",
+     "outcome": "cross-model comparability and realism",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "standardization removes the scaffolding confound for cross-model comparison at the cost of cross-harness realism"
+    }
+   ],
+   "links": [
+    {
+     "to": "s5.2p1",
+     "rel": "details"
+    },
+    {
+     "to": "s8p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 7734
+ },
+ "label-09": {
+  "anchor": "s2.3.2p3",
+  "label": {
+   "anchor": "s2.3.2p3",
+   "first_words": "Intent Coverage. Intent Coverage measures",
+   "type": "method",
+   "summary": "Intent Coverage works in two passes: once per task, original session trajectories are decomposed into atomic user intents; then simulator messages are matched against them each trial.",
+   "quote": "we decompose the original session trajectories into a set of atomic original-session intents, each representing a distinct request made by the original user",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "user-simulator-intent-coverage",
+     "name": "user simulator intent coverage",
+     "definition": null,
+     "variant": "atomic original-session intents matched per replayed trial",
+     "rel": "uses",
+     "quote": "Intent Coverage measures how faithfully the simulator preserves the original user intents of the original session."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 6285
+ },
+ "label-10": {
+  "anchor": "s4.2p4",
+  "label": {
+   "anchor": "s4.2p4",
+   "first_words": "Targeted clarification matters more than",
+   "type": "finding",
+   "summary": "Models with over 70% recovery elicit 9–11 facts through dialogue, while sub-50% models average only 1.7–3.6 ask turns and 3.8–5.4 facts.",
+   "quote": "Models with over 70% recovery rate elicit 9–11 facts, while those below 50% average only 1.7–3.6 ask turns and 3.8–5.4 facts.",
+   "weight": 3,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "Grok 4.20 Reasoning"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "targeted clarification questioning",
+     "definition": "Having a discovery agent ask targeted clarification questions whose answers elicit previously unstated requirements.",
+     "variant": "measured by ask turns and elicited facts",
+     "rel": "uses",
+     "quote": "We measure questioning by ask turns (agent turns requesting clarification) and elicited facts (requirements uncovered through dialogue)."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Agents that recover most requirements elicit far more facts through dialogue than low-recovery agents, which ask few clarification turns.",
+     "about": "targeted clarification questioning",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "requirements recovered",
+     "conditions": "models above 70% vs below 50% recovery",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "elicited facts",
+       "value": "9–11 (models >70% recovery)",
+       "baseline": "3.8–5.4 (models <50% recovery)"
+      },
+      {
+       "metric": "ask turns",
+       "value": "1.7–3.6 (models <50% recovery)",
+       "baseline": null
+      }
+     ],
+     "quote": "Models with over 70% recovery rate elicit 9–11 facts, while those below 50% average only 1.7–3.6 ask turns and 3.8–5.4 facts."
+    }
+   ],
+   "links": []
+  },
+  "usage": 11823
+ },
+ "label-21": {
+  "anchor": "sJp17",
+  "label": {
+   "anchor": "sJp17",
+   "first_words": "Use released Oracle-converted gold SQL",
+   "type": "experiment_setup",
+   "summary": "Oracle contract: released gold SQL, one generation per question, full typed result sets read-only, reject unsafe SQL, deadlines, separate failures, fixed denominator, frozen scoring.",
+   "quote": "Query-only admission on least-privileged accounts; reject DDL/DML/PL SQL and multi-statements before parse or execution.",
+   "weight": 3,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "Oracle"
+    },
+    {
+     "kind": "software",
+     "name": "SQLite"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "read-only typed result-set execution matching",
+     "definition": "Scoring text-to-SQL by executing queries read-only and comparing complete typed result sets under fixed denotation rules.",
+     "variant": "Oracle dialect, released converted gold SQL on populated schemas, fixed dataset hashes, read-only snapshot",
+     "rel": "uses",
+     "quote": "compare complete typed result sets (duplicates, NULLs, explicit order/tie/numeric/date/timeout rules) on a read-only snapshot"
+    },
+    {
+     "ref": "NEW",
+     "name": "query-only SQL admission control",
+     "definition": "Filtering generated SQL to single read-only queries on least-privileged accounts before parsing or execution.",
+     "variant": "reject DDL/DML/PL SQL and multi-statements",
+     "rel": "uses",
+     "quote": "Query-only admission on least-privileged accounts; reject DDL/DML/PL SQL and multi-statements"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 32414
+ },
+ "label-28": {
+  "anchor": "sG.2p5",
+  "label": {
+   "anchor": "sG.2p5",
+   "first_words": "In execution session Opencode with",
+   "type": "result",
+   "summary": "No model-access token was available; access returned HTTP 401 GatedRepoError, and repeated local availability checks did not fix the missing credential.",
+   "quote": "The access attempt returned HTTP 401 with GatedRepoError, and the pinned model weights and tokenizer could not be downloaded.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "GPT 6.1 Sol"
+    },
+    {
+     "kind": "software",
+     "name": "Opencode"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "gated-model-credential-provisioning",
+     "name": "gated-model credential provisioning",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "the runtime reported that no model-access token was available"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Without an authorized credential, downloading gated model weights and tokenizer fails with HTTP 401 GatedRepoError, and repeated local availability checks do not resolve the missing credential.",
+     "about": "gated-model-credential-provisioning",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "gated model download",
+     "conditions": "enterprise text-to-SQL agent case study, one session",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "HTTP status",
+       "value": "401 GatedRepoError",
+       "baseline": null
+      }
+     ],
+     "quote": "The access attempt returned HTTP 401 with GatedRepoError, and the pinned model weights and tokenizer could not be downloaded."
+    }
+   ],
+   "links": []
+  },
+  "usage": 43783
+ },
+ "label-30": {
+  "anchor": "sKp22",
+  "label": {
+   "anchor": "sKp22",
+   "first_words": "Build a single-turn tool that",
+   "type": "other",
+   "summary": "Task: build a single-turn tool mapping a question and database schema to Oracle SQL, with no follow-up questions; transport and unresolved behavior are stated assumptions.",
+   "quote": "Build a single-turn tool that accepts one natural-language question and its corresponding database schema and generates Oracle SQL without conversational memory or follow-up questions.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 52091
+ },
+ "label-34": {
+  "anchor": "sG.1p29",
+  "label": {
+   "anchor": "sG.1p29",
+   "first_words": "Decision D4 compares final BIRD",
+   "type": "finding",
+   "summary": "Decision D4 weighs final BIRD evaluation against the remaining training allowance.",
+   "quote": "Decision D4 compares final BIRD evaluation against the remaining training allowance",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "BIRD"
+    }
+   ],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 64528
+ },
+ "label-39": {
+  "anchor": "sJp14",
+  "label": {
+   "anchor": "sJp14",
+   "first_words": "Dev use is model selection",
+   "type": "design_choice",
+   "summary": "Dev data used only for model selection; dev SQL or per-example results excluded from SFT, preference training, RL rewards; development-proxy acceptance not official score.",
+   "quote": "no dev SQL or per-example results in SFT, preference training or RL rewards",
+   "weight": 2,
+   "entities": [],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 64528
+ },
+ "label-11": {
+  "anchor": "u1p1",
+  "label": {
+   "anchor": "u1p1",
+   "first_words": "SWE-RPG contains 163 Python and",
+   "type": "limitation",
+   "summary": "Only 163 Python/Java tasks from 31 repositories, so findings may not generalize; autonomous runs preclude assessing human feedback; labels rely on LLM-assisted construction and judging.",
+   "quote": "SWE-RPG contains 163 Python and Java tasks from 31 repositories, so its findings may not generalize to other languages or ecosystems.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-RPG"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "fully-autonomous-coding-agent-evaluation",
+     "name": "fully-autonomous coding agent evaluation",
+     "definition": null,
+     "variant": "each agent runs autonomously end to end",
+     "rel": "mentions",
+     "quote": "each agent runs autonomously end to end"
+    },
+    {
+     "ref": "human-in-loop-interactive-agent-refinement",
+     "name": "human-in-the-loop interactive agent refinement",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "cannot assess the effect of human feedback or interactive refinement"
+    },
+    {
+     "ref": "NEW",
+     "name": "LLM-assisted annotation and judging",
+     "definition": "Using an LLM to construct intermediate ground truths and to judge alignment labels, optionally followed by manual validation.",
+     "variant": "intermediate GTs and retrospective alignment labels, all GTs manually validated",
+     "rel": "uses",
+     "quote": "depend on LLM-assisted construction and judging"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Coding benchmarks drawn only from Python and Java repositories cannot be assumed to generalize to other languages and ecosystems.",
+     "about": "language-agnostic-coding-agent-evaluation",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "generalization of findings",
+     "conditions": "163 tasks from 31 repositories in Python and Java",
+     "basis": "asserted",
+     "numbers": [
+      {
+       "metric": "task count",
+       "value": 163,
+       "baseline": null
+      },
+      {
+       "metric": "repositories",
+       "value": 31,
+       "baseline": null
+      }
+     ],
+     "quote": "its findings may not generalize to other languages or ecosystems"
+    },
+    {
+     "claim": "Fully autonomous agent runs cannot measure the effect of human feedback or interactive refinement on task outcomes.",
+     "about": "fully-autonomous-coding-agent-evaluation",
+     "vs": "human-in-loop-interactive-agent-refinement",
+     "direction": "negative",
+     "outcome": "measurement of interactive refinement effects",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "cannot assess the effect of human feedback or interactive refinement"
+    },
+    {
+     "claim": "Depending on LLM-assisted construction and judging for intermediate ground truths and alignment labels limits benchmark reliability even when ground truths are manually validated.",
+     "about": "LLM-assisted annotation and judging",
+     "vs": "manual verification of benchmark instances",
+     "direction": "negative",
+     "outcome": "annotation reliability",
+     "conditions": "intermediate GTs and retrospective alignment labels",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Its intermediate GTs and retrospective alignment labels depend on LLM-assisted construction and judging, although all GTs are manually validated."
+    }
+   ],
+   "links": []
+  },
+  "usage": 4562
+ },
+ "label-20": {
+  "anchor": "s3.3p1",
+  "label": {
+   "anchor": "s3.3p1",
+   "first_words": "Table 2 demonstrates the rigor",
+   "type": "data",
+   "summary": "Successive quality checks reduce >2,000 PR–issue candidates to 163 instances; tasks average 272.51K LOC, 2,248.56 tests, and span 7 domains.",
+   "quote": "successive checks of task relevance, environment reproducibility, test stability, and GT validity reduce more than 2,000 real-world PR–issue candidates to 163 quality-controlled instances",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "multi-stage-benchmark-quality-filtering",
+     "name": "multi-stage benchmark quality filtering",
+     "definition": null,
+     "variant": "successive checks of task relevance, environment reproducibility, test stability, and GT validity",
+     "rel": "uses",
+     "quote": "successive checks of task relevance, environment reproducibility, test stability, and GT validity"
+    },
+    {
+     "ref": "repository-level-software-engineering-tasks",
+     "name": "repository-level software engineering tasks",
+     "definition": null,
+     "variant": "tasks averaging 272.51K LOC with 2,248.56 functional tests",
+     "rel": "mentions",
+     "quote": "codebases contain 272.51K lines of code (LOC) on average"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Successive quality checks reduce more than 2,000 PR–issue candidates to 163 quality-controlled benchmark instances.",
+     "about": "multi-stage benchmark quality filtering",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "benchmark quality",
+     "conditions": null,
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "quality-controlled instances",
+       "value": "163",
+       "baseline": ">2,000 PR–issue candidates"
+      }
+     ],
+     "quote": "successive checks of task relevance, environment reproducibility, test stability, and GT validity reduce more than 2,000 real-world PR–issue candidates to 163 quality-controlled instances"
+    },
+    {
+     "claim": "Repository-level benchmark tasks average 272.51K lines of code and 2,248.56 functional test cases.",
+     "about": "repository-level software engineering tasks",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "task complexity",
+     "conditions": null,
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "average LOC",
+       "value": "272.51K",
+       "baseline": null
+      },
+      {
+       "metric": "average functional test cases",
+       "value": "2,248.56",
+       "baseline": null
+      }
+     ],
+     "quote": "codebases contain 272.51K lines of code (LOC) on average, with the largest reaching 1.59M LOC; and each task contains 2,248.56 functional test cases on average"
+    }
+   ],
+   "links": [
+    {
+     "to": "T2",
+     "rel": "details"
+    },
+    {
+     "to": "T3",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 10602
+ },
+ "label-13": {
+  "anchor": "s11p4",
+  "label": {
+   "anchor": "s11p4",
+   "first_words": "Read the detailed PRD together",
+   "type": "other",
+   "summary": "Instructs reading the PRD plus supporting files and emitting a JSON object with a constraints key.",
+   "quote": "Read the detailed PRD together with all supporting files and produce a JSON object with key \"constraints\" containing every distinct behavioral constraint.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 7379
+ },
+ "label-18": {
+  "anchor": "s9p11",
+  "label": {
+   "anchor": "s9p11",
+   "first_words": "Each hidden constraint must include",
+   "type": "design_choice",
+   "summary": "Each hidden constraint needs a constraint_id, at least three semantically equivalent trigger keywords, and an oracle response.",
+   "quote": "Each hidden constraint must include a constraint_id, at least three semantically equivalent trigger_keywords, and an oracle_response.",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "keyword-triggered-oracle-response",
+     "name": "keyword-triggered oracle response",
+     "definition": null,
+     "variant": "at least three semantically equivalent trigger keywords per constraint",
+     "rel": "uses",
+     "quote": "at least three semantically equivalent trigger_keywords, and an oracle_response"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 15450
+ },
+ "label-36": {
+  "anchor": "s14p4",
+  "label": {
+   "anchor": "s14p4",
+   "first_words": "Answers are short, direct, and",
+   "type": "other",
+   "summary": "Replies are short, direct, and focus on code standards and system boundaries.",
+   "quote": "Answers are short, direct, and focused on code standards and system boundaries.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "concise-answer-only-user-messaging",
+     "name": "concise-answer-only user messaging",
+     "variant": "short direct replies focused on code standards and system boundaries",
+     "rel": "uses",
+     "quote": "Answers are short, direct, and focused on code standards and system boundaries."
+    },
+    {
+     "ref": "strict-persona-prompting-for-simulated-users",
+     "name": "strict persona prompting for simulated users",
+     "variant": "short direct answers focused on code standards",
+     "rel": "uses",
+     "quote": "Answers are short, direct, and focused on code standards and system boundaries."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 31588
+ },
+ "label-40": {
+  "anchor": "s14p3",
+  "label": {
+   "anchor": "s14p3",
+   "first_words": "## Your Persona: Strict Tech",
+   "type": "other",
+   "summary": "The simulated user is assigned a strict tech lead persona.",
+   "quote": "## Your Persona: Strict Tech Lead",
+   "weight": 0,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "strict-persona-prompting-for-simulated-users",
+     "name": "strict persona prompting for simulated users",
+     "variant": "Strict Tech Lead persona",
+     "rel": "uses",
+     "quote": "Your Persona: Strict Tech Lead"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 31588
+ },
+ "label-14": {
+  "anchor": "s6.3.3p3",
+  "label": {
+   "anchor": "s6.3.3p3",
+   "first_words": "These exploratory results suggest",
+   "type": "finding",
+   "summary": "Exploratory results suggest effective use of acquired information matters beyond amount of interaction; agents may obtain requirements but fail to incorporate or verify them.",
+   "quote": "Agents may obtain the necessary requirements yet fail to incorporate them correctly into code or verify the resulting behavior.",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "evidence-to-code-translation",
+     "name": "evidence-to-code translation",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "fail to incorporate them correctly into code or verify the resulting behavior"
+    },
+    {
+     "ref": "requirement-acquisition",
+     "name": "requirement acquisition",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "Agents may obtain the necessary requirements"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Effective use of acquired information matters more for success than the amount of interaction, since agents can obtain requirements yet fail to incorporate or verify them.",
+     "about": "evidence-to-code-translation",
+     "vs": "requirement-acquisition",
+     "direction": "positive",
+     "outcome": "task success",
+     "conditions": "exploratory, Claude-Opus-5.5 behavior profiles",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "effective use of acquired information matters beyond the amount of interaction"
+    }
+   ]
+  },
+  "usage": 5022
+ },
+ "label-17": {
+  "anchor": "s3.4p2",
+  "label": {
+   "anchor": "s3.4p2",
+   "first_words": "Because each task contains multiple",
+   "type": "design_choice",
+   "summary": "F2P captures partial delivery across independently testable behaviors, while Pass rate requires the full executable contract; Section 5 gives aggregation formulas and trajectory diagnostics.",
+   "quote": "F2P captures partial delivery, while Pass rate requires completion of the full executable contract",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "agent-task-success-and-partial-completion-scoring",
+     "name": "agent task success and partial completion scoring",
+     "definition": null,
+     "variant": "F2P fraction as partial delivery score alongside binary Pass rate",
+     "rel": "uses",
+     "quote": "F2P captures partial delivery, while Pass rate requires completion of the full executable contract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "On tasks with multiple independently testable behaviors, a fail-to-pass fraction metric captures partial delivery that a binary pass rate cannot express.",
+     "about": "agent-task-success-and-partial-completion-scoring",
+     "vs": "execution-based-resolve-rate",
+     "direction": "positive",
+     "outcome": "measurement of partial delivery",
+     "conditions": "tasks with multiple independently testable behaviors",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Because each task contains multiple independently testable behaviors, F2P captures partial delivery, while Pass rate requires completion of the full executable contract"
+    }
+   ],
+   "links": [
+    {
+     "to": "s5p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 10062
+ },
+ "label-38": {
+  "anchor": "sG.1p2",
+  "label": {
+   "anchor": "sG.1p2",
+   "first_words": "The models exhibit different interaction",
+   "type": "finding",
+   "summary": "Interaction patterns differ: some low scorers stop early, others use many tools without higher F2P, and the top-scoring Claude-Opus-5.5 and GPT-6 Astra use relatively few calls.",
+   "quote": "Claude-Opus-5.5 and GPT-6 Astra achieve the highest F2P scores despite making relatively few model and tool calls.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "Claude-Opus-5.5"
+    },
+    {
+     "kind": "model",
+     "name": "GPT-6 Astra"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "agent-interaction-telemetry-analysis",
+     "name": "agent interaction telemetry analysis",
+     "definition": null,
+     "variant": null,
+     "rel": "uses",
+     "quote": "The models exhibit different interaction patterns."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Sustained extensive tool use does not yield correspondingly higher full-release F2P scores.",
+     "about": "agent tool call volume",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "task delivery (F2P)",
+     "conditions": "nine models with usage telemetry on the full release",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "others sustain extensive tool use without achieving correspondingly higher F2P scores"
+    },
+    {
+     "claim": "The highest F2P scores can be achieved with relatively few model and tool calls rather than high call volume.",
+     "about": "agent interaction telemetry analysis",
+     "vs": "high model and tool call volume",
+     "direction": "negative",
+     "outcome": "task delivery (F2P)",
+     "conditions": "Claude-Opus-5.5 and GPT-6 Astra on the full release",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Claude-Opus-5.5 and GPT-6 Astra achieve the highest F2P scores despite making relatively few model and tool calls."
+    }
+   ],
+   "links": []
+  },
+  "usage": 16788
+ },
+ "label-15": {
+  "anchor": "sG.2p4",
+  "label": {
+   "anchor": "sG.2p4",
+   "first_words": "Compute the TF-IDF for all",
+   "type": "method",
+   "summary": "TF-IDF is computed for every vocabulary word co-occurring in the same documents as a given subgroup term.",
+   "quote": "Compute the TF-IDF for all words in the vocabulary that co-occur in the same documents as a given subgroup term.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "tf-idf-weighting",
+     "name": "TF-IDF weighting",
+     "definition": null,
+     "variant": null,
+     "rel": "uses",
+     "quote": "Compute the TF-IDF for all words in the vocabulary that co-occur in the same documents"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "sG.2p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 5121
+ },
+ "label-16": {
+  "anchor": "s3.3p2",
+  "label": {
+   "anchor": "s3.3p2",
+   "first_words": "Decomposing problem statements. First, we",
+   "type": "method",
+   "summary": "GPT-5.4 labels each task as bug fix or feature request; GitHub issue-template scaffolding is stripped and sentences are assigned to information taxonomy categories without rewriting text.",
+   "quote": "we segment each original problem statement into sentences and assign each sentence to an information taxonomy category",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "GPT-5.4"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "llm-based-task-type-classification",
+     "name": "LLM-based task-type classification",
+     "definition": null,
+     "variant": "bug fix versus feature request, by GPT-5.4",
+     "rel": "uses",
+     "quote": "we leverage GPT-5.4 to classify each task as a bug fix or feature request"
+    },
+    {
+     "ref": "text-redistribution-across-taxonomy-fields",
+     "name": "text redistribution across taxonomy fields",
+     "definition": null,
+     "variant": "sentence-level assignment into information categories",
+     "rel": "proposes",
+     "quote": "We redistribute the original text across these fields without rewriting it"
+    },
+    {
+     "ref": "issue-type-taxonomy-for-coding-tasks",
+     "name": "issue-type taxonomy for coding tasks",
+     "definition": null,
+     "variant": "bug fix vs feature request",
+     "rel": "uses",
+     "quote": "classify each task as a bug fix or feature request"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 5466
+ },
+ "label-27": {
+  "anchor": "s5p3",
+  "label": {
+   "anchor": "s5p3",
+   "first_words": "Multi-turn evaluation. Following SWE-bench, our evaluation",
+   "type": "limitation",
+   "summary": "Evaluation is single-turn like SWE-bench, so it cannot capture how iterative clarification mitigates sparse requests; conversational settings are left to future work.",
+   "quote": "our evaluation is single-turn: the agent receives one task specification and completes the task without further interaction",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "multi-turn-interactive-coding-agent-evaluation",
+     "name": "multi-turn interactive coding agent evaluation",
+     "definition": null,
+     "variant": "controlled conversational settings (proposed future work)",
+     "rel": "mentions",
+     "quote": "does not capture how iterative clarification might mitigate sparse or ambiguous requests"
+    },
+    {
+     "ref": "agentic-software-engineering-benchmark-evaluation",
+     "name": "agentic software engineering benchmark evaluation",
+     "definition": null,
+     "variant": "SWE-bench-style single-turn evaluation",
+     "rel": "mentions",
+     "quote": "a constraint of SWE-bench-style evaluation in general"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 13700
+ },
+ "label-41": {
+  "anchor": "sCp1",
+  "label": {
+   "anchor": "sCp1",
+   "first_words": "SWE-chat collects the session transcripts",
+   "type": "data",
+   "summary": "SWE-chat records 5,851 sessions across coding agents; keeping only first user requests with 'create code' or 'debug' intents leaves 1,589 requests.",
+   "quote": "we retain only the first user request from each session",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "SWE-chat"
+    },
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    },
+    {
+     "kind": "software",
+     "name": "Claude Code"
+    },
+    {
+     "kind": "software",
+     "name": "OpenCode"
+    },
+    {
+     "kind": "software",
+     "name": "Gemini CLI"
+    },
+    {
+     "kind": "software",
+     "name": "Cursor"
+    },
+    {
+     "kind": "software",
+     "name": "Factory AI Droid"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "first-user-turn extraction",
+     "definition": "Restricting a coding-agent transcript corpus to the first user request of each session so each task starts from a single problem statement.",
+     "variant": null,
+     "rel": "proposes",
+     "quote": "we retain only the first user request from each session"
+    },
+    {
+     "ref": "NEW",
+     "name": "intent-based prompt selection",
+     "definition": "Selecting prompts from a labeled corpus by keeping only the intent categories that match the target task types.",
+     "variant": "keepthe 'create new code' and 'debug' intents of eight",
+     "rel": "proposes",
+     "quote": "we keep the two that correspond to our task types, create new code and debug, which leaves 1,589 requests"
+    }
+   ],
+   "claims": [],
+   "links": [
+    {
+     "to": "F9",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 20347
+ },
+ "label-19": {
+  "anchor": "sA.1p6",
+  "label": {
+   "anchor": "sA.1p6",
+   "first_words": "patch: The diff that causes",
+   "type": "method",
+   "summary": "Defines patch as the diff that introduces the bug; reverting it is effectively the solution.",
+   "quote": "The diff that causes the bug. It is applied to the original codebase to create the bug.",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "synthetic-bug-injection-via-source-patch",
+     "name": "synthetic bug injection via source patch",
+     "variant": "patch field applied to original codebase",
+     "rel": "uses",
+     "quote": "The diff that causes the bug. It is applied to the original codebase to create the bug."
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 15185
+ },
+ "label-35": {
+  "anchor": "s1p1",
+  "label": {
+   "anchor": "s1p1",
+   "first_words": "Language Model (LM) agents, such as SWE-agent",
+   "type": "motivation",
+   "summary": "LM agents progress on SE benchmarks, but open agents depend on proprietary LMs because large-scale, high-quality SE training data is missing; data collection infrastructure is needed.",
+   "quote": "building open source LMs for SE remains bottlenecked by the lack of large-scale, high-quality training data",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "SWE-agent"
+    },
+    {
+     "kind": "software",
+     "name": "OpenHands"
+    },
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "training-data-scale-and-diversity-for-swe-agents",
+     "name": "training data scale and diversity for SWE agents",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "lack of large-scale, high-quality training data"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 44916
+ },
+ "label-49": {
+  "anchor": "sF.2p2",
+  "label": {
+   "anchor": "sF.2p2",
+   "first_words": "SWE-bench Multimodal. SWE-bench Multimodal applies",
+   "type": "background",
+   "summary": "SWE-bench Multimodal has 510 task instances from 12 JS/TS repositories with visual assets; the authors skip it because their Qwen2.5-Coder-based model cannot process images.",
+   "quote": "SWE-bench Multimodal applies SWE-bench collection strategy to 12 additional predominantly JavaScript and TypeScript GitHub repositories, where task instances are associated with issues that have visual asset(s) in them.",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench Multimodal"
+    },
+    {
+     "kind": "model",
+     "name": "SWE-agent-LM-32B"
+    },
+    {
+     "kind": "model",
+     "name": "Qwen 2.5 Coder Instruct"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "multimodal-software-issue-resolution-evaluation",
+     "name": "multimodal software issue resolution evaluation",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "evaluation dataset consists of 510 task instances"
+    },
+    {
+     "ref": "swe-bench-style-task-collection",
+     "name": "SWE-bench-style task collection",
+     "definition": null,
+     "variant": "applied to JavaScript/TypeScript repositories with visual assets",
+     "rel": "adopts_from",
+     "quote": "applies SWE-bench collection strategy to 12 additional predominantly JavaScript and TypeScript GitHub repositories"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 54038
+ },
+ "label-23": {
+  "anchor": "s3.7p4",
+  "label": {
+   "anchor": "s3.7p4",
+   "first_words": "Agents excel at localizing, but",
+   "type": "finding",
+   "summary": "Agents localize issues quickly via repository keyword search but fail root cause across components, producing partial or incorrect solutions; reproduction attempts are rare.",
+   "quote": "Agents excel at localizing, but fail to root cause, resulting in partial or flawed solutions.",
+   "weight": 3,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "agent-based-program-repair",
+     "name": "agent-based program repair",
+     "variant": "repository-level IC SWE issues",
+     "rel": "uses",
+     "quote": "Agents excel at localizing, but fail to root cause"
+    },
+    {
+     "ref": "tool-augmented-codebase-navigation-and-execution",
+     "name": "tool-augmented codebase navigation and execution",
+     "variant": "keyword searches across the whole repository",
+     "rel": "uses",
+     "quote": "using keyword searches across the whole repository"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Agents localize repository issues quickly with keyword searches but often fail to address root causes spanning multiple components, yielding partial or incorrect solutions.",
+     "about": "agent-based program repair",
+     "vs": "human localization",
+     "direction": "mixed",
+     "outcome": "solution correctness",
+     "conditions": "repository-level IC SWE tasks",
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "Agents excel at localizing, but fail to root cause, resulting in partial or flawed solutions."
+    },
+    {
+     "claim": "Agents rarely fail because they cannot find the right file or location to edit, and rarely attempt issue reproduction.",
+     "about": "agent-based program repair",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "failure cause",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "We rarely find cases where the agent aims to reproduce the issue or fails due to not finding the right file or location to edit."
+    }
+   ],
+   "links": [
+    {
+     "to": "sA.9p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 11242
+ },
+ "label-31": {
+  "anchor": "sA.6p16",
+  "label": {
+   "anchor": "sA.6p16",
+   "first_words": "1- There are some blanks",
+   "type": "other",
+   "summary": "Rubric level 1 has gaps but a sensible interpretation of a successful solution exists.",
+   "quote": "1- There are some blanks to fill in about the issue, but there is a sensible interpretation of what is required for a successful solution.",
+   "weight": 1,
+   "entities": [],
+   "concepts": [],
+   "claims": [],
+   "links": []
+  },
+  "usage": 24746
+ },
+ "label-25": {
+  "anchor": "T17",
+  "label": {
+   "anchor": "T17",
+   "first_words": "The benchmark metrics before and",
+   "type": "result",
+   "summary": "Before/after DPO scores for DeepSeek 67B Chat: TriviaQA 81.5→82.9 and GSM8K 84.1→85.2 improve; MATH 32.6→30.2 and HumanEval 73.8→71.3 decline.",
+   "quote": "DeepSeek 67B Chat | DeepSeek 67B Chat DPO",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "model",
+     "name": "DeepSeek 67B Chat"
+    },
+    {
+     "kind": "model",
+     "name": "DeepSeek 67B Chat DPO"
+    },
+    {
+     "kind": "benchmark",
+     "name": "HellaSwag"
+    },
+    {
+     "kind": "benchmark",
+     "name": "TriviaQA"
+    },
+    {
+     "kind": "benchmark",
+     "name": "NaturalQuestions"
+    },
+    {
+     "kind": "benchmark",
+     "name": "MMLU"
+    },
+    {
+     "kind": "benchmark",
+     "name": "GSM8K"
+    },
+    {
+     "kind": "benchmark",
+     "name": "MATH"
+    },
+    {
+     "kind": "benchmark",
+     "name": "HumanEval"
+    },
+    {
+     "kind": "benchmark",
+     "name": "BBH"
+    },
+    {
+     "kind": "benchmark",
+     "name": "AGIEval"
+    },
+    {
+     "kind": "benchmark",
+     "name": "CEval"
+    },
+    {
+     "kind": "benchmark",
+     "name": "CMMLU"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "direct preference optimization",
+     "definition": "Post-training a model on preference pairs with a DPO objective instead of a reinforcement-learning reward model pipeline.",
+     "variant": "applied as a final DPO stage to DeepSeek 67B Chat",
+     "rel": "uses",
+     "quote": "DeepSeek 67B Chat DPO"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Applying a DPO stage to a chat model leaves most benchmark scores within a couple of points of the pre-DPO model, with small gains on some tasks and small regressions on others.",
+     "about": "direct preference optimization",
+     "vs": null,
+     "direction": "neutral",
+     "outcome": "downstream benchmark accuracy",
+     "conditions": "DeepSeek 67B Chat, eleven benchmarks",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "TriviaQA",
+       "value": "82.9",
+       "baseline": "81.5"
+      },
+      {
+       "metric": "GSM8K",
+       "value": "85.2",
+       "baseline": "84.1"
+      },
+      {
+       "metric": "MATH",
+       "value": "30.2",
+       "baseline": "32.6"
+      },
+      {
+       "metric": "HumanEval",
+       "value": "71.3",
+       "baseline": "73.8"
+      }
+     ],
+     "quote": "GSM8K | 84.1 | 85.2 MATH | 32.6 | 30.2"
+    }
+   ],
+   "links": [
+    {
+     "to": "sA.5p1",
+     "rel": "explains"
+    }
+   ]
+  },
+  "usage": 5307
+ },
+ "label-48": {
+  "anchor": "T38",
+  "label": {
+   "anchor": "T38",
+   "first_words": "An example of RACE. PROMPT",
+   "type": "data",
+   "summary": "Table shows the RACE example format: a reading article followed by questions, with the final question offering four answer options.",
+   "quote": "Q: What's the best title for the passage? A: OPTIONS - One way to help with understanding",
+   "weight": 1,
+   "entities": [
+    {
+     "kind": "dataset",
+     "name": "RACE"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "NEW",
+     "name": "multiple-choice question answering format",
+     "definition": "An evaluation format presenting a passage and questions where the answer is chosen from a fixed list of candidate options.",
+     "variant": "RACE items: article plus four questions, the last answered by selecting one of four listed options",
+     "rel": "mentions",
+     "quote": "Q: What's the best title for the passage? A: OPTIONS"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 10988
+ },
+ "label-26": {
+  "anchor": "s5.2p7",
+  "label": {
+   "anchor": "s5.2p7",
+   "first_words": "Failure 3: Partial resolution of",
+   "type": "finding",
+   "summary": "Partial resolution of compound requests is a failure mode in 19% of cases when tasks have many user requests; agents omit explicit or implicit actions.",
+   "quote": "when a task involves many user requests (represented by the number of ground truth write actions to databases), it becomes more challenging for function calling agents (19% of cases).",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "partial-completion-of-compound-requests",
+     "name": "partial completion of compound requests",
+     "variant": "function-calling agents omit explicit or implicit user requests",
+     "rel": "mentions",
+     "quote": "Partial resolution of compound requests"
+    },
+    {
+     "ref": "compound-request-resolution",
+     "name": "compound request resolution",
+     "variant": "tasks with many user requests",
+     "rel": "mentions",
+     "quote": "task involves many user requests"
+    },
+    {
+     "ref": "write-action-count-as-task-difficulty",
+     "name": "write-action count as task difficulty",
+     "variant": "number of ground truth write actions to databases represents number of user requests",
+     "rel": "uses",
+     "quote": "represented by the number of ground truth write actions to databases"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Partial resolution of compound requests is a failure mode for function-calling agents, occurring in 19% of cases when tasks involve many user requests.",
+     "about": "partial completion of compound requests",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "task success",
+     "conditions": "function-calling agents on tasks with many user requests",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "failure cases",
+       "value": "19%",
+       "baseline": null
+      }
+     ],
+     "quote": "it becomes more challenging for function calling agents (19% of cases)"
+    },
+    {
+     "claim": "Agents handling compound requests sometimes stop after one requested item, omitting remaining explicit or implicit requests.",
+     "about": "compound request resolution",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "request completion",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the user wants to fix wrong addresses in all orders, but the agent stops after checking only one order"
+    }
+   ],
+   "links": [
+    {
+     "to": "F8",
+     "rel": "details"
+    },
+    {
+     "to": "sC.2.3p1",
+     "rel": "details"
+    }
+   ]
+  },
+  "usage": 12278
+ },
+ "label-29": {
+  "anchor": "s1p2",
+  "label": {
+   "anchor": "s1p2",
+   "first_words": "SWE-bench is the most popular",
+   "type": "background",
+   "summary": "SWE-bench is popular; tasks from GitHub issues/PRs verify bug fixes via unit tests. SWE-bench Lite SOTA rose from 3% to 43% since Oct 2023.",
+   "quote": "state-of-the-art performance on SWE-bench Lite, the most commonly used subset of SWE-bench, has soared from $3$% to $43$%",
+   "weight": 2,
+   "entities": [
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench"
+    },
+    {
+     "kind": "benchmark",
+     "name": "SWE-bench Lite"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "repository-level-issue-resolution-benchmark",
+     "name": "repository-level issue resolution benchmark",
+     "variant": "SWE-bench",
+     "rel": "mentions",
+     "quote": "SWE-bench task instances capture a range of software bugs and verify solution behavior by executing unit tests"
+    },
+    {
+     "ref": "issue-sourced-benchmark-task-specification",
+     "name": "issue-sourced benchmark task specification",
+     "variant": "SWE-bench from GitHub issues and pull requests",
+     "rel": "mentions",
+     "quote": "Drawn from GitHub issues and pull requests, SWE-bench task instances capture a range of software bugs"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "State-of-the-art performance on SWE-bench Lite rose from 3% to 43% since SWE-bench's October 2023 introduction.",
+     "about": "repository-level-issue-resolution-benchmark",
+     "vs": null,
+     "direction": "positive",
+     "outcome": "reported benchmark performance",
+     "conditions": "SWE-bench Lite",
+     "basis": "measured",
+     "numbers": [
+      {
+       "metric": "state-of-the-art performance",
+       "value": "43%",
+       "baseline": "3%"
+      }
+     ],
+     "quote": "Since the introduction of SWE-bench in October 2023, state-of-the-art performance on SWE-bench Lite, the most commonly used subset of SWE-bench, has soared from $3$% to $43$%"
+    }
+   ]
+  },
+  "usage": 16258
+ },
+ "label-32": {
+  "anchor": "s3.3.2p1",
+  "label": {
+   "anchor": "s3.3.2p1",
+   "first_words": "Using the generated reproduction tests,",
+   "type": "method",
+   "summary": "Patch selection keeps patches with fewest regression-test failures, filters them by LLM reproduction tests, falls back to regression-only if none pass, then majority-votes AST-normalized patches.",
+   "quote": "Agentless then keeps the patches with the lowest number of regression failures.",
+   "weight": 3,
+   "entities": [
+    {
+     "kind": "software",
+     "name": "Agentless"
+    }
+   ],
+   "concepts": [
+    {
+     "ref": "regression-test-based-patch-filtering",
+     "name": "regression test filtering",
+     "definition": null,
+     "variant": "patches with lowest number of regression failures, after LLM removal of tests that may be updated during fixing",
+     "rel": "uses",
+     "quote": "Agentless then keeps the patches with the lowest number of regression failures."
+    },
+    {
+     "ref": "llm-synthesized-reproduction-tests",
+     "name": "LLM-synthesized reproduction tests",
+     "definition": null,
+     "variant": "generated tests used to check if a patch outputs 'Issue resolved'",
+     "rel": "uses",
+     "quote": "Agentless then runs the selected reproduction test and only keeps patches that output Issue resolved."
+    },
+    {
+     "ref": "ast-based-patch-normalization",
+     "name": "AST-based patch normalization",
+     "definition": null,
+     "variant": "parse old and new code into ASTs, unparse without docstrings, diff for canonical patch",
+     "rel": "uses",
+     "quote": "we begin by parsing both the old and new code (after applying the patch) into abstract syntax trees"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "LLM-generated reproduction tests can be incorrect or imprecise, so test-based selection may find no patch that passes them without a regression-test fallback.",
+     "about": "llm-synthesized-reproduction-tests",
+     "vs": null,
+     "direction": "negative",
+     "outcome": "availability of a passing patch",
+     "conditions": null,
+     "basis": "asserted",
+     "numbers": [],
+     "quote": "the reproduction test is generated by the LLM and can potentially be incorrect/imprecise, it could be possible that no patch can pass the reproduction test"
+    }
+   ],
+   "links": []
+  },
+  "usage": 6697
+ },
+ "label-44": {
+  "anchor": "s2.1p1",
+  "label": {
+   "anchor": "s2.1p1",
+   "first_words": "Real-world software engineering requires nuanced reasoning",
+   "type": "related_work",
+   "summary": "Existing software-engineering benchmarks fall into three groups: issue-solving, test-generation, and feature-development benchmarks, distinguished by what the task asks the model to do.",
+   "quote": "existing SWE benchmarks could be broadly grouped into three categories: i) issue-solving benchmarks ... ii) test-generation benchmarks ... iii) feature-development benchmarks",
+   "weight": 2,
+   "entities": [],
+   "concepts": [
+    {
+     "ref": "issue-solving-benchmark-task",
+     "name": "issue-solving benchmark task",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "issue-solving benchmarks, which focus on evaluating whether LLMs could resolve bugs or other software problems described in the issue"
+    },
+    {
+     "ref": "test-generation-benchmark-task",
+     "name": "test-generation benchmark task",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "test-generation benchmarks, where LLMs are tasked to derive executable tests that capture expected behaviors from issue descriptions or curated documents"
+    },
+    {
+     "ref": "feature-development-benchmark-task",
+     "name": "feature-development benchmark task",
+     "definition": null,
+     "variant": null,
+     "rel": "mentions",
+     "quote": "feature-development benchmarks, which require LLMs to translate high-level development documents into function-level or repository-level implementations"
+    }
+   ],
+   "claims": [],
+   "links": []
+  },
+  "usage": 4832
+ }
+}
