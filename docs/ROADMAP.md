@@ -29,11 +29,11 @@ tie-breaks), not the owner; commit locally always, push only with the owner's OK
 1. RECIPE_V0 (mop) → proxy experiments list exists; first: Dolma 3 vs SmolLM-Corpus (+DCLM, FineWeb-Edu) at DataDecide 152M / 14.7B tokens.
 2. Needs a GPU: the ryzen 4090 is off limits without the owner → **owner decision**: when/where to run proxies.
 3. elbowgrease/LLM_PLAN.md (0.6B code model) after the proxy arena works.
-4. Fill recipe gaps: Dolmino 7B components, SmolLM3 reasoning-mix shares, mix licences/dates.
+4. Fill recipe gaps: DONE 2026-11-30 Dolmino 7B components (24, HF card), SmolLM3 reasoning-mix shares (smoltalk2 card, 53.19/46.81); still open: data dates of the SmolLM3 mixes, per-component licences and languages.
 
 ## D. Goal 2/3 features (not started)
 - Papers as entities + BibTeX/citation export; CSV/SVG export with a source per value.
-- Data-mix pages, pipeline-step pages with ablation evidence, lineage graphs (models, datasets).
+- DONE 2026-11-30: data-mix pages (#/mixes, #/mix/<id>), pipeline-step pages (#/steps, #/step/<type>), lineage graphs (#/lineage, embedded in #/dataset and #/model); py/lineage_api.py.
 - Tokenizer pages; contamination evidence.
 - "What changed" feed for the catalogue (diff between builds).
 - Architecture diff view; adoption share per period for every idea (modern canon + history).

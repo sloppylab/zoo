@@ -145,3 +145,5 @@ setfield,hf:cerebras/SlimPajama-627B,data_to,2023-03,https://www.cerebras.ai/blo
 setfield,hf:cerebras/SlimPajama-627B,data_dates_how,derived: SlimPajama is a cleaned subset of RedPajama-Data-1T (card: dump from 2023-03-20); start not stated,same
 setfield,hf:allenai/OLMoE-mix-0924,data_to,2023-10,OLMoE paper arXiv 2409.02060: mix of DCLM-Baseline (CC before 2023) and Dolma 1.7 (cutoff Oct 2023)
 setfield,hf:allenai/OLMoE-mix-0924,data_dates_how,derived: latest of components DCLM-Baseline (2022) and Dolma 1.7 (Oct 2023); start not stated,same
+setfield,hf:allenai/dolma3_dolmino_mix-100B-1025,data_to,2024-12,"inferred, not stated on the card: the 'Common Crawl (High Q.)' (22.5%) and 'STEM-Heavy Crawl' slices are drawn from the Dolma 3 pool, whose crawl ends 2024-12 (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025; pool: arXiv 2512.13961); the synthetic slices were generated later"
+setfield,hf:allenai/dolma3_dolmino_mix-100B-1025,data_dates_how,inherited from Dolma 3 pool crawl cutoff,"see data_to row; card https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025 gives no date"

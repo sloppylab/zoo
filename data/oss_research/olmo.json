@@ -1836,10 +1836,179 @@
    "tokens": 100000000000,
    "docs": null,
    "languages": "en",
-   "description": "7B midtraining mix (OLMo-midtraining-mix-0625-100B); component table for this exact version not separately verified.",
+   "description": "7B midtraining mix (stage 2 of Olmo 3 7B), 99.95B tokens, 236M documents; 24 sources, component table read from the HF card of this exact version (created 2025-10-12). Paper: arXiv 2512.13961.",
    "synthetic": true,
    "built_by_code_repo": "https://github.com/allenai/dolma3",
-   "components": [],
+   "components": [
+    {
+     "name": "TinyMATH Mind",
+     "hf_id": null,
+     "share_pct": 0.9,
+     "tokens": 898000000,
+     "note": "Math (synth); 1.52M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "TinyMATH PoT",
+     "hf_id": null,
+     "share_pct": 0.24,
+     "tokens": 241000000,
+     "note": "Math (synth); 758K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "CraneMath",
+     "hf_id": null,
+     "share_pct": 5.63,
+     "tokens": 5620000000,
+     "note": "Math (synth); 7.24M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "MegaMatt",
+     "hf_id": null,
+     "share_pct": 1.73,
+     "tokens": 1730000000,
+     "note": "Math (synth); 3.23M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Dolmino Math",
+     "hf_id": null,
+     "share_pct": 10.7,
+     "tokens": 10700000000,
+     "note": "Math (synth); 22.3M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "StackEdu (FIM)",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": "Code; 16.2M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "CraneCode",
+     "hf_id": null,
+     "share_pct": 10.0,
+     "tokens": 10000000000,
+     "note": "Python (synth); 11.7M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Reddit To Flashcards",
+     "hf_id": null,
+     "share_pct": 5.9,
+     "tokens": 5900000000,
+     "note": "QA (synth); 101M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Wiki To RCQA",
+     "hf_id": null,
+     "share_pct": 3.0,
+     "tokens": 3000000000,
+     "note": "QA (synth); 16.3M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Nemotron Synth QA",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": "QA (synth); 10.6M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Math Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.38,
+     "tokens": 381000000,
+     "note": "Thinking (synth); 401K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Code Meta-Reasoning",
+     "hf_id": null,
+     "share_pct": 0.46,
+     "tokens": 459000000,
+     "note": "Thinking (synth); 398K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Program-Verifiable",
+     "hf_id": null,
+     "share_pct": 0.16,
+     "tokens": 159000000,
+     "note": "Thinking (synth); 158K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "OMR Rewrite FullThoughts",
+     "hf_id": null,
+     "share_pct": 0.85,
+     "tokens": 850000000,
+     "note": "Thinking (synth); 394K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "QWQ Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": "Thinking (synth); 401K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "General Reasoning Mix",
+     "hf_id": null,
+     "share_pct": 1.87,
+     "tokens": 1870000000,
+     "note": "Thinking (synth); 732K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Gemini Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 0.25,
+     "tokens": 246000000,
+     "note": "Thinking (synth); 85.1K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Llama Nemotron Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": "Thinking (synth); 368K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "OpenThoughts2 Reasoning Traces",
+     "hf_id": null,
+     "share_pct": 1.25,
+     "tokens": 1250000000,
+     "note": "Thinking (synth); 402K documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Tulu 3 SFT",
+     "hf_id": null,
+     "share_pct": 1.1,
+     "tokens": 1100000000,
+     "note": "Instruction (synth); 1.45M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Dolmino 1 Flan",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 5000000000,
+     "note": "Instruction (synth); 14.8M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "OLMOCR Science PDFs (High Q.)",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": "PDFs; 1.20M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "STEM-Heavy Crawl",
+     "hf_id": null,
+     "share_pct": 5.0,
+     "tokens": 4990000000,
+     "note": "Web pages; 5.53M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    },
+    {
+     "name": "Common Crawl (High Q.)",
+     "hf_id": null,
+     "share_pct": 22.5,
+     "tokens": 22400000000,
+     "note": "Web pages; 18.3M documents; card table 'Dataset Sources' (https://huggingface.co/datasets/allenai/dolma3_dolmino_mix-100B-1025)"
+    }
+   ],
    "pipeline": []
   },
   {

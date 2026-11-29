@@ -891,21 +891,21 @@
      "kind": "midtrain",
      "license": null,
      "tokens": 35000000000,
-     "description": "SmolLM3 reasoning mid-training after long-context extension. Blog (https://huggingface.co/blog/smollm3): 'Our mid-training dataset contained 35B tokens sourced from Open Thought's OpenThoughts3-1.2M and a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1. We used the ChatML chat template and wrapped packing ... We trained the model for 4 (~140B tokens) epochs'. The blog gives no split between the two sources, so shares are null; no yaml config for this stage in smollm3-configs.",
+     "description": "SmolLM3 reasoning mid-training after long-context extension. Blog (https://huggingface.co/blog/smollm3): 'Our mid-training dataset contained 35B tokens sourced from Open Thought's OpenThoughts3-1.2M and a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1. We used the ChatML chat template and wrapped packing ... We trained the model for 4 (~140B tokens) epochs'. The blog gives no split; the smoltalk2 card (Mid config: Llama-Nemotron R1 53.19% / OpenThoughts3 46.81% of 35.17B tokens) does; no yaml config for this stage in smollm3-configs.",
      "components": [
       {
        "name": "OpenThoughts3-1.2M",
        "hf_id": "open-thoughts/OpenThoughts3-1.2M",
-       "share_pct": null,
-       "tokens": null,
-       "note": "blog says 'sourced from Open Thought's OpenThoughts3-1.2M'; share not published (https://huggingface.co/blog/smollm3)"
+       "share_pct": 46.81,
+       "tokens": 16464200000,
+       "note": "blog: 'sourced from Open Thought's OpenThoughts3-1.2M'; 1,135,104 examples, 16464.2M tokens = 46.81% of tokens (smoltalk2 card, Mid config, https://huggingface.co/datasets/HuggingFaceTB/smoltalk2)"
       },
       {
        "name": "Llama-Nemotron-Post-Training-Dataset-v1.1 (subset, R1 reasoning traces)",
        "hf_id": null,
-       "share_pct": null,
-       "tokens": null,
-       "note": "blog: 'a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1'; share not published (https://huggingface.co/blog/smollm3)"
+       "share_pct": 53.19,
+       "tokens": 18707900000,
+       "note": "blog: 'a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1'; 3,644,790 examples, 18707.9M tokens = 53.19% of tokens (smoltalk2 card, Mid config, https://huggingface.co/datasets/HuggingFaceTB/smoltalk2)"
       }
      ],
      "pipeline": []
