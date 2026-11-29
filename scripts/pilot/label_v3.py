@@ -22,7 +22,7 @@ JUDGE_LOG = os.path.join(ZOO, "scripts/pilot/judge_log.jsonl")   # every pairwis
 EMB_CACHE = os.path.join(ZOO, "scripts/pilot/emb_cache.npz")
 E5 = os.path.expanduser("~/disk/sloppylab/mop/classifiers/v2/emb/e5s")
 MODEL = "deepseek-v4.1-flash"
-PROMPT_VERSION = "v3.1"   # bump with every SYS change; stored as out["prompt"] so labels from different prompts are never mixed silently
+PROMPT_VERSION = "v3.2"   # bump with every SYS change; stored as out["prompt"] so labels from different prompts are never mixed silently
 
 # ---------- embeddings (multilingual-e5-small int8, CPU) ----------
 tok = Tokenizer.from_file(f"{E5}/tokenizer.json"); tok.enable_truncation(512); tok.enable_padding(pad_id=1, pad_token="<pad>")
@@ -116,12 +116,23 @@ def by_key():
 
 # ---------- LLM ----------
 env = dict(l.strip().split("=", 1) for l in open(os.path.join(ZOO, "secrets/env")) if "=" in l and not l.startswith("#"))
-KEY, SESSION = env["OPENCODE_GO_API_KEY"], str(uuid.uuid4()); USAGE = []; FAILED = []
+KEY, SESSION = env.get("OPENCODE_GO_API_KEY"), str(uuid.uuid4()); USAGE = []; FAILED = []
 sys.path.insert(0, os.path.join(ZOO, "py")); import obs   # pipeline observability: run per paper, LLM spend vs caps (data/obs.db, docs/OBSERVABILITY.md)
 RUN = obs.Run("label" if os.environ.get("LABEL_ONLY") or not os.environ.get("REUSE") else "resolve", item=AX, version="v3", batch=os.environ.get("OBS_BATCH"),
-              params={"cmd": ("LABEL_ONLY=1 " if os.environ.get("LABEL_ONLY") else "REUSE=1 " if os.environ.get("REUSE") else "") + "scripts/pilot/label_v3.py . " + AX, "model": MODEL, "reasoning": os.environ.get("REASONING")})
+              params={"cmd": ("LABEL_ONLY=1 " if os.environ.get("LABEL_ONLY") else "REUSE=1 " if os.environ.get("REUSE") else "") + "scripts/pilot/label_v3.py . " + AX, "model": ("claude-" + os.environ.get("ZOO_CLAUDE_MODEL", "haiku")) if os.environ.get("ZOO_LLM", "claude") == "claude" else MODEL, "reasoning": os.environ.get("REASONING")})
 RUN.finish_at_exit()
+sys.path.insert(0, os.path.join(ZOO, "scripts/pilot")); import llm_claude
+BACKEND = os.environ.get("ZOO_LLM", "claude")   # claude = Claude Code CLI on the subscription (haiku; ZOO_CLAUDE_MODEL=sonnet); opencode = DeepSeek via OpenCode Go
 def llm(system, user, max_tokens=16000, **extra):
+    if BACKEND == "claude":
+        err = None
+        for _ in range(3):
+            try:
+                t, u = llm_claude.chat(system, user); USAGE.append(u); obs.llm("claude-" + u["model"], u["prompt_tokens"], u["completion_tokens"], usd=0)
+                if "{" not in t: raise ValueError("no JSON in reply (%d chars)" % len(t))
+                return json.loads(t[t.find("{"): t.rfind("}") + 1])
+            except Exception as e: err = e; print("  llm retry:", str(e)[:200], flush=True); time.sleep(3)
+        print("  llm FAILED:", str(err)[:200], flush=True); FAILED.append(str(err)[:200]); return {}
     req = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "max_tokens": max_tokens, "temperature": 0.1, **extra}
     err = None; obs.check_budget((len(system) + len(user)) / 3.5 * 0.15e-6 + 8000 * 0.6e-6)   # raises BudgetExceeded (not retried) before a call that would cross a cap
     for _ in range(3):
@@ -156,7 +167,7 @@ Return ONLY JSON: {{"chunks":[...]}} with one object per chunk given, in the sam
   Prefer a CANDIDATE slug whenever it is the same concept, even if this paper uses a different variant of it.
   Each: {{"ref": slug from CANDIDATE CONCEPTS or "NEW", "name": canonical name, "definition": one neutral sentence (only when NEW),
     "variant": this paper's specific setting or null,
-    "rel": proposes (ONLY if the chunk explicitly claims it is new: "we propose/introduce/present") | uses | adopts_from (taken from a named
+    "rel": proposes (ONLY if the chunk explicitly claims it is new: "we propose/introduce/present") | uses (an existing method applied; NEVER when the chunk says "we propose/introduce/present/design": that is proposes) | adopts_from (taken from a named
            prior work) | compares | replaces (used instead of an alternative) | mentions,
     "quote": verbatim span from this chunk naming or describing it}}.
 - "claims": what the chunk says WORKS or DOES NOT WORK, as reusable statements about concepts. Only claims stated in this chunk:
@@ -166,7 +177,12 @@ Return ONLY JSON: {{"chunks":[...]}} with one object per chunk given, in the sam
   ("the tool can select patches that ..."); background or motivation sentences ("the full benchmark is costly"); logs, tool output, code.
   Such chunks also get no concepts when they only contain tool output, a log line, a prompt placeholder like {{severity_instruction}}, or a code signature.
   A concept must be named or described by the chunk itself, never inferred from neighbouring text.
-  "basis": measured ONLY when the quote itself has a number or a table cell; a qualitative remark about this paper's own runs is asserted;
+  GROUNDING: every concept name, "about" and "vs" must be a thing this chunk's own words name or describe; do not add scope, setting or detail
+  ("long-horizon", "agentic", a method name) that appears only elsewhere in the paper. A result of a MODEL or SYSTEM is about that model/system's
+  approach, never about the evaluation method (judge, benchmark, metric) used to measure it; if the chunk names no reusable approach, give "claims": [].
+  If the quote does not contain the claim's subject, the claim is wrong: pick another quote or drop it.
+  "basis": a ranking, comparison, agreement or difference this chunk reports from this paper's own experiments is measured even without a digit
+  (e.g. "humans and the judge rank X identically", "the model struggles on Y in our runs"); asserted is only for unsupported opinion. Otherwise measured ONLY when the quote itself has a number or a table cell; a qualitative remark about this paper's own runs is asserted;
   anecdotes and single examples are asserted. "direction" is the effect on the "about" concept's outcome ("agents fail to find the root cause"
   is negative about the agent, not positive about root-cause analysis). Do not write "for every / all X" unless every case in the chunk supports it.
   "vs" is the alternative the chunk compares against; it may be a paraphrase of the chunk's wording, but null when the chunk names none. Each:

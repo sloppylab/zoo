@@ -422,7 +422,7 @@ KNOWN = [("2611.20218", "2412.14161", "simulated colleagues / digital employees"
 
 
 def r_known(ctx):
-    L = library(ctx["root"]); R = {i["slug"]: i.get("parent") for i in _registry(ctx["root"])}
+    L = library(ctx["root"]); RG = _registry(ctx["root"]); R = {i["slug"]: i.get("parent") for i in RG}; RN = {i["slug"]: i["name"].lower() for i in RG}
     def anc(s):
         o = {s}
         while R.get(s) and R[s] not in o: s = R[s]; o.add(s)
@@ -431,6 +431,9 @@ def r_known(ctx):
     for a, b, what, kw in KNOWN:
         if a not in L or b not in L or "label" not in L[a] or "label" not in L[b]: w.append(dict(label="%s + %s" % (a, b), note="not labelled yet")); continue
         A, B = set(L[a]["label"]["ideas"]), set(L[b]["label"]["ideas"]); sh = {x for x in A & B if any(k in x for k in kw)}
+        if not sh:   # no shared concept: a shared general category (taxonomy parent) named after the topic counts
+            shc = {x for x in (set().union(*[anc(s) for s in A]) & set().union(*[anc(s) for s in B])) if any(k in (RN.get(x) or x) for k in kw)}
+            if shc: sh = shc
         if sh: ok += 1; w.append(dict(label="%s + %s share %s" % (a, b, sorted(sh)[0]), link=["idea", sorted(sh)[0], {}]))
         else:
             aa = set().union(*[anc(s) for s in A]) & set().union(*[anc(s) for s in B]); near = sorted(s for s in A for _ in [0] if any(t in s for t in ("colleague", "employee")))[:2] + sorted(s for s in B if any(t in s for t in ("colleague", "employee")))[:2]

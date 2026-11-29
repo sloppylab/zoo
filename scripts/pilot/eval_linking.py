@@ -21,7 +21,7 @@ ap.add_argument("--registry", default=os.path.join(ZOO, "scripts/pilot/ideas_reg
 ap.add_argument("--gold", default=os.path.join(ZOO, "tests/ideas/gold_pairs.csv"))
 ap.add_argument("--cache", default=os.path.join(ZOO, "scripts/pilot/emb_cache.npz"))
 ap.add_argument("--judge-cache", default=os.path.join(ZOO, "tests/ideas/judge_cache.json"))
-ap.add_argument("--rejudge", choices=["v3", "v4", "v5"])
+ap.add_argument("--rejudge", choices=["v3", "v4", "v5", "v5h", "v5s"])
 args = ap.parse_args()
 
 REG = json.load(open(args.registry)); SL = {x["slug"]: x for x in REG}
@@ -81,6 +81,10 @@ def slug_of(name, v="v3"): return KM[v].get(NK[v](name))
 # ---------- gold rows -> entries ----------
 class Pair: pass
 P = []
+for r in GOLD:   # slugs that consolidate.py merged away: follow the name (names and aliases survive as aliases of the survivor)
+    for side in "ab":
+        if r[side + "_slug"] not in SL: r[side + "_slug"] = slug_of(r[side + "_name"], "v4") or slug_of(r[side + "_name"]) or r[side + "_slug"]
+GOLD = [r for r in GOLD if r["a_slug"] in SL and r["b_slug"] in SL]
 for i, r in enumerate(GOLD):
     p = Pair(); p.__dict__.update(r); p.i = i
     p.merged_row = r["a_slug"] == r["b_slug"]
@@ -146,6 +150,7 @@ def _label_v3_const(name):   # the live judge prompt of label_v3.py (that script
     t = ast.parse(open(os.path.join(ZOO, "scripts/pilot/label_v3.py")).read())
     return ast.literal_eval(next(n.value for n in t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == name))
 JSYS["v5"] = _label_v3_const("JUDGE_SYS")   # j2
+JSYS["v5h"] = JSYS["v5s"] = JSYS["v5"]   # same j2 prompt through the Claude CLI: h = haiku, s = sonnet
 def jkey(p): return p.a_name + " || " + p.b_name
 def rejudge(v):
     import urllib.request, uuid, time
@@ -156,6 +161,14 @@ def rejudge(v):
         ch = items[s:s + 12]
         txt = "\n".join(f"{n}. A = {(p.b_text if sw else p.a_text)}\n   B = {(p.a_text if sw else p.b_text)}" for n, (p, sw) in enumerate(ch))
         for _ in range(3):
+            if v in ("v5h", "v5s"):
+                try:
+                    sys.path.insert(0, os.path.join(ZOO, "scripts/pilot")); import llm_claude
+                    t, u = llm_claude.chat(JSYS[v], txt, "haiku" if v == "v5h" else "sonnet"); r = json.loads(t[t.find("{"): t.rfind("}") + 1])["r"]
+                    tin += u["prompt_tokens"]; tout += u["completion_tokens"]
+                    if len(r) == len(ch): break
+                except Exception as e: print("retry", str(e)[:120]); time.sleep(3)
+                continue
             req = {"model": "deepseek-v4.1-flash", "messages": [{"role": "system", "content": JSYS[v]}, {"role": "user", "content": txt}],
                    "max_tokens": 8000, "temperature": 0.1, "reasoning_effort": "low"}
             try:
@@ -183,8 +196,8 @@ def conf(preds):          # preds: pair -> 'same'|'child_of'|'different'|None ; 
     pr, rc = prf(tp, fp, fn); return pr, rc, ctp, clink, len(cl), fp, fn
 print("\n(b) judge vs gold (cached decisions on every gold pair; pairs shown in alternating order)")
 print("   variant  same-P  same-R  same-F1  child_of exact  child_of linked  FP same  3-class acc")
-for v in ("v3", "v4"):
-    if v not in JC: print(f"   {v:<7}  (no cache: run with --rejudge {v})"); continue
+for v in ("v3", "v4", "v5", "v5h", "v5s"):
+    if v not in JC: print(f"   {v:<7}  (no cache)"); continue
     pr = [(p, ("child_of" if jrel(v, p) == "child_of" else jrel(v, p))) for p in P]
     pr = [(p, r or "different") for p, r in pr]
     P_, R_, ctp, cl_, n_c, fp, fn = conf(pr); f1 = 2 * P_ * R_ / (P_ + R_) if P_ + R_ else float("nan")
