@@ -31,6 +31,10 @@ CREATE TABLE IF NOT EXISTS paper_chunks (id INTEGER PRIMARY KEY, paper_id INTEGE
   anchor TEXT NOT NULL, kind TEXT, section TEXT, text TEXT NOT NULL, UNIQUE (paper_id, anchor));
 CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(text, content='paper_chunks', content_rowid='id');
 
+-- Title + abstract search (external content: filled by `zoo paper discover --source kaggle-arxiv`).
+CREATE VIRTUAL TABLE IF NOT EXISTS papers_fts USING fts5(title, abstract, content='papers', content_rowid='id');
+CREATE INDEX IF NOT EXISTS papers_doi_lower ON papers(lower(doi));
+
 CREATE TABLE IF NOT EXISTS paper_links (id INTEGER PRIMARY KEY, paper_id INTEGER NOT NULL REFERENCES papers ON DELETE CASCADE,
   target_kind TEXT NOT NULL,   -- model|dataset|benchmark|code_repo|hf_repo|org|url
   target_id INTEGER, target_raw TEXT,

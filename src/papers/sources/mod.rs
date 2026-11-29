@@ -9,6 +9,7 @@
 mod arxiv;
 mod hfcards;
 mod hfdaily;
+mod kaggle;
 mod openalex;
 mod store;
 mod util;
@@ -39,6 +40,8 @@ pub enum Source {
     OpenalexVenues,
     /// arXiv ids found in model and dataset text already in the DB (no network).
     HfCards,
+    /// Kaggle arXiv metadata dump (local zip): cs.* and stat.ML papers, no network.
+    KaggleArxiv,
 }
 
 impl Source {
@@ -50,6 +53,7 @@ impl Source {
             Source::OpenalexRefs => "openalex-refs",
             Source::OpenalexVenues => "openalex-venues",
             Source::HfCards => "hf-cards",
+            Source::KaggleArxiv => "kaggle-arxiv",
         }
     }
 }
@@ -156,6 +160,9 @@ pub fn run(db_path: &Path, lib: &Library, source: Source, opts: &Opts) -> Result
 }
 
 pub fn run_with(db_path: &Path, lib: &Library, source: Source, opts: &Opts, net: &mut dyn Fetcher) -> Result<()> {
+    if source == Source::KaggleArxiv {
+        return kaggle::run(db_path, lib, opts);
+    }
     let mut conn = db::open(db_path)?;
     let tx = conn.transaction()?;
     let mut ctx = Ctx::new(lib.root(), net);
@@ -168,6 +175,7 @@ pub fn run_with(db_path: &Path, lib: &Library, source: Source, opts: &Opts, net:
         Source::OpenalexRefs => openalex::run_refs(&mut ctx, &mut store, opts),
         Source::OpenalexVenues => openalex::run_venues(&mut ctx, &mut store, opts),
         Source::HfCards => hfcards::run(&mut store, opts),
+        Source::KaggleArxiv => Ok(()),
     };
     let t = store.tally();
     tx.commit()?;

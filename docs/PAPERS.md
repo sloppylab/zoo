@@ -248,7 +248,7 @@ and `api_key` only from `OPENALEX_API_KEY` (keyless use now shares a small daily
 | `hf-cards` | arXiv ids in text already in the DB (dataset cards, descriptions, source URLs, raw HF payloads) | none | all | one scan |
 | OpenAlex counts | citation counts per paper (`zoo paper counts`, not a discovery source: finds no papers) | `works?filter=doi:<arXiv DOIs, 100 per request>&select=...` | papers never asked or asked over 7 days ago | about 12 KB per 3 papers, 106 requests for 10.5k papers |
 | Semantic Scholar | | needs an API key | | pending owner (key) |
-| arXiv bulk metadata (Kaggle dump) | | 1.9 GB zip, downloaded 2026-11-29: `library/_discovery/kaggle-arxiv/arxiv-v314.zip` | | no importer yet; scope pending owner (see "arXiv corpus sizes") |
+| `kaggle-arxiv` | arXiv bulk metadata (Kaggle dump), every `cs.*` paper plus `stat.ML`: title, abstract, first/latest version date, version count, categories, DOI. No authors (not imported). Existing papers only get empty fields filled and keep their tier; new rows are `count_only`; `paper_sources` source `kaggle-arxiv`. Abstracts and titles go into `papers_fts` (FTS5, external content `papers`); an index on `lower(papers.doi)` keeps DOI matching fast | the local `library/_discovery/kaggle-arxiv/*.zip` (1.9 GB, downloaded 2026-11-29), streamed with `unzip -p`, never unpacked | all | 1,072,847 papers in 90 s (first run: 1.06M new, 10.5k existing filled); DB 0.9 -> 3.5 GB; a re-run takes 30 s and writes nothing |
 | OpenAlex snapshot | | multi-GB download | | pending owner |
 
 Not found by any source yet: papers outside OpenAlex's computer-science field and venues without an OpenAlex source.

@@ -57,7 +57,7 @@ mod tests {
         init(&path)?;
         // FTS5 virtual tables add shadow tables (chunks_fts_data, ...): count the virtual table, not its shadows.
         let tables: i64 = open(&path)?.query_row(
-            "select count(*) from sqlite_master where type='table' and name not glob 'chunks_fts_*'",
+            "select count(*) from sqlite_master where type='table' and name not glob 'chunks_fts_*' and name not glob 'papers_fts_*'",
             [],
             |r| r.get(0),
         )?;
