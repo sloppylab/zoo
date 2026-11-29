@@ -67,3 +67,8 @@ Waiting on the owner: B1 top-100 labelling (postponed), C2 GPU for proxies, F de
 Throughput: Haiku ~9 min/paper serial, ~150/day at 4 parallel.
 ## Parse re-audit (after B3 / latex-6)
 Fresh seeded sample (Sonnet verdicts, Opus disputes) for text fidelity + role accuracy + tables; result on #/stage/parse.
+
+## Haiku parallelism (for B1 and later labelling)
+Ramp concurrency 4 → 8 → 16 claude -p workers; measure throughput, errors, rate-limit responses (obs); keep the highest
+error-free level. Shares the owner's Claude plan limits with interactive sessions: a guard pauses the batch on rate-limit
+errors. Each worker ≈ 200–300 MB RAM. Prefer larger calls (section batches) over more calls.
