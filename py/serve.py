@@ -8,7 +8,7 @@ import os, sys, json, time, threading, subprocess, sqlite3
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB") or os.path.join(ROOT, "registry.db"); RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_catalog, papers_api
+sys.path.insert(0, HERE); import export_catalog, papers_api, ideas_api
 _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 def dbkey():
     return tuple(os.stat(DB + s).st_mtime_ns if os.path.exists(DB + s) else 0 for s in ("", "-wal"))
@@ -144,10 +144,18 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, json.dumps(one, separators=(",", ":"))) if one else self._send(404, '{"error":"paper not found"}')
                 f = papers_api.pdf_path(ROOT, ax)
                 return self._send(200, open(f, "rb").read(), "application/pdf") if f else self._send(404, '{"error":"no PDF in the library"}')
+            if p == "/api/ideas":  # research ideas + merge suggestions (py/ideas_api.py); the Rust serve must port it
+                return self._send(200, json.dumps(ideas_api.build(ROOT, DB), separators=(",", ":")))
             if p == "/api/divergence": return self._send(200, json.dumps(export_catalog.build_div(DB), separators=(",", ":")))
         except Exception as e: return self._send(500, json.dumps({"error": str(e)}))
         self._send(404, '{"error":"not found"}')
     def do_POST(self):
+        if self.path == "/api/idea-decision":  # {a, b, decision: same|child_of|different} -> seeds/idea_decisions.csv
+            try:
+                j = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 10_000)))
+                ok, err = ideas_api.save_decision(ROOT, j.get("a"), j.get("b"), j.get("decision"))
+                return self._send(200 if ok else 400, json.dumps({"ok": ok, "error": err}))
+            except Exception as e: return self._send(400, json.dumps({"error": str(e)}))
         if self.path != "/api/ingest": return self._send(404, '{"error":"not found"}')
         n = int(self.headers.get("Content-Length", 0))
         if n <= 0 or n > 20_000_000: return self._send(400, '{"error":"bad size"}')
