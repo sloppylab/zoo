@@ -66,9 +66,10 @@ def load_registry():
         R.append({"slug": r["slug"], "name": r["name"], "aliases": [a for a in (r.get("aliases") or "").split("|") if a], "definition": r.get("summary") or "",
                   "parent": r.get("parent_slug") or None, "status": "seed", "papers": []})
     seen = {x["slug"] for x in R}
+    names = {name_key(n) for x in R for n in [x["name"]] + x["aliases"]}
     for r in csv.DictReader(open(os.path.join(ZOO, "seeds/arch_concepts.csv"))):
         s = "arch-" + re.sub(r"[^a-z0-9]+", "-", (r["facet"] + "-" + r["value"]).lower()).strip("-")
-        if s in seen: continue
+        if s in seen or name_key(r["title"]) in names: continue   # same concept already seeded from ideas.csv
         R.append({"slug": s, "name": r["title"], "aliases": [a for a in (r.get("aka") or "").split("|") if a] + [r["value"]], "definition": (r.get("summary") or "")[:300],
                   "parent": None, "status": "seed", "papers": []}); seen.add(s)
     return R
