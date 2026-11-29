@@ -16,3 +16,13 @@ StarCoder2Data,C++ (original),,StarCoder2Data,per-language subset of StarCoder2D
 StarCoder2Data,Java (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
 StarCoder2Data,JavaScript (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
 StarCoder2Data,Python (original),,StarCoder2Data,per-language subset of StarCoder2Data (Stack v2 + extras)
+Nemotron-CC pipeline (13 CC snapshots),HQ-Base,,Nemotron-CC,Nemotron-CC paper (arXiv 2412.02595) quality/synthetic subsets of the released Nemotron-CC; the paper's 'pipeline' label is the dataset itself
+Nemotron-CC pipeline (13 CC snapshots),HQ-Synthetic,,Nemotron-CC,Nemotron-CC paper (arXiv 2412.02595) quality/synthetic subsets of the released Nemotron-CC; the paper's 'pipeline' label is the dataset itself
+Nemotron-CC pipeline (13 CC snapshots),LQ-Base,,Nemotron-CC,Nemotron-CC paper (arXiv 2412.02595) quality/synthetic subsets of the released Nemotron-CC; the paper's 'pipeline' label is the dataset itself
+Nemotron-CC pipeline (13 CC snapshots),LQ-Synthetic,,Nemotron-CC,Nemotron-CC paper (arXiv 2412.02595) quality/synthetic subsets of the released Nemotron-CC; the paper's 'pipeline' label is the dataset itself
+FineWeb2 pipeline stage: LID + D + F (Arabic),Arabic / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked
+FineWeb2 pipeline stage: LID + D + F (Chinese),Chinese / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked
+FineWeb2 pipeline stage: LID + D + F (French),French / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked
+FineWeb2 pipeline stage: LID + D + F (Russian),Russian / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked
+FineWeb2 pipeline stage: LID + D + F (Thai),Thai / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked
+FineWeb2 pipeline stage: LID + D + F (Turkish),Turkish / LID + D + F,,fineweb-2,FineWeb2 paper (arXiv 2506.20920) final stage LID+dedup+filter = the released corpus; earlier stages (LID / LID + D) are intermediate and stay unlinked

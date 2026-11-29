@@ -1,0 +1,52 @@
+# slug,knowledge_cutoff,source,note: provider-stated knowledge cutoffs (no guesses). Written by py/import_knowledge_cutoff.py fetch (rows with source not starting https://openrouter.ai or https://platform.claude.com are hand-added and kept).
+slug,knowledge_cutoff,source,note
+claude-fable-5.2,2026-06,https://platform.claude.com/docs/en/about-claude/models/overview,Claude Fable 5.2: Training data cutoff row of the models overview ('Jun 2026')
+claude-haiku-5.5,2026-06,https://platform.claude.com/docs/en/about-claude/models/overview,Claude Haiku 5.5: Training data cutoff row of the models overview ('Jun 2026')
+claude-opus-4.1,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for anthropic/claude-opus-4.1
+claude-opus-5.5,2026-06,https://platform.claude.com/docs/en/about-claude/models/overview,Claude Opus 5.5: Training data cutoff row of the models overview ('Jun 2026')
+claude-sonnet-4.5,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for anthropic/claude-sonnet-4.5
+claude-sonnet-5.5,2026-06,https://platform.claude.com/docs/en/about-claude/models/overview,Claude Sonnet 5.5: Training data cutoff row of the models overview ('Jun 2026')
+codestral-2508,2025-03-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for mistralai/codestral-2508
+deepseek-v3,2024-07-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for deepseek/deepseek-chat
+gemini-2.5-flash,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-2.5-flash
+gemini-2.5-flash-image,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-2.5-flash-image
+gemini-2.5-flash-lite,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-2.5-flash-lite
+gemini-2.5-pro,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-2.5-pro
+gemini-2.5-pro-preview,2025-01-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-2.5-pro-preview
+gemini-3.1-flash-lite-image,2025-01-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-3.1-flash-lite-image
+gemini-3.5-flash,2025-01-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemini-3.5-flash
+gemma-2-27b-it,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemma-2-27b-it
+gemma-3-27b-it,2024-08-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for google/gemma-3-27b-it
+gpt-3.5-turbo-0613,2021-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-3.5-turbo-0613
+gpt-3.5-turbo-16k,2021-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-3.5-turbo-16k
+gpt-4,2021-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4
+gpt-4.1,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4.1
+gpt-4.1-mini,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4.1-mini
+gpt-4.1-nano,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4.1-nano
+gpt-4o,2023-10-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4o
+gpt-4o-mini,2023-10-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-4o-mini
+gpt-5,2024-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5
+gpt-5-mini,2024-05-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5-mini
+gpt-5-nano,2024-05-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5-nano
+gpt-5-pro,2024-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5-pro
+gpt-5.4-mini,2025-08-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.4-mini
+gpt-5.4-nano,2025-08-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.4-nano
+gpt-5.5,2025-12-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.5
+gpt-5.5-pro,2025-12-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.5-pro
+gpt-5.6-luna,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-luna
+gpt-5.6-luna-pro,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-luna-pro
+gpt-5.6-sol,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-sol
+gpt-5.6-sol-pro,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-sol-pro
+gpt-5.6-terra,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-terra
+gpt-5.6-terra-pro,2026-02-16,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/gpt-5.6-terra-pro
+grok-4.20,2025-09-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for x-ai/grok-4.20
+grok-4.20-multi-agent,2025-09-01,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for x-ai/grok-4.20-multi-agent
+llama-3.1-8b-instruct,2023-12-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for meta-llama/llama-3.1-8b-instruct
+mistral-large,2024-11-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for mistralai/mistral-large
+mistral-saba,2024-09-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for mistralai/mistral-saba
+nova-lite-v1,2024-10-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for amazon/nova-lite-v1
+nova-micro-v1,2024-10-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for amazon/nova-micro-v1
+nova-pro-v1,2024-10-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for amazon/nova-pro-v1
+o3,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/o3
+o3-pro,2024-06-30,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for openai/o3-pro
+qwen3-32b,2025-03-31,https://openrouter.ai/api/v1/models,OpenRouter model metadata knowledge_cutoff for qwen/qwen3-32b
