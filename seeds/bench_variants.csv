@@ -1,0 +1,5 @@
+# canon_name,variant_name,source,note: a "variant" link between benchmark rows that are related splits, not the same one (never merged).
+# Shown as benchmark_links kind=variant (label = note, url = source). Applied by py/apply_bench_identity.py.
+canon_name,variant_name,source,note
+GPQA diamond,GPQA,https://arxiv.org/abs/2311.12022,"Diamond is the 198-question high-agreement subset of GPQA (448 questions main); unqualified GPQA rows mix main-set (HELM, Open LLM Leaderboard normalized) and diamond-style reports and are kept apart"
+GPQA diamond,GPQA Extended,https://arxiv.org/abs/2311.12022,"Extended is the full 546-question set; diamond is a subset"

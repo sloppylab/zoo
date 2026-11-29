@@ -74,7 +74,15 @@ pub fn run(ctx: &mut Ctx, store: &mut Store, opts: &Opts) -> Result<()> {
     for day in first..=last {
         let date = super::ymd(day);
         let url = format!("https://huggingface.co/api/daily_papers?date={date}&limit={PAGE}");
-        let body = ctx.get("hf-daily", &format!("{date}.json"), &url, date == opts.today)?;
+        let body = match ctx.get("hf-daily", &format!("{date}.json"), &url, date == opts.today) {
+            Ok(b) => b,
+            // HF rate-limits anonymous clients (429 after retries): keep what was found, the next daily run asks again.
+            Err(e) if format!("{e:#}").contains("429") => {
+                eprintln!("paper discover: hf-daily {date}: rate limited (429), stopping; the next run retries");
+                break;
+            }
+            Err(e) => return Err(e),
+        };
         let Some(body) = body else { continue };
         let items = parse(&body).with_context(|| format!("hf-daily {date}"))?;
         if items.len() >= PAGE {

@@ -1,0 +1,35 @@
+# slug,field,value,source,note: applied by py/apply_model_fixes.py after every importer. Fields: params_total, params_active, is_moe, architecture_class, paradigm, model_card_url.
+# source = URL of the HF page/config the value comes from; closed API-only models have no public parameter counts and stay NULL.
+slug,field,value,source,note
+apertus-v1.5-70b,params_total,72005819139,https://huggingface.co/swiss-ai/Apertus-v1.5-70B,safetensors total from HF API
+apertus-v1.5-8b,params_total,8903547555,https://huggingface.co/swiss-ai/Apertus-v1.5-8B,safetensors total from HF API
+ar-stablelm-2-base,params_total,1644515328,https://huggingface.co/stabilityai/ar-stablelm-2-base,safetensors total from HF API
+tinyllama_v1.1,params_total,1100000000,https://huggingface.co/TinyLlama/TinyLlama_v1.1,pytorch_model.bin 4.4 GB fp32 / 4 = 1.10B
+open_llama_7b_v2,params_total,6740000000,https://huggingface.co/openlm-research/open_llama_7b_v2,13.48 GB bin / 2 bytes
+open_llama_3b_v2,params_total,3430000000,https://huggingface.co/openlm-research/open_llama_3b_v2,6.85 GB bin / 2 bytes
+redpajama-incite-7b-base,params_total,6920000000,https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Base,13.85 GB bin / 2 bytes
+redpajama-incite-7b-instruct,params_total,6920000000,https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct,13.85 GB bin / 2 bytes
+opt-1.3b,params_total,1320000000,https://huggingface.co/facebook/opt-1.3b,2.63 GB bin / 2 bytes
+minicpm-2b-sft-bf16,params_total,2730000000,https://huggingface.co/openbmb/MiniCPM-2B-sft-bf16,5.45 GB bin / 2 bytes (with embeddings)
+minicpm3-4b,params_total,4070000000,https://huggingface.co/openbmb/MiniCPM3-4B,8.15 GB bin / 2 bytes
+starcoderbase,params_total,15500000000,https://huggingface.co/bigcode/starcoderbase,model card: 15.5B; 63.3 GB fp32 bin / 4 = 15.8B
+crystalcoder,params_total,6580000000,https://huggingface.co/IFM/Crystal,13.15 GB bin / 2 bytes
+moxin-7b-llm,params_total,7240000000,https://huggingface.co/moxin-org/Moxin-7B-LLM,Mistral-7B architecture (config model_type mistral)
+moxin-7b-instruct,params_total,7240000000,https://huggingface.co/moxin-org/Moxin-7B-Instruct,Mistral-7B architecture (config model_type mistral)
+gpt-bert-baseline-babylm-strict,params_total,120000000,https://huggingface.co/BabyLM-community/GPT-BERT-baseline-babylm-Strict,0.48 GB fp32 bin / 4
+owsm_v4_medium_1b,params_total,1020000000,https://huggingface.co/espnet/owsm_v4_medium_1B,4.09 GB fp32 .pth / 4
+nanochat-d32,params_total,1880000000,https://huggingface.co/karpathy/nanochat-d32,"nanochat d32 depth-32 model, ~1.88B (karpathy/nanochat README)"
+k2-v2,params_total,70000000000,https://huggingface.co/IFM/K2-V2,model card: 70B dense (290 GB fp32 bin is 72.5B with overhead)
+k2-v2-instruct,params_total,70000000000,https://huggingface.co/IFM/K2-V2-Instruct,model card: 70B dense
+openvision-vit-large-patch14-224,params_total,415000000,https://huggingface.co/UCSC-VLAA/openvision-vit-large-patch14-224,open_clip bin 1.66 GB fp32 / 4 (image + text tower)
+openvision3-vit-large-patch2-32,params_total,300000000,https://huggingface.co/UCSC-VLAA/openvision3-vit-large-patch2-32,open_clip bin 1.21 GB fp32 / 4
+clip-vit-l-14-datacomp.xl-s13b-b90k,params_total,428000000,https://huggingface.co/laion/CLIP-ViT-L-14-DataComp.XL-s13B-b90K,CLIP ViT-L/14 image+text towers 428M; open_clip bin 1.71 GB fp32 / 4
+nvidia-nemotron-3-nano-30b-a3b-base-bf16,is_moe,1,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/main/config.json,"n_routed_experts 128, num_experts_per_tok 6"
+nvidia-nemotron-3-nano-30b-a3b-base-bf16,architecture_class,hybrid,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16/blob/main/config.json,"NemotronH: hybrid_override_pattern mixes Mamba (M), MoE (E) and attention (*) layers"
+nvidia-nemotron-3-nano-30b-a3b-base-bf16,paradigm,decoder_only,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,NemotronHForCausalLM
+nvidia-nemotron-3-nano-30b-a3b-base-bf16,params_active,3600000000.0,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,card: 3.6B active per token including embeddings (3.2B without)
+nvidia-nemotron-3-nano-30b-a3b-bf16,params_active,3600000000.0,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,card: 3.6B active per token including embeddings (3.2B without)
+nvidia-nemotron-3-ultra-550b-a55b-base-bf16,params_active,56058843136,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16,same architecture as the instruct row (id 39)
+nvidia-nemotron-3-ultra-550b-a55b-nvfp4,params_active,56058843136,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16,same architecture as the instruct row (id 39)
+nvidia-nemotron-nano-9b-v2-base,architecture_class,hybrid,https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base/blob/main/config.json,NemotronH hybrid_override_pattern: Mamba2 layers with 4 attention layers
+deepseek-v3,model_card_url,https://huggingface.co/deepseek-ai/DeepSeek-V3,https://huggingface.co/deepseek-ai/DeepSeek-V3,671B main + 14B MTP module = 684.5B safetensors total (HF API); 37B active

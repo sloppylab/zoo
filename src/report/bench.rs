@@ -350,7 +350,7 @@ pub fn verdict(c: &Card, min_models: usize) -> (Kind, String) {
         return (Kind::TooFew, format!("{} models scored, need {min_models}", c.n_models));
     }
     let floor = c.noise.unwrap_or(0.0).max(1.5);
-    if c.top5_mean >= 92.0 {
+    if c.top5_mean >= 88.0 {
         return (Kind::Saturated, format!("top-5 mean {:.1} of 100", c.top5_mean));
     }
     if c.top5_mean >= 85.0 && c.top10_std.is_some_and(|s| s < floor) {
@@ -1032,7 +1032,7 @@ mod tests {
             .collect();
         let c = build_card(&input(&s, &[], vec![]), "2026-11-27", 8).unwrap();
         assert_eq!(c.verdict, Kind::Saturated, "{}", c.reason);
-        assert!(c.top5_mean > 92.0);
+        assert!(c.top5_mean > 88.0);
     }
 
     #[test]

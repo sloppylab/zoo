@@ -55,6 +55,7 @@ step regrade-oss          .venv/bin/python -I py/regrade_oss.py registry.db
 step classify             .venv/bin/python -I py/classify_models.py registry.db
 step bench-identity       .venv/bin/python -I py/apply_bench_identity.py registry.db
 step dataset-fixes        .venv/bin/python -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv, seeds/dataset_fixes.csv
+step model-fixes          .venv/bin/python -I py/apply_model_fixes.py registry.db      # seeds/model_fixes.csv (sourced param counts, flags)
 step ablation-links       .venv/bin/python -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv
 # Papers (docs/PAPERS.md): ids from the DB and checked-in files, then METADATA ONLY into library/ (arXiv Atom + HF paper + HF repos:
 # small, fine on mobile data; arXiv 3 s and HF 1 s between requests, so --limit bounds one run). Bodies (`paper fetch --bulk`) are
@@ -85,6 +86,7 @@ step spec-coverage        sh -c "\"$ZOO\" report specs --coverage > reports/spec
 
 sqlite3 registry.db "select 'models: '||count(*)||' (api_only '||sum(access_type='api_only')||')' from models;
                      select 'eval_results: '||count(*)||', models with results: '||count(distinct model_id) from eval_results;"
+.venv/bin/python -I py/changes_api.py snapshot live "update $(date +%F)" || echo "changes snapshot failed"   # what-changed feed (#/changes)
 if [ -n "$FAILED" ]; then echo "done with failures:$FAILED"; exit 1; fi
 echo "done $(date '+%F %T')"
 # Keep 30 days of logs.

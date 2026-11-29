@@ -212,7 +212,7 @@ function benchView(el,name,P){
   if(!x){el.innerHTML='<section class="panel detail"><div class="empty">No percent-scale results for “'+esc(name)+'”. It may only have arena ratings or be named differently. <a href="'+Z.link('benches')+'">All benchmarks</a></div></section>';return}
   var size=P.size||'all',L=x.list;
   var dv=(DIV.bench||[]).filter(function(d){return d.bench===name})[0];
-  var h='<section class="panel detail"><p style="margin:0 0 6px"><a href="'+Z.link('benches')+'">← All benchmarks</a></p><h2>'+esc(name)+'</h2><p style="margin:0 0 6px">'+Z.facet.a('bench',name,x.n+' models with a result · open in the Models list')+'</p>';
+  var h='<section class="panel detail"><p style="margin:0 0 6px"><a href="'+Z.link('benches')+'">← All benchmarks</a></p><h2>'+esc(name)+'</h2><p style="margin:0 0 6px">'+Z.facet.a('bench',name,(qc?qc.n_models:x.n)+' models with a clean result · open in the Models list')+'</p>';
   if(qc)h+=cardHtml(qc,x);
   if(!qc)h+='<div class="stats" style="margin:8px 0">'+[[x.n,'models'],[x.srcs.length,'sources'],[f1(x.top),'top score'],[f1(x.med),'median'],[x.nres?Math.round(100*x.self/x.nres)+'%':'—','self-reported ('+x.self+' of '+x.nres+')']].map(function(s){return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('')+'</div>';
   h+='<p style="color:var(--mute)">Category: <b style="color:var(--ink)">'+esc(x.cat?x.cat.replace(/_/g,' '):'uncategorized')+'</b> · Metric: <b style="color:var(--ink)">'+esc(x.metric||'—')+'</b>'+(x.top>=90?' · <span class="pill p-partial">saturated</span>':'')+(x.sub?' · '+x.sub+' sub-split results (subjects, languages) not counted here':'')+'</p>';

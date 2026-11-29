@@ -121,8 +121,14 @@ db.execute("""UPDATE benchmarks SET catalog_tier=CASE
     WHEN coalesce((SELECT hf_likes FROM benchmark_info i WHERE i.benchmark_id=benchmarks.id),0)>=10 THEN 'candidate'
     WHEN id IN (SELECT benchmark_id FROM benchmark_aliases a JOIN sources s ON s.id=a.source_id WHERE s.name<>'bc_hf') THEN 'curated'
     ELSE 'longtail' END""")
-db.execute("""CREATE VIEW IF NOT EXISTS v_eval_clean AS SELECT e.*, b.name bench_name, b.version bench_version FROM eval_results e JOIN benchmarks b ON b.id=e.benchmark_id
-    WHERE e.dup_of IS NULL AND coalesce(e.qa_flag,'') NOT IN ('junk')""")
+# v_eval_clean lives in schema/pg_post.sql (Postgres has no CREATE VIEW IF NOT EXISTS)
+# (11) variant links: related splits that stay separate rows (seeds/bench_variants.csv)
+db.execute("DELETE FROM benchmark_links WHERE kind='variant'")
+for r in seed("bench_variants.csv"):
+    c, v = bid(r["canon_name"], None), bid(r["variant_name"], None)
+    if c and v:
+        db.execute("INSERT INTO benchmark_links VALUES (?,?,?,?,NULL)", (c, "variant", r["source"], f"{r['variant_name']}: {r['note']}"))
+        db.execute("INSERT INTO benchmark_links VALUES (?,?,?,?,NULL)", (v, "variant", r["source"], f"{r['canon_name']}: {r['note']}"))
 db.commit()
 tiers = dict(db.execute("SELECT catalog_tier, count(*) FROM benchmarks GROUP BY 1").fetchall())
 print("apply_bench_identity:", stats, "tiers:", tiers)
