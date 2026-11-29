@@ -26,3 +26,12 @@ Judge: Haiku fixes the DeepSeek over-hierarchy on same pairs (00, 01, 14, 25, 28
 - Labelling: tie. Differences (2 vs 1 wrong, 12 vs 11 wrong+partly) are far inside the CIs; Haiku is not worse. Cost: Haiku is free on the subscription but slower and rate-bound; DeepSeek was $0.17 per 50 chunks.
 - Judge: tie, Haiku +1 pair (26 vs 25), same-pair recall better (13/18 vs 11/18). Not significant.
 - Neither loses, so Sonnet is not needed for these two tasks. Test Sonnet only if the Opus tie-break on `h2h_disputed.jsonl` shows Haiku losing claims (limitations/claim coverage) or hierarchy calls.
+
+## Opus tie-break
+Opus re-graded the 25 disputed items from their source text, then opened the keys. Note: `h2h_disputed.jsonl` is not blind (it names both models and carries Sonnet's grades), so this pass was blind to the A/B key file only.
+- Label, 16 chunks. Opus agrees with Sonnet on 12. Changes: 16 Haiku p->o (the purpose-clause claim is fine), 17 DeepSeek p->o, 37 DeepSeek w->o and Haiku p->o (no table misreadings found), 47 DeepSeek p->o (the counts and 2289 total are right).
+  Corrected over 50: wrong DeepSeek 1/50 = 2% [0-10], Haiku 1/50 = 2% [0-10]; wrong+partly DeepSeek 9/50 = 18% [10-31], Haiku 9/50 = 18% [10-31].
+- Judge, 9 pairs. All 9 agree with Sonnet vs gold: DeepSeek 25/36 = 69% [53-82], Haiku 26/36 = 72% [56-84].
+- Pattern holds. DeepSeek adds concepts from junk (caption, placeholder, transcript, example) and drops hedges (29). Haiku misses claims (11 third limitation, 23 second claim) and makes up concept fits (04, 10).
+
+Verdict: no significant difference on either task (labelling 9 vs 9 wrong+partly, judge 25 vs 26 of 36).
