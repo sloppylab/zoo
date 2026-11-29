@@ -354,7 +354,7 @@ Z.refresh=route;   /* re-render the current view */
 /* ---------- shell: nav ---------- */
 /* sub-tabs: one top tab per subject (group), its views as a second row */
 var SUB={models:[['models','List'],['trends','Trends'],['compare','Compare'],['frontier','Frontier'],['coverage','Coverage']],
-  datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare'],['ablations','Ablations']],
+  datasets:[['datasets','List'],['data','Ablation ranking'],['dcompare','Compare'],['recipe','Recipe compare'],['ablations','Ablations']],
   benches:[['benches','Leaderboards'],['divergence','Source divergence']],
   papers:[['papers','List'],['read','Read (pilot)'],['pipeline','Pipeline']]};
 var SUBOF={paper:'papers',model:'models',feature:'models',dataset:'datasets',ablation:'ablations',bench:'benches'};

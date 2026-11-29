@@ -1,0 +1,18 @@
+model_slug,stage_order,dataset_id,note
+smollm3-3b,1,417,SmolLM3 stage 1 mix (nanotron configs)
+smollm3-3b,2,418,
+smollm3-3b,3,419,
+smollm3-3b,4,420,
+smollm3-3b,5,421,
+smollm3-3b,6,422,35B x 4 epochs
+smollm3-3b-base,1,417,
+smollm3-3b-base,2,418,
+smollm3-3b-base,3,419,
+smollm3-3b-base,4,420,
+smollm3-3b-base,5,421,
+olmo-3-1025-7b,1,196,Dolma 3 Mix 6T (7B mix)
+olmo-3-1025-7b,2,197,Dolmino Mix 100B (7B)
+olmo-3-1025-7b,3,199,Longmino Mix 50B (7B)
+olmo-3-1125-32b,1,293,Dolma 3 Mix 5.5T (32B)
+olmo-3-1125-32b,2,179,Dolmino 100B mix
+olmo-3-1125-32b,3,181,Longmino 100B
