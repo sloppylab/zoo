@@ -1696,7 +1696,7 @@
        "order": 2,
        "name": "midtrain",
        "objective": "Dolmino-mix-1124 mid-training, ingredient runs then model soup",
-       "tokens": "50B x3 ingredient runs (merged)",
+       "tokens": 150000000000, "tokens_note": "50B x3 ingredient runs (merged)",
        "seq_len": 4096,
        "global_batch_tokens": null,
        "steps": null,
@@ -1717,7 +1717,7 @@
          "hf_id": "allenai/dolmino-mix-1124",
          "name": "Dolmino-mix-1124",
          "role": "midtrain",
-         "tokens": "50B x3 ingredient runs (merged)",
+         "tokens": 150000000000, "tokens_note": "50B x3 ingredient runs (merged)",
          "weight": null,
          "epochs": null
         }
@@ -1868,7 +1868,7 @@
        "order": 2,
        "name": "midtrain",
        "objective": "Dolmino-mix-1124 mid-training, ingredient runs then model soup",
-       "tokens": "100B x3 + 300B x1 (merged)",
+       "tokens": 600000000000, "tokens_note": "100B x3 + 300B x1 (merged)",
        "seq_len": 4096,
        "global_batch_tokens": null,
        "steps": null,
@@ -1889,7 +1889,7 @@
          "hf_id": "allenai/dolmino-mix-1124",
          "name": "Dolmino-mix-1124",
          "role": "midtrain",
-         "tokens": "100B x3 + 300B x1 (merged)",
+         "tokens": 600000000000, "tokens_note": "100B x3 + 300B x1 (merged)",
          "weight": null,
          "epochs": null
         }
@@ -2040,7 +2040,7 @@
        "order": 2,
        "name": "midtrain",
        "objective": "Dolmino-mix-1124 mid-training, ingredient runs then model soup",
-       "tokens": "100B x3 + 300B x1 (merged)",
+       "tokens": 600000000000, "tokens_note": "100B x3 + 300B x1 (merged)",
        "seq_len": 4096,
        "global_batch_tokens": null,
        "steps": null,
@@ -2061,7 +2061,7 @@
          "hf_id": "allenai/dolmino-mix-1124",
          "name": "Dolmino-mix-1124",
          "role": "midtrain",
-         "tokens": "100B x3 + 300B x1 (merged)",
+         "tokens": 600000000000, "tokens_note": "100B x3 + 300B x1 (merged)",
          "weight": null,
          "epochs": null
         }
