@@ -61,6 +61,12 @@ Chunk text is macro-stripped: `\provisional{49}` becomes `49`, `\emph{x}` become
 and user `\newcommand`s with no arguments are expanded (`\bench` becomes `SWE-CoWork`). Anchors are stable for a
 given source.
 
+### PDF fallback (`pdf-1`, `src/papers/pdf.rs`)
+When the e-print is itself a PDF (no LaTeX source), `zoo paper parse` reads `v<N>/paper.pdf` with `pdftotext -bbox-layout` (poppler) and writes the same `doc.json`
+with `"version": "pdf-1"`, `main_tex: "paper.pdf"`. Headings come from taller lines or numbered titles, paragraphs from blocks (merged across column
+and page breaks), running headers and page numbers are dropped. Every chunk has `"source": "pdf"` and `"confidence"` (0.6 text, 0.4 tables). Tables are
+caption plus rows split at wide word gaps in `text`; there is no `table` structure, so table rules skip them. `cites` is empty; `bib` is split from the reference list.
+
 ### Tables and roles (parser `latex-2` to `latex-4`)
 **Tables.** `tabular`, `tabularx`, `tabular*`, `tabulary`, `longtable`, `xltabular`, `supertabular` and `NiceTabular` are parsed
 into a chunk of kind `table` whose anchor is the caption's (`T3`; a second tabular in the same float is `T3.2`; a tabular without

@@ -6,12 +6,14 @@
 mod counts;
 mod discover;
 mod extract;
+mod facts_load;
 mod fetch;
 mod ideas;
 pub mod latex;
 mod load;
 mod pace;
 mod parse;
+mod pdf;
 mod priority;
 mod report;
 pub mod sources;
@@ -89,7 +91,7 @@ enum Cmd {
         /// arXiv ids (default: every paper in the library).
         ids: Vec<String>,
     },
-    /// Extraction passes (OpenCode Go, deepseek-v4.1-flash) into extract/<pass>.<ver>.json. Each pass reads the chunks
+    /// Extraction passes (Claude Haiku via the claude CLI) into extract/<pass>.<ver>.json. Each pass reads the chunks
     /// of its roles, sends them in requests under a size budget and is skipped when its file exists for the same input.
     /// Rules run first and are free. Does not touch the database.
     Extract {

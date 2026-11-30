@@ -1,7 +1,7 @@
 //! arXiv e-print (LaTeX source) to `parsed/doc.json`: anchored text chunks, bibliography, cites and URLs.
 //! Pure: bytes in, `Doc` out; no DB, no network. Format: docs/PAPERS.md "parsed/doc.json".
 
-mod bib;
+pub mod bib;
 mod inline;
 pub mod role;
 pub mod table;
@@ -64,6 +64,12 @@ pub struct Chunk {
     pub role: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub table: Option<Table>,
+    /// `pdf` for chunks recovered from the PDF text layer (`papers/pdf.rs`); absent for LaTeX.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    /// Trust in the text of a non-LaTeX chunk (0..1); absent means exact.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confidence: Option<f64>,
 }
 
 impl Chunk {
@@ -76,6 +82,8 @@ impl Chunk {
             caption: None,
             role: None,
             table: None,
+            source: None,
+            confidence: None,
         }
     }
 }

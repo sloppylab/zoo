@@ -7,7 +7,7 @@ use anyhow::{Context, Result};
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 
-use super::{Library, latex};
+use super::{Library, latex, pdf};
 
 #[allow(clippy::print_stdout)]
 pub fn run(lib: &Library, ids: &[String], force: bool) -> Result<()> {
@@ -24,21 +24,36 @@ pub fn run(lib: &Library, ids: &[String], force: bool) -> Result<()> {
         let mut status = read_status(&dir);
         let done = status.get("parsed").and_then(Value::as_object).is_some_and(|p| {
             p.get("input_sha").and_then(Value::as_str) == Some(sha.as_str())
-                && p.get("version").and_then(Value::as_str) == Some(latex::VERSION)
+                && matches!(
+                    p.get("version").and_then(Value::as_str),
+                    Some(latex::VERSION | pdf::VERSION)
+                )
                 && (p.get("error").is_some() || dir.join("parsed/doc.json").exists())
         });
         if done && !force {
             skipped += 1;
             continue;
         }
-        let entry = match latex::parse_eprint(&bytes) {
+        // No LaTeX source (the e-print is a PDF): fall back to the PDF text layer.
+        let result = match latex::parse_eprint(&bytes) {
+            Err(e) if format!("{e:#}").contains("is a PDF") => {
+                let pdf_path = src.with_file_name("paper.pdf");
+                if pdf_path.exists() {
+                    pdf::parse_pdf(&pdf_path, &sha)
+                } else {
+                    Err(e)
+                }
+            }
+            r => r,
+        };
+        let entry = match result {
             Ok(doc) => {
                 let out = dir.join("parsed/doc.json");
                 std::fs::create_dir_all(dir.join("parsed"))?;
                 std::fs::write(&out, serde_json::to_string_pretty(&doc)? + "\n")
                     .with_context(|| format!("write {}", out.display()))?;
                 parsed += 1;
-                json!({"input_sha": sha, "version": latex::VERSION, "chunks": doc.chunks.len(), "bib": doc.bib.len()})
+                json!({"input_sha": sha, "version": doc.version, "chunks": doc.chunks.len(), "bib": doc.bib.len()})
             }
             Err(e) => {
                 failed += 1;
