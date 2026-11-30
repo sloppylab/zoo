@@ -19,12 +19,22 @@ def dbkey():
         if _kc is None: _kc = pgdb.connect(autocommit=True, readonly=True)
         try: return (_kc.change_key(),)
         except Exception: _kc = None; raise
+_rebuilding = threading.Event(); _built_at = [0.0]; _first = threading.Lock()
+def _rebuild(k):
+    try:
+        cat, ds, ext = export_catalog.build(DB)
+        with _lock: _cache.update(key=k, data=(cat, ds, ext)); _built_at[0] = time.time()
+    finally: _rebuilding.clear()
 def data():
+    """Catalogue export. Writers change the DB every few seconds and a build takes 10 s to minutes, so after the first build the
+    cached copy is served and a rebuild runs in the background (at most one at a time, at most once a minute)."""
     k = dbkey()
-    with _lock:
-        if _cache["key"] != k:
-            cat, ds, ext = export_catalog.build(DB); _cache.update(key=k, data=(cat, ds, ext))
-        return _cache["data"]
+    if _cache["data"] is None:
+        with _first:   # first build: one thread builds, the others wait for it
+            if _cache["data"] is None: _rebuilding.set(); _rebuild(k)
+    elif _cache["key"] != k and not _rebuilding.is_set() and time.time() - _built_at[0] > 60:
+        _rebuilding.set(); threading.Thread(target=_rebuild, args=(k,), daemon=True).start()
+    return _cache["data"]
 def zoo_bin():
     """The Rust binary: $ZOO_BIN, else the cargo release build. The server never builds it: run `cargo build --release` first."""
     if os.environ.get("ZOO_BIN"): return os.environ["ZOO_BIN"]
