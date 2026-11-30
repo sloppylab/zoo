@@ -167,7 +167,7 @@ function ebConfig(D){
   if(!tk)miss.push('train.tokens');
   var name='ref-'+D.model.slug.replace(/[^a-z0-9]+/g,'-');
   var rec={slug:D.model.slug,hf_id:D.model.hf_id,params_total:D.model.params_total,tokens_total:D.compute.d,flops_6ND:D.compute.flops,
-    stages:D.stages.map(function(s){var o={order:s.order,name:s.name};Object.keys(s.fields).forEach(function(k){if(s.fields[k].v!=null)o[k]=s.fields[k].v});if(s.mix)o.mix=s.mix.components.map(function(c){return {component:c.name,share_pct:c.share_pct,licence:c.lic||null}});return o}),
+    stages:D.stages.map(function(s){var o={order:s.order,name:s.name};Object.keys(s.fields).forEach(function(k){if(s.fields[k].v!=null)o[k]=typeof s.fields[k].v==='number'?+s.fields[k].v.toPrecision(8):s.fields[k].v});if(s.mix)o.mix=s.mix.components.map(function(c){return {component:c.name,share_pct:c.share_pct,licence:c.lic||null}});return o}),
     sources:{card:'/#/recipe-card/'+D.model.slug,config_json:D.arch.config_url}};
   return {name:name,preset:P,train:T,rec:rec,diff:diff,miss:miss,cmd:'python -m elbowgrease.train --preset '+name+' --run runs/'+name+' --tokens '+(tk?tk.toExponential(3).replace('e+','e'):'?')+' --bs '+bs+' --accum '+acc+(seq?' --ctx '+seq:'')+' --adam_lr '+T.adam_lr+' --device cuda --obs'};
 }
