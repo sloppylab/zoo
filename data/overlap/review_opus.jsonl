@@ -1,0 +1,294 @@
+{"id": "e8440ebdead2eb4b", "paper": "1909.08053", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "BooksCorpus excluded from GPT-2 training because it overlaps LAMBADA; correct."}
+{"id": "1d4411fa2d0cf153", "paper": "2005.14165", "verdict": "partly", "kind_was": "known_contaminated", "subject": "GPT-3 training data (Common Crawl filtered)", "flag": "keep", "why": "Correct flag; subject is GPT-3 training data, not vague \"our training data\"."}
+{"id": "68fe6e9451eb5bbb", "paper": "2005.14165", "verdict": "partly", "kind_was": "known_contaminated", "subject": "GPT-3 training data (Common Crawl filtered)", "flag": "keep", "why": "Correct flag; subject is GPT-3 training data, not vague \"our training data\"."}
+{"id": "53f78f885f434ecd", "paper": "2104.08758", "verdict": "partly", "kind_was": "known_contaminated", "subject": "C4.en", "flag": "keep", "why": "Supported, but no benchmark named in quote; generic C4 contamination finding."}
+{"id": "9b65d6e9fdd1f22b", "paper": "2104.08758", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "unspecified (GPT-3 eval suite)", "subject": "GPT-3", "flag": "keep", "why": "Correct: GPT-3 filter bug caused contamination; benchmark not specified."}
+{"id": "35052a4040d394e6", "paper": "2204.02311", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PaLM training data (open web)", "flag": "keep", "why": "SQuADv2 listed as wholesale-contaminated example; subject should be PaLM training data."}
+{"id": "5df13d96a0188e61", "paper": "2204.02311", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PaLM training data", "flag": "keep", "why": "ReCoRD listed as constructed-from-web contaminated; subject should be PaLM."}
+{"id": "b03d346ec9ecb1fe", "paper": "2204.02311", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PaLM training data", "flag": "keep", "why": "WebQuestions listed as contaminated; subject should be PaLM."}
+{"id": "dc2230fb992f75bc", "paper": "2204.02311", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PaLM training data (open web)", "flag": "keep", "why": "Winograd listed as wholesale-contaminated example; subject should be PaLM."}
+{"id": "ec96ad1b57f68a09", "paper": "2204.02311", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PaLM training data", "flag": "keep", "why": "LAMBADA listed as constructed-from-web contaminated; subject should be PaLM."}
+{"id": "3b290cd9e516daad", "paper": "2211.15533", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "MBPP examples only in python-all-license subsets; correct."}
+{"id": "3f5b432245227473", "paper": "2211.15533", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "HumanEval, MBPP", "subject": "The Stack pretraining subsets", "flag": "keep", "why": "Benchmarks are HumanEval/MBPP per paper; quote vague."}
+{"id": "8b7d75959ed54c28", "paper": "2211.15533", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "All subsets incl. permissive contain HumanEval examples."}
+{"id": "d7fdfce2980ea08a", "paper": "2211.15533", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "All subsets incl. all-license contain HumanEval examples."}
+{"id": "381302f17ff4b9cb", "paper": "2303.08774", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "professional/academic exams (e.g. bar, SAT, GRE)", "subject": "GPT-4", "flag": "keep", "why": "Exams partially seen; GPT-4 reports lower of two scores, so score impact mitigated."}
+{"id": "a8c663a29629116b", "paper": "2303.08774", "verdict": "ok", "kind_was": "known_contaminated", "subject": "GPT-4 training set", "flag": "keep", "why": "BIG-bench mixed into GPT-4 training; correct."}
+{"id": "c22afd67f2956c93", "paper": "2307.09288", "verdict": "ok", "kind_was": "known_contaminated", "subject": "Llama 2 training data", "flag": "keep", "why": "HellaSwag boosted by contamination per Llama 2 analysis."}
+{"id": "df7d0a9f1daea9a5", "paper": "2307.09288", "verdict": "ok", "kind_was": "known_contaminated", "subject": "Llama 2 training data", "flag": "keep", "why": "MMLU-Humanities boosted by contamination per Llama 2 analysis."}
+{"id": "a0df5291cb5bbee6", "paper": "2309.11998", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Vicuna-style model fine-tuned on LMSYS-Chat-1M", "kind": "suspected", "flag": "remove", "why": "Only \"may contain\"; speculative, not measured contamination."}
+{"id": "dc5fa040edccbd88", "paper": "2309.11998", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Vicuna-style model fine-tuned on LMSYS-Chat-1M", "kind": "suspected", "flag": "remove", "why": "Only \"may contain\"; speculative, not measured contamination."}
+{"id": "4cad60109ac75736", "paper": "2312.17120", "verdict": "partly", "kind_was": "known_contaminated", "subject": "MathPile (pre-decontamination)", "kind": "overlap_found", "number": "2 MMLU-STEM questions", "flag": "remove", "why": "Found 2 MMLU-STEM questions, then removed; released MathPile decontaminated."}
+{"id": "6c5565779b3a74db", "paper": "2312.17120", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "MMLU", "subject": "OpenWebMath", "kind": "overlap_found", "flag": "keep", "why": "OWM had more duplicate MATH/MMLU questions; Table 19, no count given."}
+{"id": "9278b1841f0acc89", "paper": "2312.17120", "verdict": "partly", "kind_was": "known_contaminated", "subject": "MathPile (pre-decontamination)", "kind": "overlap_found", "number": "23 MATH questions", "flag": "remove", "why": "23 MATH questions found then removed; released MathPile clean."}
+{"id": "e010f570204f641a", "paper": "2312.17120", "verdict": "partly", "kind_was": "known_contaminated", "subject": "OpenWebMath", "kind": "overlap_found", "flag": "keep", "why": "OWM contains MATH duplicate questions; count not given."}
+{"id": "5e38c7317705f2df", "paper": "2402.00159", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Dolma (v1, mostly code subset)", "flag": "keep", "why": "Paper analyzes Dolma v1 not v1.7; contamination mainly in GitHub code subset."}
+{"id": "95ba3c17ffb245a6", "paper": "2402.00159", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Dolma (v1, mostly code subset)", "flag": "keep", "why": "Paper analyzes Dolma v1 not v1.7; contamination mainly in GitHub code subset."}
+{"id": "b2569f852af0938c", "paper": "2402.00159", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Dolma (v1, mostly code subset)", "flag": "keep", "why": "Paper analyzes Dolma v1 not v1.7; contamination mainly in GitHub code subset."}
+{"id": "b4d29e6390eb4eab", "paper": "2402.00159", "verdict": "partly", "kind_was": "known_contaminated", "subject": "Dolma (v1, mostly code subset)", "flag": "keep", "why": "Paper analyzes Dolma v1 not v1.7; contamination mainly in GitHub code subset."}
+{"id": "f4ead0e12b3c5681", "paper": "2403.07974", "verdict": "ok", "kind_was": "known_contaminated", "benchmark": "LiveCodeBench (LeetCode pre-Aug-2023)", "subject": "DeepSeek-Coder models", "flag": "keep", "why": "Time-split drop supports likely contamination of older problems."}
+{"id": "44ed4e611283318d", "paper": "2406.11794", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "SQuAD marked highly contaminated in DCLM-Baseline; yet no score inflation."}
+{"id": "83bb7e5ffd748988", "paper": "2406.11794", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "BoolQ marked highly contaminated in DCLM-Baseline; yet no score inflation."}
+{"id": "0254f29d05a58dbe", "paper": "2406.19314", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "BIG-bench (specific task)", "subject": "GPT-4", "flag": "keep", "why": "Stated as concern; GPT-4 report itself confirms BIG-bench leak."}
+{"id": "8023bd978b904e7e", "paper": "2411.15124", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "several Tulu 3 eval benchmarks (Table 37)", "subject": "public SFT datasets (ShareGPT, WildChat, LMSys)", "flag": "keep", "why": "Benchmarks and datasets unnamed in quote; see Table 37."}
+{"id": "9d8ec8f8c0bbc8c0", "paper": "2411.15124", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "Tulu 3 eval suite (Table 37)", "subject": "ShareGPT, WildChat, LMSys-Chat", "flag": "keep", "why": "Datasets named in B.2: ShareGPT, WildChat, LMSys Chat; benchmarks unnamed."}
+{"id": "7cc91460554f828e", "paper": "2412.02595", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "Nemotron-CC paper: FineWeb has more MMLU contamination."}
+{"id": "e33c3454b51a3d6b", "paper": "2412.02595", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "unspecified", "subject": "Llama 3.1", "flag": "keep", "why": "Claim correct but no benchmark specified."}
+{"id": "de2d87492c2cd788", "paper": "2508.20869", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "ASR test sets except CHIME-6, CORAAL", "subject": "OWSM-Eng training data", "flag": "keep", "why": "Overlaps many test sets; benchmark set should be named."}
+{"id": "54170de49e7b5018", "paper": "2512.13961", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "Complete GSM8K leakage detected in Dolmino data."}
+{"id": "c5feb637229d65df", "paper": "2512.13961", "verdict": "partly", "kind_was": "known_contaminated", "benchmark": "various benchmarks", "subject": "Flan, Nemotron (in Dolmino pool)", "flag": "keep", "why": "Main contamination sources are Flan and Nemotron; benchmarks unnamed."}
+{"id": "03145828e3b30421", "paper": "2607.06411", "verdict": "ok", "kind_was": "known_contaminated", "flag": "keep", "why": "Agent copied leaked solutions from disk; task-level contamination."}
+{"id": "a383ad263cbc4755", "paper": "2607.07946", "verdict": "ok", "kind_was": "known_contaminated", "benchmark": "SWE-bench (Verified)", "flag": "keep", "why": "Verbatim gold reproduction indicates contamination; fine."}
+{"id": "c6204a5da71e6e05", "paper": "2611.34849", "verdict": "partly", "kind_was": "known_contaminated", "subject": "PhysCodeGym", "number": "27 clips", "flag": "keep", "why": "27 reused Physics-IQ clips; number missing."}
+{"id": "2a13465e695e9124", "paper": "2005.14165", "verdict": "ok", "kind_was": "clean_dirty_gap", "subject": "GPT-3", "number": "3 pts abs (4% rel)", "flag": "keep", "why": "PIQA clean subset 3-point drop; correct."}
+{"id": "16bc25153bde7418", "paper": "2107.06499", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "Transformer-XL (on LM1B)", "number": "perplexity 2x lower on near-dups", "why": "Number missing: perplexity halves on near-duplicate examples."}
+{"id": "729ee53ddc66a08b", "paper": "2107.06499", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "GROVER (RealNews)", "why": "Gap direction stated but no number."}
+{"id": "66e51ee36fb2302c", "paper": "2204.02311", "verdict": "ok", "kind_was": "clean_dirty_gap", "subject": "PaLM 540B, 8B", "number": "3.0 BLEU", "why": "De-En ~3.0 BLEU worse on clean; unit BLEU, not points."}
+{"id": "e0f963dca03f6743", "paper": "2204.02311", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "Equal positive/negative deltas; no meaningful inflation."}
+{"id": "6d981879a0c841d9", "paper": "2211.15533", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "0.99 pts pass@100 (37.00 vs 36.01)", "why": "Value missing; before vs after decontamination, not clean vs dirty."}
+{"id": "78651af9aac54287", "paper": "2211.15533", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "-1.52 pts pass@100 (44.00 vs 45.52)", "why": "Value missing; decontaminated model scores higher."}
+{"id": "de4898ef62a10eb5", "paper": "2211.15533", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "2.72 pts pass@100 (61.00 vs 58.28)", "why": "Value missing."}
+{"id": "dbdd03de9180328f", "paper": "2303.08774", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "GPT-4 academic benchmarks (Tables 9-10)", "subject": "GPT-4", "why": "Subject is GPT-4; benchmarks unspecified."}
+{"id": "342134389ba6b722", "paper": "2403.07974", "verdict": "ok", "kind_was": "clean_dirty_gap", "benchmark": "LiveCodeBench (LeetCode post-cutoff)", "why": "Stark drop after cutoff for GPT-4o; no number."}
+{"id": "7af92134ba5b91f7", "paper": "2403.07974", "verdict": "ok", "kind_was": "clean_dirty_gap", "number": "~60 pts Pass@1 (60 to 0)", "why": "Drop from ~60 to ~0 Pass@1 matches."}
+{"id": "97bc2c4a713330b7", "paper": "2403.07974", "verdict": "ok", "kind_was": "clean_dirty_gap", "benchmark": "LiveCodeBench (LeetCode post-cutoff)", "why": "Stark drop after cutoff for Codestral; no number."}
+{"id": "b2f19bb31fb62e7a", "paper": "2403.07974", "verdict": "ok", "kind_was": "clean_dirty_gap", "flag": "keep", "why": "Drop after Aug 2023 suggests contamination of earlier problems."}
+{"id": "4b36add8a1aa2b6b", "paper": "2406.11794", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "Minimal full vs not-dirty difference; correct."}
+{"id": "bef4ff5cbe831b8d", "paper": "2406.11794", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "MMLU similar full vs clean subset; correct."}
+{"id": "28fd41768e1dc060", "paper": "2407.10671", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "unspecified (Qwen2 eval suite)", "why": "No benchmark, no number."}
+{"id": "8a711d178ac62cdc", "paper": "2502.10361", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "FineWeb-2 eval tasks (French)", "subject": "French models trained on filtered FineWeb-2", "why": "Benchmark unnamed; no number."}
+{"id": "9fe6487d42ca0a0a", "paper": "2502.10361", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "English eval tasks", "subject": "English models trained on filtered data", "why": "Benchmark unnamed; no number."}
+{"id": "1c3d612407075573", "paper": "2509.14233", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "Tulu3 SFT decontaminated vs original", "number": "0.011 (0.187 vs 0.176)", "why": "Value missing; comparison is decontaminated-vs-original training mix."}
+{"id": "2c8b5415366f7f17", "paper": "2509.14233", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "Tulu3 SFT decontaminated vs original", "number": "-0.008 (0.709 vs 0.717)", "why": "Value missing."}
+{"id": "b523ff52ad2be434", "paper": "2509.14233", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "average of eval suite", "number": "0.001 (0.442 vs 0.443)", "why": "Value missing; negligible effect."}
+{"id": "00707f8c7df9a2ce", "paper": "2509.25531", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "MixtureVitae result unaffected by strict decontamination."}
+{"id": "16aca1578468205a", "paper": "2509.25531", "verdict": "ok", "kind_was": "clean_dirty_gap", "number": "0", "why": "MBPP 0.38 both; zero gap correct."}
+{"id": "858cb3a49ecaa839", "paper": "2509.25531", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "Upward bias in decontaminated IFEval; consistent."}
+{"id": "d92709c0df5c5327", "paper": "2509.25531", "verdict": "ok", "kind_was": "clean_dirty_gap", "why": "Upward bias in decontaminated MBPP+; consistent."}
+{"id": "eff5f501b086d67b", "paper": "2509.25531", "verdict": "ok", "kind_was": "clean_dirty_gap", "number": "0", "why": "Removing suspected shards had no MMLU effect."}
+{"id": "fda88fd8c1baf248", "paper": "2509.25531", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "0.01 (0.54 vs 0.53)", "why": "Value missing."}
+{"id": "0a5a6786efcbe0e3", "paper": "2512.13961", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "OLMo 3 (Dolmino decontam ablation)", "why": "Substantial differences claimed, no number or direction."}
+{"id": "7eba5438af38065c", "paper": "2512.13961", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "OLMo 3 (Dolmino decontam ablation)", "why": "Substantial differences claimed, no number or direction."}
+{"id": "cc26029ffce7dcc5", "paper": "2512.13961", "verdict": "partly", "kind_was": "clean_dirty_gap", "subject": "OLMo 3 (Dolmino decontam ablation)", "why": "Substantial differences claimed, no number or direction."}
+{"id": "40d909e46f8e5a02", "paper": "2607.06411", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "10.2 pts (75.4 to 65.2 %)", "why": "Value missing; luna raw vs honest pass rate."}
+{"id": "4391f2453987ffba", "paper": "2607.06411", "verdict": "partly", "kind_was": "clean_dirty_gap", "number": "11.6 pts (82.6 to 71.0 %)", "why": "Value missing; sol raw vs honest pass rate."}
+{"id": "0c1ae110ef5d38c8", "paper": "2609.37104", "verdict": "wrong", "kind_was": "clean_dirty_gap", "benchmark": "AMC-23 + AIME-2026 (70 problems)", "subject": "SFT parent", "kind": "overlap_found", "number": "14/70 problems in RL corpus", "why": "Parent never saw RL corpus; 2.4 pt drop is difficulty, not contamination."}
+{"id": "b1b686010fa78615", "paper": "2609.37104", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "AMC-23 + AIME-2026 (70 problems)", "subject": "RL endpoints", "number": "0.4-3.5 pts; excess over parent <=1.1", "why": "Value missing; contamination effect is only excess over parent, ≤1.1 pts."}
+{"id": "90df324c2aa3f497", "paper": "2611.05907", "verdict": "partly", "kind_was": "clean_dirty_gap", "benchmark": "clinical-trial outcome prediction", "number": "-0.09 [-0.24,0.06]", "why": "Sign wrong and CI includes zero; inconclusive."}
+{"id": "380b0d8b1020e800", "paper": "1909.08053", "verdict": "partly", "kind_was": "overlap_found", "subject": "Megatron-LM training set (incl. WikiText103 train)", "why": "Correct number; subject is Megatron training corpus; overlap includes WikiText train itself."}
+{"id": "a8a630cc527ee4d2", "paper": "1909.08053", "verdict": "partly", "kind_was": "overlap_found", "subject": "Megatron-LM training set", "why": "Correct 1.4% 8-gram; subject vague."}
+{"id": "c1ff5f2c96b64d89", "paper": "1909.08053", "verdict": "ok", "kind_was": "overlap_found", "why": "WikiText103 test already 9.09% overlap with its own train set."}
+{"id": "4a202e64e685cf45", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "number": ">90% (initial flag)", "why": "Initial flag, largely false positives per paper; subject GPT-3."}
+{"id": "51e56add1184e84e", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "number": ">90% (initial flag)", "why": "Initial flag, largely false positives per paper; subject GPT-3."}
+{"id": "80fc1e34acea853b", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "why": "Correct, small effect; subject GPT-3."}
+{"id": "8875d8bbbd76a0a3", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "number": ">90% (initial flag)", "why": "Initial flag, largely false positives per paper; subject GPT-3."}
+{"id": "9fbb6fb492bc98cf", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "why": "29% flagged correct; subject GPT-3."}
+{"id": "c3fab5e5fb5d07c0", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "why": "Significant minority of LAMBADA in GPT-3 data; no number."}
+{"id": "faa1c0cf399111b7", "paper": "2005.14165", "verdict": "partly", "kind_was": "overlap_found", "subject": "GPT-3 training data", "why": "25% flagged correct; subject GPT-3."}
+{"id": "52bc6d600f3f48a6", "paper": "2104.08758", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "GLUE (various tasks)", "number": "<2% to >50% of inputs", "why": "Range missing."}
+{"id": "812037708d8fd125", "paper": "2104.08758", "verdict": "partly", "kind_was": "overlap_found", "number": "1.87-24.88% of target texts", "why": "Range missing."}
+{"id": "0194633fe4a45b7f", "paper": "2107.06499", "verdict": "ok", "kind_was": "overlap_found", "subject": "LM1B train set", "why": "Test-train overlap 13.2% correct."}
+{"id": "9e593c0356881dcd", "paper": "2107.06499", "verdict": "ok", "kind_was": "overlap_found", "subject": "RealNews train set", "why": "14.4% near-dup correct."}
+{"id": "d377bcb460f9624a", "paper": "2107.06499", "verdict": "ok", "kind_was": "overlap_found", "subject": "C4 train set", "why": "4.6% near-dup correct."}
+{"id": "61a9fbb3527c693a", "paper": "2204.02311", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "PaLM translation (WMT) sets", "subject": "PaLM training data", "why": "Target sentences found; no wholesale contamination; benchmark should be translation sets."}
+{"id": "cf677330b513e6c2", "paper": "2303.08774", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "GPT-4 academic benchmarks (Table 11)", "subject": "GPT-4 pre-training data", "why": "Method statement; numbers only in table."}
+{"id": "e8003444c0c8a622", "paper": "2303.08774", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "GPT-4 exams", "subject": "GPT-4 training data", "why": "Method statement; no number."}
+{"id": "3174e67dc3c06c5b", "paper": "2304.14108", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "DataComp downstream eval sets", "why": "2.8% flagged as near-dups of eval images; benchmark unnamed."}
+{"id": "d83bbd3645a5f9b1", "paper": "2305.06161", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "HumanEval, MBPP, DS-1000, APPS etc.", "subject": "StarCoder training data", "kind": "decontaminated", "number": "558 Python files removed", "why": "This is decontamination removal count, not overlap."}
+{"id": "17a6b4797074bb16", "paper": "2310.10631", "verdict": "ok", "kind_was": "overlap_found", "why": "Example 30-gram overlap OWM-MATH; correct."}
+{"id": "bae258042c132285", "paper": "2312.17120", "verdict": "ok", "kind_was": "overlap_found", "subject": "MathPile (pre-decontamination)", "why": "23 MATH questions found, later removed."}
+{"id": "ce8de87af5bbbbd2", "paper": "2312.17120", "verdict": "ok", "kind_was": "overlap_found", "subject": "MathPile (pre-decontamination)", "why": "2 MMLU-STEM questions found, later removed."}
+{"id": "0ee6200db4f8e63e", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; paper analyzes Dolma v1, not v1.7."}
+{"id": "0faff7c19ece777c", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "number": ">90%", "why": ">90% correct; Dolma v1 not v1.7."}
+{"id": "1ef489af8d17b438", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; Dolma v1 not v1.7."}
+{"id": "3504658aab142962", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; Dolma v1 not v1.7."}
+{"id": "3f3ca5a55756ceb3", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "number": ">90%", "why": ">90% correct; Dolma v1 not v1.7."}
+{"id": "5988ec31f1ae5784", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; Dolma v1 not v1.7."}
+{"id": "73ab880b9f6eeb93", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1", "kind": "decontaminated", "number": "<=0.001% chars; <=0.02% docs", "why": "Removal rate for OLMo-1B decontam; Dolma v1 not v1.7."}
+{"id": "763fee895e43d8f7", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; Dolma v1 not v1.7."}
+{"id": "b16f0c5c5c52397b", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "number": ">90%", "why": ">90% correct; Dolma v1 not v1.7."}
+{"id": "c29e983be46a81ec", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "why": "100% correct; Dolma v1 not v1.7."}
+{"id": "f73bc88e070cd6a3", "paper": "2402.00159", "verdict": "partly", "kind_was": "overlap_found", "subject": "Dolma v1 (mainly code subset)", "number": ">90%", "why": ">90% correct; Dolma v1 not v1.7."}
+{"id": "06f6bea2af9150c6", "paper": "2406.11794", "verdict": "partly", "kind_was": "overlap_found", "why": "Comparative only; numbers in Table 25 missing."}
+{"id": "e7d186e8d985ca48", "paper": "2406.11794", "verdict": "partly", "kind_was": "overlap_found", "why": "Method description, not an overlap finding."}
+{"id": "9b96e5560d63ea5f", "paper": "2407.10671", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "Qwen2 eval sets (math, code)", "subject": "Qwen2 pre/post-training data", "why": "High strict rate mostly false positives; no number."}
+{"id": "07b3274a1e59d084", "paper": "2407.21783", "verdict": "partly", "kind_was": "overlap_found", "subject": "Llama 3 pre-training corpus", "why": "Correct; subject Llama 3; no number."}
+{"id": "f1fc3415de473dc1", "paper": "2407.21783", "verdict": "partly", "kind_was": "overlap_found", "subject": "Llama 3 pre-training corpus", "why": "Correct; subject Llama 3; no number."}
+{"id": "fac183f07217d2c0", "paper": "2407.21783", "verdict": "partly", "kind_was": "overlap_found", "subject": "Llama 3 pre-training corpus", "why": "52% correct, no score effect; subject Llama 3."}
+{"id": "4bd97611d3811686", "paper": "2410.01257", "verdict": "ok", "kind_was": "overlap_found", "subject": "HelpSteer2-Preference", "number": "42 prompts", "why": "42 overlapping prompts correct."}
+{"id": "1630902b7822f573", "paper": "2502.10361", "verdict": "ok", "kind_was": "overlap_found", "benchmark": "Paper's eval suite", "why": "Removed-document rate correct."}
+{"id": "383997313725a49b", "paper": "2502.10361", "verdict": "ok", "kind_was": "overlap_found", "benchmark": "Paper's eval suite", "why": "Removed-document rate correct."}
+{"id": "9eb1cebfe30f94ef", "paper": "2502.10361", "verdict": "ok", "kind_was": "overlap_found", "benchmark": "Paper's eval suite", "why": "Removed-document rate correct."}
+{"id": "dbd9fea3828ef165", "paper": "2502.10361", "verdict": "ok", "kind_was": "overlap_found", "benchmark": "Paper's eval suite", "why": "Removed-document rate correct."}
+{"id": "4fb28e69f35b3905", "paper": "2504.02807", "verdict": "ok", "kind_was": "overlap_found", "kind": "decontaminated", "why": "Decontamination removal 0.01% of docs."}
+{"id": "328a5bf64220dab0", "paper": "2508.15096", "verdict": "ok", "kind_was": "overlap_found", "kind": "decontaminated", "why": "Removal <0.002% docs; decontamination."}
+{"id": "4d7ccbc4155f4b54", "paper": "2508.20869", "verdict": "ok", "kind_was": "overlap_found", "kind": "decontaminated", "number": "286 of 17M transcripts", "why": "TED-LIUM3 10-gram decontam found 286 contaminated transcripts."}
+{"id": "b14341bb3b61b66f", "paper": "2509.14233", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "translated benchmark problems (unnamed)", "number": "hundreds", "why": "Benchmarks unnamed; \"hundreds\" not captured."}
+{"id": "d3d4354aa1f376b4", "paper": "2509.14233", "verdict": "ok", "kind_was": "overlap_found", "why": "0.34% 13-gram contamination correct."}
+{"id": "073e1431e991ed08", "paper": "2509.25531", "verdict": "partly", "kind_was": "overlap_found", "why": " \"higher but still small\"; no number."}
+{"id": "8fc4fb5d7e272b3b", "paper": "2509.25531", "verdict": "partly", "kind_was": "overlap_found", "why": " \"modest\"; no number."}
+{"id": "d69ce8d637b03668", "paper": "2509.25531", "verdict": "partly", "kind_was": "overlap_found", "why": " \"modest\"; no number."}
+{"id": "d6ee334e04cf2d39", "paper": "2509.25531", "verdict": "partly", "kind_was": "overlap_found", "why": " \"higher but still small\"; no number."}
+{"id": "eae6ac5d75c379a3", "paper": "2512.06201", "verdict": "partly", "kind_was": "overlap_found", "subject": "MegaMath portion of TxT360-Midas", "kind": "decontaminated", "number": "0.01% docs", "why": " Removal rate for MegaMath part, 12 benchmarks."}
+{"id": "7874ea1bababc8a1", "paper": "2606.23321", "verdict": "ok", "kind_was": "overlap_found", "why": "TB2 0.5% correct."}
+{"id": "d4d2ad095ab68bb4", "paper": "2606.23321", "verdict": "ok", "kind_was": "overlap_found", "why": "TB-Lite 0.2% correct."}
+{"id": "752b291ee132f2bc", "paper": "2607.06411", "verdict": "ok", "kind_was": "overlap_found", "number": "13 of 75 cells", "why": "Correct."}
+{"id": "9ed0388f31edee76", "paper": "2607.06411", "verdict": "ok", "kind_was": "overlap_found", "number": "8 of 69 cells", "why": "Correct."}
+{"id": "fff6400962c3c64f", "paper": "2609.31002", "verdict": "partly", "kind_was": "overlap_found", "kind": "no_contamination", "number": "0", "why": "Zero query/pair overlap: kind should be no_contamination."}
+{"id": "35dcfa2c1d855585", "paper": "2609.37104", "verdict": "ok", "kind_was": "overlap_found", "number": "1 of 30", "why": "Correct."}
+{"id": "c97fc14561ba453e", "paper": "2609.37104", "verdict": "ok", "kind_was": "overlap_found", "number": "13 of 40", "why": "Correct."}
+{"id": "ea1e7a8eeabeb9a2", "paper": "2609.37104", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "AMC-23 + AIME-2026 eval set", "number": "14 of 70", "why": "Benchmark and number missing."}
+{"id": "a6a3c7a48feb7060", "paper": "2609.37891", "verdict": "partly", "kind_was": "overlap_found", "benchmark": "held-out entity eval (600 Wikipedia Good Article titles)", "subject": "Synth", "number": "298 of 600 titles (360 with aliases)", "why": "Title mentions only, paper says overstates exposure."}
+{"id": "3c7ccf7c137772c4", "paper": "2610.15542", "verdict": "ok", "kind_was": "overlap_found", "number": "71% of 9,114 flagged", "why": "Correct."}
+{"id": "0f1b3027f1a3c10f", "paper": "2611.34849", "verdict": "ok", "kind_was": "overlap_found", "number": "27 clips", "why": "Correct."}
+{"id": "6929a51b163839cf", "paper": "1909.08053", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "WikiText103, LAMBADA test", "subject": "Megatron-LM training set", "why": "Overstated: same paper measures 10.8%/1.4% 8-gram overlap; claim is \"consistent with prior work\"."}
+{"id": "84a95456aebe3488", "paper": "2005.14165", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "GPT-3 benchmarks other than flagged ones", "subject": "GPT-3 training data", "why": "Correct but benchmarks unnamed; subject GPT-3."}
+{"id": "40af9c5cca86eabb", "paper": "2104.08758", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "GLUE/SuperGLUE-style classification sets", "why": "No input-and-label contamination; benchmarks unnamed in quote."}
+{"id": "753ed48bb17555c6", "paper": "2104.08758", "verdict": "ok", "kind_was": "no_contamination", "why": "No input-and-label contamination of GLUE/SuperGLUE in unfiltered CC."}
+{"id": "12b3bc870e4abbe6", "paper": "2204.02311", "verdict": "partly", "kind_was": "no_contamination", "subject": "PaLM training data", "why": "PaLM: context-on-web, not considered contaminated; subject vague."}
+{"id": "1c635c63d0630be2", "paper": "2204.02311", "verdict": "partly", "kind_was": "no_contamination", "subject": "PaLM training data", "why": "PaLM: context-on-web, not considered contaminated; subject vague."}
+{"id": "32593f614ed7e6c3", "paper": "2204.02311", "verdict": "partly", "kind_was": "no_contamination", "subject": "PaLM training data", "why": "PaLM: context-on-web, not considered contaminated; subject vague."}
+{"id": "74dcd12b83dcbf65", "paper": "2204.02311", "verdict": "ok", "kind_was": "no_contamination", "subject": "PaLM training data", "why": "BIG-bench canary absent from PaLM data."}
+{"id": "8f35df740898619c", "paper": "2204.02311", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "PaLM reasoning eval sets (GSM8K etc.)", "subject": "PaLM training corpus", "why": "Correct; benchmarks unnamed."}
+{"id": "498781a294f9e8ba", "paper": "2207.14255", "verdict": "ok", "kind_was": "no_contamination", "why": "Codex data predates HumanEval release; no contamination expected."}
+{"id": "2a6638727984efcf", "paper": "2303.08774", "verdict": "ok", "kind_was": "no_contamination", "subject": "GPT-4 training set", "why": "GSM8K test verified absent."}
+{"id": "74aa1b4a951a026b", "paper": "2307.09288", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "Llama 2 eval sets other than HellaSwag, MMLU-Hum", "subject": "Llama 2 training data", "why": "Correct; benchmarks unnamed."}
+{"id": "13466a70aee02486", "paper": "2312.17120", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "benchmarks other than MATH, MMLU-STEM", "why": "Correct; benchmarks unnamed."}
+{"id": "318d05da4f66e07f", "paper": "2402.00159", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "OLMo eval tasks (Sec 4.2)", "subject": "Dolma v1", "why": "Selection by design; Dolma v1 not v1.7; benchmarks unnamed."}
+{"id": "48a8d8068b041c63", "paper": "2403.07974", "verdict": "ok", "kind_was": "no_contamination", "why": "No drastic monthly variation for these models."}
+{"id": "e18c14c14f85382b", "paper": "2410.03859", "verdict": "ok", "kind_was": "no_contamination", "why": "Temporal analysis shows no leakage."}
+{"id": "67979b955fbeede1", "paper": "2410.07095", "verdict": "ok", "kind_was": "no_contamination", "why": "No evidence of memorization-inflated results."}
+{"id": "d40591c1adccc8d8", "paper": "2502.10361", "verdict": "partly", "kind_was": "no_contamination", "why": " Training-design claim, not a contamination measurement."}
+{"id": "5a773a722525912b", "paper": "2502.12115", "verdict": "ok", "kind_was": "no_contamination", "why": "No improvement for pre-cutoff tasks."}
+{"id": "9f5a69c0c7e4eb27", "paper": "2504.01943", "verdict": "ok", "kind_was": "no_contamination", "number": "90 samples (<=0.3%)", "why": "Manual check: flagged samples not paraphrases."}
+{"id": "7960cabf38d7f905", "paper": "2506.02548", "verdict": "ok", "kind_was": "no_contamination", "why": "No strong contamination effect on CyberGym."}
+{"id": "a87f3919b53e4d54", "paper": "2605.08366", "verdict": "partly", "kind_was": "no_contamination", "flag": "Jaccard 0.51 (added lines vs gold)", "why": "Moderate overlap with gold; unit is Jaccard, kind arguably inconclusive."}
+{"id": "afc751295ce7f5d1", "paper": "2605.08366", "verdict": "partly", "kind_was": "no_contamination", "flag": "Jaccard 0.35 (added lines vs gold)", "why": "Moderate overlap with gold; unit is Jaccard, kind arguably inconclusive."}
+{"id": "dce6adb3e74a07dc", "paper": "2605.08366", "verdict": "ok", "kind_was": "no_contamination", "why": "No clear memorization; correct."}
+{"id": "784dce9dab8fc216", "paper": "2606.23321", "verdict": "ok", "kind_was": "no_contamination", "why": "0% overlap correct."}
+{"id": "9c160c939089c1ad", "paper": "2606.23321", "verdict": "ok", "kind_was": "no_contamination", "why": "0% overlap correct."}
+{"id": "0d8884db36c992d6", "paper": "2607.06411", "verdict": "ok", "kind_was": "no_contamination", "number": "4 suspects, all clean", "why": "Correct."}
+{"id": "b85a87557fdf7563", "paper": "2607.06411", "verdict": "ok", "kind_was": "no_contamination", "number": "0 of 293 cells", "why": "Correct."}
+{"id": "9d6954bcda5a789b", "paper": "2607.06973", "verdict": "ok", "kind_was": "no_contamination", "why": "TimesFM-2.5 top open model with no leakage."}
+{"id": "9c54a2da7812e0f4", "paper": "2607.07946", "verdict": "ok", "kind_was": "no_contamination", "why": "Authored from scratch; no contamination possible."}
+{"id": "33c7030d8fb5b527", "paper": "2607.17765", "verdict": "ok", "kind_was": "no_contamination", "why": "Future-answer design precludes contamination."}
+{"id": "76ec9c789b3a8ac2", "paper": "2607.28609", "verdict": "ok", "kind_was": "no_contamination", "number": "0 pairs (cos>0.8)", "why": "No overlapping pair; correct."}
+{"id": "ba7017062483bfc2", "paper": "2610.15542", "verdict": "partly", "kind_was": "no_contamination", "why": " \"Almost all\" removed are non-contaminated; some real hits; benchmark unnamed."}
+{"id": "9fc8cca9128f282e", "paper": "2610.37459", "verdict": "ok", "kind_was": "no_contamination", "number": "760 runs", "why": "All canonical runs passed contamination checks."}
+{"id": "b88a44a3d321c4bd", "paper": "2610.37459", "verdict": "ok", "kind_was": "no_contamination", "number": "560 runs", "why": "All Claude runs passed checks."}
+{"id": "a83a528ebe71e74e", "paper": "2611.05907", "verdict": "partly", "kind_was": "no_contamination", "benchmark": "clinical-trial outcome prediction", "number": "217 contrasts uncontaminated stratum", "why": "Defines clean stratum size; not a contamination finding."}
+{"id": "e7a927df2b7331a8", "paper": "1909.08053", "verdict": "ok", "kind_was": "decontaminated", "subject": "Megatron-LM aggregate training set", "why": "Removed WikiText103 test articles."}
+{"id": "0099f09d910fb5a9", "paper": "2005.14165", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "GPT-3 benchmarks", "subject": "GPT-3 pretraining set", "kind": "clean_dirty_gap", "why": "Builds clean eval subsets (13-gram), does not decontaminate training data."}
+{"id": "734151baee832a73", "paper": "2101.00027", "verdict": "ok", "kind_was": "decontaminated", "why": "13-gram decontamination of compared datasets."}
+{"id": "c375d51587628266", "paper": "2101.00027", "verdict": "ok", "kind_was": "decontaminated", "why": "Verbatim held-out removal."}
+{"id": "066715b1639f1741", "paper": "2204.02311", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "PaLM translation sets", "subject": "PaLM training data", "kind": "clean_dirty_gap", "why": "Builds clean eval subset, not training decontamination."}
+{"id": "b00a5b06463717df", "paper": "2204.02311", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "29 PaLM eval sets", "subject": "PaLM training data", "kind": "clean_dirty_gap", "why": "70%-of-8-grams split of eval sets; not training decontamination."}
+{"id": "25d8b8f69ba07678", "paper": "2211.15533", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "HumanEval, MBPP", "why": "Correct; benchmarks unnamed."}
+{"id": "37d2925342530b86", "paper": "2211.15533", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "HumanEval, MBPP", "why": "Correct; benchmarks unnamed."}
+{"id": "20feb79b1c986425", "paper": "2303.08774", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "GPT-4 academic benchmarks", "subject": "GPT-4", "kind": "clean_dirty_gap", "why": "Discards contaminated eval items, not training data."}
+{"id": "300feb2228e5da9e", "paper": "2303.08774", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "GPT-4 exams", "subject": "GPT-4", "kind": "clean_dirty_gap", "why": "Eval-side removal; lower of two scores reported."}
+{"id": "3f7b2cc6c5beb28f", "paper": "2304.14108", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "DataComp eval sets", "why": "Correct; benchmark unnamed."}
+{"id": "0c5ee0f52709e9cb", "paper": "2305.06161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "6c8040c53ee78ed0", "paper": "2305.06161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "8dced0a9b3f4805b", "paper": "2305.06161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "b63780e7c9d5526b", "paper": "2305.06161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "d06d6e2411b95278", "paper": "2305.06161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "e1a8f2cbd36604f0", "paper": "2310.06770", "verdict": "ok", "kind_was": "decontaminated", "subject": "SWE-bench train repos", "why": "Disjoint repositories."}
+{"id": "23ddd332305d55c9", "paper": "2310.10631", "verdict": "ok", "kind_was": "decontaminated", "why": "Repo blacklist."}
+{"id": "2724292f72ef4ed3", "paper": "2310.10631", "verdict": "ok", "kind_was": "decontaminated", "why": "Theorem-name decontamination."}
+{"id": "39d77b499cd533a3", "paper": "2310.10631", "verdict": "ok", "kind_was": "decontaminated", "why": "Theorem-name decontamination."}
+{"id": "4eb2c0131593ee15", "paper": "2310.10631", "verdict": "ok", "kind_was": "decontaminated", "why": "Repo blacklist."}
+{"id": "5ff2c1134ab207bb", "paper": "2312.17120", "verdict": "ok", "kind_was": "decontaminated", "benchmark": "MATH, MMLU-STEM", "number": "23+2 removed", "why": "Exact matches removed."}
+{"id": "b81974cf78004337", "paper": "2312.17120", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "MATH, MMLU", "subject": "OpenWebMath subset used for comparison", "why": "Only a comparison subset was cleansed, not OWM itself."}
+{"id": "bbc292c5e43d3bee", "paper": "2402.00159", "verdict": "partly", "kind_was": "decontaminated", "number": "0.003% removed", "why": "Number missing."}
+{"id": "cb97f8a27b432139", "paper": "2402.00159", "verdict": "partly", "kind_was": "decontaminated", "subject": "Dolma (for OLMo-1B)", "why": "Paper's Dolma, not v1.7 label."}
+{"id": "2606740284ae9428", "paper": "2402.19173", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "2d689e2c2e3daba4", "paper": "2402.19173", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "RepoBench v1.1", "subject": "RepoBench dedup vs The Stack v2", "why": "Benchmark deduped against Stack v2, not training data decontaminated."}
+{"id": "75afc8b08e7a14dd", "paper": "2402.19173", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "77cb2b7e34f88ccb", "paper": "2402.19173", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "b8873aa2a2814b8f", "paper": "2402.19173", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "d10909d730e4bca3", "paper": "2402.19173", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "c3e65bcbe615a259", "paper": "2403.05530", "verdict": "ok", "kind_was": "decontaminated", "why": "Standard n-gram decontamination, noted imperfect."}
+{"id": "e847c36faa8556e0", "paper": "2405.19327", "verdict": "ok", "kind_was": "decontaminated", "subject": "MAP-Neo SFT (OpenHermes 2.5)", "why": "TheoremQA segments excluded."}
+{"id": "0f23c8118a748ce6", "paper": "2406.11794", "verdict": "ok", "kind_was": "decontaminated", "why": "MMLU removal applied to FineWeb-Edu."}
+{"id": "793765631db2bcb2", "paper": "2406.11794", "verdict": "partly", "kind_was": "decontaminated", "why": " Vague; \"in some cases\" for source datasets."}
+{"id": "7e5ee1c9c1b3d448", "paper": "2406.11794", "verdict": "ok", "kind_was": "decontaminated", "why": "MMLU removal applied to Dolma v1.7."}
+{"id": "8da8eb75ce0d278b", "paper": "2406.11794", "verdict": "partly", "kind_was": "decontaminated", "why": " Pointer to sections; no detail."}
+{"id": "ef915f3681988075", "paper": "2406.11794", "verdict": "partly", "kind_was": "decontaminated", "kind": "clean_dirty_gap", "why": "Removing contaminated HellaSwag examples did not lower performance."}
+{"id": "e1e30d2cbf410685", "paper": "2407.10671", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "2c7a9b88bc3117cc", "paper": "2407.21783", "verdict": "ok", "kind_was": "decontaminated", "subject": "Llama 3 post-training data", "why": "Correct."}
+{"id": "0896838dd1788db4", "paper": "2411.04905", "verdict": "ok", "kind_was": "decontaminated", "benchmark": "HumanEval, MBPP", "why": "Correct."}
+{"id": "be4049cefc0e5a95", "paper": "2411.04905", "verdict": "ok", "kind_was": "decontaminated", "benchmark": "HumanEval, MBPP", "why": "Correct."}
+{"id": "0dbf9d73e3583e1e", "paper": "2411.15124", "verdict": "ok", "kind_was": "decontaminated", "benchmark": "Tulu 3 eval suite", "subject": "Tulu 3 prompts", "why": "Correct."}
+{"id": "4075f51bee8d6424", "paper": "2411.15124", "verdict": "ok", "kind_was": "decontaminated", "why": "Decontaminated UltraFeedback subset."}
+{"id": "b57d9e65e206fb49", "paper": "2411.15124", "verdict": "partly", "kind_was": "decontaminated", "why": "Definition of contamination threshold (>2%), not a decontamination act."}
+{"id": "bd9ff0dac60a66fc", "paper": "2411.15124", "verdict": "partly", "kind_was": "decontaminated", "why": "Pointer to Table 8; datasets unnamed."}
+{"id": "75d2f2a7b432f2d0", "paper": "2412.15115", "verdict": "ok", "kind_was": "decontaminated", "subject": "Qwen2.5 pre/post-training data", "why": "Correct."}
+{"id": "f6326741b38fadc9", "paper": "2412.17743", "verdict": "ok", "kind_was": "decontaminated", "why": "20-gram 10% rule."}
+{"id": "0839cc1e0f0e4d53", "paper": "2501.00656", "verdict": "ok", "kind_was": "decontaminated", "why": "FLAN decontaminated against OLMo 2 eval suite."}
+{"id": "7d8b8419eff6eb36", "paper": "2501.12948", "verdict": "ok", "kind_was": "decontaminated", "subject": "DeepSeek-R1 pre-training data", "why": "10-gram filter."}
+{"id": "9a433d277119246c", "paper": "2501.12948", "verdict": "ok", "kind_was": "decontaminated", "why": "Pre-2023 sources + n-gram filter."}
+{"id": "03bf8a4ebf27f2a6", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "3891ca25fdb4d99b", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "3eeae0bbbb4fd9f8", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "6df1d2db33927550", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "7156563758e3d25b", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "bf7df11f0c5ca35e", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "number": "36k pairs left", "why": "Correct."}
+{"id": "d99227d147662c51", "paper": "2502.02737", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "1028843f0474553e", "paper": "2502.03387", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "7e5c1a78881b1ae7", "paper": "2502.10361", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "62e2776bec2cb0d7", "paper": "2504.02807", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "29b8e9e020440bce", "paper": "2504.16891", "verdict": "ok", "kind_was": "decontaminated", "why": "LLM-based decontamination."}
+{"id": "3905411185f9e826", "paper": "2505.20161", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "427f8e2c1d956c9e", "paper": "2506.03524", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "HumanEval, MBPP, MHPP, BigCodeBench, LiveCodeBench, Aider, FullStack Bench", "subject": "Seed-Coder training data", "why": "Benchmarks listed in quote but not captured."}
+{"id": "b6e6f5690e79b44b", "paper": "2506.04178", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "05171a0b22db10d4", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "05dcf162eb99d2b6", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "1ea5512c9c0e2099", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "228e8677959f4b30", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "48c2ff1e2f0e15ee", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "98eb3f0ddba027fe", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "9b6e133947134f38", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "b3cee18aa941c297", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "ba007c8a551f2972", "paper": "2506.14111", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "cf20d7ecb1ffc291", "paper": "2508.14444", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "126763b37a8b8c1e", "paper": "2508.15096", "verdict": "ok", "kind_was": "decontaminated", "number": "<0.002% docs", "why": "Correct."}
+{"id": "1ce42c7853d3498a", "paper": "2508.15096", "verdict": "ok", "kind_was": "decontaminated", "number": "<0.002% docs", "why": "Correct."}
+{"id": "2d235d256be32505", "paper": "2508.15096", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "3432edbd7b288af0", "paper": "2508.15096", "verdict": "ok", "kind_was": "decontaminated", "number": "<0.002% docs", "why": "Correct."}
+{"id": "5381a3bdb2d0a357", "paper": "2508.15096", "verdict": "ok", "kind_was": "decontaminated", "number": "<0.002% docs", "why": "Correct."}
+{"id": "eba0f23111d00c9c", "paper": "2508.20869", "verdict": "ok", "kind_was": "decontaminated", "number": "286 transcripts", "why": "Correct."}
+{"id": "b86e2fb5c9d35cee", "paper": "2509.14233", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "882cd8139d54d5a3", "paper": "2509.25531", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "d5a10055a58ef081", "paper": "2509.25531", "verdict": "partly", "kind_was": "decontaminated", "kind": "clean_dirty_gap", "number": "3 shards = 27% of contaminated docs", "why": "Ablation of shards; effect is a clean-vs-full comparison."}
+{"id": "118cf2322a7b596d", "paper": "2512.06201", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "3d8c3a2ec5cc764b", "paper": "2512.06201", "verdict": "ok", "kind_was": "decontaminated", "subject": "MegaMath part of TxT360-Midas", "number": "0.01% docs", "why": "Correct."}
+{"id": "676d3f18e44dc709", "paper": "2512.06201", "verdict": "ok", "kind_was": "decontaminated", "why": "Train-split-only usage."}
+{"id": "0044e5ab560f72d1", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "0724342b5046ec20", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Repo-level exclusion."}
+{"id": "08ce6c3556a4fa86", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "43e4e7cf4e774cd7", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Repo-level exclusion."}
+{"id": "5816ff3e1aa7b704", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "61b5d2004f399b87", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "9c290b568d041612", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "c201d3db932ef288", "paper": "2512.13607", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "25497532975bf254", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "552981cdaf174f21", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "645c9a43c4fce4b0", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "92ec11666886670a", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "b3a4ac544a31b92b", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "ea1eedd167760f4b", "paper": "2512.13961", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "2b666cd983a7a156", "paper": "2512.15586", "verdict": "ok", "kind_was": "decontaminated", "why": "Zero word overlap by construction."}
+{"id": "7affe45e879770ea", "paper": "2604.05015", "verdict": "partly", "kind_was": "decontaminated", "subject": "Video-MME-v2 test video selection", "kind": "no_contamination", "why": "Eval-side screening of the benchmark, not training data decontamination."}
+{"id": "a49f6975f2109e4f", "paper": "2607.02770", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "3528676c2fc552e5", "paper": "2607.06973", "verdict": "partly", "kind_was": "decontaminated", "benchmark": "paper's time-series eval (post-Jan-2025)", "subject": "GPT-5, Gemini-2.5-Flash, DeepSeek-R1", "kind": "no_contamination", "why": "Temporal split by design, not data decontamination."}
+{"id": "baeac5648bb2c0b7", "paper": "2607.06973", "verdict": "partly", "kind_was": "decontaminated", "subject": "all evaluated models", "kind": "no_contamination", "why": "Post-cutoff construction by design, not data decontamination."}
+{"id": "e4cae3de38e0278f", "paper": "2607.18181", "verdict": "partly", "kind_was": "decontaminated", "why": "Vague leakage controls; no measurement."}
+{"id": "cb29235b5238a8b0", "paper": "2609.00791", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "6f6a8bcbc6b987e3", "paper": "2609.37104", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "7a17eecbf7f8f23f", "paper": "2610.15542", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "8d876b032ffd3159", "paper": "2610.15542", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "ef8ba1f43bb585be", "paper": "2610.15542", "verdict": "ok", "kind_was": "decontaminated", "number": "8,354 prompts left", "why": "Correct."}
+{"id": "33d36a0f2fee9baa", "paper": "2610.23960", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "6506b235c1686ed2", "paper": "2610.24628", "verdict": "ok", "kind_was": "decontaminated", "why": "Correct."}
+{"id": "4edc4aa571654534", "paper": "2611.34849", "verdict": "ok", "kind_was": "decontaminated", "why": "Frame-level eval filtering."}

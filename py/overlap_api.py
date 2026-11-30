@@ -3,7 +3,7 @@
  pair(a, b): do corpora A and B share ancestors / one built from the other / published overlap / Common Crawl dump spans -> what a mix of both double-counts.
  contam_*(): contamination evidence for a benchmark / dataset / model, and which eval results are flagged (model trained on a corpus with known contamination for that benchmark).
  repeat(): epochs-vs-value evidence and the published data-constrained fit."""
-import re, math, pgdb
+import re, math, os, json, pgdb
 import lineage_api as L
 _c = L._c; _rows = L._rows
 KIND_ICON = {"overlap_found": "warn", "known_contaminated": "warn", "clean_dirty_gap": "warn", "decontaminated": "shield", "no_contamination": "ok"}
@@ -143,12 +143,20 @@ def _affected(c):
             fr = n2
         out[d] = s
     return out
+def _review_drops():
+    """Evidence ids an Opus review (data/overlap/review_opus.jsonl, 2026-11-30, all 294 rows) says must not raise a warning flag."""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "overlap", "review_opus.jsonl")
+    try: return {r["id"] for r in map(json.loads, open(p)) if r.get("flag") == "remove" or r.get("verdict") == "wrong"}
+    except OSError: return set()
+
+
 def _flag_pairs(c, bids=None, model=None):
     """[(model_id, benchmark_id, evidence id, via dataset)] for models that trained on a corpus with contamination evidence for that benchmark (or have it themselves)."""
     where = ("e.benchmark_id is not null and (e.kind = 'known_contaminated' or (e.kind = 'overlap_found' and e.unit = '%' and e.value >= 1) "
              "or (e.kind = 'clean_dirty_gap' and e.value >= 1))")
     if bids: where += " and e.benchmark_id in (%s)" % ",".join(map(str, bids))
-    ev = _contam_rows(c, where); aff = _affected(c); res = []
+    drop = _review_drops()
+    ev = [e for e in _contam_rows(c, where) if (e.get("id_") or e.get("id")) not in drop]; aff = _affected(c); res = []
     md = {}
     for r in _rows(c, "select model_id, dataset_id, role from model_datasets where role in ('%s')" % "','".join(TRAIN_ROLES)): md.setdefault(r["dataset_id"], set()).add(r["model_id"])
     for e in ev:
