@@ -23,6 +23,7 @@ something (one line: date, finding, number, source file/commit). Never delete; m
 - Gold set: tests/search/gold.csv (25 queries); eval scripts/eval_search.py.
 
 ## Ideas graph / linking
+- 2026-11-30: consolidation v2 (merge only 'same' in both A/B orders; narrower = child + roll-up): gold merge P/R 0.89/0.69 (was 0.84/0.43); concepts/paper 92→84; cross-paper 8.8%→11.1% own, 19.6% rolled up; depth 3; near-dups 15.7%. SWE-CoWork↔TheAgentCompany share category 'simulated coworkers' + concept colleague-messaging-for-requirement-elicitation. Haiku, $0. Commit 2309bba. Trade-off: v1 (merge narrower) had 54 concepts/paper but precision 0.73.
 - 2026-11-30: fragmentation fix: concepts/paper 92 → 54, cross-paper 8.8% → 12.5%, depth 10 → 3, near-dups 22% → 6.9%, merge recall .43 → .65, but precision .84 → .73 (narrower merged into broader). Decision: merge only "same", narrower = child link + roll-up (in progress).
 - 2026-11-30: "papers disagree" flag: 0 real disagreements in 32 papers once it requires measured numbers both sides, same counterpart, same outcome (was 6 then 2 flags, all false). Empty is correct.
 - 2026-11-29: e5 shortlist floor 0.9 loses 15% of true pairs (median partner rank 1); new k=4, floor 0.85 + name-overlap → 93% link recall in simulation.
