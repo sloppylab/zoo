@@ -82,6 +82,7 @@ $PY -I py/import_data_provenance.py registry.db   # Data Provenance Initiative: 
 $PY -I py/apply_ablation_links.py registry.db   # seeds/ablation_dataset_links.csv -> dataset_id on unlinked ablation rows
 $PY -I py/apply_bench_identity.py registry.db   # replaces merge_benchmarks.py: seeds/*.csv, never deletes
 $PY -I py/apply_model_fixes.py registry.db   # seeds/model_fixes.csv: sourced parameter counts and flags
+$PY -I scripts/load_overlap.py   # contamination / corpus overlap / repetition evidence: library/**/extract/{contam,overlap,repeat}.v1.json + seeds/repeat_evidence.csv -> contam_evidence, corpus_source, corpus_overlap, repeat_evidence (scripts/extract_contam.py, extract_corpus.py, check_contam.py fill the files, Haiku/Sonnet)
 # v_eval_pick and the other views: schema/pg_post.sql (applied by pg_swap.sh); import_languages needs v_eval_pick, so create it now:
 psql "$ZOO_DB_URL" -q -c "$(sed -n '/CREATE VIEW v_eval_pick/,/;$/p' schema/pg_post.sql | sed 's/;$//')" -c "" 2>&1 | grep -v NOTICE || true   # one row per (model, bench identity, subset, cond): docs/rules/compare.md
 $PY -I py/import_hf_datasets.py registry.db   # HF api/tree/size/README per dataset -> library/datasets/, fills NULL fields, components by bytes, relations, papers, domain, data_from/data_to

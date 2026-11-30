@@ -1,0 +1,182 @@
+{
+ "28fd41768e1dc060": {
+  "verdict": "partly",
+  "note": "Paragraph supports Qwen2 performance staying consistent on original vs non-contaminated data, but benchmark is unspecified and no number given; 13-gram method not in paragraph.",
+  "kind": "clean_dirty_gap",
+  "paper": "2407.10671"
+ },
+ "ba7017062483bfc2": {
+  "verdict": "partly",
+  "note": "Paragraph says almost all removed EuroBlocks samples were non-contaminated, so no_contamination is roughly right, but 'almost all' implies some real hits; benchmark unspecified.",
+  "kind": "no_contamination",
+  "paper": "2610.15542"
+ },
+ "9c160c939089c1ad": {
+  "verdict": "correct",
+  "note": "Paragraph states TMax shows 0% overlap with both benchmarks (incl. TB-Lite) using 13-gram sliding window stride 1; 'TMax-15K' variant name is slightly unverified but fine.",
+  "kind": "no_contamination",
+  "paper": "2606.23321"
+ },
+ "ea1eedd167760f4b": {
+  "verdict": "partly",
+  "note": "Paragraph says all prompts were decontaminated against evaluation suites, supporting the kind, but no specific benchmark is named, and no numbers are given. Subject is DPO prompts.",
+  "kind": "decontaminated",
+  "paper": "2512.13961"
+ },
+ "6d981879a0c841d9": {
+  "verdict": "partly",
+  "note": "Numbers and direction match the quote, but the subject is a vague 'python-permissive-license' dataset, and the gap is before/after removal, not a clean vs. dirty score. The value is missing.",
+  "kind": "clean_dirty_gap",
+  "paper": "2211.15533"
+ },
+ "8fc4fb5d7e272b3b": {
+  "verdict": "partly",
+  "note": "Paragraph says BoolQ contamination is 'modest' via 13-gram match, so overlap_found is roughly right, but no number is given and the subject is the corpus; the value is None.",
+  "kind": "overlap_found",
+  "paper": "2509.25531"
+ },
+ "eba0f23111d00c9c": {
+  "verdict": "correct",
+  "note": "Paragraph states TED-LIUM3 eval set was decontaminated against the training corpus via 10-gram search, removing 286 of 17M transcripts. Kind, benchmark and method are supported. Subject 'OLMoASR-Pool' is not named in the paragraph but is plausible.",
+  "kind": "decontaminated",
+  "paper": "2508.20869"
+ },
+ "e1a8f2cbd36604f0": {
+  "verdict": "partly",
+  "note": "Paragraph supports repository-disjoint decontamination of training data from the evaluation benchmark, but 'SWE-bench' is not named and no number is given.",
+  "kind": "decontaminated",
+  "paper": "2310.06770"
+ },
+ "676d3f18e44dc709": {
+  "verdict": "partly",
+  "note": "Paragraph supports using only train subsets to avoid contamination, but names no specific benchmark or overlap measurement; subject 'TxT360-3efforts' is not named in this paragraph.",
+  "kind": "decontaminated",
+  "paper": "2512.06201"
+ },
+ "b2569f852af0938c": {
+  "verdict": "correct",
+  "note": "Paragraph says GLUE (via popular benchmarks) is contaminated in Dolma; kind fits. Version 'v1.7' and a specific number aren't stated, but value=None is fine.",
+  "kind": "known_contaminated",
+  "paper": "2402.00159"
+ },
+ "66e51ee36fb2302c": {
+  "verdict": "partly",
+  "note": "Gap of ~3.0 BLEU on De-En clean set is supported, but it's a drop on the clean set, and the paragraph doesn't say PaLM by name; subject vague.",
+  "kind": "clean_dirty_gap",
+  "paper": "2204.02311"
+ },
+ "1d4411fa2d0cf153": {
+  "verdict": "correct",
+  "note": "Paragraph says some evidence of contamination of PIQA and Winograd results in the authors' training set; kind, benchmark and subject match, with no number needed.",
+  "kind": "known_contaminated",
+  "paper": "2005.14165"
+ },
+ "0ee6200db4f8e63e": {
+  "verdict": "correct",
+  "note": "Paragraph says Sick is among six datasets 100% contaminated in Dolma; overlap_found, 100% supported. Dolma v1.7 version is not stated but plausible.",
+  "kind": "overlap_found",
+  "paper": "2402.00159"
+ },
+ "80fc1e34acea853b": {
+  "verdict": "partly",
+  "note": "Paragraph supports some Winograd schemas found in training data with small effect, but record has no overlap value; 'overlap_found' is supported only qualitatively.",
+  "kind": "overlap_found",
+  "paper": "2005.14165"
+ },
+ "126763b37a8b8c1e": {
+  "verdict": "correct",
+  "note": "Paragraph says documents were removed for cosine similarity >0.9 to MATH (among others) prompts/answers using Qwen2.5 32B embeddings; value None is fine, though removal rate <0.002% is omitted.",
+  "kind": "decontaminated",
+  "paper": "2508.15096"
+ },
+ "35052a4040d394e6": {
+  "verdict": "partly",
+  "note": "SQuADv2 is named as an example of wholesale contamination, supported by the definition. But the subject 'open web' is vague and no measurement or model-specific evidence is given.",
+  "kind": "known_contaminated",
+  "paper": "2204.02311"
+ },
+ "de2d87492c2cd788": {
+  "verdict": "partly",
+  "note": "Paragraph says OWSM-Eng overlaps with many test sets, but benchmarks are unnamed (only CHIME-6 and CORAAL excluded); record's benchmark=None is too vague, no number.",
+  "kind": "known_contaminated",
+  "paper": "2508.20869"
+ },
+ "7d8b8419eff6eb36": {
+  "verdict": "correct",
+  "note": "Paragraph states 10-gram filtering of pre-training text against evaluation questions/solutions; benchmark unspecified in the record, which is acceptable, though CNMO 2024 is named elsewhere.",
+  "kind": "decontaminated",
+  "paper": "2501.12948"
+ },
+ "ea1e7a8eeabeb9a2": {
+  "verdict": "partly",
+  "note": "Overlap (14 of 70 problems in the 16,754-prompt corpus) is supported, but benchmark is None; it should name AMC-23 and AIME-2026, and value is missing.",
+  "kind": "overlap_found",
+  "paper": "2609.37104"
+ },
+ "7eba5438af38065c": {
+  "verdict": "partly",
+  "note": "Paragraph says SQuAD validation/test performance changes substantially with decontamination, but gives no number, and the subject 'Dolma 3 Dolmino 100B mix' is the anneal, loosely matched. The MC-metric variant is saturated.",
+  "kind": "clean_dirty_gap",
+  "paper": "2512.13961"
+ },
+ "8dced0a9b3f4805b": {
+  "verdict": "partly",
+  "note": "Decontamination is supported for HumanEval, but the paragraph also covers MBPP, APPS, GSM8K and DS1000. The subject 'StarCoder' isn't named in the paragraph, though it is plausible. The 558 Python files removed is not captured as the value.",
+  "kind": "decontaminated",
+  "paper": "2305.06161"
+ },
+ "d40591c1adccc8d8": {
+  "verdict": "wrong",
+  "note": "The quote is only a claim that the LLMs weren't trained on benchmarks; the paragraph describes 13-gram decontamination, not a no-contamination finding. No benchmark or result is given.",
+  "kind": "no_contamination",
+  "paper": "2502.10361"
+ },
+ "3528676c2fc552e5": {
+  "verdict": "partly",
+  "note": "Time-based filtering after Jan 2025 is supported, but benchmark is unspecified (None) and no measured contamination outcome exists; it's a mitigation, not confirmed decontamination.",
+  "kind": "decontaminated",
+  "paper": "2607.06973"
+ },
+ "9c290b568d041612": {
+  "verdict": "partly",
+  "note": "Decontamination by 9-gram overlap against coding benchmark test samples is supported, but benchmark is unnamed ('coding benchmarks') and no number is given.",
+  "kind": "decontaminated",
+  "paper": "2512.13607"
+ },
+ "08ce6c3556a4fa86": {
+  "verdict": "partly",
+  "note": "Decontamination via 9-gram overlap against science benchmark test samples is supported, but benchmark is unnamed (vague) and no overlap number is given.",
+  "kind": "decontaminated",
+  "paper": "2512.13607"
+ },
+ "e7a927df2b7331a8": {
+  "verdict": "correct",
+  "note": "Paragraph states authors removed Wikipedia articles present in the WikiText103 test set from the aggregate training set to avoid leakage; no number expected.",
+  "kind": "decontaminated",
+  "paper": "1909.08053"
+ },
+ "383997313725a49b": {
+  "verdict": "wrong",
+  "note": "0.19% is the removed-document contamination rate used as experimental setup, not a measured overlap; the paragraph names no benchmark or 13-gram method, so the overlap_found kind and method are unsupported.",
+  "kind": "overlap_found",
+  "paper": "2502.10361"
+ },
+ "a87f3919b53e4d54": {
+  "verdict": "partly",
+  "note": "Jaccard overlap 0.51 for Opus 4.6 is supported, but the paragraph hedges that it doesn't prove absence of contamination. Benchmark is not named in the paragraph.",
+  "kind": "no_contamination",
+  "paper": "2605.08366"
+ },
+ "3f3ca5a55756ceb3": {
+  "verdict": "partly",
+  "note": "Paragraph supports WIC being over 90% contaminated in Dolma, but the record's 90.0% is a lower bound, not a measured value. The Dolma v1.7 version isn't stated.",
+  "kind": "overlap_found",
+  "paper": "2402.00159"
+ },
+ "e847c36faa8556e0": {
+  "verdict": "partly",
+  "note": "Exclusion of TheoremQA-related segments from OpenHermes 2.5 is supported. The subject is a model ID the paragraph never names, which only says 'our model'. No number is given.",
+  "kind": "decontaminated",
+  "paper": "2405.19327"
+ }
+}
