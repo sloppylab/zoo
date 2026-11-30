@@ -1,0 +1,40 @@
+{"id":"p7-00","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"display math \\[..\\] dropped with no [equation] marker ('behaviour fixed: The compliance...'); \\begin{equation} gets the marker (p7-06), \\[ \\] does not"}
+{"id":"p7-01","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-02","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-03","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-04","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"textual \\citet{} dropped: 'methodology described by to a reference-free setting' (who is lost, sentence broken)"}
+{"id":"p7-05","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"locator hit the sibling Axis 2 box; Axis 3 text checked against same macro style, dashes/quotes right"}
+{"id":"p7-06","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"[equation] marker present"}
+{"id":"p7-07","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-08","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"lead-in 'we find:' chunk, list items are separate chunks"}
+{"id":"p7-09","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"pass\\textsuperscript{4} -> 'pass4' (metric name changed; should be pass^4); macros \\ourmodelname/\\ourname expanded right"}
+{"id":"p7-10","text":"ok","role":"other-fallback","kind":"ok","verdict":"partly","note":"benchmark-definition section ('WorldCast' levels) filed as other; data/eval fits"}
+{"id":"p7-11","text":"ok","role":"wrong","kind":"ok","verdict":"partly","note":"eval-harness turn scheduling (appendix 'Runtime Orchestration and Model I/O') -> appendix-architecture"}
+{"id":"p7-12","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"\\NumBaselineTasks etc. expanded to numbers"}
+{"id":"p7-13","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-14","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"parenthetical \\citep dropped cleanly, \\ref -> D.4"}
+{"id":"p7-15","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"sampler span missed (hit Conclusion); checked by hand in the tarball: \\jev/\\kev/\\method/\\bench expanded, \\S\\ref -> Section 6.2"}
+{"id":"p7-16","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"\\nlsql -> Text-to-SQL, \\stitle kept as lead"}
+{"id":"p7-17","text":"partly","role":"other-fallback","kind":"ok","verdict":"partly","note":"'teleop data similar to.' (\\cite as noun dropped); sim/teleop-data release section filed as other, data fits"}
+{"id":"p7-18","text":"ok","role":"wrong","kind":"ok","verdict":"partly","note":"subsection 'Framework' of an evaluation/analysis section -> architecture (role.rs keyword 'framework')"}
+{"id":"p7-19","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-20","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"leak: '$\\mathbf{Pass\\text{\\textasciicircum}5}$' raw TeX from macro \\passSupFive; 'In App. Appendix C' doubled prefix from App.~\\ref"}
+{"id":"p7-21","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-22","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-23","text":"ok","role":"ok","kind":"partly","verdict":"partly","note":"prompt template inside quote+\\ttfamily with {placeholders} kept as para (would be labelled as paper prose)"}
+{"id":"p7-24","text":"ok","role":"ok","kind":"ok","verdict":"ok","table":"ok","note":"located by hand (sampler row-window hit sibling table 2:23/38); all rows/cells match"}
+{"id":"p7-25","text":"ok","role":"ok","kind":"ok","verdict":"ok","table":"ok","note":"tabularx, 6 rows, cells exact"}
+{"id":"p7-26","text":"ok","role":"wrong","kind":"ok","verdict":"partly","table":"ok","note":"cells match (located by hand, caption-exact table); $^{***}$ -> ***; multicolumn group rows OK; regression of model results filed appendix-data, should be appendix-eval"}
+{"id":"p7-27","text":"ok","role":"other-fallback","kind":"ok","verdict":"partly","table":"ok","note":"rows match errors/swift-error-table.tex (empty Example cells kept in JSON); error analysis of eval filed other"}
+{"id":"p7-28","text":"ok","role":"ok","kind":"ok","verdict":"ok","table":"ok","note":"multirow category repeated per row, caption ``'' -> curly quotes"}
+{"id":"p7-29","text":"ok","role":"ok","kind":"ok","verdict":"ok","table":"ok","note":"exact"}
+{"id":"p7-30","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"checked vs pdftotext by hand; A' rendered A^′ (odd but lossless)"}
+{"id":"p7-31","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"subscripts rebuilt as _n"}
+{"id":"p7-32","text":"ok","role":"wrong","kind":"ok","verdict":"partly","note":"'5. Implementation and Case Study' -> eval ('case study' wins over 'implementation'); 'guard ;' stray space; 'callersupplied' is pdftotext's own"}
+{"id":"p7-33","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"'self-\\nmanagement' -> 'selfmanagement' (compound hyphen dropped); heading '2.3.<spaces>Self-Healing...' not detected, section stays '2. Related Work'"}
+{"id":"p7-34","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":"section should be 2.3 (same missed heading), text exact"}
+{"id":"p7-35","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-36","text":"ok","role":"ok","kind":"ok","verdict":"partly","note":"section heading is 'Definition 28. The context type Γ_∞ is defined as:' (definition line promoted to heading; real section 3.3.1)"}
+{"id":"p7-37","text":"ok","role":"ok","kind":"ok","verdict":"ok","note":""}
+{"id":"p7-38","text":"partly","role":"wrong","kind":"wrong","verdict":"wrong","note":"'Algorithm 9' pseudocode flattened into one prose line (kind=para, line breaks lost); role eval (same Implementation chapter)"}
+{"id":"p7-39","text":"partly","role":"ok","kind":"ok","verdict":"partly","note":"'Seamless- MSA', 'Whisper- Levantine' (hyphen kept + space) and 'thirdranking' (hyphen dropped): two-column -\\n joins wrong both ways"}
