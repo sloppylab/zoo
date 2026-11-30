@@ -3,7 +3,7 @@
 Sources, best first: pipeline_steps / dataset_components / dataset_languages / datasets (kind step|component|registry), then Haiku fields grounded by a verbatim
 quote (data/datacards/llm.jsonl from py/datacard_extract.py; kind paper|card). A field without a source is simply absent: the UI shows it as unknown.
   .venv/bin/python -I py/datacard_build.py [--dry]"""
-import os, sys, json, re
+import glob, os, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import psycopg, pgdb
 from recipe_api import domain
@@ -43,6 +43,11 @@ def main():
         for l in open(os.path.join(ROOT, "data/datacards/llm.jsonl")):
             r = json.loads(l)
             if "error" not in r: llm[r["id"]] = r
+    rev = {}   # Opus review of the Haiku values (data/datacards/review_opus_*.jsonl): ok keeps, partly/wrong use the corrected value
+    for fn in sorted(glob.glob(os.path.join(ROOT, "data/datacards/review_opus_*.jsonl"))):
+        for l in open(fn):
+            try: x = json.loads(l); rev[(int(x["id"]), x["field"])] = x
+            except (ValueError, KeyError): pass
     papers = {}
     for r in R("select dp.dataset_id, p.arxiv_id from dataset_papers dp join papers p on p.id = dp.paper_id where p.arxiv_id is not null"): papers.setdefault(r["dataset_id"], []).append(r["arxiv_id"].split("v")[0])
     cards, open_rows = [], []
@@ -55,9 +60,17 @@ def main():
         def llm_put(f):
             v = L.get(f)
             if not v: return
+            val, q, ex = v["value"], v["quote"], "haiku"
+            x = rev.get((did, f))
+            if x:
+                ex = "opus"
+                if x.get("verdict") in ("partly", "wrong"):
+                    fx = (x.get("value_fixed") or "").strip()
+                    if not fx or fx.lower().startswith("unknown"): return   # the reviewer found no support: show unknown
+                    val, q = fx, (x.get("quote") or q)
             w = v["where"]; m = re.match(r"\[?paper ([\d.]+)#?(.*?)\]?$", w)
-            if m: put(f, v["value"], "paper", "https://arxiv.org/abs/" + m.group(1), m.group(2) or None, v["quote"], "haiku")
-            else: put(f, v["value"], "card", durl, None, v["quote"], "haiku")
+            if m: put(f, val, "paper", "https://arxiv.org/abs/" + m.group(1), m.group(2) or None, q, ex)
+            else: put(f, val, "card", durl, None, q, ex)
         tok = d["size_tokens"]
         if tok: put("tokens", "{:,}".format(tok), "registry", durl, None, None, "sql", float(tok))
         elif did in comps and sum(x["tokens"] or 0 for x in comps[did]): t = sum(x["tokens"] or 0 for x in comps[did]); put("tokens", "{:,} (sum of components)".format(t), "component", "#/mix/%d" % did, None, None, "sql", float(t))

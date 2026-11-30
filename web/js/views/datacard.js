@@ -28,7 +28,7 @@ function srcHtml(f){if(!f)return '';var u=f.source_ref,k=f.kind,lab={paper:'pape
   if(u&&u.indexOf('#/')===0)h='<a href="'+esc(u)+'">'+lab+'</a>';
   else if(u&&/arxiv\.org\/abs\//.test(u)){var a=u.split('/abs/')[1];h='<a href="'+esc(Z.link('paper',a))+'" title="paper '+esc(a)+(f.anchor?' · '+esc(f.anchor):'')+'">paper '+esc(a)+(f.anchor&&k==='paper'?'§':'')+'</a>'}
   else if(u)h='<a href="'+esc(u)+'" target="_blank" rel="noopener">'+lab+'</a>';else h=lab;
-  return '<span class="src">'+h+(f.extractor==='haiku'?' <span title="pulled from the text by Haiku: the quote is checked verbatim, but the reading of it was fully right in only 19 of 40 checked values (most others partly right) — read the quote">⚙</span>':'')+'</span>'}
+  return '<span class="src">'+h+(f.extractor==='haiku'?' <span title="pulled from the text by Haiku, not yet reviewed: read the quote">⚙</span>':f.extractor==='opus'?' <span title="pulled by Haiku, then checked (and corrected where wrong) by Opus against the source">✓</span>':'')+'</span>'}
 function domBar(f,w){if(!f)return '';var L;try{L=JSON.parse(f.value)}catch(e){return ''}
   return '<div class="sbar" role="img" aria-label="domain shares">'+L.map(function(x,i){return '<i title="'+esc(x.d+' '+x.pct+'%')+'" style="width:'+x.pct+'%;background:'+dcol(x.d,i)+'"></i>'}).join('')+'</div><div style="font-size:11px;color:var(--mute)">'+L.slice(0,5).map(function(x,i){return '<span style="white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+dcol(x.d,i)+'"></i> '+esc(x.d)+' '+x.pct+'%</span>'}).join(' · ')+'</div>'}
 function val(k,f){if(!f)return UNK;if(k==='domains')return domBar(f);
