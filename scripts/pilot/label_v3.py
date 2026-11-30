@@ -26,7 +26,7 @@ PROMPT_VERSION = "v3.1"   # bump with every SYS change; stored as out["prompt"] 
 
 # ---------- embeddings (multilingual-e5-small int8, CPU) ----------
 tok = Tokenizer.from_file(f"{E5}/tokenizer.json"); tok.enable_truncation(512); tok.enable_padding(pad_id=1, pad_token="<pad>")
-so = ort.SessionOptions(); so.intra_op_num_threads = 8
+so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get("ORT_THREADS", "2"))   # 8 saturated the Mac with agents running
 sess = ort.InferenceSession(f"{E5}/onnx/model_int8.onnx", so, providers=["CPUExecutionProvider"])
 INP = [i.name for i in sess.get_inputs()]
 
