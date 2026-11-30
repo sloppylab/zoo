@@ -6,11 +6,12 @@
 cd "$(dirname "$0")/../.."
 PY=~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python; export REASONING=low
 export OBS_BATCH="${OBS_BATCH:-v3-batch-$(date +%Y%m%d-%H%M%S)}"
-[ -z "$OBS_RUN" ] && exec python3 -I py/obs.py run --step other --batch "$OBS_BATCH" -- "$0" "$@"   # the whole batch is one run too (exit code, heartbeat)
+[ -z "$OBS_RUN" ] && exec $PY -I py/obs.py run --step other --batch "$OBS_BATCH" -- "$0" "$@"   # the whole batch is one run too (exit code, heartbeat)
 raw() { echo "library/arxiv/${1%%.*}/$1/extract/paragraphs.v3.json.raw.json"; }
 TODO=(); for a in "$@"; do if [ -z "$FORCE" ] && [ -s "$(raw "$a")" ]; then echo "cached labels, skip labelling $a"; else TODO+=("$a"); fi; done
 if [ ${#TODO[@]} -gt 0 ]; then
-  printf '%s\n' "${TODO[@]}" | OBS_BATCH="$OBS_BATCH" xargs -P 2 -I{} sh -c "OBS_LOG=logs/v3-label-{}.log LABEL_ONLY=1 $PY scripts/pilot/label_v3.py . {} > logs/v3-label-{}.log 2>&1; echo labelled {}: \$(tail -1 logs/v3-label-{}.log | cut -c1-120)"
+  lab() { OBS_LOG=logs/v3-label-$1.log LABEL_ONLY=1 $PY scripts/pilot/label_v3.py . $1 > logs/v3-label-$1.log 2>&1; echo "labelled $1: $(tail -1 logs/v3-label-$1.log | cut -c1-120)"; }
+  for a in "${TODO[@]}"; do lab "$a" & while (( $(jobs -r | wc -l) >= 2 )); do sleep 2; done; done; wait   # 2 papers at a time (BSD xargs -I caps commands at 255 bytes)
 fi
 echo LABELLED
 for a in "$@"; do OBS_LOG=logs/v3-resolve-$a.log REUSE=1 $PY scripts/pilot/label_v3.py . $a > logs/v3-resolve-$a.log 2>&1; echo "resolved $a: $(tail -1 logs/v3-resolve-$a.log | cut -c1-200)"; done
