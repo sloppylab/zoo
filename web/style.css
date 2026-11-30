@@ -211,3 +211,4 @@ main#app .panel,main#app .detail{overflow-x:auto}
   main#app pre,main#app code{overflow-wrap:anywhere}
 }
 @media (max-width:1560px){header.topbar{gap:12px}header.topbar .nav a{padding:6px 8px}.nav .nbadge{display:none}.hdr-act #pal-btn{min-width:150px}}
+.live-dot[data-state=new]{width:auto;height:auto;border-radius:10px;background:#c98a1b;color:#fff;font-size:11px;padding:2px 8px;line-height:1.4}
