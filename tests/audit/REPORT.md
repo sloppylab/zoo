@@ -134,3 +134,22 @@ Seeded random sample (Python `random.Random(4242).sample`, rows ordered by paper
 **Precision 30/30 = 100% (Wilson 95% CI 89-100).** No wrong rows. Numbers matched the source in every case, column mapping included (multi-column tables in 2401.02954 T5/T7, 2406.17557 T2, 2605.08366 T1), and lower-is-better perplexity got the right direction.
 Minor, not counted as wrong: r11 (2603.26233) marks queries per task as higher-better, which follows the paper's "improved" framing but is a count, not a score; r17 unit '%' while the values are fractions; r10 benchmark label "Pass" stands for Pass^3.
 Caveat: the sample is concentrated (2401.02954 is 12 of 30 and 2406.17557 is 5), so it says little about the long tail of papers.
+
+## Parse re-audit latex-6 / pdf-1 (2026-11-30, seed 2028)
+Sampler `scripts/audit/sample_parse6.py` (reuses `sample.py` span locator), 40 chunks over all 1,390 parsed papers (1,372 latex-6, 18 pdf-1): 24 LaTeX non-table, 6 LaTeX tables, 10 pdf-1 (pdftotext source). Packet `tests/audit/packets_p6/parse.jsonl`. Judged strictly by one reader (Sonnet 5.5) against the raw span; 11 unsure/partly/wrong items (`disputed_parse6.jsonl`) tie-broken by one Opus agent (`verdicts_opus_parse6.jsonl`; changed p6-09 partly->ok, p6-18 wrong->partly, p6-00/02 unsure->partly).
+
+| Metric | pre-fix (latex-4/5, n=30) | now (n=40) Wilson 95% |
+|---|---|---|
+| Text fidelity | 57% | 34/40 = 85% (71-93); LaTeX 28/30 = 93% (79-98), PDF 6/10 |
+| Role accuracy | - | 36/40 = 90% (77-96) |
+| Table rows/cells | - | 6/6 = 100% (61-100), no wrong cell/header |
+| Wrong + partly | 53% (36-70) | 10/40 = 25% (14-40); LaTeX 6/30 = 20% (10-37), PDF 4/10 = 40% (17-69) |
+| Wrong | 10% (3-26) | 2/40 = 5% (1-17) |
+
+Fidelity and wrong+partly improved clearly (CIs barely touch for wrong+partly: 36-70 vs 14-40). Caveats: tables n=6 only; 3 sources not located (p6-00 matched a sibling caption), so the check there used the chunk alone; one judge.
+
+Error types, ranked, with concrete fixes:
+1. PDF fallback junk and layout (4 of 10): TOC line, display equation promoted to section heading, flattened superscripts ("2 15"), soft hyphen kept / real hyphen lost. Fix `pdf` path: drop lines with dot leaders or "Contents" sections; never take a line with math symbols or under 3 words as a heading; join `-\n` and strip U+00AD only.
+2. Junk chunks kept as prose (p6-17 agent terminal output, p6-21 JSON example, p6-15 orphan sentence after a dropped equation): treat `trajectoryCode`/verbatim/lstlisting/JSON-looking blocks as `kind=code` (skipped by labelling); keep a one-line equation placeholder so following "Where ..." sentences have a referent.
+3. Leaked TeX tokens (p6-18 `\looseness=-1`, p6-21 `example_2`): strip `\looseness`, `\needspace`, `\vspace`-style assignments with their `=-1` argument in `inline.rs`.
+4. Role by section heading (p6-00 convergence plot -> training, p6-02 "Models" -> architecture): in `role.rs` map "convergence", "results plot", "models" under an evaluation paper to eval/other; captions inherit from their float's text, not the appendix parent.

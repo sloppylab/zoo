@@ -72,3 +72,4 @@ something (one line: date, finding, number, source file/commit). Never delete; m
 ## Selection and process
 - Paper selection: 24-month citations + builder citations + young-and-fast; after top-100: snowball, gaps, topics, feed; stop by saturation (roadmap).
 - Owner rules: never ask for a go within goals/caps; commit locally always; push only with OK; models verify, owner does direction.
+- 2026-11-30: parse re-audit latex-6/pdf-1 (seed 2028, n=40, 30 LaTeX + 10 PDF; Sonnet + Opus tie-break): text fidelity 85% (71-93) vs 57% pre-fix, role 90% (77-96), tables 6/6, wrong+partly 25% (14-40) vs 53%; PDF 4/10 bad, LaTeX 6/30; tests/audit/REPORT.md, disputed_parse6.jsonl

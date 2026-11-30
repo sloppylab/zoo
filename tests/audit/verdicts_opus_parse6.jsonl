@@ -1,0 +1,11 @@
+{"id":"p6-00","verdict":"partly","text_ok":true,"role_ok":false,"why":"Caption plausibly a sibling HPO figure (same pattern); excerpt matched another figure. Convergence plot is results, not training."}
+{"id":"p6-02","verdict":"partly","text_ok":true,"role_ok":false,"why":"Text fine; describes finetuned models on xP3 (training/eval setup), not architecture."}
+{"id":"p6-09","verdict":"ok","text_ok":true,"role_ok":true,"why":"Faithful single list item, self-contained example; section and appendix role right; not misleading."}
+{"id":"p6-15","verdict":"partly","text_ok":true,"role_ok":true,"why":"Faithful but orphaned: the equation it explains was dropped, so the sentence lacks its referent."}
+{"id":"p6-17","verdict":"partly","text_ok":true,"role_ok":true,"why":"Raw agent terminal output kept as prose paragraph; junk fragment for labelling, newlines collapsed."}
+{"id":"p6-18","verdict":"partly","text_ok":false,"role_ok":true,"why":"Leaked '=-1' from \\looseness=-1; rest faithful, intro role right."}
+{"id":"p6-21","verdict":"partly","text_ok":false,"role_ok":true,"why":"Prompt JSON example as prose; 'example_2' artifact leaked into vignette field."}
+{"id":"p6-30","verdict":"partly","text_ok":false,"role_ok":true,"why":"Superscript flattened: '2 15' instead of 2^15; otherwise faithful, data role acceptable."}
+{"id":"p6-31","verdict":"wrong","text_ok":false,"role_ok":false,"why":"Table-of-contents line with dot leaders kept as paragraph; pure junk."}
+{"id":"p6-33","verdict":"partly","text_ok":false,"role_ok":true,"why":"Soft hyphen kept ('engi- neering'), line-break hyphen lost ('testsagent'); content otherwise faithful."}
+{"id":"p6-39","verdict":"wrong","text_ok":false,"role_ok":false,"why":"Display equation taken as section heading; proof fragment ending 'Then', subscripts flattened, source not found."}
