@@ -1,0 +1,27 @@
+{
+ "id": 64,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "retrieved noisy localized files added to prompts for the second sample of each question"
+  }
+ ],
+ "method": [
+  "augmentation"
+ ],
+ "synth_quote": "One question may be formed at most 2 samples: (1) with golden localized files only; (2) with golden localized files plus noisy files retrieved from [DeepSeek-R1-0528](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528).",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/facebookresearch/swe-rl",
+  "code_quote": "We create the prompts following the [agentless mini framework](https://github.com/facebookresearch/swe-rl) and we create the training data with varied difficulty; the maximum prompt length from 16K, 24K to 32K.",
+  "raw_sources": true,
+  "raw_quote": "consisting of [SWE-Bench-Train](https://huggingface.co/datasets/princeton-nlp/SWE-bench), [SWE-reBench](https://huggingface.co/datasets/nebius/SWE-rebench), [SWE-Smith](https://huggingface.co/datasets/SWE-bench/SWE-smith), [R2E-Gym/R2E-Gym-Subset](https://huggingface.co/datasets/R2E-Gym/R2E-Gym-Subset) and [SWE-Fixer-Train](https://huggingface.co/datasets/internlm/SWE-Fixer-Train-110K).",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-Cascade-RL-SWE"
+}

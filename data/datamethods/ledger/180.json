@@ -1,0 +1,28 @@
+{
+ "id": 180,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "role": "two-stage rewriting of Python code (SGCR style-compliance rewrite, then SCOR optimization) to build the CraneCode replica"
+  }
+ ],
+ "method": [
+  "augmentation",
+  "rephrasing"
+ ],
+ "synth_quote": "| TinyMATH Mind | Math (synth) | 899M | 1.42M |",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We created a replica of SwallowCode by starting with just the python files from The Stack v2 Smol, and applying the compilation and linting filters just as in SwallowCode.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Dolmino pool"
+}

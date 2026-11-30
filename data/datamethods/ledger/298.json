@@ -1,0 +1,27 @@
+{
+ "id": 298,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Gemini 3.1 Pro",
+   "role": "generated the outputs in the dataset (RL environment task instances)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "The data includes outputs generated using Gemini 3.1 Pro, which are subject to Google's [Terms of Service](https://policies.google.com/terms).",
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/hamishivi/tmax",
+  "code_quote": "formatted for use with our open-instruct fork [here](https://github.com/hamishivi/tmax).",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "TMax-15K"
+}

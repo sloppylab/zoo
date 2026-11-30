@@ -1,0 +1,20 @@
+{
+ "id": 342,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Croissant Aligned Instruct is an instruction-formatted version of the parallel French-English data in [croissantllm/croissant_dataset_no_web_data](https://huggingface.co/datasets/croissantllm/croissant_dataset_no_web_data)",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Croissant-Aligned-Instruct"
+}

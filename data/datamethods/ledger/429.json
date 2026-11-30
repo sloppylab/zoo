@@ -1,0 +1,20 @@
+{
+ "id": 429,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Europarl parallel corpus of European Parliament proceedings in 21 languages (v7: 1996-2011; v10 extends it)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Europarl"
+}

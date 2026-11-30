@@ -1,0 +1,37 @@
+{
+ "arxiv": "2505.09388",
+ "title": "Qwen3 Technical Report",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "instance-level data mixing via proxy-model ablations with fine-grained labels",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "prior source-level or domain-level data mixture optimization",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "extensive ablation experiments on small proxy models; number of runs not stated",
+   "open_code": null,
+   "quote": "Unlike previous studies that optimize the data mixture at the data source or domain level, our method optimizes the data mixture at the instance-level through extensive ablation experiments on small proxy models with the fine-grained data labels.",
+   "anchor": "s3.1p3"
+  },
+  {
+   "method": "stage-wise domain upweighting (STEM, code, reasoning, synthetic data) in the reasoning pre-training stage",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 5000000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "To further improve the reasoning ability, we optimize the pre-training corpus of this stage by increasing the proportion of STEM, coding, reasoning, and synthetic data.",
+   "anchor": "s3.2p3"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "arxiv": "2601.13588",
+ "title": "TREX: Tokenizer Regression for Optimal Data Mixture",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "TREX (regression-based prediction of tokenizer data mixtures)",
+   "role": "own",
+   "gain": "Predicted mixtures outperform LLaMA3-based and uniform mixtures by up to 12% in in- and out-of-distribution compression efficiency",
+   "gain_value": 12,
+   "gain_unit": "pct_relative",
+   "baseline": "mixtures based on LLaMA3 and uniform distributions",
+   "benchmark": "tokenizer compression efficiency (in-distribution and out-of-distribution)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Tokenizers trained with TReX's predicted mixtures outperform mixtures based on LLaMA3 and uniform distributions by up to 12% in both inand out-of-distribution compression efficiency, demonstrating strong scalability, robustness, and practical effectiveness.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "hand-tuned mix (heuristic language ratios or costly large-scale search)",
+   "role": "cited",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "tokenizer compression performance",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "costly large-scale searches (amount not stated)",
+   "open_code": null,
+   "quote": "While a tokenizer's compression performance critically affects the efficiency of LLM training and inference, existing approaches rely on heuristics or costly large-scale searches to determine optimal language ratios.",
+   "anchor": "abstract"
+  }
+ ]
+}

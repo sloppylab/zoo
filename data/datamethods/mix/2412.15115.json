@@ -1,0 +1,52 @@
+{
+ "arxiv": "2412.15115",
+ "title": "Qwen2.5 Technical Report",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "domain up-sampling / down-sampling with LLM-based domain classifier",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "unbalanced domain distribution of raw web-scale data",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 18000000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Through strategic down-sampling of overrepresented domains and up-sampling of high-value domains, we ensure a more balanced and information-rich training dataset that better serves our model's learning objectives.",
+   "anchor": "s3.1p5"
+  },
+  {
+   "method": "staged pre-training data mixture",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 18000000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The pre-training is staged to allow transitions among different mixtures.",
+   "anchor": "s1p6"
+  },
+  {
+   "method": "strategic data mixture (combined with filtering and scoring)",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "First, we carefully curate high-quality training data through sophisticated filtering and scoring mechanisms, combined with strategic data mixture.",
+   "anchor": "s3p1"
+  }
+ ]
+}

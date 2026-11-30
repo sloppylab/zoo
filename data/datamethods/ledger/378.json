@@ -1,0 +1,31 @@
+{
+ "id": 378,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Nemotron-Nano-V2",
+   "role": "Adversarial 'model breaking' testing: tasks were run against this model to expose failure modes; samples kept only if at most one of four generated responses passes evaluation"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking-2507",
+   "role": "Adversarial 'model breaking' testing: tasks were run against this model to expose failure modes; samples kept only if at most one of four generated responses passes evaluation"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "It employs a unique \"model breaking\" methodology where tasks are tested against advanced models (Nemotron-Nano-V2 and Qwen3-235B-A22B-Thinking-2507) to expose failure modes.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-Instruction-Following-MultiTurnChat-v1"
+}

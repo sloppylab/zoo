@@ -1,0 +1,32 @@
+{
+ "id": 110,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "MiniCPM4",
+   "role": "Q&A pair generation and multi-style rewriting"
+  },
+  {
+   "model": "Qwen3",
+   "role": "Q&A pair generation and multi-style rewriting"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "rephrasing"
+ ],
+ "synth_quote": "To our best knowledge, the Chinese portion is the **largest open-source Chinese pre-training synthetic dataset** to date.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Built on top of [Ultra-FineWeb](https://huggingface.co/datasets/openbmb/Ultra-FineWeb), it leverages MiniCPM4 and Qwen3",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Ultra-FineWeb-L3"
+}

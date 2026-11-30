@@ -1,0 +1,23 @@
+{
+ "arxiv": "2407.20177",
+ "title": "AutoScale: Scale-Aware Data Mixing for Pre-Training LLMs",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "AutoScale",
+   "role": "own",
+   "gain": "Up to 38% speed-up over unweighted training; 28% faster perplexity reduction than baselines when pre-training GPT-2 Large; best-average results on various downstream tasks",
+   "gain_value": 38,
+   "gain_unit": "pct_relative",
+   "baseline": "unweighted training (and other baseline mixtures)",
+   "benchmark": "perplexity reduction / convergence speed; downstream task average",
+   "scale_params": 774000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": true,
+   "quote": "Our code is open-sourced.",
+   "anchor": "abstract"
+  }
+ ]
+}

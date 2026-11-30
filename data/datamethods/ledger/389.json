@@ -1,0 +1,36 @@
+{
+ "id": 389,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4o-mini",
+   "role": "rewrote each question"
+  },
+  {
+   "model": "powerful LLMs (unnamed in card)",
+   "role": "generated candidate test cases for each question, which were then filtered"
+  },
+  {
+   "model": "existing coder models (unnamed in card)",
+   "role": "sampled completions stored in the inferences field, used to compute pass rates"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "we start from a seed code dataset and prompt powerful LLMs to \"imagine\" proper test cases for the coding question and filter the noisy ones.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/TIGER-AI-Lab/AceCoder",
+  "code_quote": "[Github](https://github.com/TIGER-AI-Lab/AceCoder) |",
+  "raw_sources": false,
+  "raw_quote": "we start from a seed code dataset",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "AceCoder RLVR"
+}

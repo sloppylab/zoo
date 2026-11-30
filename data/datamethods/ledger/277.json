@@ -1,0 +1,27 @@
+{
+ "id": 277,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "MLLMs/LLMs",
+   "role": "rewrote the visual instruction data; the same MLLM was also used as a judge to filter it"
+  }
+ ],
+ "method": [
+  "rephrasing"
+ ],
+ "synth_quote": "Our simple yet scalable visual instruction data rewriting pipeline consists of three steps: manual data source collection, rewriting using MLLMs/LLMs, and filtering via the same MLLM as a judge.",
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/MAmmoTH-VL/MAmmoTH-VL",
+  "code_quote": "[\ud83d\udcbb Code](https://github.com/MAmmoTH-VL/MAmmoTH-VL)",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "MAmmoTH-VL-Instruct-12M"
+}

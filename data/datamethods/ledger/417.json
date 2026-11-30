@@ -1,0 +1,20 @@
+{
+ "id": 417,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Web: 85% (12% multilingual) - FineWeb-Edu, DCLM, FineWeb2 and FineWeb2-HQ; Code: 12% - The Stack v2 (16 programming languages), StarCoder2 pull requests, Jupyter and Kaggle notebooks, GitHub issues, and StackExchange; Math: 3% - FineMath3+ and InfiWebMath3+",
+  "config": true,
+  "config_quote": "Web: 85% (12% multilingual) - FineWeb-Edu, DCLM, FineWeb2 and FineWeb2-HQ; Code: 12% - The Stack v2 (16 programming languages), StarCoder2 pull requests, Jupyter and Kaggle notebooks, GitHub issues, and StackExchange; Math: 3% - FineMath3+ and InfiWebMath3+",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 stage 1 pretraining mix (0T-8T, stable)"
+}

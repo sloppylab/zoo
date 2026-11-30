@@ -1,0 +1,27 @@
+{
+ "id": 235,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Claude",
+   "role": "turned annotators' audio transcripts into the long caption text"
+  }
+ ],
+ "method": [
+  "rephrasing"
+ ],
+ "synth_quote": "using the [Claude large language model](https://claude.ai/) to turn the audio transcripts(s) into a long caption.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The audio transcripts are also included.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "PixMo-Cap"
+}

@@ -1,0 +1,22 @@
+{
+ "id": 106,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "textbook_generation"
+ ],
+ "synth_quote": "uses ALGO files at L2 as seeds and generates aligned task, analysis, solution, and test fields grounded in the source implementation",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We preserve the latest revision on the default branch of approximately 192 million public [GitHub](https://github.com/) repositories, together with code, directory structure, file relationships, and provenance metadata.",
+  "config": true,
+  "config_quote": "Minimum 30 characters and 2 lines; generated code; minified code (line \u22641,000, average \u2264100); keyword density \u22655%; numeric density \u226450%",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "UltraData-Code"
+}

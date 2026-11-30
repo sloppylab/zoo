@@ -1,0 +1,31 @@
+{
+ "id": 325,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "llm-jp-4.1-33b (SFT-trained model)",
+   "role": "sampled candidate responses (reasoning + final) for each prompt"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "judge that picked chosen and rejected responses"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Candidate responses (reasoning + final) were sampled from an SFT-trained llm-jp model, then judged by gpt-oss-120b to pick chosen and rejected.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Prompts come from the same ~21 sources as the thinking SFT data.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "LLM-jp-4.1 DPO pairs (4 samples/prompt, gpt-oss-120b judge)"
+}

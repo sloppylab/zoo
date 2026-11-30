@@ -1,0 +1,27 @@
+{
+ "id": 261,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "scored each completion along criteria like helpfulness and honesty, producing the preference labels (overall_score)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "The original UltraFeedback dataset consists of 64k prompts, where each prompt is accompanied with four model completions from a wide variety of open and proprietary models.",
+ "repro": {
+  "code": true,
+  "code_url": "https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/main/create_dataset.py",
+  "code_quote": "For details on the dataset processing, see the accompanying [script](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/main/create_dataset.py).",
+  "raw_sources": true,
+  "raw_quote": "This is a pre-processed version of the [UltraFeedback dataset](https://huggingface.co/datasets/openbmb/UltraFeedback)",
+  "config": true,
+  "config_quote": "we picked the highest `overall_score` as the \"chosen\" completion, and one of the remaining 3 at random as the \"rejected\" one.",
+  "rebuild": true,
+  "rebuild_quote": "For details on the dataset processing, see the accompanying [script](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized/blob/main/create_dataset.py)."
+ },
+ "name": "UltraFeedback binarized"
+}

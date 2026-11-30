@@ -1,0 +1,82 @@
+{
+ "arxiv": "2402.00159",
+ "title": "Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research",
+ "n_raw": 5,
+ "items": [
+  {
+   "method": "upsampling (Reference+ mix)",
+   "role": "own",
+   "gain": "Lower perplexity on S2ORC than the Na\u00efve mix (no numeric value stated); Reference+ and Gopher-like reach nearly identical results despite 4.9% vs 24.2% academic papers",
+   "gain_value": null,
+   "gain_unit": "loss",
+   "baseline": "Na\u00efve mix (each source sampled equally)",
+   "benchmark": "perplexity on S2ORC subset of M2D2",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 150000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "In our case, we upsample the PeS2o papers, Wikipedia, Wikibooks, and Gutenberg books subsets by 2x.",
+   "anchor": "T4"
+  },
+  {
+   "method": "hand-tuned mix (Gopher-like)",
+   "role": "own",
+   "gain": "Lower perplexity on S2ORC than the Na\u00efve mix (no numeric value stated); performs nearly identically to Reference+ with 24.2% vs 4.9% academic papers",
+   "gain_value": null,
+   "gain_unit": "loss",
+   "baseline": "Na\u00efve mix",
+   "benchmark": "perplexity on S2ORC subset of M2D2",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 150000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "However, we note that, despite significant differences in the amount of academic papers between Reference+ and Gopher-like (4.9% vs 24.2%), they achieve nearly identical results, suggesting that even a relatively small percentage of in-domain data is sufficient to achieve good domain fit.",
+   "anchor": "sMp6"
+  },
+  {
+   "method": "source exclusion ablation (Web Only mix)",
+   "role": "own",
+   "gain": "Excluding code increases perplexity on code datasets (no numeric value stated); Web-only model also shows higher perplexity on S2ORC due to domain mismatch",
+   "gain_value": null,
+   "gain_unit": "loss",
+   "baseline": "mixes that include code and reference data",
+   "benchmark": "perplexity on HumanEval (code) and S2ORC (M2D2)",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 150000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "All mixture perform similarly on web data (left), while excluding code increases perplexity on code datasets (center).",
+   "anchor": "F15"
+  },
+  {
+   "method": "mix ablation over four Dolma mixtures",
+   "role": "own",
+   "gain": "Not stated in excerpts; results for the four mixtures are referenced to Table 4 but not given",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "Paloma evaluation suite",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Specifically, we present and evaluate four possible data mixtures in Table 4.",
+   "anchor": "sMp5"
+  },
+  {
+   "method": "hand-tuned mix (LLaMA-style mixture with epoch upsampling)",
+   "role": "cited",
+   "gain": "Not stated; the excerpt only describes the mixture composition and that Wikipedia and Books were upsampled for 2 epochs",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The manuscript reports a mixture of 67% CommonCrawl, 15% C4, 4.5% GitHub, 4.5% Wikipedia, 4.5% Books, 2.5% arXiv, and 2.0% StackExchange.",
+   "anchor": "sC.5p10"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": 78,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "generated the input components of the supplementary unit test pairs"
+  }
+ ],
+ "method": [
+  "augmentation"
+ ],
+ "synth_quote": "Specifically, we used OpenAI's GPT-4 API to generate the input components of unit test pairs.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "the authors manually curated problems from open-access sites where programmers share problems with each other, including Aizu",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "TACO"
+}

@@ -1,0 +1,27 @@
+{
+ "id": 34,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Claude Opus 4.7",
+   "role": "case generation: emits chart specifications, submission packets or personas, and per-stage rubric prompts for each case"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Step 1 \u2013 Case generation. The pipeline first samples a terminal world state of a case, then uses Claude Opus 4.7 + structured JSON sampling, conditioned on the relevant system state graph and the matching section of the Managed-Care Operations Handbook to emit the upstream artifacts, including chart specifications, submission packets or personas, and per-stage rubric prompts, each of which is anchored to an explicit policy or state graph citation.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The *Managed-Care Operations Handbook* skill is distributed as a **separately gated** Hugging Face dataset",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "chi-bench"
+}

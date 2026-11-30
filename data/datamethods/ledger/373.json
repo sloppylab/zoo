@@ -1,0 +1,32 @@
+{
+ "id": 373,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "gpt-oss-120b",
+   "role": "autoformalization: translated natural-language theorems into Lean 4 theorem statements, and acted as LLM judge in the backtranslation and faithfulness checks"
+  },
+  {
+   "model": "Goedel-Prover-V2-32B",
+   "role": "generated reasoning trajectories and Lean 4 proof attempts (n_pass=4, up to 8 refinement turns)"
+  }
+ ],
+ "method": [
+  "translation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Each natural language problem is formalized by [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) into Lean 4 theorem statements with placeholders for the proof.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/NVIDIA/NeMo-Skills",
+  "code_quote": "Code: [https://github.com/NVIDIA/NeMo-Skills](https://github.com/NVIDIA/NeMo-Skills)",
+  "raw_sources": true,
+  "raw_quote": "We collected problems from the AoPS community, Math StackExchange, and MathOverflow, filtering for proof based problems and those that can be formulated as theorems.",
+  "config": true,
+  "config_quote": "Each problem is attempted with `n_pass=4` where each attempt allows up to 8 refinement turns",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-Math-Proofs-v1"
+}

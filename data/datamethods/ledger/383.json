@@ -1,0 +1,22 @@
+{
+ "id": 383,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "* Prompts [Synthetic] <br>",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-instruction_following-structured_outputs"
+}

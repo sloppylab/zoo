@@ -1,0 +1,38 @@
+{
+ "arxiv": "2312.02406",
+ "title": "Efficient Online Data Mixing For Language Model Pre-Training",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "Online Data Mixing (ODM)",
+   "role": "own",
+   "gain": "Reaches the final perplexity of the next best method with 19% fewer training iterations",
+   "gain_value": 19,
+   "gain_unit": "pct_relative",
+   "baseline": "next best method (not named in abstract)",
+   "benchmark": "final perplexity (pretraining)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "negligible wall-clock time added during pretraining (no number given)",
+   "open_code": null,
+   "quote": "Remarkably, our method trains a model that reaches the final perplexity of the next best method with 19\\% fewer training iterations, and improves performance on the 5-shot MMLU benchmark by 1.9% relative accuracy, while adding negligible wall-clock time during pretraining.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "Online Data Mixing (ODM)",
+   "role": "own",
+   "gain": "Improves 5-shot MMLU by 1.9% relative accuracy",
+   "gain_value": 1.9,
+   "gain_unit": "pct_relative",
+   "baseline": "not specified in abstract",
+   "benchmark": "5-shot MMLU",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "negligible wall-clock time added during pretraining (no number given)",
+   "open_code": null,
+   "quote": "Remarkably, our method trains a model that reaches the final perplexity of the next best method with 19\\% fewer training iterations, and improves performance on the 5-shot MMLU benchmark by 1.9% relative accuracy, while adding negligible wall-clock time during pretraining.",
+   "anchor": "abstract"
+  }
+ ]
+}

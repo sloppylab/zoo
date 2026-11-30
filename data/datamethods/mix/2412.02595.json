@@ -1,0 +1,52 @@
+{
+ "arxiv": "2412.02595",
+ "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "Each data bucket is scored by continued pretraining with 50B tokens on a 70%-trained 8B model (66% default mix, 34% evaluated dataset), then buckets are grouped into 5 quality categories; no gain vs baseline reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "default data mix (66% weight)",
+   "benchmark": "average over 9 downstream tasks",
+   "scale_params": 8000000000.0,
+   "scale_tokens": 50000000000.0,
+   "method_cost": "50B-token continued-pretraining run per bucket, 20 buckets total",
+   "open_code": null,
+   "quote": "We used annealing to assess each data bucket's downstream task's quality.",
+   "anchor": "s2.2p5"
+  },
+  {
+   "method": "hand-tuned mix (fixed data blend)",
+   "role": "own",
+   "gain": "No gain reported; fixed blend of 73% English Common Crawl and 27% specialized code, papers, books, patents and Wikipedia used for all comparisons",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "fixed 27% specialized-data portion held constant while only the Common Crawl portion varies",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 1000000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Unless otherwise noted, we train for 1T tokens on a blend of $73\\%$ English Common Crawl data and $27\\%$ a fixed mix of specialized code, papers, books, patents, and Wikipedia datasets.",
+   "anchor": "s3.1p2"
+  },
+  {
+   "method": "quality-bucket proportion control (upsampling by quality bucket)",
+   "role": "own",
+   "gain": "No numeric gain reported; sorting data into quality buckets gives exact control of HQ vs non-HQ proportion in training rather than relying on the natural distribution",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "natural distribution produced by a given extraction tool",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We will later sort the data into quality buckets, which enables exact control of the proportion of HQ vs. non-HQ data seen during training instead of reliance on the natural distribution for a particular extraction tool.",
+   "anchor": "s2.1p2"
+  }
+ ]
+}

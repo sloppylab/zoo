@@ -1,0 +1,20 @@
+{
+ "id": 74,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We collected raw data released at the official website, obtaining 13,918 paragraph-question-choice triples with the correct answers.",
+  "config": true,
+  "config_quote": "a question is removed if the number of candidate choices is not four",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "logiqa"
+}

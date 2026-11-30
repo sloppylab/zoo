@@ -1,0 +1,20 @@
+{
+ "id": 418,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Web: 75% (12% Multilingual); Code: 15% - Adding Stack-Edu; Math: 10% - Introducing FineMath4+, InfiWebMath4+, and MegaMath (including",
+  "config": true,
+  "config_quote": "Web: 75% (12% Multilingual); Code: 15% - Adding Stack-Edu; Math: 10% - Introducing FineMath4+, InfiWebMath4+, and MegaMath (including",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 stage 2 pretraining mix (8T-10T, stable)"
+}

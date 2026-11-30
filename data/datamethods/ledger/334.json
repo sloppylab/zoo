@@ -1,0 +1,43 @@
+{
+ "id": 334,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek",
+   "role": "regenerated responses"
+  },
+  {
+   "model": "Qwen",
+   "role": "regenerated responses"
+  },
+  {
+   "model": "Tulu",
+   "role": "regenerated responses"
+  },
+  {
+   "model": "Llama",
+   "role": "regenerated responses"
+  },
+  {
+   "model": "Skywork-Gemma2-27B",
+   "role": "reward model scoring responses"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "responses regenerated with open models DeepSeek/Qwen/Tulu/Llama, reward model Skywork-Gemma2-27B",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "EuroBlocks-SFT-2512"
+}

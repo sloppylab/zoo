@@ -1,0 +1,35 @@
+{
+ "id": 413,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Llama-3.1-405B-Instruct",
+   "role": "generated the instructions (via the Magpie pre-query template) and the responses for each conversation"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "role": "assessed instruction quality and difficulty and classified instructions into task categories"
+  },
+  {
+   "model": "Llama-Guard-3-8B",
+   "role": "labelled instruction-response pairs as safe or unsafe with hazard categories"
+  }
+ ],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "we generate an instruction as described in the Magpie paper: we send the pre-query template to the model",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "Magpie autonomously generates instructions without using any seed question",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Magpie-Ultra v1.0"
+}

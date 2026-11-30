@@ -1,0 +1,27 @@
+{
+ "id": 36,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "175B GPT-3",
+   "role": "generated seed questions, via few-shot prompting, that contractors could use directly, modify, or ignore"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "To assist contractors with writing questions, we provided seed questions automatically generated from a few-shot prompted 175B GPT-3 model.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "gsm8k"
+}

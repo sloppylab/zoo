@@ -1,0 +1,22 @@
+{
+ "id": 124,
+ "synthetic": "partly",
+ "synthetic_share": 3.9,
+ "generators": [],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "For the five instruction-following components, `dataset_name` is normalized to `apertus-if-synthetic` (144,338 examples).",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "Rows are deterministically shuffled (seed `20260909`) before sharding.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Apertus v1.5 SFT mix"
+}

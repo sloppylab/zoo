@@ -1,0 +1,20 @@
+{
+ "id": 338,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "OCR corpora use per-corpus perplexity thresholds / OCR score >= 90",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Lucie Training Dataset"
+}

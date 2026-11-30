@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "drawn from real pull requests in 11 open-source repositories (Go, Python, JavaScript, TypeScript)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 9,
+ "name": "SWE-bench_Pro"
+}

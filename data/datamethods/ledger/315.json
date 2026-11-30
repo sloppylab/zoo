@@ -1,0 +1,23 @@
+{
+ "id": 315,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "augmentation"
+ ],
+ "synth_quote": "a self-generated dataset centered on website creation through the [Alpaca](https://github.com/tatsu-lab/stanford_alpaca) pipeline",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This release integrates the entire data sequence utilized in the CrystalCoder training. It encompasses data sequences from the three pre-training stages, combining information from two prior works: the [SlimPajama dataset](https://huggingface.co/datasets/cerebras/SlimPajama-627B) and [StarCoder](https://huggingface.co/datasets/bigcode/starcoderdata)",
+  "config": true,
+  "config_quote": "For the StarCoder data, we apply [FIM augmentation](https://arxiv.org/abs/2207.14255) with an FIM rate of 0.9 and an SPM rate of 0.5.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "CrystalCoderDatasets"
+}

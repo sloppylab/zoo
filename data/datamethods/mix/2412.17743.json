@@ -1,0 +1,52 @@
+{
+ "arxiv": "2412.17743",
+ "title": "YuLan-Mini: An Open Data-efficient Language Model",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "hand-tuned mix with curriculum-phase adjustment",
+   "role": "own",
+   "gain": "Not quantified in the excerpts; mix proportions are adjusted across 27 curriculum phases based on benchmark performance and validation PPL",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 1080000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "When transitioning between these curriculum phases, the dataset proportions are slightly adjusted based on the model's performance on various benchmarks and the perplexity (PPL) of validation texts.",
+   "anchor": "s2.3p4"
+  },
+  {
+   "method": "annealing-stage upweighting of math, code and instruction data",
+   "role": "own",
+   "gain": "Not quantified in the excerpts; the paper only attributes its strong general capability to the data mixture and annealing-stage adjustment",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 80000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "During the annealing stage, the proportion of instruction data is increased to 19.19% in total: code-related instruction data constitutes approximately 11%, math-related instruction data accounts for about 7%, and general instruction data amounts to around 1%.",
+   "anchor": "s4.4p3"
+  },
+  {
+   "method": "capped gradual ramp of instruction-data share",
+   "role": "own",
+   "gain": "Not quantified in the excerpts; instruction data share is ramped up gradually and kept at or below 5% through the stable stage",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 990000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "However, throughout the entire stable training stage, this proportion will not exceed 5%.",
+   "anchor": "s4.5p3"
+  }
+ ]
+}

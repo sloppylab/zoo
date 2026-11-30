@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "Extract the first half of the football match and discard the full video",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": "Extract the first half of the football match and discard the full video"
+ },
+ "id": 7,
+ "name": "WildClawBench"
+}

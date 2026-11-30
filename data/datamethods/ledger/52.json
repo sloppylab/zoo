@@ -1,0 +1,23 @@
+{
+ "id": 52,
+ "synthetic": "partly",
+ "synthetic_share": 26.8,
+ "generators": [],
+ "method": [
+  "translation",
+  "rephrasing"
+ ],
+ "synth_quote": "The processing steps include (a) OCR from the original PDFs, (b) segmentation into problem-solution pairs, (c) Translation into English, (d) realignment to produce a CoT reasoning format, and (e) final answer formatting.",
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/project-numina/aimo-progress-prize",
+  "code_quote": "- **Repository:** https://github.com/project-numina/aimo-progress-prize",
+  "raw_sources": null,
+  "raw_quote": "The data were primarily collected from online exam paper PDFs and mathematics discussion forums.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "NuminaMath-CoT"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 120,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We restrict the training set to The Stack v1.2, which exclusively contains data from permissively licensed GitHub repositories.",
+  "config": true,
+  "config_quote": "Specifically, we set a minimum threshold of 0.5 for all entities, except for names and usernames, for which we used a higher threshold of 0.6.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "StarCoder"
+}

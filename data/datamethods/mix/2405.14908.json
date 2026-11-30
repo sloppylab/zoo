@@ -1,0 +1,53 @@
+{
+ "arxiv": "2405.14908",
+ "title": "BiMix: A Bivariate Data Mixing Law for Language Model Pretraining",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "BiMix (bivariate data mixing law)",
+   "role": "own",
+   "gain": "Optimizing domain proportions yields superior model performance compared to existing methods; no numeric gain reported in the abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "existing data-mixing methods (not specified in abstract)",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Optimization of domain proportions yields superior model performance compared to existing methods.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "BiMix (bivariate data mixing law)",
+   "role": "own",
+   "gain": "Loss extrapolation with mean relative error < 0.2%; generalization to unseen mixtures with R\u00b2 > 0.97 (fit accuracy, not a gain over a baseline mix)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "loss extrapolation error; R\u00b2 on unseen mixtures",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Through extensive experiments on two large-scale datasets, we demonstrate $\\textbf{BiMix}$'s high accuracy in loss extrapolation (mean relative error < 0.2%) and its generalization to unseen mixtures (R${}^{2}$ > 0.97).",
+   "anchor": "abstract"
+  },
+  {
+   "method": "entropy-based data mixing proxies",
+   "role": "own",
+   "gain": "Entropy-based measures offered as efficient, computationally lightweight proxies for data mixing; no numeric gain reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "computationally lightweight (no figure given)",
+   "open_code": null,
+   "quote": "Furthermore, we establish entropy-based measures as efficient proxies for data mixing, offering a computationally lightweight strategy.",
+   "anchor": "abstract"
+  }
+ ]
+}

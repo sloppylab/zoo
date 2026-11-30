@@ -1,0 +1,53 @@
+{
+ "arxiv": "2606.07597",
+ "title": "Repetition Mismatch: Why Data Mixture Experiments Don't Scale and How to Fix Them",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "repetition-controlled subsampling",
+   "role": "own",
+   "gain": "Single repetition-controlled experiment on 1/16 of target tokens recovers mixture within 0.10 of optimum vs error 0.85 without repetition control (Wiki-Text, 1.17B model)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "small-scale proxy experiment without repetition control (error 0.85)",
+   "benchmark": "Wiki-Text mixture error (distance to optimal mixture)",
+   "scale_params": 1170000000.0,
+   "scale_tokens": null,
+   "method_cost": "1/16 of target tokens (single experiment)",
+   "open_code": null,
+   "quote": "In a two-source setting combining limited high-quality data with web crawl, a single repetition-controlled experiment using only 1/16 of the target tokens recovers a mixture within 0.10 of the optimum on Wiki-Text for a 1.17B parameter model, compared to an error of 0.85 without repetition control.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "multi-horizon extrapolation (without repetition control)",
+   "role": "own",
+   "gain": "Comparable accuracy without repetition control requires multiple training horizons; cost is 19%, 44%, and 94% of target token budget for two, three, and four horizons",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "single small-scale experiment with repetition control",
+   "benchmark": "mixture recovery accuracy (Wiki-Text)",
+   "scale_params": 1170000000.0,
+   "scale_tokens": null,
+   "method_cost": "19%, 44%, 94% of target token budget for two, three, four horizons",
+   "open_code": null,
+   "quote": "Achieving comparable accuracy without repetition control requires multiple training horizons, consuming 19%, 44%, and 94% of the target token budget when using the results from two, three, and four horizons respectively.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "repetition-controlled multi-horizon experiments (three data sources)",
+   "role": "own",
+   "gain": "At 757M scale with three sources, just two repetition-controlled horizons recover the optimal mixture, outperforming baselines that require full two-source experiments",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "baselines that require the full two-source experiments to construct the mixture",
+   "benchmark": null,
+   "scale_params": 757000000.0,
+   "scale_tokens": null,
+   "method_cost": "two repetition-controlled horizons",
+   "open_code": null,
+   "quote": "at the 757M scale, just two repetition-controlled horizons recover the optimal mixture, outperforming baselines that instead require the full two-source experiments to construct.",
+   "anchor": "abstract"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": 148,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "role": "rewrote filtered DCLM documents into QA pairs"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "qa_generation"
+ ],
+ "synth_quote": "which were later rewritten into QA pairs format by Llama-3.1-8B-Instruct.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/marin-community/marin",
+  "code_quote": "- **Repository:** [https://github.com/marin-community/marin]",
+  "raw_sources": true,
+  "raw_quote": "This science-focused dataset was curated by applying model-based filtering to the [DCLM Baseline](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0) dataset",
+  "config": true,
+  "config_quote": "We then utilize the annotated document to train a quality filter model which is later used to label quality over 400B DCLM tokens in which we filter the top 10%.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Marin Datashop Science QA"
+}

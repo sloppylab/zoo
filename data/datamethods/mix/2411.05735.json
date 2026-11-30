@@ -1,0 +1,53 @@
+{
+ "arxiv": "2411.05735",
+ "title": "Aioli: A Unified Optimization Framework for Language Model Data Mixing",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "Aioli",
+   "role": "own",
+   "gain": "Outperforms stratified sampling on 6 of 6 datasets by an average of 0.27 test perplexity points",
+   "gain_value": 0.27,
+   "gain_unit": "avg_points",
+   "baseline": "stratified sampling",
+   "benchmark": "average test perplexity across 6 datasets",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Aioli outperforms stratified sampling on 6 out of 6 datasets by an average of 0.27 test perplexity points, whereas existing methods fail to consistently beat stratified sampling, doing up to 6.9 points worse.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "Aioli (short-run proportions, adjusted over full run)",
+   "role": "own",
+   "gain": "Up to 12.012 test perplexity points better than existing methods when proportions are learned on shorter runs and adjusted dynamically over the full run",
+   "gain_value": 12.012,
+   "gain_unit": "avg_points",
+   "baseline": "existing data-mixing methods, with proportions learned on shorter runs",
+   "benchmark": "test perplexity",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Moreover, in a practical setting where proportions are learned on shorter runs due to computational constraints, Aioli can dynamically adjust these proportions over the full training run, consistently improving performance over existing methods by up to 12.012 test perplexity points.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "existing data-mixing methods (regression over training runs; dynamic proportion updates)",
+   "role": "cited",
+   "gain": "Fail to consistently beat stratified sampling; up to 6.9 test perplexity points worse",
+   "gain_value": -6.9,
+   "gain_unit": "avg_points",
+   "baseline": "stratified sampling",
+   "benchmark": "average test perplexity",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Surprisingly, we find that no existing method consistently outperforms a simple stratified sampling baseline in terms of average test perplexity.",
+   "anchor": "abstract"
+  }
+ ]
+}

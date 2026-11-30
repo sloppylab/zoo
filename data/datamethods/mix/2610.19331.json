@@ -1,0 +1,52 @@
+{
+ "arxiv": "2610.19331",
+ "title": "LLM-jp-4 Technical Report",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "manual subcorpus upsampling (heuristic search over weights 0,1,2,4,8)",
+   "role": "own",
+   "gain": "No gain vs baseline reported in the excerpt; the candidate mixes were explored heuristically, not by grid search",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Size-proportional sampling: 91.1% English, 3.5% Japanese, 97.3% unfiltered Web corpora",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "13 candidate configurations explored heuristically, no systematic grid search",
+   "open_code": null,
+   "quote": "Rather than performing a systematic grid search, which would have been computationally expensive, we explored promising settings heuristically based on the results of preceding experiments, resulting in 13 candidate configurations in total.",
+   "anchor": "s4.1.2p3"
+  },
+  {
+   "method": "mid-training grid search over learning-rate multiplier and mid-training data ratio",
+   "role": "own",
+   "gain": "English evaluation improved more with LR multiplier 1/2 and 50% mid-training data; the Japanese trend favored higher LR and more mid-training data. Final choice was LR 1/2 and a 5:5 mid-training to Phase 2 pre-training mix. No numbers given in the excerpt",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Other grid settings (LR multipliers 1 and 1/3; mid-training data ratios 0.6 and 0.8)",
+   "benchmark": "Japanese and English evaluation suites",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "Small grid: 3 LR multipliers x 3 data ratios (9 settings)",
+   "open_code": null,
+   "quote": "We also conducted a small grid search over the learning rate and data mixture used for mid-training.",
+   "anchor": "s5.1.3p15"
+  },
+  {
+   "method": "phase-wise pre-training mix shift (increased math and code in Phase 2)",
+   "role": "own",
+   "gain": "No gain vs baseline reported in the excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 10500000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Pre-training uses LLM-jp Corpus v4 to acquire broad knowledge (Phase 1; 6.3T tokens), followed by LLM-jp Corpus v4.1 with increased proportions of math and code (Phase 2; 4.2T tokens).",
+   "anchor": "F1"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "arxiv": "2503.12294",
+ "title": "The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "annealing-phase data mix ablation",
+   "role": "own",
+   "gain": "Ablation over two mix parameters (four mixes at the 40M-token configuration, six at the 5B configuration); the best mix used more math-related datasets and added Flan v2. No numeric gain reported in the excerpts.",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "other candidate annealing data mixes",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "10 small ablation mixes (4 at 40M tokens, 6 at 5B configuration)",
+   "open_code": null,
+   "quote": "Our results indicated that the best strategy was to use more math-related datasets and to introduce the Flan v2 dataset.",
+   "anchor": "s4.3.4p11"
+  },
+  {
+   "method": "upsampling by data quality tier",
+   "role": "own",
+   "gain": "Higher-quality sources (Wikipedia, Gutenberg books) seen 3 times; OCR-derived sources (HAL, Gallica Press) seen 1-2 times; RedPajama and FineWebEdu seen once. No benchmark gain reported.",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "not stated",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Higher quality datasets, such as Wikipedia and Gutenberg books, were seen 3 times.",
+   "anchor": "s3.2p2"
+  },
+  {
+   "method": "domain-proportion-preserving upsampling of long documents for context-length extension",
+   "role": "cited",
+   "gain": "No gain reported; the cited approach keeps domain proportions fixed and upsamples long documents within each domain to avoid skewing the output distribution (e.g., overrepresenting books).",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "upsampling long documents across the whole mix (implied alternative, not benchmarked)",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Their approach is to keep domain-level proportions constant but to upsample long documents within a given domain.",
+   "anchor": "s4.3.3p1"
+  }
+ ]
+}

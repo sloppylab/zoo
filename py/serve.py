@@ -241,6 +241,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps(r, separators=(",", ":"), default=str))
             if p == "/api/idea-queue":  # duplicate-review queue, gold set first
                 return self._send(200, json.dumps(ideas_api.queue(ROOT, DB), separators=(",", ":")))
+            if p == "/api/dm":  # data-mixing methods, synthetic ledger, reproducibility score (#/mixing, #/synthetic, dataset pages): py/datamethods_api.py
+                import datamethods_api; return self._send(200, json.dumps(datamethods_api.build(pgdb.connect("file:%s?mode=ro" % DB, uri=True)), separators=(",", ":"), default=str))
             if p == "/api/open": return self._send(200, open_api.open_cached(ROOT, DB, dbkey()))  # open questions (#/open): ideas x adoption x evidence, untested pairs, divergent benchmarks (py/open_api.py); the Rust serve must port it
             if p == "/api/learn-next":  # one-paper learning card (#/learn, #/learn/<arxiv>): why next, key ideas, questions, what it changed, 2 options to read next (py/learn_api.py); ?id=<arxiv>
                 papers_api.list_page(DB, ROOT, dbkey()); return self._send(200, json.dumps(learn_api.card(ROOT, DB, dbkey(), (parse_qs(urlparse(self.path).query).get("id") or [None])[0]), separators=(",", ":")))

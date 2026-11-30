@@ -1,0 +1,28 @@
+{
+ "id": 276,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4o",
+   "role": "Generated the captions and open-ended and multiple-choice QA items for the newly annotated LLaVA-Video-178K portion"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "other"
+ ],
+ "synth_quote": "Captions and QA generated using gpt4o_caption_prompt and gpt4o_qa_prompt.",
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "The following directories are provided for generating captions and QA data:",
+  "raw_sources": true,
+  "raw_quote": "Comprises 17,090 open-ended QA items and 17,024 multiple-choice QA items.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "LLaVA-Video-178K"
+}

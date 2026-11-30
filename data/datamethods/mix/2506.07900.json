@@ -1,0 +1,37 @@
+{
+ "arxiv": "2506.07900",
+ "title": "MiniCPM4: Ultra-Efficient LLMs on End Devices",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "No quality gain vs baseline reported; reported cost of the annealing-based verification is about 110 GPU hours (under 3.5 h on 32 GPUs), versus about 1,200 GPU hours for 100B-token training",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Full 100B-token training verification (about 1,200 GPU hours)",
+   "benchmark": null,
+   "scale_params": 1000000000.0,
+   "scale_tokens": 10000000000.0,
+   "method_cost": "About 110 GPU hours (fewer than 3.5 h on 32 GPUs) for the 10B-token two-stage annealing",
+   "open_code": null,
+   "quote": "On this foundation, we introduce a two-stage annealing training process, where fine-tuning is conducted on 10B tokens, with 30% of the data reserved for validation and the remaining 70% following the default mixed-data ratio.",
+   "anchor": "s2.2.1p3"
+  },
+  {
+   "method": "upsampling",
+   "role": "own",
+   "gain": "Not reported; code samples are upsampled multiple times to raise their share of the training set",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Since the amount of code data is significantly smaller than the math data, we upsample high-quality code samples multiple times to increase their proportion in the training set.",
+   "anchor": "s3.2.1p4"
+  }
+ ]
+}

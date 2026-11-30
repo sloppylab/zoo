@@ -1,0 +1,27 @@
+{
+ "id": 178,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Mistral-7B-Instruct-v0.3",
+   "role": "generated synthetic QA pairs appended to each document (TxT360_QA subset)"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "Synthetic QA pairs generated for each document using Mistral-7B-Instruct-v0.3.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "the first dataset to globally deduplicate 99 CommonCrawl snapshots and 14 commonly used non-web data sources (e.g. FreeLaw, PG-19, etc.)",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "TxT360"
+}

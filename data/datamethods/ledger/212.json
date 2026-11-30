@@ -1,0 +1,27 @@
+{
+ "id": 212,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "generated 5.4M case-law summaries (Nemotron-Pretraining-Legal-Case-Law-Summary subset)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "this dataset contains a collection of synthetic datasets intended to improve the legal capabilities of LLMs",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "**Nemotron-Pretraining-Legal-California-Code-Of-Regulations**: [California Code of Regulations](https://govt.westlaw.com/calregs/Index), excluding Title 6 and Title 24.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": "**Please note that three of the datasets require some special processing to re-create: Nemotron-Pretraining-Legal-Contract-NLI, Nemotron-Pretraining-Legal-ToS-Clause-Understanding, and Nemotron-Pretraining-Legal-ToSDR-QA.**"
+ },
+ "name": "Nemotron-Pretraining-Legal-v1"
+}

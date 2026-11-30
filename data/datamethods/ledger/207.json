@@ -1,0 +1,22 @@
+{
+ "id": 207,
+ "synthetic": "partly",
+ "synthetic_share": 7.9,
+ "generators": [],
+ "method": [
+  "rephrasing"
+ ],
+ "synth_quote": "Tulu 3 rewritten (filtered via F1 score)",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "| AceCoder ([paper](https://arxiv.org/abs/2502.01718)) | 10,107 |",
+  "config": true,
+  "config_quote": "We then remove all samples that the model easily solves (that is, those with a pass rate greater than 62.5%).",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Dolci-Think-RL (aliases Dolci-Think-RL, Dolci-Think-RL-7B variant)"
+}

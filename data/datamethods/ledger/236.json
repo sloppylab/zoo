@@ -1,0 +1,31 @@
+{
+ "id": 236,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4.1",
+   "role": "generated questions"
+  },
+  {
+   "model": "GPT-5",
+   "role": "generated questions"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "This dataset includes questions generated from GPT-4.1 and GPT-5, which are subject to OpenAI\u2019s [Terms of Use](https://openai.com/policies/row-terms-of-use/).",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Videos are from YouTube. A mapping of video IDs to download URLs is provided in `youtube_id_to_urls_mapping.json`.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Molmo2-VideoCapQA"
+}

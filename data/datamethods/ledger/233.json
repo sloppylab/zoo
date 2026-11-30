@@ -1,0 +1,20 @@
+{
+ "id": 233,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": "Preprocess the audio and transcript files. Follow the instructions at the OLMoASR repo.",
+  "raw_sources": true,
+  "raw_quote": "OLMoASR-Mix is the curated version of OLMoASR-Pool, a web-scale audio-text dataset collected from the public internet.",
+  "config": true,
+  "config_quote": "Uses 5-grams, 112 hash functions, 14 buckets of 8 hashes, targeting 75% Jaccard similarity.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "OLMoASR-Mix"
+}

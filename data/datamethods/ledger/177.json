@@ -1,0 +1,32 @@
+{
+ "id": 177,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen-2.5-72B-Instruct",
+   "role": "generated QA pairs from 1,024-token chunks of long documents for long-context document QA data"
+  },
+  {
+   "model": "Phi-4",
+   "role": "generated structured mathematical dialogues (MIND regeneration) from Nemotron-CC-Math-4+ text"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "other"
+ ],
+ "synth_quote": "Following the original methodology, we applied seven prompt templates (e.g., Teacher\u2013Student, Debate, Interview, etc) to generate structured mathematical dialogues using the Phi-4 model.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-Pretraining-SFT-v1"
+}

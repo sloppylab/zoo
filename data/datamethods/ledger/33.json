@@ -1,0 +1,22 @@
+{
+ "id": 33,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "with high-quality annotations produced through a rigorous pipeline of expert model labeling, manual correction, and human verification",
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/Yuliang-Liu/MultimodalOCR",
+  "code_quote": "[![GitHub](https://img.shields.io/badge/Code-GitHub-181717.svg?logo=github&logoColor=white)](https://github.com/Yuliang-Liu/MultimodalOCR)",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "MDPBench"
+}

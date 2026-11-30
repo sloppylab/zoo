@@ -1,0 +1,20 @@
+{
+ "id": 83,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "To assemble our base data set, we downloaded the web extracted text from April 2019 and applied the aforementioned filtering.",
+  "config": true,
+  "config_quote": "we used langdetect to filter out any pages that were not classified as English with a probability of at least 0.99.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "c4"
+}

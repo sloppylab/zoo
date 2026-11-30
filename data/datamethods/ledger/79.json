@@ -1,0 +1,48 @@
+{
+ "id": 79,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Mistral-7B-v0.1",
+   "role": "generated responses to the extracted human prompts"
+  },
+  {
+   "model": "Mixtral-8x22B-v0.1",
+   "role": "member of 3-LLM ensemble that generated response safety labels"
+  },
+  {
+   "model": "Mistral-NeMo-12B-Instruct",
+   "role": "member of 3-LLM ensemble that generated response safety labels"
+  },
+  {
+   "model": "Gemma-2-27B-it",
+   "role": "member of 3-LLM ensemble that generated response safety labels"
+  },
+  {
+   "model": "Gemma-2-27B",
+   "role": "generated refusal responses using custom prompt-engineered deflection strategies"
+  },
+  {
+   "model": "Mixtral-8x7B-v0.1",
+   "role": "generated topic-following augmentation data for custom categories"
+  }
+ ],
+ "method": [
+  "augmentation",
+  "other"
+ ],
+ "synth_quote": "LLM responses generated from [Mistral-7B-v0.1](https://huggingface.co/mistralai/Mistral-7B-v0.1)",
+ "repro": {
+  "code": true,
+  "code_url": "https://gitlab-master.nvidia.com/dialogue-research/topic_following/-/tree/main?ref_type=heads",
+  "code_quote": "Further data augmentation with [topic-following data](https://gitlab-master.nvidia.com/dialogue-research/topic_following/-/tree/main?ref_type=heads) generated using [Mixtral-8x7B-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1) is found to improve the robustness and adaptability of the model to custom categories.",
+  "raw_sources": true,
+  "raw_quote": "Human-written prompts collected from the [Anthropic RLHF](https://huggingface.co/datasets/Anthropic/hh-rlhf), [Do-Anything-Now DAN](https://github.com/verazuo/jailbreak_llms), and [AI-assisted Red-Teaming](https://www.kaggle.com/datasets/mpwolke/aart-ai-safety) datasets.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Aegis-AI-Content-Safety-Dataset-2.0"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 196,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The majority of this dataset comes from Common Crawl.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": "Some olmOCR science PDFs in the current dataset have been redacted following the training of Olmo 3 7B."
+ },
+ "name": "Dolma 3 Mix (6T, 7B mix)"
+}

@@ -1,0 +1,23 @@
+{
+ "id": 309,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Synthesized programming tasks, solutions with/without reasoning, task-synthesis traces, CodeI/O.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Code-Reasoning"
+}

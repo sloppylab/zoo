@@ -1,0 +1,25 @@
+{
+ "id": 87,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [
+  {
+   "model": "gemini-flash-2.0",
+   "role": "extraction of (problem, solution) pairs from crawled PDFs"
+  }
+ ],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "The ICHO-IPH0 dataset was crawled from various websites containing challenges similar to the Olympiad for chemistry and physics.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "IChO-IPhO-RL-v2-formated"
+}

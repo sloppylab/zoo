@@ -1,0 +1,20 @@
+{
+ "id": 243,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "ImageNet-21k\u3001LAIONCN\u3001DataComp-1B\u3001Zero250M\u3001COYO700M\u3001SA-1B\u3001MINT\u3001Obelics",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "LLaVA-OV-1.5 Mid-Training 85M"
+}

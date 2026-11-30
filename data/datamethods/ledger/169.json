@@ -1,0 +1,27 @@
+{
+ "id": 169,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek-R1",
+   "role": "generated the reasoning and solution turns in `conversations` (the model output)"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "`conversations`: message turns from the DeepSeek-R1 generation. The last turn is the model output, from OpenThoughts",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This is a filtered and metadata enriched version of [`open-thoughts/OpenThoughts-114k`](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k).",
+  "config": true,
+  "config_quote": "filtered the dataset for math content (math questions were prefixed by \"Return your final response within \\\\boxed{}.\" -- see [here](https://github.com/open-thoughts/open-thoughts/blob/main/open_thoughts/math/reason.py#L16C43-L16C90))",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "OpenThoughts-114k-math"
+}

@@ -1,0 +1,25 @@
+{
+ "id": 111,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "qa_generation",
+  "textbook_generation",
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "it employs a multi-model ensemble strategy to transform these seeds into five diverse instructional formats",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/UltraData-OpenBMB/UltraData-Math",
+  "code_quote": "<a href=\"https://github.com/UltraData-OpenBMB/UltraData-Math\">\ud83d\udcbb Source Code</a>",
+  "raw_sources": true,
+  "raw_quote": "raw web data obtained from sources such as Common Crawl",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": "Uses proprietary large models to annotate seed data"
+ },
+ "name": "UltraData-Math"
+}

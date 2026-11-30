@@ -1,0 +1,37 @@
+{
+ "arxiv": "2609.37891",
+ "title": "It's All Training: A Fully Synthetic Single-Stage Recipe for LLMs",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "reasoning-trace ablation (with vs. without reasoning traces in the synthetic mix)",
+   "role": "own",
+   "gain": "Open-ended overall +2.3 points (24.3 with traces vs. 22.0 without); MCQ overall +0.4 (42.2 vs. 41.8); TruthfulQA +9.1, NuclearQA +10.0",
+   "gain_value": 2.3,
+   "gain_unit": "avg_points",
+   "baseline": "Baguettotron-600M trained on Synth without reasoning traces, matched on tokens, optimizer steps, unique examples, and seed",
+   "benchmark": "Open-ended overall (8 tasks)",
+   "scale_params": 600000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Multiple-choice accuracy does not change (41.8% vs. 42.2% with traces), but open-ended accuracy drops from 24.3% to 22.0%.",
+   "anchor": "s4.2p4"
+  },
+  {
+   "method": "hand-tuned mix (70/30 continued-training mix of tool-calling data and general Synth)",
+   "role": "own",
+   "gain": "not stated as a gain over a mix baseline; Baguettotron-600M reaches 53.1% on BFCL v2, 3.9 points above FunctionGemma-270M",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "not stated",
+   "benchmark": "BFCL v2 (full split)",
+   "scale_params": 600000000.0,
+   "scale_tokens": 1500000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We continue training the base models on a 70/30 mix of this data and general Synth for 5,700 steps (${\\sim}1.5$B tokens), with the same next-token objective and no RL.",
+   "anchor": "s5.3p3"
+  }
+ ]
+}

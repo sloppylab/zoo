@@ -1,0 +1,34 @@
+{
+ "id": 313,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-OSS-120B",
+   "role": "Generated responses for the self-identity, instruction-following with constraints, and other SFT subsets; regenerated the three reasoning-effort variants"
+  },
+  {
+   "model": "Qwen2.5-32B",
+   "role": "Expanded the seed self-identity queries into about 3,000 additional queries of similar style and intent"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "instruction_generation",
+  "augmentation",
+  "translation"
+ ],
+ "synth_quote": "We generated a synthetic instruction-following dataset using GPT-OSS-120B with automated verification.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The seed questions are collected from four datasets containing harmful or malicious intent: AdvBench, Aya Red-Teaming, the Do-Not-Answer Dataset, and Forbidden Questions.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "TxT360-3efforts"
+}

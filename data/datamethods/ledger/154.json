@@ -1,0 +1,20 @@
+{
+ "id": 154,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/allenai/dolma",
+  "code_quote": "Explore the [**open source tools**](https://github.com/allenai/dolma) we created to curate Dolma.",
+  "raw_sources": true,
+  "raw_quote": "[Refined Web](https://huggingface.co/datasets/tiiuae/falcon-refinedweb)",
+  "config": true,
+  "config_quote": "Implementation details of all filtering rules are provided in our Datasheet Appendix N.",
+  "rebuild": true,
+  "rebuild_quote": "To learn more about the toolkit used to create Dolma, including how to replicate this dataset, head over our [GitHub project page](https://github.com/allenai/dolma/tree/main/docs)!"
+ },
+ "name": "Dolma v1.7"
+}

@@ -1,0 +1,33 @@
+{
+ "id": 304,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Poro-34B",
+   "role": "translated the English prompts into Finnish using few-shot prompting"
+  },
+  {
+   "model": "Llama-3.3-70B-Instruct",
+   "role": "generated multiple responses to the English and translated Finnish prompts, selected the best response, and generated Magpie multi-turn conversations"
+  }
+ ],
+ "method": [
+  "translation",
+  "qa_generation",
+  "instruction_generation"
+ ],
+ "synth_quote": "We used [Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) to generate multiple responses to the translated prompts and used the same model to select the best response.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "For the Finnish portion, we translated prompts from the [Tulu3 SFT Mixture](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture) into Finnish.",
+  "config": true,
+  "config_quote": "picked 1,000 sentences over a threshold 0.95 similarity.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Poro 2 instruction collection"
+}

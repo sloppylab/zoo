@@ -1,0 +1,91 @@
+{
+ "id": 369,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "generated responses and annotated feedback (ratings and textual critiques)"
+  },
+  {
+   "model": "GPT-3.5 Turbo",
+   "role": "generated responses"
+  },
+  {
+   "model": "Bard",
+   "role": "generated responses"
+  },
+  {
+   "model": "LLaMA-2-7B-chat",
+   "role": "generated responses"
+  },
+  {
+   "model": "LLaMA-2-13B-chat",
+   "role": "generated responses"
+  },
+  {
+   "model": "LLaMA-2-70B-chat",
+   "role": "generated responses"
+  },
+  {
+   "model": "UltraLM-13B",
+   "role": "generated responses"
+  },
+  {
+   "model": "UltraLM-65B",
+   "role": "generated responses"
+  },
+  {
+   "model": "WizardLM-7B",
+   "role": "generated responses"
+  },
+  {
+   "model": "WizardLM-13B",
+   "role": "generated responses"
+  },
+  {
+   "model": "WizardLM-70B",
+   "role": "generated responses"
+  },
+  {
+   "model": "Vicuna-33B",
+   "role": "generated responses"
+  },
+  {
+   "model": "Alpaca-7B",
+   "role": "generated responses"
+  },
+  {
+   "model": "Falcon-40B-instruct",
+   "role": "generated responses"
+  },
+  {
+   "model": "MPT-30B-chat",
+   "role": "generated responses"
+  },
+  {
+   "model": "StarChat-Beta",
+   "role": "generated responses"
+  },
+  {
+   "model": "Pythia-12B",
+   "role": "generated responses"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "We then use these prompts to query multiple LLMs (see Table for model lists) and generate 4 different responses for each prompt, resulting in a total of 256k samples.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/thunlp/UltraFeedback",
+  "code_quote": "- [GitHub Repo](https://github.com/thunlp/UltraFeedback)",
+  "raw_sources": true,
+  "raw_quote": "We collect about 64k prompts from diverse resources (including UltraChat, ShareGPT, Evol-Instruct, TruthfulQA, FalseQA, and FLAN).",
+  "config": true,
+  "config_quote": "\"evol_instruct\": 10000,",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "UltraFeedback source mix (original)"
+}

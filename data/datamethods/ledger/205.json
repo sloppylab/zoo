@@ -1,0 +1,31 @@
+{
+ "id": 205,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-32B (thinking)",
+   "role": "generated the chosen responses"
+  },
+  {
+   "model": "Qwen3-0.6B (thinking)",
+   "role": "generated the rejected responses"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Delta-learning preference pairs: chosen = Qwen3-32B (thinking), rejected = Qwen3-0.6B (thinking); prompts from Dolci Instruct SFT + DaringAnteater + UltraFeedback",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "prompts from Dolci Instruct SFT + DaringAnteater + UltraFeedback",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolci-Think-DPO (7B 150K / 32B 200K)"
+}

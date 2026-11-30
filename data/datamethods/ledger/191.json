@@ -1,0 +1,20 @@
+{
+ "id": 191,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "tokens from Wikipedia (official releases from the [Wikimedia Foundation](https://huggingface.co/datasets/wikimedia/wikipedia) on Huggingface), YouTube Commons and Stack-Exchange.",
+  "config": true,
+  "config_quote": "filtered using ArmoRM to ensure only the top 80% of submissions by quality rating are included.",
+  "rebuild": false,
+  "rebuild_quote": "Some small parts of the French administrative common crawl have been entirely dropped using our unreleased small reasoning model for GDPR-filtering"
+ },
+ "name": "Common Corpus"
+}

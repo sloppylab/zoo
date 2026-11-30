@@ -1,0 +1,52 @@
+{
+ "arxiv": "2301.13688",
+ "title": "The Flan Collection: Designing Data and Methods for Effective Instruction Tuning",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "mixture weight balancing (task-mixture balancing)",
+   "role": "own",
+   "gain": "Removing mixture balancing lowers Flan-T5 XL Held-In from 73.8/74.8 to 71.2/73.1 (zero/few-shot), MMLU from 50.3/52.4 to 45.4/45.8, and BBH from 26.2/39.3 to 15.1/24.3; the gain value shown is the Held-In zero-shot difference (2.6 points)",
+   "gain_value": 2.6,
+   "gain_unit": "avg_points",
+   "baseline": "Flan-T5 XL without mixture balancing (- Mixture Balancing ablation)",
+   "benchmark": "Held-In, CoT, MMLU, BBH (Table 1 method ablation, zero-shot / few-shot)",
+   "scale_params": 3000000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Each of the ablated components of Flan contributes improvements to different metrics: Chain-of-Thought training to Chain-of-Thought evaluation, input inversion to Held-Out evaluations (MMLU and BBH), few-shot prompt training to few-shot evaluations, and mixture balancing to all metrics.",
+   "anchor": "s3.1p2"
+  },
+  {
+   "method": "leave-one-source-out mixture ablation (task-source omission and ranking)",
+   "role": "own",
+   "gain": "Omitting task sources one at a time and ranking their contributions on MMLU; Flan 2021, T0-SF, and T5 mixtures are the most broadly beneficial, Super-Natural Instructions has limited scaling benefit on Held-Out tasks, and Chain-of-Thought helps across all settings; no numeric gain is stated",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "full mixture with each task source omitted in turn",
+   "benchmark": "MMLU (ranking), Held-Out and CoT evaluation settings",
+   "scale_params": 3000000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "To converge on a balanced weighting, we omit different sets of task sources, one at a time (Flan 2021, T0-SF, Super-Natural Instructions, Chain-of-Thought, Dialog, and Program Synthesis), and rank their contributions on the MMLU benchmark..",
+   "anchor": "s3.5p1"
+  },
+  {
+   "method": "data-mixing proportion studies (cited, unnamed)",
+   "role": "cited",
+   "gain": "Cited work reportedly corroborates the ranking of mixtures and identifies Flan 2021, T0-SF, and T5 mixtures as the most broadly beneficial; no numbers given",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "These findings are corroborated by who extensively test data mixing proportions, and also determine their Flan 2021, T0-SF, and T5 mixtures are the most broadly beneficial.",
+   "anchor": "s3.5p2"
+  }
+ ]
+}

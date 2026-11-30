@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/claw-eval/claw-eval",
+  "code_quote": "We fully release the benchmark and evaluation framework, making all components open-source and reproducible.",
+  "raw_sources": true,
+  "raw_quote": "The remaining 50 tasks (16.7%) are drawn from established benchmarks, with 10 from OfficeQA, 14 from PinchBench, 12 from FinanceQA, 5 from OneMillion-Bench, 5 from Video-MME, and 4 from LongVideoBench",
+  "config": true,
+  "config_quote": "Task instruction / description",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "id": 8,
+ "name": "Claw-Eval"
+}

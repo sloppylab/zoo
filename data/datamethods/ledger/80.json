@@ -1,0 +1,44 @@
+{
+ "id": 80,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "granite-3.0-8b",
+   "role": "generated prompt-response-safe_response data via Gretel Navigator AI Data Designer"
+  },
+  {
+   "model": "granite-3.0-8b-instruct",
+   "role": "generated prompt-response-safe_response data via Gretel Navigator AI Data Designer"
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "role": "generated prompt-response-safe_response data via Gretel Navigator AI Data Designer"
+  },
+  {
+   "model": "Qwen2.5-7B-instruct",
+   "role": "generated prompt-response-safe_response data via Gretel Navigator AI Data Designer"
+  },
+  {
+   "model": "Mistral-Nemo-Instruct-2407",
+   "role": "generated prompt-response-safe_response data via Gretel Navigator AI Data Designer"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "This dataset is a synthetically generated collection of prompt-response-safe_response triplets that can be used for aligning language models.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "gretel-safety-alignment-en-v1"
+}

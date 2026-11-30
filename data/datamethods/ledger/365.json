@@ -1,0 +1,20 @@
+{
+ "id": 365,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": "https://github.com/THUDM/LongAlign",
+  "code_quote": "which are all implemented in our code.",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "LongAlign-10k English <16k tokens"
+}

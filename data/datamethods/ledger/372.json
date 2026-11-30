@@ -1,0 +1,20 @@
+{
+ "id": 372,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/SkyworkAI/Skywork-OR1?tab=readme-ov-file#training-data-preparation",
+  "code_quote": "You can check our [Skywork-OR1](https://github.com/SkyworkAI/Skywork-OR1?tab=readme-ov-file#training-data-preparation) repository for training data preparation steps.",
+  "raw_sources": true,
+  "raw_quote": "We select, clean, and curate math and coding problems from",
+  "config": true,
+  "config_quote": "For each model variant, we excluded problems with difficulty values of 0 and 16 specific to that model from its training data.",
+  "rebuild": true,
+  "rebuild_quote": "You can check our [Skywork-OR1](https://github.com/SkyworkAI/Skywork-OR1?tab=readme-ov-file#training-data-preparation) repository for training data preparation steps."
+ },
+ "name": "RLVR 1: Skywork/Skywork-OR1-RL-Data"
+}

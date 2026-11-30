@@ -1,0 +1,22 @@
+{
+ "id": 174,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "by leveraging layout-aware rendering with lynx and a targeted LLM-based cleaning stage",
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "To facilitate future research, we release both the dataset and our full pipeline implementation.",
+  "raw_sources": true,
+  "raw_quote": "constructed from Common Crawl using a novel, domain-agnostic pipeline specifically designed for robust scientific text extraction",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "we release both the dataset and our full pipeline implementation"
+ },
+ "name": "Nemotron-CC-Math-v1"
+}

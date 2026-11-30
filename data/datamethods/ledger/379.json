@@ -1,0 +1,22 @@
+{
+ "id": 379,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "* Synthetic (procedurally generated via Reasoning Gym)",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/open-thought/reasoning-gym",
+  "code_quote": "generated using [Reasoning Gym](https://github.com/open-thought/reasoning-gym), a library of procedural dataset generators and algorithmically verifiable tasks.",
+  "raw_sources": true,
+  "raw_quote": "generated using [Reasoning Gym](https://github.com/open-thought/reasoning-gym), a library of procedural dataset generators and algorithmically verifiable tasks.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-ReasoningGym-v1"
+}

@@ -1,0 +1,32 @@
+{
+ "id": 203,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "generated responses (reasoning-mode traces) for 24,602,969 samples"
+  },
+  {
+   "model": "Qwen3-235B-A22B",
+   "role": "generated responses for 1,056,673 samples"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "instruction_generation"
+ ],
+ "synth_quote": "All responses have been synthetically generated from public and open models.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "Prompts have been sourced from either public and open corpus or synthetically generated.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron Post-training v1 (code split)"
+}

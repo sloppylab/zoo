@@ -1,0 +1,38 @@
+{
+ "arxiv": "2507.15640",
+ "title": "Data Mixing Agent: Learning to Re-weight Domains for Continual Pre-training",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "Data Mixing Agent",
+   "role": "own",
+   "gain": "Outperforms strong baselines in achieving balanced performance across source and target field benchmarks in continual pre-training on math reasoning; abstract reports no numbers. Also claims superior performance with less source-field data (unquantified).",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "strong baselines (not specified in abstract)",
+   "benchmark": "source and target field benchmarks (math reasoning)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Experiments in continual pre-training on math reasoning show that Data Mixing Agent outperforms strong baselines in achieving balanced performance across source and target field benchmarks.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "cited",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Previous domain reweighting strategies rely on manual designation with certain heuristics based on human intuition or empirical results.",
+   "anchor": "abstract"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "arxiv": "2506.14111",
+ "title": "Essential-Web v1.0: 24T tokens of organized web data",
+ "n_raw": 5,
+ "items": [
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "not stated in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "annealing on the original data mix",
+   "benchmark": "MMLU and GSM8K (named as difficult benchmarks for the signal argument)",
+   "scale_params": 2300000000.0,
+   "scale_tokens": 320000000000,
+   "method_cost": "80B annealing tokens per evaluated dataset on top of 320B base-model training",
+   "open_code": null,
+   "quote": "To evaluate domain-specific datasets, we decay the learning rate of one of the base models to zero while training on 80B tokens of the new dataset.",
+   "anchor": "s4.1p1"
+  },
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "not stated in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "OpenCoder FineWeb Code Corpus (OpenCoder FW)",
+   "benchmark": "0-shot HumanEval+, 3-shot MBPP+, 5-shot MMLU-CS",
+   "scale_params": null,
+   "scale_tokens": 320000000000,
+   "method_cost": "80B annealing tokens per evaluated dataset, each annealed run mixed 1:1 with Stack-Edu Python",
+   "open_code": null,
+   "quote": "During annealing, we train on a 1:1 mixture of the dataset being evaluated and Python from the Stack-Edu.",
+   "anchor": "s4.3p1"
+  },
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "not stated in excerpts (results in Table 8)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "DCLM-baseline and FineWeb-Edu",
+   "benchmark": "not stated in excerpts",
+   "scale_params": 2300000000.0,
+   "scale_tokens": 320000000000,
+   "method_cost": "annealing run per dataset from General-Base",
+   "open_code": null,
+   "quote": "We benchmark the performance of each dataset (Table 8) by annealing General-Base.",
+   "anchor": "s4.5p1"
+  },
+  {
+   "method": "annealing ablation",
+   "role": "own",
+   "gain": "not stated in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "public Common Crawl-derived math datasets",
+   "benchmark": "8-shot GSM8K, 4-shot MATH, 5-shot MMLU-Math",
+   "scale_params": 2300000000.0,
+   "scale_tokens": 320000000000,
+   "method_cost": "annealing run per math dataset from General-Base",
+   "open_code": null,
+   "quote": "We use General-Base for the annealing experiments.",
+   "anchor": "s4.2p1"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "not stated in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "General Base (100% web data)",
+   "benchmark": "not stated in excerpts",
+   "scale_params": null,
+   "scale_tokens": 320000000000,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We train two base models: (1) General Base (100% web data) and (2) Code Base (50% web data, 50% code data) for 320B tokens.",
+   "anchor": "F3"
+  }
+ ]
+}

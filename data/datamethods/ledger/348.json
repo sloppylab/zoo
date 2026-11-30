@@ -1,0 +1,27 @@
+{
+ "id": 348,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "oasst-sft-0_3000",
+   "role": "produced assistant messages flagged with \"synthetic\": true (example model_name field)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "\"model_name\": \"oasst-sft-0_3000,max_new_tokens=400 (..)\"",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "OpenAssistant Guanaco (oasst1)"
+}

@@ -1,0 +1,37 @@
+{
+ "arxiv": "2101.00027",
+ "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "hand-tuned mix (diverse multi-source mixture)",
+   "role": "own",
+   "gain": "Models trained on the Pile improve significantly over both Raw CC and CC-100 on all Pile components (no numeric values in excerpts)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Raw CC and CC-100 single-source training",
+   "benchmark": "per-component cross-domain performance on the Pile components",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": true,
+   "quote": "However, models trained on Pile improve significantly over both Raw CC and CC-100 on all components of the Pile, as shown in Table 4.",
+   "anchor": "s4.2p1"
+  },
+  {
+   "method": "diversity-driven data mixing (prior work, unnamed)",
+   "role": "cited",
+   "gain": "Increased training dataset diversity improves cross-domain knowledge and downstream generalization (no numbers stated)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "less diverse training data",
+   "benchmark": "cross-domain knowledge and downstream generalization",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Recent work has demonstrated that increased training dataset diversity improves general cross-domain knowledge and downstream generalization capability for large-scale language models.",
+   "anchor": "abstract"
+  }
+ ]
+}

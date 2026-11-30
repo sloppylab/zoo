@@ -1,0 +1,20 @@
+{
+ "id": 50,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/allenai/pes2o",
+  "code_quote": "note = {ODC-By, \\url{https://github.com/allenai/pes2o}}",
+  "raw_sources": true,
+  "raw_quote": "the Semantic Scholar Open Research Corpus(Lo et al, 2020), or S2ORC.",
+  "config": true,
+  "config_quote": "Any abstract with more than 4 matching subsequences is removed.",
+  "rebuild": true,
+  "rebuild_quote": "- allenai/s2orc"
+ },
+ "name": "peS2o"
+}

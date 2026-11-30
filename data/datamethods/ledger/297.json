@@ -1,0 +1,27 @@
+{
+ "id": 297,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "GLM-4.6",
+   "role": "teacher model that generated the agent trajectories (second SVG rollout) used for SFT"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Data was generated from the *second* rollout of SVG on 121 SWE-smith codebases using GLM-4.6 as teacher.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Data was generated from the *second* rollout of SVG on 121 SWE-smith codebases using GLM-4.6 as teacher.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "SERA trajectories"
+}

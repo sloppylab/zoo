@@ -1,0 +1,20 @@
+{
+ "id": 149,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/marin-community/atlantic-cc",
+  "code_quote": "full Atlantic-CC pipeline in github.com/marin-community/atlantic-cc",
+  "raw_sources": true,
+  "raw_quote": "This is a sample taken from 16,032 Common Crawl WARC files spanning 131 crawls (2013\u20132026).",
+  "config": true,
+  "config_quote": "Released text no longer has page footers, so each document's original HTML was re-read from Common Crawl and checked against these rules:",
+  "rebuild": true,
+  "rebuild_quote": "Released text no longer has page footers, so each document's original HTML was re-read from Common Crawl and checked against these rules:"
+ },
+ "name": "Atlantic-CC Sample"
+}

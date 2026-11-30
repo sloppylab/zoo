@@ -1,0 +1,20 @@
+{
+ "id": 28,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This repo is a mirror of [harbor-framework/terminal-bench](https://github.com/harbor-framework/terminal-bench)",
+  "config": true,
+  "config_quote": "`tasks/<task-name>/` \u2014 one directory per task (`task.toml`, `instruction.md`, `environment/`, `tests/`, and",
+  "rebuild": true,
+  "rebuild_quote": "copied verbatim from the source repo at tag `v4.1.0`"
+ },
+ "name": "terminal-bench"
+}

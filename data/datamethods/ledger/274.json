@@ -1,0 +1,20 @@
+{
+ "id": 274,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Since we only used a few subsets from these datasets, and applied the cleaning and re-annotation process, we uploaded our processed version",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "LLaVA-OneVision-Data"
+}

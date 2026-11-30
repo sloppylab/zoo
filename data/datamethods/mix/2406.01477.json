@@ -1,0 +1,23 @@
+{
+ "arxiv": "2406.01477",
+ "title": "MixMax: Distributional Robustness in Function Space via Optimal Data Mixtures",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "MixMax",
+   "role": "own",
+   "gain": "MixMax matched or outperformed the standard group DRO baselines; it improved XGBoost performance over data balancing on variations of ACSIncome and CelebA annotations (no numbers given in abstract)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "standard group DRO baselines; data balancing (for XGBoost)",
+   "benchmark": "ACSIncome and CelebA annotation variations (worst-case group performance)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "In our experi ments, we found that MixMax matched or outperformed the standard group DRO baselines, and in particular, MixMax improved the performance of XGBoost over the only baseline, data balancing, for variations of the ACSIncome and CelebA annotations datasets.",
+   "anchor": "abstract"
+  }
+ ]
+}

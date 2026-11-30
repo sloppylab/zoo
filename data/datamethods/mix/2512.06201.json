@@ -1,0 +1,67 @@
+{
+ "arxiv": "2512.06201",
+ "title": "K2-V2: A 360-Open, Reasoning-Enhanced Open Foundation Model",
+ "n_raw": 4,
+ "items": [
+  {
+   "method": "upsampling by duplication count",
+   "role": "own",
+   "gain": "none reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Specifically, we set the upsampling weight to 3 for documents with 2 to 5 duplicates, 5 for those with 5 to 100 duplicates, 8 for 101 to 1000 duplicates, and 10 for documents with over 1000 duplicates.",
+   "anchor": "s3.3.9p1"
+  },
+  {
+   "method": "duplication-bucket mixing weights",
+   "role": "own",
+   "gain": "none reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The bucket is used as one of the features to determine the mixing weights.",
+   "anchor": "T2"
+  },
+  {
+   "method": "upsampling by quality signal (document persistence years)",
+   "role": "own",
+   "gain": "none reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Data points should be upsampled based on quality signals, the number of years a document persists is a simple but effective quality signal.",
+   "anchor": "s3.3p3"
+  },
+  {
+   "method": "short-context data floor during long-context extension",
+   "role": "own",
+   "gain": "avoids short-context performance degradation; no numbers reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "To avoid short-context performance degradation, we consistently mix at least 30% short-context data at each stage.",
+   "anchor": "s4.1p3"
+  }
+ ]
+}

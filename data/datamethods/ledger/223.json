@@ -1,0 +1,20 @@
+{
+ "id": 223,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "Hybrid: Human, Synthetic",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Contains information from allenai/WildChat-1M which is made available under the ODC Attribution License.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-RLHF-GenRM-v1"
+}

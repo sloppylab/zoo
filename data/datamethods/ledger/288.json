@@ -1,0 +1,22 @@
+{
+ "id": 288,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Structural cases were assembled by the Marin structural-closure campaign, with synthetic cases and BFCL-rollout-derived content.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "The source files were archived in the private dataset",
+  "config": true,
+  "config_quote": "The original run had `shuffle: false`, with NVIDIA rows before structural rows.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Snowball Smartie RL tasks"
+}

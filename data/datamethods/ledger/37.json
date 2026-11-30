@@ -1,0 +1,28 @@
+{
+ "id": 37,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "unnamed agent (model not stated)",
+   "role": "Task Creator Agent: constructs the task prompt, multi-format project environment, and executable verifier with a reference solution from expert seed prompts"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "other"
+ ],
+ "synth_quote": "An agent researches real engineering sources to construct the task prompt, multi-format project environment, and executable verifier with a reference solution.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "physical-engineerings-last-exam"
+}

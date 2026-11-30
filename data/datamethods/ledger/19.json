@@ -1,0 +1,23 @@
+{
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "qa_generation",
+  "other"
+ ],
+ "synth_quote": "LongShOTBench converts raw videos into structured QA pairs through a sequential pipeline: omni-modal caption generation, question design, answer generation, hierarchical rubric generation, and human validation (Fig. 2).",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/mbzuai-oryx/longshot",
+  "code_quote": "Videos are referenced by YouTube `video_id`; see the GitHub repo for download and preprocessing.",
+  "raw_sources": true,
+  "raw_quote": "the dataset is sourced from Video-MME and YouTube and is predominantly English",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "id": 19,
+ "name": "longshot-bench"
+}

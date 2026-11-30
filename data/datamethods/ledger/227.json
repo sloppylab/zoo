@@ -1,0 +1,24 @@
+{
+ "id": 227,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "qa_generation",
+  "other"
+ ],
+ "synth_quote": "Generated using a pipeline based on seeds like CommonCrawl and Source Code.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Filtered from [infinity_instruct](https://huggingface.co/datasets/BAAI/Infinity-Instruct) using LLM to extract code-related content.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "opc-sft-stage1"
+}

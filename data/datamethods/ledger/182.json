@@ -1,0 +1,28 @@
+{
+ "id": 182,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Qwen2.5-72B-Instruct",
+   "role": "Abstracted numerical values as function parameters and wrote Python solution programs for GSM8k training questions; also replaced numerical values in the questions with alternative values answerable by the same program"
+  }
+ ],
+ "method": [
+  "augmentation",
+  "other"
+ ],
+ "synth_quote": "This synthetic dataset was generated using the training set of [GSM8k](https://huggingface.co/datasets/openai/gsm8k) dataset, where we first used [Qwen2.5-72B-Instruct](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct) to",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This synthetic dataset was generated using the training set of [GSM8k](https://huggingface.co/datasets/openai/gsm8k) dataset",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Instella-GSM8K-synthetic"
+}

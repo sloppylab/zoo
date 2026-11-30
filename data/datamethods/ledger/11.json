@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/zli12321/LHTB",
+  "code_quote": "\ud83d\udcbb Code: https://github.com/zli12321/LHTB",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "\u251c\u2500\u2500 task.toml          # metadata, timeouts, resources, continue_until_timeout",
+  "rebuild": false,
+  "rebuild_quote": "The `tests/` (hidden verifiers, including the reconstruction tasks' reference oracles) and `solution/` (oracle solutions) directories are **intentionally not published** here to keep the benchmark"
+ },
+ "id": 11,
+ "name": "Long-Horizon-Terminal-Bench"
+}

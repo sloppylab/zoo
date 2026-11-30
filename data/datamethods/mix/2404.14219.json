@@ -1,0 +1,52 @@
+{
+ "arxiv": "2404.14219",
+ "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "data-optimal regime data filtering (hand-curated web data mix for small models)",
+   "role": "own",
+   "gain": "No numeric gain stated in the excerpts; the approach is compared qualitatively with the Llama-2 family on MMLU error vs. model size (Figure 3).",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Llama-2 family (7B, 13B, 34B, 70B) trained on fixed data",
+   "benchmark": "MMLU error (scaling-law plot, Figure 3)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "In particular, we filter the publicly available web data to contain the correct level of \u201cknowledge\" and keep more web pages that could potentially improve the \u201creasoning ability\" for the model.",
+   "anchor": "s2p8"
+  },
+  {
+   "method": "hand-tuned data mixture reused across model scale (phi-3-medium 14B)",
+   "role": "own",
+   "gain": "No gain stated; the authors observe that some benchmarks improve much less from 7B to 14B than from 3.8B to 7B, suggesting the mixture needs further work for 14B.",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "phi-3-small 7B trained on the same data (7B to 14B scaling comparison)",
+   "benchmark": "unspecified benchmarks",
+   "scale_params": 14000000000.0,
+   "scale_tokens": 4800000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We observe that some benchmarks improve much less from 7B to 14B than they do from 3.8B to 7B, perhaps indicating that our data mixture needs further work to be in the \u201cdata optimal regime\" for 14B parameters model.",
+   "anchor": "s2p9"
+  },
+  {
+   "method": "mid-training data mix enrichment with multilingual and long-text data",
+   "role": "own",
+   "gain": "No numeric gain stated in the excerpts; the mix change is paired with long-context extension from 4K to 128K without compromising 4K-context performance.",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "phi-3-mini and phi-3-MoE without the extra mid-training multilingual and long-text data",
+   "benchmark": "multilingual and long-context capabilities; 4K-context tasks (unspecified)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "To enhance the Phi-3 models with multilingual and long-context capabilities, we developed the versions phi-3.5-mini and phi-3.5-MoE, which incorporate more multilingual and long-text data during mid-training.",
+   "anchor": "s4p1"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "arxiv": "2310.10631",
+ "title": "Llemma: An Open Language Model For Mathematics",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "hand-tuned mix with upsampling (mixture weights chosen by short-run perplexity on MATH train)",
+   "role": "own",
+   "gain": "Selected 2:4:1 (arXiv:web:code) has the lowest overall MATH-train perplexity in Table 5 (1.478), versus 1.482 for 2:4:2, 1.485 for 4:4:2, 1.487 for 4:2:1 and 4:4:1, and 1.489 for 4:2:2; no benchmark score gain is reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "other arXiv:web:code mixtures in Table 5 (2:4:2, 4:2:1, 4:2:2, 4:4:1, 4:4:2)",
+   "benchmark": "MATH training set perplexity (Code Llama 7B, reduced steps)",
+   "scale_params": 7000000000.0,
+   "scale_tokens": null,
+   "method_cost": "short training runs for each of the 6 candidate mixtures in Table 5",
+   "open_code": null,
+   "quote": "We select mixture weights by doing short training runs on several hand-picked mixture weights, then choosing the one which minimizes perplexity on a set of high-quality held-out text (we use the MATH training set).",
+   "anchor": "s3.4p1"
+  },
+  {
+   "method": "fixed hand-set mix with small general-domain regularization share (95% Proof-Pile-2 / 2% Pile / 3% RedPajama GitHub)",
+   "role": "own",
+   "gain": "No gain reported; the general-domain share is described as a form of regularization",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Following, our training mixture consists of a small amount of general domain data, which functions as a form of regularization.",
+   "anchor": "s2.1p5"
+  }
+ ]
+}

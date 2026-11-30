@@ -1,0 +1,25 @@
+{
+ "id": 25,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "unknown",
+   "role": "unnamed third-party models produced output data included in the dataset"
+  }
+ ],
+ "method": [],
+ "synth_quote": "This dataset includes output data generated from third party models that are subject to separate terms governing their use.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "IFBench_test"
+}

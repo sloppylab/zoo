@@ -1,0 +1,36 @@
+{
+ "id": 335,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-Next-80B-A3B",
+   "role": "generated responses to the synthetic long-context questions"
+  },
+  {
+   "model": "Qwen3.5-27B",
+   "role": "generated responses to the synthetic long-context questions"
+  },
+  {
+   "model": "Nemotron-3-Nano-30B-A3B",
+   "role": "generated responses to the synthetic long-context questions"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "other"
+ ],
+ "synth_quote": "Each example consists of a long source document, a synthetic question, a reference answer, and optional model-generated responses from several teacher models.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "LongBlocks combines examples derived from several long-document corpora:",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "LongBlocks"
+}

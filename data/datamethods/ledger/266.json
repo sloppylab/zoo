@@ -1,0 +1,20 @@
+{
+ "id": 266,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "RedPajama-Instruct-Data is curated from a diverse collection of NLP tasks from both [P3 (BigScience)](https://huggingface.co/datasets/bigscience/P3) and [Natural Instruction (AI2)](https://github.com/allenai/natural-instructions),",
+  "config": true,
+  "config_quote": "We then remove all instances that have any 10-Gram overlap with any HELM validation example.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RedPajama-Data-Instruct"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 147,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/marin-community/marin/blob/main/marin/markdown/markdown.py#L145-L650",
+  "code_quote": "Our [custom Markdownify](https://github.com/marin-community/marin/blob/main/marin/markdown/markdown.py#L145-L650) implementation transforms the simplified DOM into clean Markdown",
+  "raw_sources": true,
+  "raw_quote": "https://dumps.wikimedia.org/other/enterprise_html/runs/20241201/enwiki-NS0-20241201-ENTERPRISE-HTML.json.tar.gz",
+  "config": true,
+  "config_quote": "More than 50% digits",
+  "rebuild": true,
+  "rebuild_quote": "Our conversion tools and pipeline are released under Apache 2.0."
+ },
+ "name": "Marin Wikipedia Markdown"
+}

@@ -1,0 +1,23 @@
+{
+ "id": 364,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "qa_generation"
+ ],
+ "synth_quote": "Explore-Instruct is conceived to actively traverse the domain space and generate instruction-tuning data, **not** necessitating a predefined tree structure.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/fanqiwan/Explore-Instruct",
+  "code_quote": "<a href=\"https://github.com/fanqiwan/Explore-Instruct\"> \ud83d\udc31 Github Repo </a>",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Explore-Instruct-Rewriting"
+}

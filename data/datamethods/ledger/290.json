@@ -1,0 +1,20 @@
+{
+ "id": 290,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/r-three/common-pile",
+  "code_quote": "Code for collecting, processing, and preparing this dataset is available in the [common-pile GitHub repo](https://github.com/r-three/common-pile).",
+  "raw_sources": true,
+  "raw_quote": "We filter the [Stack V2](https://huggingface.co/datasets/bigcode/the-stack-v2) to only include code from openly licensed repositories, based on the license detection performed by the creators of Stack V2.",
+  "config": true,
+  "config_quote": "ensure that all of the licenses are on the [Blue Oak Council certified license list](https://blueoakcouncil.org/list)",
+  "rebuild": true,
+  "rebuild_quote": "Code for collecting, processing, and preparing this dataset is available in the [common-pile GitHub repo](https://github.com/r-three/common-pile)."
+ },
+ "name": "Stack-v2 EDU Python"
+}

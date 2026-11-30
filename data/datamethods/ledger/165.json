@@ -1,0 +1,36 @@
+{
+ "id": 165,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "powerful LLMs",
+   "role": "imagined the test cases for each coding question"
+  },
+  {
+   "model": "GPT-4o-mini",
+   "role": "rewrote each question"
+  },
+  {
+   "model": "existing coder models",
+   "role": "generated the sampled inference completions scored by pass rate"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "Each question in the dataset is rewritten by GPT-4o-mini along with an average of **16** cleaned test cases.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/TIGER-AI-Lab/AceCoder",
+  "code_quote": "[Github](https://github.com/TIGER-AI-Lab/AceCoder)",
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "AceCode-89K"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 326,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "pii-masking-oellm",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "OpenEuroLLM 'baby' training data collection (Prelude 9B)"
+}

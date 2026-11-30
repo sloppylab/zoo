@@ -1,0 +1,29 @@
+{
+ "id": 107,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "teacher models (unnamed)",
+   "role": "Produced multi-turn agent interactions, tool calls and environment feedback in harness sampling"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "augmentation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "where teacher models complete multi-turn interactions and tool calls",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "UltraData-SFT-Agent-2609"
+}

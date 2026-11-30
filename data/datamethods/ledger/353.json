@@ -1,0 +1,22 @@
+{
+ "id": 353,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "This dataset contains **29980** examples and is synthetically created to enhance model's capabilities to follow instructions precisely and to satisfy user constraints.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": false,
+  "config_quote": "More details and exact prompts used to construct the dataset can be found in our [paper]().",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Tulu 3 Persona IF"
+}

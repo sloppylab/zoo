@@ -1,0 +1,29 @@
+{
+ "id": 195,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "role": "rewrote Python code in two stages (SGCR style-guide compliance, then SCOR optimization) to build the SwallowCode replica (CraneCode)"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "augmentation",
+  "qa_generation"
+ ],
+ "synth_quote": "Namely, we adopt the TinyGSM protocol and prompts to generate 100 new problems for each existing MATH problem, and then generate pythonic solutions for each of these new problems.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Common Crawl WET (104 dumps CC-MAIN-2013-20..2024-51)",
+  "config": true,
+  "config_quote": "quality-aware upsampling, max upsample 7x",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Mix (6T, 32B/hybrid mix)"
+}

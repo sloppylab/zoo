@@ -1,0 +1,38 @@
+{
+ "arxiv": "2504.16511",
+ "title": "QuaDMix: Quality-Diversity Balanced Data Selection for Efficient LLM Pretraining",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "QuaDMix",
+   "role": "own",
+   "gain": "average performance improvement of 7.2% across multiple benchmarks",
+   "gain_value": 7.2,
+   "gain_unit": "pct_relative",
+   "baseline": "independent strategies that optimize quality and diversity separately",
+   "benchmark": "average across multiple benchmarks",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "proxy experiments on smaller models; number of runs and compute not stated",
+   "open_code": null,
+   "quote": "Our experiments across diverse models and datasets demonstrate that QuaDMix achieves an average performance improvement of 7.2% across multiple benchmarks.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "RegMix",
+   "role": "cited",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "To accelerate the search for the optimal parameters involved in the QuaDMix framework, we conduct simulated experiments on smaller models and use LightGBM for parameters searching, inspired by the RegMix method.",
+   "anchor": "abstract"
+  }
+ ]
+}

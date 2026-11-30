@@ -1,0 +1,27 @@
+{
+ "id": 44,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek-R1",
+   "role": "teacher model that generated the reasoning traces and answers used as the dataset's responses"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "We used Bespoke Curator to create the synthetic reasoning dataset.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/bespokelabsai/curator/tree/main/examples/bespoke-stratos-data-generation",
+  "code_quote": "The code for curating the data is [here](https://github.com/bespokelabsai/curator/tree/main/examples/bespoke-stratos-data-generation).",
+  "raw_sources": true,
+  "raw_quote": "this dataset contains 5k coding data from APPs and TACO, and 10k math data from AIME, MATH, and Olympiads subsets of the NuminaMATH dataset, and 1k science and puzzle data from STILL-2.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "We ported the Sky-T1 data pipeline into Curator, which helped us generate the reasoning dataset within 1.5 hours with DeepSeek-R1 at a cost of $800 without hiccups."
+ },
+ "name": "Bespoke-Stratos-17k"
+}

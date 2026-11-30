@@ -1,0 +1,20 @@
+{
+ "id": 133,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/mlfoundations/dclm",
+  "code_quote": "**Construction Code**: https://github.com/mlfoundations/dclm",
+  "raw_sources": true,
+  "raw_quote": "we download WARC files from Common Crawl",
+  "config": true,
+  "config_quote": "For DCLM-baseline and the remaining experiments, we use fastText OH-2.5 + ELI5 classifier score to keep the top 10% of documents.",
+  "rebuild": true,
+  "rebuild_quote": "**Construction Code**: https://github.com/mlfoundations/dclm"
+ },
+ "name": "DCLM-Baseline"
+}

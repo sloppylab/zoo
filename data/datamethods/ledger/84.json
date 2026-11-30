@@ -1,0 +1,31 @@
+{
+ "id": 84,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-3.5",
+   "role": "produced the assistant (gpt) replies in the logged user conversations"
+  },
+  {
+   "model": "GPT-4",
+   "role": "produced the assistant (gpt) replies in the logged user conversations"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "These conversations include both user prompts and responses from OpenAI's ChatGPT.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": "**Repository: N/A**",
+  "raw_sources": false,
+  "raw_quote": "scraped via the ShareGPT API before it was shut down.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "ShareGPT52K"
+}

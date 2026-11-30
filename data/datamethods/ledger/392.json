@@ -1,0 +1,20 @@
+{
+ "id": 392,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/google-research/FLAN/tree/main/flan/v2",
+  "code_quote": "Generated using the official seqio templating from the [Google FLAN Collection GitHub repo](https://github.com/google-research/FLAN/tree/main/flan/v2).",
+  "raw_sources": true,
+  "raw_quote": "It takes downloading over 400GB of datasets, working around tfds bugs, and then processing the datasets over the course of several days.",
+  "config": true,
+  "config_quote": "For few-shot and few-shot Chain-of-Thought prompts during finetuning our templatizing procedure generates few-shot examples with 2, 3, or 5 exemplars.",
+  "rebuild": true,
+  "rebuild_quote": "Generation code allows users to vary mixtures rates, templates, prompt types and data augmentations techniques, for faster public research."
+ },
+ "name": "cot_fsopt_data"
+}

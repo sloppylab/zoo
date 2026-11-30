@@ -1,0 +1,82 @@
+{
+ "arxiv": "2402.00786",
+ "title": "CroissantLLM: A Truly Bilingual French-English Language Model",
+ "n_raw": 5,
+ "items": [
+  {
+   "method": "joint language-mix scaling law fitted on small proxy runs",
+   "role": "own",
+   "gain": "Not quantified in the excerpts; the 1.3B validation run is described only as testing the predictive power of the fitted law",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "The other language mixes (equal, frplus, enplus), which are compared through the fitted law",
+   "benchmark": null,
+   "scale_params": 1300000000.0,
+   "scale_tokens": null,
+   "method_cost": "3 smaller model sizes trained on each of 3 data mixes, plus one 1.3B validation run (as stated in the excerpt)",
+   "open_code": null,
+   "quote": "We define 3 data mixes by varying the language sampling ratio: (1) equal containing 40% English data, 40% French data and 20% Code data; (2) frplus containing 20% English data, 60% French data and 20% Code data; and (3) enplus containing 60% English data, 20% French data and 20% Code data.",
+   "anchor": "s3.3p3"
+  },
+  {
+   "method": "upsampling",
+   "role": "own",
+   "gain": "Not quantified in the excerpts; upsampling is used to balance French and English data and increase the share of parallel data",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Not stated",
+   "benchmark": null,
+   "scale_params": 1300000000.0,
+   "scale_tokens": 3000000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Following work by and on data-constrained language modeling scaling laws, we upsample French text by a factor of two, and parallel data by a factor of 3.",
+   "anchor": "s3.4p1"
+  },
+  {
+   "method": "high ratio of aligned parallel (translation) data in the pretraining mix",
+   "role": "own",
+   "gain": "Qualitative only: boosts translation capabilities and enables cross-lingual knowledge acquisition; no numbers in the excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Not stated",
+   "benchmark": "translation capability (qualitative)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "In this work, we notably show the large interest of having very large ratios of \"aligned\" translation data in this mix, as it boosts the models translation capabilities, but also enables cross-lingual knowledge acquisition.",
+   "anchor": "sFp3"
+  },
+  {
+   "method": "adding knowledge- and reasoning-rich sources plus improved quality filtering to the pretraining mix",
+   "role": "cited",
+   "gain": "24 point gains on MMLU scores (reported by another work)",
+   "gain_value": 24,
+   "gain_unit": "avg_points",
+   "baseline": "Not stated",
+   "benchmark": "MMLU",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "reports 24 point gains on MMLU scores by including more knowledge and reasoning rich sources to their training set, as well as improving data quality filtering.",
+   "anchor": "sFp3"
+  },
+  {
+   "method": "annealing on a higher-quality / knowledge- and reasoning-rich data mix (WSD schedule)",
+   "role": "cited",
+   "gain": "Large benchmark improvements reported (no numbers in the excerpts); CroissantLLM itself did not run this",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Not stated",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "MiniCPM has further uncovered that annealing on a higher quality data mix is a very efficient strategy.",
+   "anchor": "sFp4"
+  }
+ ]
+}

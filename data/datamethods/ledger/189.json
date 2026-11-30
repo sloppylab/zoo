@@ -1,0 +1,41 @@
+{
+ "id": 189,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Gemma-3-12B-base",
+   "role": "base model for the LoRA 'query model' that generates queries with randomized style and outcome constraints"
+  },
+  {
+   "model": "Gemma-3-12B",
+   "role": "reasoning model (LoRA) that generates answers and back-translated reasoning traces per query"
+  },
+  {
+   "model": "Gemini 2.5 Pro",
+   "role": "teacher that produced distilled query triplets (81,264 calls) used to supervise the query model"
+  },
+  {
+   "model": "Qwen3-8B",
+   "role": "generated the arithmetic exercises"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "reasoning_distillation",
+  "instruction_generation"
+ ],
+ "synth_quote": "At its core, SYNTH is a fully synthetic and engineered corpus derived from a sample of 50,000 pages curated by the Wikipedia community.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It is based on the amplification of 58,698 articles from Wikipedia and made possible thanks to the *Structured Wikipedia* dataset from Wikimedia Enterprise.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "SYNTH"
+}

@@ -1,0 +1,31 @@
+{
+ "id": 386,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Nemotron-Nano-V2",
+   "role": "generated candidate responses to adversarial prompts"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking-2507",
+   "role": "generated candidate responses to adversarial prompts"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "it generates four candidate responses via Nemotron-Nano-V2 or Qwen3-235B-A22B-Thinking-2507 to test if the negative constraint is difficult enough to force a default-behavior failure.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "a sample is only accepted if it successfully \"breaks\" the models\u2014meaning at most one of the four responses passes the strict rubric while still demonstrating variance (at least one pass and one fail)",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 2: nvidia/Nemotron-RL-Instruction-Following-Adversarial-v1"
+}

@@ -1,0 +1,44 @@
+{
+ "id": 159,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "M2M-100 (418M)",
+   "role": "sentence-level machine translation of non-English passages to English"
+  },
+  {
+   "model": "Google Translate",
+   "role": "machine translation of non-English passages for the 10 lowest-frequency languages"
+  },
+  {
+   "model": "BART",
+   "role": "question generator for the PAQ question/answer pairs"
+  },
+  {
+   "model": "BERT",
+   "role": "answer extractor for the PAQ question/answer pairs"
+  },
+  {
+   "model": "RoBERTa",
+   "role": "selector in the PAQ question/answer pipeline"
+  }
+ ],
+ "method": [
+  "translation",
+  "qa_generation"
+ ],
+ "synth_quote": "~130M generated English QA pairs",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Wikipedia dumps (Mar-Oct 2022) passages with trailing web citation + scrape of cited HTML",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma MegaWika"
+}

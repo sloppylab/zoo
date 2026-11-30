@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "All videos are collected from YouTube.",
+  "config": false,
+  "config_quote": "We filter out videos with low exposure; 84.3% of the selected videos have exceeded 10,000 views, and 94.4% exceed 1,000 views",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 14,
+ "name": "Video-MME-v2"
+}

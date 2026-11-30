@@ -1,0 +1,82 @@
+{
+ "arxiv": "2610.15542",
+ "title": "Apertus 1.5: From Open Text Models to Open Multimodal Reasoners",
+ "n_raw": 5,
+ "items": [
+  {
+   "method": "hand-tuned mix (source-curated text mixture refinement)",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Apertus 1.0 text mixture",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We refine the text mixture of Apertus 1.0 by replacing FineWeb2-HQ with FineWeb2-HQ+ and adding FinePDFs, Nemotron-CC-v2.1, SYNTH, FineTranslations, Nemotron-Pretraining-Code-v1, and legal-domain corpora.",
+   "anchor": "s3.1.2p1"
+  },
+  {
+   "method": "small-scale source ablation (cooldown replacement test)",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "FineWeb-Edu cooldown baseline (40,000-step FineWeb run plus 10,000-step cooldown)",
+   "benchmark": "standard development suite; domain evaluations for specialized sources",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "A candidate source replaces 30% of the cooldown data, and we evaluate it on the standard development suite.",
+   "anchor": "s3.1.2p2"
+  },
+  {
+   "method": "category-level SFT mixture ratios",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Data Ratio is each category's share of the text SFT pool by example count.",
+   "anchor": "T6"
+  },
+  {
+   "method": "size-proportional blending",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "target mixture composition",
+   "benchmark": null,
+   "scale_params": 70000000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "because we blend proportionally by size, exhausting smaller datasets moves the mixture away from its target composition.",
+   "anchor": "s3.4p6"
+  },
+  {
+   "method": "fixed text-to-multimodal ratio",
+   "role": "own",
+   "gain": "accepted about a two-point drop on general text evaluations as the cost of adding modalities at a fixed text-to-multimodal ratio",
+   "gain_value": -2,
+   "gain_unit": "avg_points",
+   "baseline": "text capability before adding modalities",
+   "benchmark": "general text evaluations",
+   "scale_params": 8000000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We keep the text-to-multimodal ratio and accept a drop of about two points on general text evaluations as the cost of adding the new modalities; text evaluations recover by Stage 2.",
+   "anchor": "s3.4p1"
+  }
+ ]
+}

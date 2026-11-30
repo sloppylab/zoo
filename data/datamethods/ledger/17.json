@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "The prompt is `SCREEN_PROMPT` in `reproduction/lexam_hard.py`",
+  "raw_sources": true,
+  "raw_quote": "graded all 2,541 open test questions (LEXam revision `31e57ae395f92ed7284a4c28d278c55da892b898`)",
+  "config": true,
+  "config_quote": "The pool is every question whose top-7 mean is strictly below 50: **546 questions**.",
+  "rebuild": true,
+  "rebuild_quote": "whose verdicts are stored verbatim so they need not be recomputed."
+ },
+ "id": 17,
+ "name": "LEXam-hard"
+}

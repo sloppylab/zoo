@@ -1,0 +1,82 @@
+{
+ "arxiv": "2504.11393",
+ "title": "DataDecide: How to Predict Best Pretraining Data with Small Experiments",
+ "n_raw": 5,
+ "items": [
+  {
+   "method": "proxy-model swarm (DataDecide small-scale recipe suite)",
+   "role": "own",
+   "gain": "No downstream gain vs a baseline mix is reported in the excerpts; the paper builds a 1,050-model suite to study how well small-scale experiments predict best data recipes",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "1,050 pretrained models (25 data recipes x 14 model scales x 3 seeds)",
+   "open_code": null,
+   "quote": "We pretrain a suite of 1,050 models using 25 data recipes $\\times$ 14 model scales $\\times$ 3 random seeds for initialization and data order.",
+   "anchor": "s2.1p1"
+  },
+  {
+   "method": "domain ablation / mix ablation (Dolma 1.7 subsets)",
+   "role": "own",
+   "gain": "No gain numbers stated in the excerpts; recipes remove code, math/code, Reddit, or Flan subsets from the mix",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Dolma1.7 Original",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We ablate code, math/code, Reddit, or Flan subsets.",
+   "anchor": "T1"
+  },
+  {
+   "method": "single-scale ablation ranking",
+   "role": "cited",
+   "gain": "No gain numbers stated; the approach assumes the winning recipe at small scale extrapolates to the target scale",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "downstream accuracy (or proxies)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The winning data recipe by downstream accuracy (or proxies) at the small experimental scale is assumed to extrapolate to the target scale.",
+   "anchor": "s2.2p2"
+  },
+  {
+   "method": "data-mixing laws",
+   "role": "cited",
+   "gain": "No numbers stated in the excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The one line of work targeting pretraining data considers the special case of deciding mixing proportions of several data sources optimized through scaling laws.",
+   "anchor": "s4p2"
+  },
+  {
+   "method": "multi-scale scaling-law extrapolation",
+   "role": "cited",
+   "gain": "No numbers stated in the excerpts; the recipe with the highest extrapolated performance at target scale is chosen",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "downstream performance (via two-step loss-to-accuracy fit)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The winning recipe is decided as the one whose scaling law shows the highest extrapolated performance at the target scale.",
+   "anchor": "s2.2p3"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": 404,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "generated completions for augmented FLAN question entries"
+  },
+  {
+   "model": "GPT-3.5",
+   "role": "generated completions for augmented FLAN question entries"
+  }
+ ],
+ "method": [
+  "augmentation"
+ ],
+ "synth_quote": "Currently ~1M GPT-4 completions, and ~3.2M GPT-3.5 completions.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The OpenOrca dataset is a collection of augmented [FLAN Collection data](https://arxiv.org/abs/2301.13688).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Open-Orca/OpenOrca subsample"
+}

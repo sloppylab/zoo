@@ -1,0 +1,24 @@
+{
+ "id": 380,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "augmentation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Any responses present in the underlying dataset are discarded and regenerated using the response generation techniques described in the [Dataset Description section](#dataset-description).",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We source only the prompts from the following underlying datasets.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-Safety-v1"
+}

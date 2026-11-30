@@ -1,0 +1,20 @@
+{
+ "id": 194,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/allenai/dolma3/blob/main/datasets/dolma3_mix/pools/9T/README.md#9t-pretraining-pool",
+  "code_quote": "For detailed documenation on Dolma 3 processing and data, please see our [Dolma 3 Github repository](https://github.com/allenai/dolma3/blob/main/datasets/dolma3_mix/pools/9T/README.md#9t-pretraining-pool).",
+  "raw_sources": true,
+  "raw_quote": "- **StackEdu**: https://huggingface.co/datasets/HuggingFaceTB/stack-edu",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Pool"
+}

@@ -1,0 +1,22 @@
+{
+ "id": 377,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "We prompt an LLM to role-play as a user (with the associated persona) and generate synthetic user-messages to communicate the events and associated constraints in a random order across multiple turns.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "A seed persona (derived from Nemotron-Personas-USA dataset) is used to generate a list of event names corresponding to the persona.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-Instruction-Following-Calendar-v2"
+}

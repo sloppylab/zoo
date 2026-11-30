@@ -1,0 +1,53 @@
+{
+ "arxiv": "2403.16952",
+ "title": "Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "data mixing laws",
+   "role": "own",
+   "gain": "Fitting functions on sample mixtures predicts performance on unseen mixtures before actual runs, guiding selection of an ideal mixture; no numeric gain stated in abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "heuristic or qualitative tuning of mixture proportions",
+   "benchmark": "model performance (benchmark not specified in abstract)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Fitting such functions on sample mixtures unveils model performance on unseen mixtures before actual runs, thus guiding the selection of an ideal data mixture.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "data mixing laws with nested scaling laws (training steps, model size)",
+   "role": "own",
+   "gain": "Optimized mixture for a 1B model trained on 100B RedPajama tokens reaches performance comparable to the default mixture trained for 48% more steps",
+   "gain_value": 48,
+   "gain_unit": "pct_relative",
+   "baseline": "default RedPajama mixture trained for 48% more steps",
+   "benchmark": "model performance (benchmark not specified in abstract)",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 100000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Moreover, experimental results verify that our method effectively optimizes the training mixture of a 1B model trained for 100B tokens in RedPajama, reaching a performance comparable to the one trained for 48% more steps on the default mixture.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "data mixing laws (continual training)",
+   "role": "own",
+   "gain": "Accurately predicts the critical mixture proportion that avoids catastrophic forgetting in continual training; no numeric gain stated",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "catastrophic forgetting (metric not specified in abstract)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Extending the application of data mixing laws to continual training accurately predicts the critical mixture proportion that avoids catastrophic forgetting and outlooks the potential for dynamic data schedules",
+   "anchor": "abstract"
+  }
+ ]
+}

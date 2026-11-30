@@ -1,0 +1,20 @@
+{
+ "id": 192,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/EleutherAI/the-pile",
+  "code_quote": "**Repository:** https://github.com/EleutherAI/the-pile",
+  "raw_sources": true,
+  "raw_quote": "canonical data on the-eye.eu mirror",
+  "config": true,
+  "config_quote": "We used 10 hash functions for each Minhash and an approximate Jaccard similarity of 0",
+  "rebuild": false,
+  "rebuild_quote": "Books3 (100.96 GiB raw, 12.07% weight) taken down by DMCA notice"
+ },
+ "name": "The Pile"
+}

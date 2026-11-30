@@ -1,0 +1,52 @@
+{
+ "arxiv": "2312.06550",
+ "title": "LLM360: Towards Fully Transparent Open-Source LLMs",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "DoReMi",
+   "role": "cited",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We, along with the entire LLM open-source community, are diligently exploring the best approaches for data cleaning, data quality filtering, and determining optimal data mixing ratios, a pioneering effort exemplified by the DoReMi method.",
+   "anchor": "s5p5"
+  },
+  {
+   "method": "hand-tuned mix (CrystalCoder English+code dataset)",
+   "role": "own",
+   "gain": "Competitive performance with LLaMA on Open LLM Leaderboard and Code Evaluation; no gain over an alternative mix is reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "LLaMA (no mix ablation reported)",
+   "benchmark": "Open LLM Leaderboard; Code Evaluation",
+   "scale_params": null,
+   "scale_tokens": 1400000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Our carefully crafted CrystalCoder pre-training dataset, which mixes English and coding data, achieves competitive performance with LLaMA on both the Open LLM Leaderboard and Code Evaluation benchmarks.",
+   "anchor": "s5p5"
+  },
+  {
+   "method": "checkpoint-based data mix adjustment (on-the-fly reweighting from an intermediate checkpoint)",
+   "role": "own",
+   "gain": null,
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "A more feasible approach is to adjust the data mixing ratios on the fly, i.e., starting from an intermediate checkpoint, and either increasing or decreasing a specific data ratio from a particular category, e.g., increasing the data weight in Wikipedia.",
+   "anchor": "s5p7"
+  }
+ ]
+}

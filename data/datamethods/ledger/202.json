@@ -1,0 +1,27 @@
+{
+ "id": 202,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "generated the reasoning traces (responses) in the SFT split"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "The dataset contains both high quality reasoning traces from Deepseek-R1-0528 ideally suited for SFT, as well as multiple reasoning traces from smaller models which can be used for difficulty estimation.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "(rewards of 1 for binary rewards and over 0.7 for non-binary rewards)",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SYNTHETIC-2 SFT-verified"
+}

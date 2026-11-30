@@ -1,0 +1,20 @@
+{
+ "id": 346,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/allenai/noncompliance",
+  "code_quote": "- **Repository:** [https://github.com/allenai/noncompliance](https://github.com/allenai/noncompliance)",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "CoCoNot"
+}

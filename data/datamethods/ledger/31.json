@@ -1,0 +1,20 @@
+{
+ "id": 31,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/rdi-berkeley/agents-last-exam",
+  "code_quote": "[Source code](https://github.com/rdi-berkeley/agents-last-exam)",
+  "raw_sources": true,
+  "raw_quote": "Input files, reference outputs, and environment images are distributed separately.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "agents-last-exam"
+}

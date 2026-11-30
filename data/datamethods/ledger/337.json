@@ -1,0 +1,20 @@
+{
+ "id": 337,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/bigscience-workshop/xmtf",
+  "code_quote": "The dataset can be recreated using instructions available [here](https://github.com/bigscience-workshop/xmtf#create-xp3).",
+  "raw_sources": true,
+  "raw_quote": "We extend the XWinograd dataset with winograd schemas from CLUE to increase its Chinese samples from 16 to 504.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "The dataset can be recreated using instructions available [here](https://github.com/bigscience-workshop/xmtf#create-xp3)."
+ },
+ "name": "xP3"
+}

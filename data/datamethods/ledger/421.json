@@ -1,0 +1,20 @@
+{
+ "id": 421,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "Mix = decay-stage short-context data plus 9% long-context reasoning data, 4% Wiki MCQ and 2% code SFT.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 long-context mix 32k-64k (50B)"
+}

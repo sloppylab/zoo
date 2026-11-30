@@ -1,0 +1,29 @@
+{
+ "id": 317,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [
+  {
+   "model": "Qwen3-32B",
+   "role": "annotator that labelled a subset to train a lightweight edu-score classifier (filter labels, not dataset text)"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "annotator that labelled a subset to train a lightweight math-relatedness classifier (filter labels, not dataset text)"
+  }
+ ],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "en_fineweb-rescored 18T (FineWeb with edu score from lightweight model trained on Qwen3-32B annotations)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "llm-jp-corpus v4.1"
+}

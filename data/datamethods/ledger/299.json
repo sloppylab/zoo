@@ -1,0 +1,29 @@
+{
+ "id": 299,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-3.5",
+   "role": "Generated responses in constituent datasets (per registry description; not named in the card)"
+  },
+  {
+   "model": "GPT-4",
+   "role": "Generated responses in constituent datasets (per registry description; not named in the card)"
+  }
+ ],
+ "method": [],
+ "synth_quote": "responses come from the constituent datasets (largely GPT-3.5/GPT-4 and human)",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/allenai/open-instruct/blob/main/open_instruct/mix_data.py",
+  "code_quote": "Config for creation via [`open-instruct`](https://github.com/allenai/open-instruct/blob/main/open_instruct/mix_data.py):",
+  "raw_sources": true,
+  "raw_quote": "The SFT mix used is an expanded version of the [Tulu v2 SFT mix](https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture-olmo-4096)",
+  "config": true,
+  "config_quote": "meta-math/MetaMathQA: 0.25",
+  "rebuild": true,
+  "rebuild_quote": "Config for creation via [`open-instruct`](https://github.com/allenai/open-instruct/blob/main/open_instruct/mix_data.py):"
+ },
+ "name": "Tulu v3.1 mix preview 4096"
+}

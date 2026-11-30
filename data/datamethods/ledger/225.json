@@ -1,0 +1,20 @@
+{
+ "id": 225,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/opendatalab/MinerU-HTML",
+  "code_quote": "\ud83d\udd27 \ud83d\udd27  **Our New-Gen Html Parser [MinerU-HTML](https://github.com/opendatalab/MinerU-HTML)** Now Realease!",
+  "raw_sources": true,
+  "raw_quote": "also extracted from the full Common Crawl corpus.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "UltraX-AICC"
+}

@@ -1,0 +1,22 @@
+{
+ "id": 82,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "We used torch.compile in order to produce triton code from the pytorch code.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/pytorch-labs/popcorn-kernels/tree/main/github_pytorch_index",
+  "code_quote": "The scripts to do this yourself can be found [here](https://github.com/pytorch-labs/popcorn-kernels/tree/main/github_pytorch_index)",
+  "raw_sources": true,
+  "raw_quote": "PyTorch repositories were collected from GitHub using repositories (and associated hashes) from the [Stack v1](https://huggingface.co/datasets/bigcode/the-stack).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "The scripts to do this yourself can be found [here](https://github.com/pytorch-labs/popcorn-kernels/tree/main/github_pytorch_index)"
+ },
+ "name": "KernelBook"
+}

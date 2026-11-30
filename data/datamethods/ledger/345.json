@@ -1,0 +1,37 @@
+{
+ "id": 345,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen2.5-Math-7B-Instruct",
+   "role": "synthetic generation (registry synthetic_gen step)"
+  },
+  {
+   "model": "QwQ-32B-Preview",
+   "role": "synthetic generation (registry synthetic_gen step)"
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "role": "instruction generation (per config names, e.g. opencoder-sft2_qwen2.5_7B, the-stack-v2-oss_qwen2.5-7B, AMPS_mathematica_qwen2.5-7B)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "reasoning_distillation",
+  "other"
+ ],
+ "synth_quote": "Synthetic data generation includes both pretraining data (above the horizontal line) and instruction data (below the line).",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "To ensure reproducibility, our pre-training data is primarily sourced from open-source pretraining datasets and synthetically generated data. The main open-source datasets include FineWeb-Edu, the-stack-v2, open-web-math, Chinese-FineWeb-Edu, and OpenCoder-LLM.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "YuLan-Mini-Datasets (synthetic + curated)"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 328,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "The mixture contains synthetic responses, multilingual content, long reasoning traces, and material inherited from its source datasets.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/OpenEuroLLM/mn5_propella",
+  "code_quote": "curated using the [mn5_propella](https://github.com/OpenEuroLLM/mn5_propella) pipeline.",
+  "raw_sources": true,
+  "raw_quote": "Starting from the OpenEuroLLM decontaminated source datasets, the pipeline:",
+  "config": true,
+  "config_quote": "applied a 32,768-token length limit using the OpenEuroLLM Prelude tokenizer",
+  "rebuild": true,
+  "rebuild_quote": "The dataset was produced from decontaminated versions of five public datasets and curated using the [mn5_propella](https://github.com/OpenEuroLLM/mn5_propella) pipeline."
+ },
+ "name": "Prelude SFT sets (Propella-Excellent, Dolci translated, EuroMultiSynth)"
+}

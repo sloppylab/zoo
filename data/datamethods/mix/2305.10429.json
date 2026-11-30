@@ -1,0 +1,53 @@
+{
+ "arxiv": "2305.10429",
+ "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "DoReMi",
+   "role": "own",
+   "gain": "+6.5 percentage points average few-shot downstream accuracy vs. baseline trained with The Pile's default domain weights",
+   "gain_value": 6.5,
+   "gain_unit": "avg_points",
+   "baseline": "The Pile default domain weights",
+   "benchmark": "average few-shot downstream accuracy",
+   "scale_params": 8000000000.0,
+   "scale_tokens": null,
+   "method_cost": "280M-parameter proxy model trained with Group DRO over domains; total cost not stated",
+   "open_code": null,
+   "quote": "DoReMi improves average few-shot downstream accuracy by 6.5% points over a baseline model trained using The Pile's default domain weights and reaches the baseline accuracy with 2.6x fewer training steps.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "DoReMi",
+   "role": "own",
+   "gain": "Reaches baseline (Pile default weights) accuracy with 2.6x fewer training steps",
+   "gain_value": 2.6,
+   "gain_unit": "token_efficiency_x",
+   "baseline": "The Pile default domain weights",
+   "benchmark": "average few-shot downstream accuracy (steps to reach baseline accuracy)",
+   "scale_params": 8000000000.0,
+   "scale_tokens": null,
+   "method_cost": "280M-parameter proxy model trained with Group DRO over domains; total cost not stated",
+   "open_code": null,
+   "quote": "DoReMi improves average few-shot downstream accuracy by 6.5% points over a baseline model trained using The Pile's default domain weights and reaches the baseline accuracy with 2.6x fewer training steps.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "DoReMi",
+   "role": "own",
+   "gain": "On GLaM dataset, matches performance of domain weights tuned on downstream tasks, without downstream-task knowledge",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "domain weights tuned on downstream tasks",
+   "benchmark": "downstream task performance on GLaM dataset",
+   "scale_params": 8000000000.0,
+   "scale_tokens": null,
+   "method_cost": "280M-parameter proxy model trained with Group DRO over domains; total cost not stated",
+   "open_code": null,
+   "quote": "On the GLaM dataset, DoReMi, which has no knowledge of downstream tasks, even matches the performance of using domain weights tuned on downstream tasks.",
+   "anchor": "abstract"
+  }
+ ]
+}

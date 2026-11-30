@@ -1,0 +1,27 @@
+{
+ "id": 130,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+   "role": "text-to-speech synthesis of all human (user) turns, in one consistent voice per conversation"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "for each conversation, all human turns were spoken in one consistent voice with",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/swiss-ai/multimodal-data/tree/main/datasets/vocalized__sft",
+  "code_quote": "Pipeline code: [`swiss-ai/multimodal-data` \u2192 `datasets/vocalized__sft`](https://github.com/swiss-ai/multimodal-data/tree/main/datasets/vocalized__sft).",
+  "raw_sources": true,
+  "raw_quote": "| [allenai/WildChat](https://huggingface.co/datasets/allenai/WildChat) | 210,963 | ODC-BY |",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "Pipeline code: [`swiss-ai/multimodal-data` \u2192 `datasets/vocalized__sft`](https://github.com/swiss-ai/multimodal-data/tree/main/datasets/vocalized__sft)."
+ },
+ "name": "Apertus v1.5 Vocalized SFT"
+}

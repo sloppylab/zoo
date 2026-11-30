@@ -1,0 +1,20 @@
+{
+ "id": 419,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "Web: 63% (12% Multilingual); Code: 24% - upsampling of high-quality code data; Math: 13% - upsampling math data and introducing instruction and reasoning datasets such as OpenMathReasoning",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 stage 3 decay mix (10T-11.1T)"
+}

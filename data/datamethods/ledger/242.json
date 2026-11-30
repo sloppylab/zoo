@@ -1,0 +1,21 @@
+{
+ "id": 242,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/mlfoundations/datacomp",
+  "code_quote": "For details on how to use the metadata, please visit [our website](https://www.datacomp.ai/) and our [github repository](https://github.com/mlfoundations/datacomp).",
+  "raw_sources": true,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null,
+  "raw_sources_unverified": true
+ },
+ "name": "DataComp-1B"
+}
