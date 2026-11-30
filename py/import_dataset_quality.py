@@ -26,9 +26,9 @@ for f in sorted(glob.glob(os.path.join(d, "*.json"))):
                 did = (db.execute("SELECT id FROM datasets WHERE lower(name)=lower(?)", (r["dataset"],)).fetchone() or [None])[0]
             rows.append((did, r["dataset"], r.get("variant"), p.get("title"), p.get("url"), s.get("ref"), s.get("model_params"), s.get("train_tokens"), s.get("arch"),
                          s.get("harness"), r.get("benchmark"), r.get("n_shot"), r["value"], r.get("metric"), r.get("notes") or s.get("source_quote"), os.path.basename(f)))
-        # rank datasets within this setup per benchmark (higher = better)
+        # rank datasets within this setup per (benchmark, metric) (higher = better)
         by = {}
-        for i, r in enumerate(rows): by.setdefault(r[10], []).append(i)
+        for i, r in enumerate(rows): by.setdefault((r[10], r[13]), []).append(i)
         rank = {}
         for b, ix in by.items():
             for k, i in enumerate(sorted(ix, key=lambda i: -rows[i][12])): rank[i] = (k + 1, len(ix))
