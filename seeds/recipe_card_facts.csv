@@ -1,0 +1,172 @@
+# slug,stage,field,value,source_url,where,note: facts of the recipe card (#/recipe-card) that the registry tables lack, each with the paper/model-card anchor. stage 0 = model-level (tokenizer, hardware); stage N = training stage N (creates the stage when the model has none). Blank value = checked, not published. Read live by py/recipe_card_api.py.
+slug,stage,field,value,source_url,where,note
+smollm2-1.7b,0,tok_name,"SmolLM2 tokenizer (byte-level BPE, own)",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,0,tok_vocab,49152,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,0,tok_training_data,"70% FineWeb-Edu, 15% Cosmopedia-v2, 8% OpenWebMath, 5% StarCoderData, 2% StackOverflow",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,0,hardware,256x H100,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,0,cost_usd,250000,https://arxiv.org/abs/2502.02737,section 4.1,"""around $250,000 USD of GPU compute"""
+smollm2-1.7b,1,batch_tokens,2000000,https://arxiv.org/abs/2502.02737,Table 6,"""Token per batch 2M"" as printed; exact value not stated"
+smollm2-1.7b,1,betas,"0.9, 0.95",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,1,lr_schedule,WSD (warmup-stable-decay),https://arxiv.org/abs/2502.02737,section 4.1 / 4.5,
+smollm2-1.7b,2,batch_tokens,2000000,https://arxiv.org/abs/2502.02737,Table 6,"""Token per batch 2M"" as printed; exact value not stated"
+smollm2-1.7b,2,betas,"0.9, 0.95",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,2,lr_schedule,WSD (warmup-stable-decay),https://arxiv.org/abs/2502.02737,section 4.1 / 4.5,
+smollm2-1.7b,3,batch_tokens,2000000,https://arxiv.org/abs/2502.02737,Table 6,"""Token per batch 2M"" as printed; exact value not stated"
+smollm2-1.7b,3,betas,"0.9, 0.95",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,3,lr_schedule,WSD (warmup-stable-decay),https://arxiv.org/abs/2502.02737,section 4.1 / 4.5,
+smollm2-1.7b,4,batch_tokens,2000000,https://arxiv.org/abs/2502.02737,Table 6,"""Token per batch 2M"" as printed; exact value not stated"
+smollm2-1.7b,4,betas,"0.9, 0.95",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,4,lr_schedule,WSD: linear decay to 0 over 10T-11T,https://arxiv.org/abs/2502.02737,section 4.1 / 4.5,
+smollm2-1.7b,1,warmup_steps,2000,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,1,lr_peak,0.0005,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,1,seq_len,2048,https://arxiv.org/abs/2502.02737,Table 6,
+smollm2-1.7b,2,lr_peak,0.0005,https://arxiv.org/abs/2502.02737,section 4.1,stable phase keeps the peak LR
+smollm2-1.7b,2,seq_len,2048,https://arxiv.org/abs/2502.02737,Table 6,
+smollm2-1.7b,3,lr_peak,0.0005,https://arxiv.org/abs/2502.02737,section 4.1,stable phase keeps the peak LR
+smollm2-1.7b,3,seq_len,2048,https://arxiv.org/abs/2502.02737,Table 6,
+smollm2-1.7b,4,lr_peak,0.0005,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-1.7b,4,lr_min,0,https://arxiv.org/abs/2502.02737,section 4.5,linear to 0
+smollm2-1.7b,4,seq_len,2048,https://arxiv.org/abs/2502.02737,Table 6,
+smollm2-1.7b,5,name,long_context,https://arxiv.org/abs/2502.02737,section 4.6,
+smollm2-1.7b,5,seq_len,8192,https://arxiv.org/abs/2502.02737,section 4.6,2k -> 8k from a stage-4 checkpoint taken before the last 75B tokens; RoPE theta 130k
+smollm2-1.7b,5,tokens,75000000000,https://arxiv.org/abs/2502.02737,section 4.6,"""final 75 billion tokens"" re-run with 40% long documents (10% DCLM, 10% FineWeb-Edu, 20% Dolma books), 60% stage-4 mix; counted inside the 11T"
+smollm2-360m,0,tok_name,SmolLM2 tokenizer (shared with 1.7B),https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-360m,0,tok_vocab,49152,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-360m,0,tok_training_data,"70% FineWeb-Edu, 15% Cosmopedia-v2, 8% OpenWebMath, 5% StarCoderData, 2% StackOverflow",https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-360m,1,name,pretrain,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-360m,1,tokens,4000000000000,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-360m,1,lr_peak,0.003,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-360m,1,lr_schedule,"WSD, 20% decay",https://arxiv.org/abs/2502.02737,section 6,
+smollm2-360m,1,seq_len,2048,https://arxiv.org/abs/2502.02737,Table 6,"""same architecture as 1.7B"" (sequence length from the 1.7B table)"
+smollm2-360m,1,framework,nanotron,https://arxiv.org/abs/2502.02737,section 4.1,stated for the 1.7B run; assumed shared
+smollm2-135m,0,tok_name,SmolLM2 tokenizer (shared with 1.7B),https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-135m,0,tok_vocab,49152,https://arxiv.org/abs/2502.02737,section 4.1,
+smollm2-135m,1,name,pretrain,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-135m,1,tokens,2000000000000,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-135m,1,lr_peak,0.003,https://arxiv.org/abs/2502.02737,section 6,
+smollm2-135m,1,lr_schedule,"WSD, 20% decay",https://arxiv.org/abs/2502.02737,section 6,
+olmo-2-0425-1b,0,tok_name,"OLMo 2 tokenizer (cl100k pre-tokenizer and vocabulary, extended)",https://arxiv.org/abs/2501.00656,section 2.2,
+olmo-2-0425-1b,0,tok_vocab,100278,https://arxiv.org/abs/2501.00656,section 2.2,config.json pads the embedding to 100352
+olmo-2-0425-1b,1,name,pretrain,https://huggingface.co/allenai/OLMo-2-0425-1B,model card,
+olmo-2-0425-1b,1,tokens,4000000000000,https://huggingface.co/allenai/OLMo-2-0425-1B,model card table,"OLMo-mix-1124; schedule set for 5T, truncated at 4T"
+olmo-2-0425-1b,1,seq_len,4096,https://huggingface.co/allenai/OLMo-2-0425-1B,model card table,
+olmo-2-0425-1b,1,batch_tokens,2097152,https://arxiv.org/abs/2501.00656,Appendix B,512 sequences x 4096 tokens
+olmo-2-0425-1b,1,lr_peak,0.0004,https://arxiv.org/abs/2501.00656,Appendix B,
+olmo-2-0425-1b,1,lr_min,,https://arxiv.org/abs/2501.00656,section 3 (stage 1),"cosine would reach 10% of peak (4e-5) at 5T; the run is cut at 4T so the final LR is higher, value not published"
+olmo-2-0425-1b,1,lr_schedule,"cosine, 5T-token horizon, truncated at 4T",https://arxiv.org/abs/2501.00656,Table 3 / Appendix B.1,
+olmo-2-0425-1b,1,warmup_steps,2000,https://arxiv.org/abs/2501.00656,Appendix B.1,
+olmo-2-0425-1b,1,grad_clip,1.0,https://arxiv.org/abs/2501.00656,Table 3,1.0 for the 7B; Appendix B defines the 1B by departures from the 7B
+olmo-2-0425-1b,1,weight_decay,0.1,https://arxiv.org/abs/2501.00656,section 3.4.2,"""0.1 x lr"" weight decay, not applied to embeddings (7B setting; 1B departs only in the listed items)"
+olmo-2-0425-1b,1,optimizer,AdamW (eps 1e-8),https://arxiv.org/abs/2501.00656,section 3.4.1,betas not stated in the paper
+olmo-2-0425-1b,1,framework,OLMo-core / OLMo trainer,https://huggingface.co/allenai/OLMo-2-0425-1B,model card,
+olmo-2-0425-1b,2,name,midtrain,https://arxiv.org/abs/2501.00656,Appendix B.1,
+olmo-2-0425-1b,2,tokens,50000000000,https://arxiv.org/abs/2501.00656,Appendix B.1,single 50B anneal on Dolmino Mix 1124
+olmo-2-0425-1b,2,lr_min,0,https://arxiv.org/abs/2501.00656,section 4,LR linearly decayed to 0 in mid-training
+olmo-2-0425-1b,2,lr_schedule,linear decay to 0,https://arxiv.org/abs/2501.00656,section 4,
+olmo-2-0425-1b,2,seq_len,4096,https://huggingface.co/allenai/OLMo-2-0425-1B,model card table,
+qwen3-0.6b-base,0,tokens_total,36000000000000,https://arxiv.org/abs/2505.09388,section 1,"""pre-trained on 36 trillion tokens""; the three stages below sum to 35T + hundreds of billions"
+qwen3-0.6b-base,0,tok_name,Qwen tokenizer (byte-level BPE),https://arxiv.org/abs/2505.09388,section 2,
+qwen3-0.6b-base,0,tok_vocab,151669,https://arxiv.org/abs/2505.09388,section 2,config.json embedding is 151936
+qwen3-0.6b-base,1,name,pretrain,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b-base,1,tokens,30000000000000,https://arxiv.org/abs/2505.09388,section 3.2,"""over 30 trillion"""
+qwen3-0.6b-base,1,seq_len,4096,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b-base,2,name,reasoning,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b-base,2,tokens,5000000000000,https://arxiv.org/abs/2505.09388,section 3.2,"""about 5T""; faster LR decay"
+qwen3-0.6b-base,2,seq_len,4096,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b-base,3,name,long_context,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b-base,3,seq_len,32768,https://arxiv.org/abs/2505.09388,section 3.2,"""hundreds of billions of tokens""; exact count not given"
+qwen3-0.6b,0,tokens_total,36000000000000,https://arxiv.org/abs/2505.09388,section 1,"""pre-trained on 36 trillion tokens""; the three stages below sum to 35T + hundreds of billions"
+qwen3-0.6b,0,tok_name,Qwen tokenizer (byte-level BPE),https://arxiv.org/abs/2505.09388,section 2,
+qwen3-0.6b,0,tok_vocab,151669,https://arxiv.org/abs/2505.09388,section 2,config.json embedding is 151936
+qwen3-0.6b,1,name,pretrain,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b,1,tokens,30000000000000,https://arxiv.org/abs/2505.09388,section 3.2,"""over 30 trillion"""
+qwen3-0.6b,1,seq_len,4096,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b,2,name,reasoning,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b,2,tokens,5000000000000,https://arxiv.org/abs/2505.09388,section 3.2,"""about 5T""; faster LR decay"
+qwen3-0.6b,2,seq_len,4096,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b,3,name,long_context,https://arxiv.org/abs/2505.09388,section 3.2,
+qwen3-0.6b,3,seq_len,32768,https://arxiv.org/abs/2505.09388,section 3.2,"""hundreds of billions of tokens""; exact count not given"
+tinyllama-1.1b-intermediate-step-1431k-3t,0,tok_name,Llama 2 tokenizer,https://arxiv.org/abs/2401.02385,section 2.1,
+tinyllama-1.1b-intermediate-step-1431k-3t,0,tok_vocab,32000,https://arxiv.org/abs/2401.02385,section 2.1,Llama 2 vocabulary (config.json)
+tinyllama-1.1b-intermediate-step-1431k-3t,0,hardware,16x A100-40G,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,0,framework,"lit-gpt (FSDP, FlashAttention-2)",https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,name,pretrain,https://arxiv.org/abs/2401.02385,section 2.1,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,tokens,3000000000000,https://arxiv.org/abs/2401.02385,section 2.1,~3 epochs over ~950B tokens
+tinyllama-1.1b-intermediate-step-1431k-3t,1,seq_len,2048,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,batch_tokens,2000000,https://arxiv.org/abs/2401.02385,section 2.3,"""2M tokens"""
+tinyllama-1.1b-intermediate-step-1431k-3t,1,lr_peak,0.0004,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,lr_min,0.00004,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,lr_schedule,cosine,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,warmup_steps,2000,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,weight_decay,0.1,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,grad_clip,1.0,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,optimizer,AdamW,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,betas,"0.9, 0.95",https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,steps,1431000,https://arxiv.org/abs/2401.02385,checkpoint name,"""step-1431k"" in the checkpoint id"
+tinyllama-1.1b-intermediate-step-1431k-3t,1,hardware,16x A100-40G,https://arxiv.org/abs/2401.02385,section 2.3,
+tinyllama-1.1b-intermediate-step-1431k-3t,1,gpu_hours,,https://arxiv.org/abs/2401.02385,Table 2,"not stated for the full run (paper Table 2 gives 3,456 A100-h per 300B tokens)"
+tinyllama_v1.1,0,tok_name,Llama 2 tokenizer,https://arxiv.org/abs/2401.02385,section 2.1,
+tinyllama_v1.1,0,tok_vocab,32000,https://arxiv.org/abs/2401.02385,section 2.1,
+tinyllama_v1.1,1,lr_peak,0.0004,https://arxiv.org/abs/2401.02385,section 2.3,v1.0 value; the v1.1 section does not restate it
+tinyllama_v1.1,1,warmup_steps,2000,https://arxiv.org/abs/2401.02385,section 2.3,v1.0 value; v1.1 not restated
+tinyllama_v1.1,1,seq_len,2048,https://arxiv.org/abs/2401.02385,section 2.3,
+pythia-70m,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-70m,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-70m,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-70m,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-70m,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-70m,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-70m,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-160m,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-160m,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-160m,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-160m,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-160m,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-160m,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-160m,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-160m-deduped,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-160m-deduped,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-160m-deduped,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-160m-deduped,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-160m-deduped,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-160m-deduped,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-160m-deduped,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-410m,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-410m,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-410m,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-410m,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-410m,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-410m,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-410m,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-1b,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-1b,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-1b,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-1b,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-1b,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-1b,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-1b,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-1.4b,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-1.4b,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-1.4b,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-1.4b,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-1.4b,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-1.4b,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-1.4b,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-1.4b-deduped,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-1.4b-deduped,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-1.4b-deduped,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-1.4b-deduped,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-1.4b-deduped,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-1.4b-deduped,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-1.4b-deduped,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+pythia-6.9b,0,tok_name,GPT-NeoX-20B tokenizer (byte-level BPE),https://arxiv.org/abs/2304.01373,section 2,
+pythia-6.9b,0,tok_vocab,50254,https://arxiv.org/abs/2304.01373,section 2,embedding padded to 50304 in config.json
+pythia-6.9b,0,tok_training_data,The Pile,https://arxiv.org/abs/2304.01373,section 2,GPT-NeoX-20B tokenizer was trained on the Pile (Black et al. 2022)
+pythia-6.9b,1,grad_clip,1.0,https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,gradient_clipping,
+pythia-6.9b,1,betas,"0.9, 0.95",https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,optimizer.params.betas,
+pythia-6.9b,1,framework,GPT-NeoX (DeepSpeed ZeRO-1),https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml,zero_optimization.stage,
+pythia-6.9b,1,hardware,"A100-40GB (32 GPUs for 70M-410M, 64 for 1B-1.4B, 128 for 6.9B)",https://github.com/EleutherAI/pythia/tree/main/models,"yml comment ""trained on N gpus""",
+smollm3-3b-base,0,tok_name,Llama 3.2 tokenizer,https://huggingface.co/blog/smollm3,tokenizer section,
+smollm3-3b-base,0,tok_vocab,128256,https://huggingface.co/blog/smollm3,tokenizer section,
+smollm3-3b-base,0,hardware,"384x H100, ~24 days",https://huggingface.co/blog/smollm3,training configuration,
+smollm3-3b-base,0,gpu_hours,221184,https://huggingface.co/blog/smollm3,training configuration,"384 GPUs x 24 days x 24 h (derived, ""~24 days"")"

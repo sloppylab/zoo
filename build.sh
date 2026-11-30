@@ -52,7 +52,7 @@ $PY -I py/import_evalplus.py registry.db   # EvalPlus leaderboard (needs externa
 grep -v '^$' seeds/models/compare.txt | xargs $PY -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
 $PY -I py/run_sql.py -c "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 $PY -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
-$PY -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/smollm3_stages.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json
+$PY -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/smollm3_stages.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json data/oss_research/w3_pythia_suite.json
 $PY -I py/run_sql.py sql/closed_openness.sql   # closed models: all openness components closed
 $PY -I py/run_sql.py sql/orgs_apply.sql        # seeds/org_aliases.csv + seeds/model_orgs.csv
 $PY -I py/run_sql.py sql/bench_categories_apply.sql   # seeds/bench_categories.csv

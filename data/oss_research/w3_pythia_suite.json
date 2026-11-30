@@ -1,0 +1,1174 @@
+{
+ "families": [
+  {
+   "family": "Pythia suite (all sizes, config-verified)",
+   "org": "EleutherAI",
+   "homepage": "https://github.com/EleutherAI/pythia",
+   "alive": {
+    "verdict": "dormant",
+    "last_model_release": "2023-07-09",
+    "last_code_commit": "2025-11-15",
+    "last_data_release": null,
+    "evidence": "pythia-1b/160m HF lastModified 2023-07-09; pythia repo pushed 2025-11-15; reuses openness of already-audited EleutherAI Pythia family"
+   },
+   "datasets": [],
+   "code_repos": [
+    {
+     "url": "https://github.com/EleutherAI/pythia",
+     "name": "pythia",
+     "kind": "training",
+     "license": "Apache-2.0",
+     "language": "Python",
+     "framework": "GPT-NeoX",
+     "last_commit": "2025-11-15",
+     "notes": null
+    }
+   ],
+   "papers": [
+    {
+     "title": "Pythia: A Suite for Analyzing LLMs Across Training and Scaling",
+     "arxiv_id": "2304.01373",
+     "url": "https://arxiv.org/abs/2304.01373"
+    }
+   ],
+   "gaps": [
+    "gpu_hours known only for 160M and 1B (Pythia paper); other sizes left null.",
+    "lr/wd/precision/warmup read from the per-size yml in EleutherAI/pythia (fp16, weight-decay 0.1, min_lr = 0.1 x lr, clip 1.0); earlier rows said bf16 / no weight decay / 1B lr 3e-4 (yml: 2.5e-4)."
+   ],
+   "models": [
+    {
+     "slug": "pythia-70m",
+     "hf_id": "EleutherAI/pythia-70m",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-70m",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-70m",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/70M/pythia-70m.yml",
+       "evidence": "per-size NeoX yml: lr 0.001 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-70m/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-70m",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.001,
+       "lr_min": 0.0001,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/70M/pythia-70m.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-70m"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-160m",
+     "hf_id": "EleutherAI/pythia-160m",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-160m",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-160m",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml",
+       "evidence": "per-size NeoX yml: lr 0.0006 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-160m/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-160m",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.0006,
+       "lr_min": 5.9999999999999995e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": 1030,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-160m"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-160m-deduped",
+     "hf_id": "EleutherAI/pythia-160m-deduped",
+     "variant": "base (deduped Pile)",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-160m-deduped",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-160m-deduped",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml",
+       "evidence": "per-size NeoX yml: lr 0.0006 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-160m-deduped/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-160m-deduped",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the deduplicated Pile, ~1.5 epochs of ~207B tokens (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.0006,
+       "lr_min": 5.9999999999999995e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/160M/pythia-160m.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pythia_deduped_pile_idxmaps",
+         "name": "Pile (deduplicated, MinHashLSH 0.87) tokenised memmap for Pythia",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 1.5
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-160m-deduped"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-410m",
+     "hf_id": "EleutherAI/pythia-410m",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-410m",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-410m",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/410M/pythia-410m.yml",
+       "evidence": "per-size NeoX yml: lr 0.0003 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-410m/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-410m",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.0003,
+       "lr_min": 2.9999999999999997e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/410M/pythia-410m.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-410m"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-1b",
+     "hf_id": "EleutherAI/pythia-1b",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-1b",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1b",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/1B/pythia-1b.yml",
+       "evidence": "per-size NeoX yml: lr 0.00025 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1b/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-1b",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.00025,
+       "lr_min": 2.5e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": 4830,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/1B/pythia-1b.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-1b"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-1.4b",
+     "hf_id": "EleutherAI/pythia-1.4b",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/1.4B/pythia-1.4b.yml",
+       "evidence": "per-size NeoX yml: lr 0.0002 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-1.4b",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.0002,
+       "lr_min": 2e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/1.4B/pythia-1.4b.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-1.4b"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-1.4b-deduped",
+     "hf_id": "EleutherAI/pythia-1.4b-deduped",
+     "variant": "base (deduped Pile)",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b-deduped",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b-deduped",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/1.4B/pythia-1.4b.yml",
+       "evidence": "per-size NeoX yml: lr 0.0002 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-1.4b-deduped/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-1.4b-deduped",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the deduplicated Pile, ~1.5 epochs of ~207B tokens (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.0002,
+       "lr_min": 2e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/1.4B/pythia-1.4b.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pythia_deduped_pile_idxmaps",
+         "name": "Pile (deduplicated, MinHashLSH 0.87) tokenised memmap for Pythia",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 1.5
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-1.4b-deduped"
+     },
+     "relations": []
+    },
+    {
+     "slug": "pythia-6.9b",
+     "hf_id": "EleutherAI/pythia-6.9b",
+     "variant": "base",
+     "context_length": 2048,
+     "knowledge_cutoff": null,
+     "openness": {
+      "weights": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://huggingface.co/EleutherAI/pythia-6.9b",
+       "evidence": "HF license apache-2.0"
+      },
+      "license": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia",
+       "evidence": "Apache-2.0 repo and weights"
+      },
+      "pretrain_data": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/datasets/EleutherAI/pile",
+       "evidence": "Same as pythia-12b audit: Pile with contested Books3; tokenized copies on HF"
+      },
+      "post_train_data": {
+       "status": "na",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-6.9b",
+       "evidence": "Base only"
+      },
+      "data_pipeline_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/the-pile",
+       "evidence": "Pile component builders (MIT)"
+      },
+      "data_recipe": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2101.00027",
+       "evidence": "Pile Table 1 weights; Pythia 299,892,736,000 tokens, one epoch"
+      },
+      "train_code": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/gpt-neox",
+       "evidence": "GPT-NeoX Apache-2.0"
+      },
+      "hyperparams": {
+       "status": "open",
+       "license": null,
+       "url": "https://github.com/EleutherAI/pythia/blob/main/models/6.9B/pythia-6.9b.yml",
+       "evidence": "per-size NeoX yml: lr 0.00012 cosine to 10%, warmup 0.01, weight-decay 0.1, clip 1.0, fp16"
+      },
+      "tokenizer": {
+       "status": "open",
+       "license": "Apache-2.0",
+       "url": "https://github.com/EleutherAI/pythia/blob/main/utils/20B_tokenizer.json",
+       "evidence": "GPT-NeoX-20B tokenizer"
+      },
+      "eval_code": {
+       "status": "open",
+       "license": "MIT",
+       "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+       "evidence": "MIT"
+      },
+      "tech_report": {
+       "status": "open",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "Pythia paper"
+      },
+      "intermediate_ckpts": {
+       "status": "open",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/pythia-6.9b/refs",
+       "evidence": "154 checkpoint branches (155 refs incl. main)"
+      },
+      "train_logs": {
+       "status": "partial",
+       "license": null,
+       "url": "https://wandb.ai/eleutherai/pythia",
+       "evidence": "messy wandb"
+      },
+      "optimizer_state": {
+       "status": "partial",
+       "license": null,
+       "url": "https://huggingface.co/EleutherAI/neox-ckpt-pythia-6.9b",
+       "evidence": "neox-ckpt repo with optimizer states for some steps"
+      },
+      "contamination_report": {
+       "status": "unknown",
+       "license": null,
+       "url": "https://arxiv.org/abs/2304.01373",
+       "evidence": "none"
+      }
+     },
+     "true_oss": true,
+     "true_oss_reason": "Apache-2.0 weights/code, Pile publicly accessible with named sources and builder code, all hyperparams/ckpts public. Caveat: Pile includes Books3 (legal status contested; pretrain_data kept partial, not gating under BAR v2).",
+     "stages": [
+      {
+       "order": 1,
+       "name": "pretrain",
+       "objective": "next-token LM on the Pile, 1 epoch (299,892,736,000 tokens)",
+       "tokens": 299892736000,
+       "seq_len": 2048,
+       "global_batch_tokens": 2097152,
+       "steps": 143000,
+       "optimizer": "Adam (betas 0.9,0.95, eps 1e-8), grad clip 1.0",
+       "lr_peak": 0.00012,
+       "lr_min": 1.2e-05,
+       "lr_schedule": "cosine",
+       "warmup_steps": 1430,
+       "weight_decay": 0.1,
+       "precision": "fp16",
+       "framework": "GPT-NeoX (DeepSpeed)",
+       "hardware": "A100-40GB",
+       "gpu_hours": null,
+       "init_from_slug": null,
+       "source_url": "https://github.com/EleutherAI/pythia/blob/main/models/6.9B/pythia-6.9b.yml",
+       "datasets": [
+        {
+         "hf_id": "EleutherAI/pile",
+         "name": "The Pile",
+         "role": "pretrain",
+         "tokens": 299892736000,
+         "weight": null,
+         "epochs": 0.99
+        }
+       ]
+      }
+     ],
+     "checkpoints": {
+      "intermediate": true,
+      "how": "HF branches step0..step143000 (154 ckpts)",
+      "count": 154,
+      "url": "https://huggingface.co/EleutherAI/pythia-6.9b"
+     },
+     "relations": []
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "date": "2026-11-30",
+  "note": "f3-recipe: audit of every Pythia size that was graded \"data/code not audited yet\"; clone of the pythia-1b/160m audit (w2_c.json) with per-size yml values."
+ }
+}

@@ -198,6 +198,10 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/recipe":  # recipe compare (#/recipe): ?models=a,b (slugs; default smollm3-3b,olmo-3-1025-7b) -> stages, mixes, dedup/filter steps per model (py/recipe_api.py)
                 ms = ((parse_qs(urlparse(self.path).query).get("models") or [""])[0] or "smollm3-3b,olmo-3-1025-7b").split(",")[:4]
                 return self._send(200, json.dumps({"models": recipe_api.build(DB, ROOT, ms), "candidates": recipe_api.candidates(DB, ROOT)}, separators=(",", ":"), default=str))
+            if p in ("/api/recipe-card", "/api/recipe-cards"):  # recipe card per reference model (#/recipe-card/<slug>): ?slug= -> py/recipe_card_api.py; /api/recipe-cards = the model list
+                import recipe_card_api; sl = (parse_qs(urlparse(self.path).query).get("slug") or [""])[0]
+                r = recipe_card_api.reference_models(DB, ROOT) if p == "/api/recipe-cards" else recipe_card_api.card(DB, ROOT, sl)
+                return self._send(200 if not (isinstance(r, dict) and r.get("error")) else 404, json.dumps(r, separators=(",", ":"), default=str))
             if p in ("/api/lineage", "/api/mix", "/api/mixes", "/api/steps", "/api/step"):  # lineage DAGs, data-mix composition, pipeline-step pages (py/lineage_api.py)
                 import lineage_api; qs = parse_qs(urlparse(self.path).query); g = lambda x, d="": (qs.get(x) or [d])[0]
                 if p == "/api/lineage": r = lineage_api.lineage_all(g("kind"), g("comps") == "1") if g("all") == "1" else lineage_api.lineage(g("kind"), g("id"), int(g("depth", "4")), g("comps", "1") != "0")
