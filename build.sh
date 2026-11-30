@@ -74,6 +74,7 @@ $PY -I py/import_papers.py registry.db
 $ZOO paper discover   # arXiv ids from the DB and checked-in files (no network)
 $ZOO paper load       # library/ + model_papers/dataset_papers -> paper_links (library is filled by update.sh: paper fetch)
 $PY -I scripts/load_idea_results.py   # library/**/extract/results.v1.json -> idea_results (numbers per idea; scripts/extract_results.py fills the files, Haiku, no network here)
+$PY -I scripts/load_effects.py   # library/**/extract/effects.v1.json -> effects ("does it work?" ledger from ablation tables; scripts/extract_effects.py + consolidate_effects.py fill the files, Haiku, no network here)
 $PY -I py/fill_dataset_meta.py registry.db
 $PY -I py/import_dataset_quality.py registry.db   # published data ablations -> dataset_quality_evals
 $PY -I py/apply_dataset_fixes.py registry.db   # seeds/datasets_add.csv + seeds/dataset_fixes.csv: missing corpora, renames, merges
