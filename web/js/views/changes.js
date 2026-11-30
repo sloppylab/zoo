@@ -20,10 +20,10 @@ function render(el,arg,P){
   return fetch(u).then(function(r){if(!r.ok)throw new Error('api/changes '+r.status);return r.json()}).then(function(D){
     var go=function(o){Z.go('changes','',Object.assign({days:days,kind:kind,change:ch,q:q},o))};
     var h='<section class="panel"><h2 class="h3">What changed <small>between builds of the database · '+D.total.toLocaleString('en-US')+' changes in the period</small></h2>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select id="chd" aria-label="Period">'+DAYS.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===days?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
-      '<select id="chc" aria-label="Change type">'+CH.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===ch?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select id="chd" aria-label="Period" style="width:auto">'+DAYS.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===days?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
+      '<select id="chc" aria-label="Change type" style="width:auto">'+CH.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===ch?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select>'+
       '<input id="chq" type="search" placeholder="Filter by name or field" value="'+esc(q)+'" style="flex:1;min-width:160px"></div><div style="margin:6px 0">'+
-      KINDS.map(function(k){var n=k[0]?D.kinds[k[0]]||0:D.total;return '<a class="vchip" href="'+Z.link('changes','',{days:days,kind:k[0],change:ch,q:q})+'"'+(k[0]===kind?' aria-current="true" style="font-weight:600"':'')+'>'+k[1]+' '+n.toLocaleString('en-US')+'</a> '}).join('')+'</div></section>';
+      KINDS.map(function(k){var n=k[0]?D.kinds[k[0]]||0:D.total;return '<a class="fl vchip" href="'+Z.link('changes','',{days:days,kind:k[0],change:ch,q:q})+'"'+(k[0]===kind?' aria-current="true" style="font-weight:600"':'')+'>'+k[1]+' '+n.toLocaleString('en-US')+'</a> '}).join('')+'</div></section>';
     if(!D.snaps.length)h+='<div class="empty">No snapshot yet. Run <code>.venv/bin/python -I py/changes_api.py snapshot</code> (build.sh and update.sh do it after each build).</div>';
     else{
       var last=D.snaps[0];h+='<p style="font-size:12px;color:var(--mute)">Last snapshot '+esc(last.at.replace('T',' '))+' ('+esc(last.label||'')+')'+(D.snaps.length>1?'':' · this is the baseline, changes appear from the next build')+'.</p>';

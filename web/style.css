@@ -125,7 +125,7 @@ td.num{font-size:12.5px}
 table.pt{table-layout:fixed}table.pt th:nth-child(1){width:36%}table.pt th:nth-child(2){width:44%}table.pt th:nth-child(3){width:12%}
 
 /* section sub-tabs (core.js drawSub) */
-.subnav{display:flex;gap:2px;flex-wrap:wrap;margin:4px 0 12px;border-bottom:1px solid var(--line)}
+.subnav[hidden]{display:none}.subnav{display:flex;gap:2px;flex-wrap:wrap;margin:4px 0 12px;border-bottom:1px solid var(--line)}
 .subnav a{padding:6px 12px;font-size:13px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
 .subnav a:hover{color:var(--ink)}
 .subnav a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}

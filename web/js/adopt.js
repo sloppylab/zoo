@@ -175,7 +175,7 @@ function famCard(d,by){
   return '<section class="panel detail" style="margin-top:10px"><h3 class="h3">'+esc(fam.title)+' <small>'+(fam.kind==='stack'?'share of new open models, stacked':'share of new open models per idea')+
     (lastP?' · latest '+esc(lastP)+', '+n+' models where known':'')+'</small></h3>'+
     '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:1 1 380px;min-width:0">'+famSvg(d,by)+'</div>'+
-    '<div class="tw" style="flex:0 1 300px"><table><thead><tr><th>Idea</th><th class="r">Peak</th><th class="r">Latest</th></tr></thead><tbody>'+leg+
+    '<div class="tw" style="flex:0 0 auto;max-width:100%"><table><thead><tr><th>Idea</th><th class="r">Peak</th><th class="r">Latest</th></tr></thead><tbody>'+leg+
     (fam.kind==='stack'?'<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+OTHER+'"></span> other</td><td></td><td class="r">'+(lastP?A.pct(d.other[lastP]):'·')+'</td></tr>':'')+'</tbody></table></div></div>'+
     '<p style="font-size:12px;color:var(--mute);margin:6px 0 0;max-width:110ch">'+esc(fam.note)+'</p></section>'}
 A.succession=function(M,by){return A.FAMILIES.map(function(f){return famCard(famData(M,f,by),by)}).join('')};

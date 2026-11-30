@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'zoo.theme', ORDER = ['auto', 'light', 'dark'], ICON = { auto: 'Auto', light: 'Light', dark: 'Dark' };
-  function get() { try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) >= 0 ? t : 'auto'; } catch (e) { return 'auto'; } }
+  function get() { var q=/[?&]theme=(light|dark)/.exec(location.search); if (q) return q[1]; try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) >= 0 ? t : 'auto'; } catch (e) { return 'auto'; } }
   function apply(t) {
     var r = document.documentElement;
     if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
