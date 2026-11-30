@@ -64,6 +64,10 @@ def put_param(db, model_id, key, vtype, value, src, raw_import_id, computed=Fals
                (model_id, key, json.dumps(value), src, raw_import_id, method, 0.8 if computed else 0.95))
 
 
+def _scalar(v):   # some configs give per-layer lists (Hunyuan-A13B): keep the largest
+    return max(v) if isinstance(v, list) and v else v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("db"); ap.add_argument("repo")
@@ -159,7 +163,7 @@ def main():
                     tc.get("sliding_window") if lt == "sliding_attention" else None, 1,
                     "moe" if moe else "dense", n_experts if moe else None,
                     tc.get("num_experts_per_tok") if moe else None,
-                    tc.get("moe_intermediate_size") if moe else tc.get("intermediate_size")))
+                    _scalar(tc.get("moe_intermediate_size") if moe else tc.get("intermediate_size"))))
 
     # ---- artifact (file set) + dtype breakdown from the HF safetensors index
     files = [f for f in tree if f.get("path", "").endswith(".safetensors")]
