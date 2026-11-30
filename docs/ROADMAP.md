@@ -83,3 +83,4 @@ Running: bge-small embedding (60k/440k, ~12 h) · Extract facts (tech reports �
 Next (no owner input needed): parse re-audit (latex-6) · prompt v3.3 · near-duplicate concepts (15.7%) · full PG rebuild
 (hung in add_many.sh) then retire registry.db · Sources first heavy run (Sunday) · icons/UX polish from screenshots.
 Needs owner: B1 top-100 labelling go · GPU for proxy experiments · push · publish on sloppylab.org.
+- 2026-11-30 night: running parse re-audit (latex-6), prompt v3.3, near-duplicates, full PG rebuild + retire registry.db, UX polish. **Tomorrow with the owner: ryzen 4090 for bge-small embedding (all 1.07M ≈ 5 min GPU; ~15–30 min with transfers).**
