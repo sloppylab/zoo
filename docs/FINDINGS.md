@@ -53,6 +53,7 @@ something (one line: date, finding, number, source file/commit). Never delete; m
 - 2026-11-30: daily update launchd job last exit 1; not all importers scheduled (connectors agent in progress).
 
 ## Infrastructure
+- 2026-11-30: agents' unfinished edits to web/js go live on 8766 at once (files served from disk): #/idea pages showed "No numeric results" while the API had 31 (fit filter before any fit was judged). Rule: web edits must keep the page working at every step; larger UI changes go in a git worktree (code only, small) and land when done.
 - 2026-11-29: SQLite → Postgres 18 + pgvector (owner). pgloader: 89 tables, 6.83M rows, counts match. Dirty data found: text in token columns, NaN/Infinity in JSON, FK orphans (importers deleted without cascade), NULL PK parts.
 - 2026-11-30: one database `zoo`, schemas live + obs; temporary `build` schema only during a rebuild (importers are separate processes, one transaction can't span them); tests drop their schemas.
 - 2026-11-30: DB 6.6 GB (papers 3.9 GB); registry.db 3.6 GB kept until a full PG rebuild succeeds (last attempt hung in add_many.sh).
