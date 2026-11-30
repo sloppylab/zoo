@@ -8,38 +8,27 @@ winogrande,winogrande,424345,downloads 424345,CC BY 4.0
 cb,super_glue,265980,downloads 265980,CC BY-SA 3.0; Custom; Unspecified
 tsi-truthful_qa-multiple_choice,truthful_qa,197836,downloads 197836,Unspecified
 cnn_dailymail,cnn_dailymail,124514,downloads 124514,MIT License
-alpaca,tatsu-lab/alpaca,110019,downloads 110019,CC BY-NC 4.0; OpenAI
 ag_news_subset,ag_news,80701,downloads 80701,Custom
-hh_rlhf,anthropic/hh-rlhf,78150,downloads 78150; downloads 74370,Apache License 2.0; MIT License
 tsi-tweet_eval-irony,tweet_eval,71536,downloads 71536,Unspecified
 SAMSum,samsum,63370,downloads 59215; downloads 63370,Apache License 2.0; CC BY-NC-ND 4.0
-tatoeba_mt,helsinki-nlp/tatoeba_mt,59200,downloads 59200,CC BY-NC-SA 4.0
 xnli,xnli,58173,downloads 58173,CC BY-NC 4.0
 fc-sni-rotten_tomatoe,rotten_tomatoes,55315,downloads 55315,Unspecified
 "fc-sni-librispeech_asr,",librispeech_asr,41236,downloads 41236,CC BY 4.0
 tsi-conll2003-pos_tags,conll2003,41099,downloads 41099,Academic Research Purposes Only; Request Form
-wiki_lingua,gem/wiki_lingua,37209,downloads 37209,CC BY-NC-SA 3.0
 glue_mrpc,glue,34365,downloads 34365,Custom; Unspecified
 hotpotqa,hotpot_qa,32759,downloads 32759,CC BY-SA 4.0
 tsi-universal_dependencies-en_partut-deprel,universal_dependencies,32370,downloads 32370,Unspecified
-dolly-open_qa,databricks/databricks-dolly-15k,29298,downloads 29298,CC BY-SA 3.0
 bool_q,boolq,25471,downloads 25471,CC BY-SA 3.0
-tiny-stories,roneneldan/tinystories,24571,downloads 24571,CDLA Sharing 1.0; OpenAI
 trec,trec,24125,downloads 24125,CC0 1.0
-apps,codeparrot/apps,23504,downloads 23504,CC BY-SA 3.0
-CommitPackFT,bigcode/commitpackft,22685,downloads 22685,Apache License 2.0; Artistic License 2.0; BSD 2-Clause License; BSD 3-Clause License; CC0 1.0; EPL 1.0; GNU General Public License v3.0; ISC License; LGPL 2.1; MIT License; MPL 2.0; No License; Unspecified
 fc-sni-math_qa,math_qa,22560,downloads 22560,Apache License 2.0; Unspecified
 fc-sni-xquad,xquad,20615,downloads 20615,CC BY-SA 4.0
 fc-sni-financial_phrasebank,financial_phrasebank,17642,downloads 17642,Unspecified
 social_iqa,social_i_qa,17549,downloads 17549,CC BY 4.0; Unspecified
-flores,muennighoff/flores200,17253,downloads 17253,CC BY-SA 4.0
 fc-sni-xcopa,xcopa,17214,downloads 17214,CC BY 4.0
 fc-sni-paws,paws-x,16210,downloads 16210,CC BY-SA 3.0; Custom
 imdb_reviews,imdb,15426,downloads 15426,Unspecified
-medical-flashcards,medalpaca/medical_meadow_medical_flashcards,14148,downloads 14148,Non Commercial; OpenAI
 hellaswag,hellaswag,12724,downloads 12724,MIT License
 xsum,xsum,11857,downloads 11857,Unspecified
 sst2,sst2,10919,downloads 10919,CC0 1.0
 ultrachat,stingning/ultrachat,10897,downloads 10897,CC BY-NC 4.0; OpenAI
 fc-sni-opensubtitles,open_subtitles,10743,downloads 10743,Unspecified
-oasst,bigcode/oasst-octopack,119,member of registry collection openassistant/oasst1,CC BY 4.0
