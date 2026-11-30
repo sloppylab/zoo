@@ -353,7 +353,7 @@ Z.refresh=route;   /* re-render the current view */
 
 /* ---------- shell: nav ---------- */
 /* sub-tabs: one top tab per subject (group), its views as a second row */
-var SUB={models:[['models','List'],['trends','Trends'],['adoption','Adoption'],['tokenizers','Tokenizers'],['archdiff','Arch diff'],['compare','Compare'],['frontier','Frontier'],['frontier-small','Frontier ≤2B'],['coverage','Coverage']],
+var SUB={models:[['models','List'],['trends','Trends'],['adoption','Adoption'],['tokenizers','Tokenizers'],['archdiff','Arch diff'],['compare','Compare'],['frontier','Frontier'],['frontier-small','Frontier ≤2B'],['recipe-card','Recipe card'],['coverage','Coverage']],
   datasets:[['datasets','List'],['dlabels','Labels'],['datarank','At equal compute'],['data','Ablation ranking'],['dcompare','Compare'],['recipe','Recipe compare'],['ablations','Ablations'],['lineage','Lineage'],['mixes','Data mixes'],['mixtrends','Mix trends'],['steps','Pipeline steps']],
   benches:[['benches','Leaderboards'],['divergence','Source divergence']],
   papers:[['papers','List'],['new',"What's new"],['read','Read (pilot)'],['pipeline','Pipeline']]};

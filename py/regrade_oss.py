@@ -35,7 +35,7 @@ D = [  # slug, component, new_status, osi_ok(None=keep), reason
  ("tinyllama_v1.1","data_pipeline_code","open",1,"prepare_slimpajama.py/prepare_starcoder.py + SlimPajama builder in Cerebras modelzoo (Apache-2.0)"),
  ("tinyllama-1.1b-chat-v1.0","data_pipeline_code","open",1,"as tinyllama v1.1"),("tinyllama-1.1b-chat-v1.0","hyperparams","open",None,"v1.0 hyperparameters fully published (paper/README)"),
  ("tinyllama-1.1b-chat-v1.0","data_recipe","open",None,"SlimPajama:Starcoderdata ~7:3 for 3T tokens (paper)"),
- ("pythia-1b","pretrain_data","open",None,"same as pythia-12b"),("pythia-160m","pretrain_data","open",None,"same as pythia-12b"),
+ ("pythia-1b","pretrain_data","open",None,"same as pythia-12b"),("pythia-160m","pretrain_data","open",None,"same as pythia-12b"),("pythia-70m","pretrain_data","open",None,"same as pythia-12b"),("pythia-160m-deduped","pretrain_data","open",None,"same as pythia-12b"),("pythia-410m","pretrain_data","open",None,"same as pythia-12b"),("pythia-1.4b","pretrain_data","open",None,"same as pythia-12b"),("pythia-1.4b-deduped","pretrain_data","open",None,"same as pythia-12b"),("pythia-6.9b","pretrain_data","open",None,"same as pythia-12b"),
  ("yulan-mini","train_code","open",None,"training code released; authors caveat it may need adaptation (not a closure)"),("yulan-mini","eval_code","open",None,"eval code released; same caveat"),
  ("k2-v2","data_pipeline_code","unknown",None,"LLM360/TxT360 repo declares no license -> needs check"),("k2-v2-instruct","data_pipeline_code","unknown",None,"as k2-v2"),
  # smollm3-3b keeps hyperparams + train_code partial: post-training lr/batch/steps and SFT/APO scripts genuinely not published

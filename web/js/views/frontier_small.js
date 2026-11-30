@@ -61,7 +61,7 @@ function render(el,arg,Q){
     h+='<div class="stats"><div class="stat"><b>'+pts.length+'</b><span>models plotted</span></div><div class="stat"><b>'+small.length+'</b><span>open-registry models ≤2B total</span></div><div class="stat"><b>'+unk.length+'</b><span>FLOPs unknown ('+noTok+' no tokens, '+noPar+' no usable N)</span></div><div class="stat"><b>'+noRes+'</b><span>with FLOPs but no '+esc(bench)+' result</span></div></div>';
     h+='<p class="fsn">'+noSize+' further models have no parameter count and cannot be placed in the ≤2B class. Dense vs MoE comes from the registry\'s is_moe flag (unset counts as dense); N is the registry\'s parameters used for compute, else active parameters, else total for dense models, so embeddings may be included. Only '+small.filter(isMoe).length+' MoE model'+(small.filter(isMoe).length===1?'':'s')+' ≤2B is in the registry, and '+withF.filter(isMoe).length+' has FLOPs.</p>';
     h+='<div id="fsc" style="width:100%"></div>';
-    h+='<div class="fsk"><span><i style="background:var(--c1);border-radius:50%"></i>dense</span><span><i style="background:var(--c3);border-radius:50%"></i>MoE</span><span><i style="background:var(--fg);border-radius:50%"></i>filled = fully open / open science</span><span><i style="border:2px solid var(--fg);border-radius:50%"></i>ring = open weights only</span><span><i style="background:var(--c5);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>v1 target (dashed line, no score yet)</span><span>Line = best score so far (all plotted models).</span></div>';
+    h+='<div class="fsk"><span><i style="background:var(--c1);border-radius:50%"></i>dense</span><span><i style="background:var(--c3);border-radius:50%"></i>MoE</span><span><i style="background:var(--ink);border-radius:50%"></i>filled = fully open / open science</span><span><i style="border:2px solid var(--ink);border-radius:50%"></i>ring = open weights only</span><span><i style="background:var(--c5);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>v1 target (dashed line, no score yet)</span><span><svg width="26" height="10" aria-hidden="true" style="vertical-align:-1px;margin-right:6px"><line x1="1" y1="5" x2="25" y2="5" stroke="var(--ink)" stroke-width="2" stroke-opacity=".5"/></svg>best score so far (frontier of all plotted models)</span></div>';
     h+='<div id="fst"></div></section>';
     el.innerHTML=h;
     el.querySelector('#fsb').onchange=function(e){location.hash=Z.link('frontier-small','',{bench:e.target.value})};
@@ -89,12 +89,12 @@ function render(el,arg,Q){
         a.appendChild(svg('line',{x1:xx,x2:xx,y1:mt,y2:H-mb,stroke:col,'stroke-width':2,'stroke-dasharray':'6 4'}));
         a.appendChild(svg('line',{x1:xx,x2:xx,y1:mt,y2:H-mb,stroke:'transparent','stroke-width':14}));
         a.appendChild(svg('path',{d:'M'+xx+' '+(H-mb-12)+'l9 12h-18z',fill:col,stroke:'var(--bg)','stroke-width':1.5}));
-        a.appendChild(T(xx+(i?6:-6),mt+12+i*14,t.name,{fill:'var(--fg)','text-anchor':i?'start':'end'}));
+        a.appendChild(T(xx+(i?6:-6),mt+12+i*14,t.name,{fill:'var(--ink)','text-anchor':i?'start':'end'}));
         S.appendChild(a);
       });
       /* frontier */
       var F=pareto(pts);
-      if(F.length>1)S.appendChild(svg('path',{d:F.map(function(p,i){return (i?'L':'M')+X(p.x)+' '+Y(p.y)}).join(''),fill:'none',stroke:'var(--fg)','stroke-width':2,'stroke-opacity':.5}));
+      if(F.length>1)S.appendChild(svg('path',{d:F.map(function(p,i){return (i?'L':'M')+X(p.x)+' '+Y(p.y)}).join(''),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-opacity':.5}));
       pts.slice().sort(function(a,b){return b.m.ptot-a.m.ptot}).forEach(function(p){
         var col=p.moe?'var(--c3)':'var(--c1)',cx=X(p.x),cy=Y(p.y),m=p.m;
         var a=svg('a',{href:Z.link('model',m.slug+'/ov')});
@@ -103,7 +103,7 @@ function render(el,arg,Q){
         a.appendChild(svg('circle',p.full?{cx:cx,cy:cy,r:6,fill:col,stroke:'var(--bg)','stroke-width':2}:{cx:cx,cy:cy,r:5.5,fill:'var(--bg)',stroke:col,'stroke-width':2.5}));
         S.appendChild(a);
       });
-      F.forEach(function(p){var s=p.m.name||p.m.slug;if(s.length>26)s=s.slice(0,25)+'…';S.appendChild(T(X(p.x)+9,Y(p.y)-8,s,{'text-anchor':'start',fill:'var(--fg)'}))});
+      F.forEach(function(p){var s=p.m.name||p.m.slug;if(s.length>26)s=s.slice(0,25)+'…';S.appendChild(T(X(p.x)+9,Y(p.y)-8,s,{'text-anchor':'start',fill:'var(--ink)'}))});
       host.appendChild(S);
     }
 

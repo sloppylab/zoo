@@ -1,0 +1,35 @@
+# slug,stage,component,share_pct,tokens,dataset_hf_id,licence,source_url,where,note: stage mixes of the recipe card (#/recipe-card) for models whose mix is not in the registry tables; every row has the paper anchor. Blank share/tokens = not published (shown as unknown). Read live by py/recipe_card_api.py.
+slug,stage,component,share_pct,tokens,dataset_hf_id,licence,source_url,where,note
+olmo-2-0425-1b,1,DCLM-Baseline,95.13,3710000000000,mlfoundations/dclm-baseline-1.0,cc-by-4.0,https://arxiv.org/abs/2501.00656,Table 4,
+olmo-2-0425-1b,1,StarCoder (filtered),2.13,83000000000,bigcode/starcoderdata,,https://arxiv.org/abs/2501.00656,Table 4,"repos with >=2 stars, binary/numeric docs removed; licence is per source repository (permissive)"
+olmo-2-0425-1b,1,peS2o,1.5,58600000000,allenai/peS2o,odc-by,https://arxiv.org/abs/2501.00656,Table 4,
+olmo-2-0425-1b,1,arXiv,0.53,20800000000,,,https://arxiv.org/abs/2501.00656,Table 4,from RedPajama; licence per paper
+olmo-2-0425-1b,1,OpenWebMath,0.31,12200000000,open-web-math/open-web-math,odc-by,https://arxiv.org/abs/2501.00656,Table 4,
+olmo-2-0425-1b,1,Algebraic Stack,0.3,11800000000,,,https://arxiv.org/abs/2501.00656,Table 4,from ProofPile II; licence per source
+olmo-2-0425-1b,1,Wikipedia & Wikibooks,0.09,3700000000,,cc-by-sa-4.0,https://arxiv.org/abs/2501.00656,Table 4,Dolma 1.7 subset
+olmo-2-0425-1b,2,Filtered DCLM (FastText top 7% + FineWeb>=2),47.2,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"752B pool, 3.23% sampled; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+olmo-2-0425-1b,2,Decontaminated FLAN,16.6,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"Dolma 1.7 FLAN, 50% sampled; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+olmo-2-0425-1b,2,StackExchange Q&A,2.45,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"1.26B pool, 100%; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+olmo-2-0425-1b,2,peS2o,5.85,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"5.15% sampled; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+olmo-2-0425-1b,2,Wikipedia / Wikibooks,7.11,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"100%; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+olmo-2-0425-1b,2,"Dolmino Math (TuluMath, SynthMath, TinyGSM-MIND, MathCoder2 synth books, Metamath, CodeSearchNet, GSM8K)",20.8,,,,https://arxiv.org/abs/2501.00656,Table 13 (50B column),"10.7B pool, 100%; the 50B mix is the 7B recipe, paper Appendix B says the 1B gets ""a single 50B anneal on Dolmino Mix 1124"""
+smollm2-1.7b,1,English web (FineWeb-Edu 60 : DCLM 40),90,,,,https://arxiv.org/abs/2502.02737,section 4.2,"web share = 100 - 10% code; FineWeb-Edu 54%, DCLM 36% of the mix by the 60/40 ratio"
+smollm2-1.7b,1,StarCoderData (code),10,,,,https://arxiv.org/abs/2502.02737,section 4.2,
+smollm2-1.7b,2,English web (FineWeb-Edu 60 : DCLM 40),75,,,,https://arxiv.org/abs/2502.02737,section 4.3,
+smollm2-1.7b,2,"Code (StarCoderData + Jupyter, upsampled)",20,,,,https://arxiv.org/abs/2502.02737,section 4.3,
+smollm2-1.7b,2,Math (OpenWebMath),5,,,,https://arxiv.org/abs/2502.02737,section 4.3,
+smollm2-1.7b,3,Math (InfiMM-WebMath-text + OpenWebMath),10,,,,https://arxiv.org/abs/2502.02737,section 4.4,"""approximately 10%"""
+smollm2-1.7b,3,English web (FineWeb-Edu 40 : DCLM 60),,,,,https://arxiv.org/abs/2502.02737,section 4.4,share of web and code not stated in the text (Figure 2 only)
+smollm2-1.7b,3,Code (Stack-Edu + StarCoder2Data gaps + Jupyter),,,,,https://arxiv.org/abs/2502.02737,section 4.4,share not stated in the text
+smollm2-1.7b,4,English web (DCLM-heavy),58,,,,https://arxiv.org/abs/2502.02737,section 4.5,
+smollm2-1.7b,4,Stack-Edu (code),24,,,,https://arxiv.org/abs/2502.02737,section 4.5,
+smollm2-1.7b,4,"Math (InfiMM-WebMath-3+, FineMath 4+, OWM 0.08%, AugGSM8K 0.02%)",14,,,,https://arxiv.org/abs/2502.02737,section 4.5,
+smollm2-1.7b,4,Cosmopedia v2,4,,,,https://arxiv.org/abs/2502.02737,section 4.5,
+smollm2-360m,1,"DCLM filtered with the FineWeb-Edu classifier (score 0 removed, scores 1-2 downsampled)",,,,,https://arxiv.org/abs/2502.02737,section 6,components named in the paper; shares and token counts not published
+smollm2-360m,1,Stack-Edu,,,,,https://arxiv.org/abs/2502.02737,section 6,components named in the paper; shares and token counts not published
+smollm2-360m,1,InfiMM-WebMath,,,,,https://arxiv.org/abs/2502.02737,section 6,components named in the paper; shares and token counts not published
+smollm2-360m,1,FineMath,,,,,https://arxiv.org/abs/2502.02737,section 6,components named in the paper; shares and token counts not published
+smollm2-360m,1,Cosmopedia v2,,,,,https://arxiv.org/abs/2502.02737,section 6,components named in the paper; shares and token counts not published
+tinyllama-1.1b-intermediate-step-1431k-3t,1,SlimPajama (GitHub subset removed),70,,cerebras/SlimPajama-627B,,https://arxiv.org/abs/2401.02385,section 2.1,"sampling ratio ""approximately 7:3""; ~950B tokens combined, ~3 epochs"
+tinyllama-1.1b-intermediate-step-1431k-3t,1,StarCoder training data (code only),30,,bigcode/starcoderdata,,https://arxiv.org/abs/2401.02385,section 2.1,same
+qwen3-0.6b-base,1,"proprietary multilingual web, code, STEM, books, synthetic (119 languages)",,,,,https://arxiv.org/abs/2505.09388,section 3.1,composition not published
