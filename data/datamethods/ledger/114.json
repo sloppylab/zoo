@@ -1,0 +1,20 @@
+{
+ "id": 114,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The dataset collects 612 Issue-Pull Request pairs from 17 popular JavaScript/TypeScript repositories",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SWE-bench_Multimodal"
+}

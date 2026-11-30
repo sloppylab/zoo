@@ -1,0 +1,20 @@
+{
+ "id": 38,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "The public set is released with its environments, verifiers, reference patches, and the 4,400 agent rollouts behind our results",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "cwe-bench"
+}

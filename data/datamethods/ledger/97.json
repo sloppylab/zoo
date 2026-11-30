@@ -1,0 +1,20 @@
+{
+ "id": 97,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "For our submission, we have uploaded the entirety of the source code as a zipped file that has been properly anonymized.",
+  "raw_sources": true,
+  "raw_quote": "The dataset collects 2,294 Issue-Pull Request pairs from 12 popular Python repositories.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "These sections fully cover the logic presented in the code and can be helpful for understanding it."
+ },
+ "name": "SWE-bench"
+}

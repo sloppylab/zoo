@@ -1,0 +1,38 @@
+{
+ "arxiv": "2310.15393",
+ "title": "DoGE: Domain Reweighting with Generalization Estimation",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "DoGE (Domain reweighting with Generalization Estimation)",
+   "role": "own",
+   "gain": "Better perplexity and few-shot reasoning accuracy across 6 tasks on SlimPajama vs. baseline methods; better test perplexity on an unseen OOD target domain (no numeric values in abstract)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "baseline methods (unspecified in abstract)",
+   "benchmark": "perplexity; few-shot reasoning accuracy over 6 tasks; OOD target-domain test perplexity",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "proxy model trained to obtain domain weights via bi-level optimization, then a larger base model trained with the learned weights (cost not quantified in abstract)",
+   "open_code": null,
+   "quote": "We propose DOmain reweighting with Generalization Estimation (DoGE), which optimizes the probability of sampling from each domain (domain weights) in a principled way.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "cited",
+   "gain": "Abstract describes current LLM practice as relying on heuristics and trial and error; no gain reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Despite its importance, recent LLMs still rely on heuristics and trial and error to increase or reduce the influence of data-domains.",
+   "anchor": "abstract"
+  }
+ ]
+}

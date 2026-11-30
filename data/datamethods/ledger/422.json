@@ -1,0 +1,27 @@
+{
+ "id": 422,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "R1",
+   "role": "produced the reasoning traces in the Llama-Nemotron-Post-Training-Dataset-v1.1 subset"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Our mid-training dataset contained 35B tokens sourced from Open Thought's OpenThoughts3-1.2M and a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1 with reasoning traces from R1.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "sourced from Open Thought's OpenThoughts3-1.2M and a subset from NVIDIA's Llama-Nemotron-Post-Training-Dataset-v1.1",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 reasoning mid-training mix (35B x 4 epochs)"
+}

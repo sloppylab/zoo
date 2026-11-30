@@ -1,0 +1,20 @@
+{
+ "id": 430,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "YouTube videos and their audio/transcripts: upstream source of video-instruction and speech corpora (e.g. Molmo2 video sets, YouTube-Commons).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "YouTube"
+}

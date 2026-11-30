@@ -1,0 +1,28 @@
+{
+ "id": 366,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "StarCoder2-15b",
+   "role": "generated concepts from seed Python functions, instructions from concepts, and responses to instructions (self-alignment data generation)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "other"
+ ],
+ "synth_quote": "`instruction`: Contains the instruction generated from the concepts",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This dataset utilizes seed Python functions derived from the [MultiPL-T pipeline](https://arxiv.org/abs/2308.09895).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Self-OSS-Instruct-SC2 exec-filter"
+}

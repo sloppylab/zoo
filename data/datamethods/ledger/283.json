@@ -1,0 +1,20 @@
+{
+ "id": 283,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "CulturaX merges the latest iteration of mC4 (version 3.1.0) with all available OSCAR corpora up to the current year, encompassing distributions 20.19, 21.09, 22.01, and 23.01.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "CulturaX"
+}

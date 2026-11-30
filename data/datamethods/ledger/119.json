@@ -1,0 +1,20 @@
+{
+ "id": 119,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This is a filtered version of [DCLM](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0) dataset using FineWeb-Edu educational quality [classifier](https://huggingface.co/HuggingFaceFW/fineweb-edu-classifier).",
+  "config": true,
+  "config_quote": "only keep samples with a score higher than 2",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "DCLM-Edu"
+}

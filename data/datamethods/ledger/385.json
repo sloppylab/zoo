@@ -1,0 +1,35 @@
+{
+ "id": 385,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-32B",
+   "role": "used in creating the dataset (specific role not stated)"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "used in creating the dataset (specific role not stated)"
+  },
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "used in creating the dataset (specific role not stated)"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "The Nemotron-RL-knowledge-mcqa is a multi-domain synthetic multiple-choice question-answering (MCQA) dataset containing knowledge based questions.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It combines and refines subsets of the [OpenScienceReasoning-2] (https://huggingface.co/datasets/nvidia/OpenScienceReasoning-2) dataset and other unstructured sources such as books and articles.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-knowledge-mcqa"
+}

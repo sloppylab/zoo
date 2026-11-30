@@ -1,0 +1,27 @@
+{
+ "id": 168,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Llama3.3-70B-Instruct",
+   "role": "generated a model response for each question"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "We also provide a model-generated response from Llama3.3-70B-Instruct.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It consists of high-quality challenging reasoning questions backtranslated from pretraining corpora [DCLM](https://github.com/mlfoundations/dclm) and [FineMath](https://huggingface.co/datasets/HuggingFaceTB/finemath).",
+  "config": false,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "natural_reasoning (cc-by-nc-4.0)"
+}

@@ -1,0 +1,23 @@
+{
+ "arxiv": "2606.14971",
+ "title": "FastMix: Fast Data Mixture Optimization via Gradient Descent",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "FastMix",
+   "role": "own",
+   "gain": "Outperforms baselines across pre- and post-training while drastically reducing search cost; no numeric gain stated in the abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "unspecified baseline mixture-selection methods",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": "Trains only a single proxy model; no run count or GPU hours stated",
+   "open_code": true,
+   "quote": "Across pre- and post-training, FASTMIX outperforms baselines while drastically reducing search cost.",
+   "anchor": "abstract"
+  }
+ ]
+}

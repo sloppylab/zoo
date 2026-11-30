@@ -1,0 +1,47 @@
+{
+ "id": 215,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Kimi-K2-Thinking",
+   "role": "Generated synthetic dialogues"
+  },
+  {
+   "model": "GLM-4.6",
+   "role": "Generated synthetic dialogues"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking-2507",
+   "role": "Generated synthetic dialogues"
+  },
+  {
+   "model": "GPT-OSS-120b",
+   "role": "Generated synthetic dialogues"
+  },
+  {
+   "model": "Kimi-K2-Instruct-0905",
+   "role": "Generated synthetic dialogues"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "Generated synthetic dialogues"
+  }
+ ],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "1,998,568 synthetic chat / instruction-following dialogues, a refresh of Nemotron-Instruction-Following-Chat-v1, generated with Kimi-K2-Thinking, GLM-4.6, Qwen3-235B-A22B-Thinking-2507, GPT-OSS-120b, Kimi-K2-Instruct-0905 and Qwen3-235B-A22B-Instruct-2507.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "Prompt sources not detailed on card.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-Instruction-Following-Chat-v2"
+}

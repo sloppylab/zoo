@@ -1,0 +1,22 @@
+{
+ "arxiv": "2412.06845",
+ "title": "Moxin 7B: A Fully Open Large Language Model (Open-Source Model Openness Framework)",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "hand-tuned mix",
+   "role": "cited",
+   "gain": "No gain vs baseline reported; the SFT mix was set by T\u00fclu 3 through experimentation for target core skills without hurting others",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": "T\u00fclu 3 evaluation framework",
+   "scale_params": 7000000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "With thorough experimentation of T\u00fclu 3, the final SFT data and training hyperparameters are determined to enhance target core skills without significantly impacting the performance of others, guided by the T\u00fclu 3 evaluation framework.",
+   "anchor": "s4p2"
+  }
+ ]
+}

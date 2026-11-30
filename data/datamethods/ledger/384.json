@@ -1,0 +1,20 @@
+{
+ "id": 384,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "combining prompts from the [WildChat-1M dataset](https://huggingface.co/datasets/allenai/WildChat-1M) (made available under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/))",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-instruction_following"
+}

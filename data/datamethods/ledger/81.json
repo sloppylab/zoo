@@ -1,0 +1,28 @@
+{
+ "id": 81,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT",
+   "role": "Generated harmful queries for sparse safety policies (source label 'GPT Generate') and rewrote queries (source label 'GPT Rewrite')"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "augmentation"
+ ],
+ "synth_quote": "These valid harmful queries from GPT generation are marked as \"GPT Generate.\"",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "incorporates queries from 8 distinct sources, including GPT Rewrite, Handcraft, GPT Generate, LLM Jailbreak Study, AdvBench, BeaverTails, Question Set, and hh-rlhf",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "JailBreakV-28k"
+}

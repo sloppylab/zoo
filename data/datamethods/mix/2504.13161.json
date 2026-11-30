@@ -1,0 +1,53 @@
+{
+ "arxiv": "2504.13161",
+ "title": "Nemotron-CLIMB: CLustering-based Iterative Data Mixture Bootstrapping for Language Model Pre-training",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "Nemotron-CLIMB (CLustering-based Iterative Data Mixture Bootstrapping)",
+   "role": "own",
+   "gain": "1B model trained on 400B tokens with the discovered mixture exceeds Llama-3.2-1B by 2.0% (gain stated as '2.0%'; relative vs. absolute not specified)",
+   "gain_value": 2.0,
+   "gain_unit": null,
+   "baseline": "state-of-the-art Llama-3.2-1B",
+   "benchmark": "not specified in abstract",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 400000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "When continuously trained on 400B tokens with this mixture, our 1B model exceeds the state-of-the-art Llama-3.2-1B by 2.0%.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "Nemotron-CLIMB (domain-specific mixture optimization)",
+   "role": "own",
+   "gain": "optimizing the mixture for a specific domain (Social Sciences) yields a 5% improvement over random sampling (gain stated as '5%'; relative vs. absolute not specified)",
+   "gain_value": 5.0,
+   "gain_unit": null,
+   "baseline": "random sampling",
+   "benchmark": "not specified in abstract",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Moreover, we observe that optimizing for a specific domain (e.g., Social Sciences) yields a 5% improvement over random sampling.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "Nemotron-CLIMB (mixture found by the method, released as Nemotron-ClimbMix)",
+   "role": "own",
+   "gain": "Nemotron-ClimbMix, a 400B-token dataset, delivers superior performance under an equal token budget (no numeric gain stated)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "not specified in abstract (equal token budget comparison)",
+   "benchmark": "not specified in abstract",
+   "scale_params": null,
+   "scale_tokens": 400000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Finally, we introduce Nemotron-ClimbLab, a filtered 1.2-trillion-token corpus with 20 clusters as a research playground, and Nemotron-ClimbMix, a compact yet powerful 400-billion-token dataset designed for efficient pre-training that delivers superior performance under an equal token budget.",
+   "anchor": "abstract"
+  }
+ ]
+}

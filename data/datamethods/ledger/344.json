@@ -1,0 +1,20 @@
+{
+ "id": 344,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": "Not LLM-generated: templated NLP tasks with original labels",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/allenai/open-instruct/blob/main/scripts/data/sft/flan.py",
+  "code_quote": "The conversion script can be found in our [open-instruct](https://github.com/allenai/open-instruct/blob/main/scripts/data/sft/flan.py) repo.",
+  "raw_sources": true,
+  "raw_quote": "The original FLAN dataset needs extensive efforts to be regenerated, so we are using [a reproduced version by the OpenOrca team](https://huggingface.co/datasets/Open-Orca/FLAN).",
+  "config": true,
+  "config_quote": "And by default, we only use the `cot_fsopt_data`, `cot_zsopt_data`, `niv2_fsopt_data`, `niv2_zsopt_data` `flan_fsopt_data`, `flan_zsopt_data`, `t0_fsopt_data` subsets.",
+  "rebuild": true,
+  "rebuild_quote": "The conversion script can be found in our [open-instruct](https://github.com/allenai/open-instruct/blob/main/scripts/data/sft/flan.py) repo."
+ },
+ "name": "FLAN v2 converted"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 49,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The data was sourced from 96 [CommonCrawl](https://commoncrawl.org/) snapshots, spanning the _summer of 2013 to April 2024_",
+  "config": true,
+  "config_quote": "For FineWebQuality filters, we removed `short_line_thr` and changed `char_dup_ratio` from 0.01 to 0.1.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "fineweb-2"
+}

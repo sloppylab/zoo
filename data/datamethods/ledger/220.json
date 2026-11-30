@@ -1,0 +1,24 @@
+{
+ "id": 220,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "rephrasing",
+  "instruction_generation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Synthetically generated responses designed to steer model behavior towards safety-aligned values and enhance model robustness across a broad variety of potential attack vectors.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "* [Gretel Safety Alignment Dataset v1](https://huggingface.co/datasets/gretelai/gretel-safety-alignment-en-v1): Supplemental content safety dataset with a similar purpose as Nemotron Content Safety Dataset.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-Safety-v1"
+}

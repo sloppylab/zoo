@@ -1,0 +1,20 @@
+{
+ "id": 116,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "config_name: CC-MAIN-2025-05",
+  "config": true,
+  "config_quote": "To retain more tokens, we also experimented with a less strict threshold of 2 instead of 3.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "FineWeb-Edu score-2"
+}

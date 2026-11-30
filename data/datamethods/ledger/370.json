@@ -1,0 +1,20 @@
+{
+ "id": 370,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "The code to detect columns can be found here.",
+  "raw_sources": true,
+  "raw_quote": "Initially, we started from the readily available ~11TB zip files from PDFA in their initial [data release](https://digitalcorpora.org/corpora/file-corpora/cc-main-2021-31-pdf-untruncated/).",
+  "config": true,
+  "config_quote": "def get_columnar_separators(page, min_prominence=0.3, num_bins=10, kernel_width=1):",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "source: PDFA (pdfa-eng-wds)"
+}

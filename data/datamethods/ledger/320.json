@@ -1,0 +1,27 @@
+{
+ "id": 320,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "gpt-oss-120b",
+   "role": "Generated the reasoning processes and final responses at low, medium, and high reasoning effort settings"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "generating reasoning processes and final responses using [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b)",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "llm-jp-4 thinking SFT data"
+}

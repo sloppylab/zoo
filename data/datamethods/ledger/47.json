@@ -1,0 +1,39 @@
+{
+ "id": 47,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "DeepSeek-V2-Chat (236B)",
+   "role": "generated query-answer pairs (function-call answers) from sampled APIs, seed data and prompt templates"
+  },
+  {
+   "model": "DeepSeek-Coder-33B-Inst",
+   "role": "generated query-answer pairs (function-call answers) from sampled APIs, seed data and prompt templates"
+  },
+  {
+   "model": "Mixtral-8x22B-Inst",
+   "role": "generated query-answer pairs (function-call answers) from sampled APIs, seed data and prompt templates"
+  },
+  {
+   "model": "Mixtral-8x7B-Inst",
+   "role": "generated query-answer pairs (function-call answers) from sampled APIs, seed data and prompt templates"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "This repo contains 60,000 data collected by APIGen, an automated data generation pipeline designed to produce verifiable high-quality datasets for function-calling applications.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "To foster diversity in the generated responses, we set the generation temperature to 0.7 across all models.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "xlam-function-calling-60k"
+}

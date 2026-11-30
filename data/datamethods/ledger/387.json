@@ -1,0 +1,39 @@
+{
+ "id": 387,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "DeepSeek-V3.2",
+   "role": "generated synthetic function-calling trajectories (role not further specified)"
+  },
+  {
+   "model": "GLM-4.6",
+   "role": "generated synthetic function-calling trajectories (role not further specified)"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "generated synthetic function-calling trajectories (role not further specified)"
+  },
+  {
+   "model": "Kimi-K2-Instruct",
+   "role": "generated synthetic function-calling trajectories (role not further specified)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Using deepseek-ai/DeepSeek-V3.2, zai-org/GLM-4.6, openai/gpt-oss-120b, moonshotai/Kimi-K2-Instruct",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 3: nvidia/Nemotron-RL-Agentic-Function-Calling-Pivot-v1"
+}

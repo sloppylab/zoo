@@ -1,0 +1,35 @@
+pattern,family,licence,restricts_training,openness,note,url
+(?i)gpt-?oss,gpt-oss,Apache-2.0,no,open_weights_permissive,open weights; training data and recipe not open so not true OSS,https://huggingface.co/openai/gpt-oss-120b
+(?i)\bgpt-?[2j]\b|gpt-neo|pythia,GPT-J/NeoX/Pythia,Apache-2.0,no,fully_open,,
+(?i)gpt-?[345]|chatgpt|\bo[134]-|openai|text-davinci|davinci,OpenAI GPT,OpenAI terms of use,yes,proprietary,terms forbid using output to develop models that compete with OpenAI,https://openai.com/policies/terms-of-use
+(?i)claude|anthropic|opus|sonnet|haiku,Claude,Anthropic terms,yes,proprietary,terms forbid using output to build competing models,https://www.anthropic.com/legal/commercial-terms
+(?i)gemini|palm|bard,Gemini/PaLM,Google terms,yes,proprietary,terms forbid using output to develop competing models,https://ai.google.dev/gemini-api/terms
+(?i)gemma,Gemma,Gemma Terms of Use,yes,open_weights_restricted,models trained on Gemma output count as Model Derivatives and inherit the use restrictions,https://ai.google.dev/gemma/terms
+(?i)llama-?2|llama 2,Llama 2,Llama 2 Community License,yes,open_weights_restricted,forbids using output to improve any other LLM,https://ai.meta.com/llama/license/
+(?i)llama-?3(\.0)?\b(?!\.)|llama 3\b(?!\.),Llama 3.0,Llama 3 Community License,yes,open_weights_restricted,forbids using output to improve any other LLM,https://llama.meta.com/llama3/license/
+(?i)llama-?3\.[123]|llama 3\.[123]|llama-?4,Llama 3.1+/4,Llama Community License,conditional,open_weights_restricted,output may train other models but the derived model must carry the Llama name and licence,https://www.llama.com/llama3_1/license/
+(?i)mistral-large|codestral|ministral,Mistral research/commercial,Mistral Research/Commercial License,yes,open_weights_restricted,research-only or paid licence,https://mistral.ai/licenses/MRL-0.1.md
+(?i)mixtral|mistral-7b|mistral-nemo|mistral-small|mistral-instruct|\bmistral\b,Mistral open,Apache-2.0,no,open_weights_permissive,open weights; data not open,
+(?i)qwen-?3|qwen2\.5-(0\.5|1\.5|7|14|32)b|qwq|qwen2\.5-coder|qwen2-(0\.5|1\.5|7)b,Qwen Apache,Apache-2.0,no,open_weights_permissive,open weights; data not open so not true OSS,
+(?i)qwen,Qwen licence,Qwen License,conditional,open_weights_restricted,commercial limit above 100M monthly users,https://huggingface.co/Qwen/Qwen2.5-72B/blob/main/LICENSE
+(?i)deepseek[- ]?(r1|v[2-4]|coder|prover)|^r1$|^deepseek$,DeepSeek,MIT/DeepSeek licence,no,open_weights_permissive,outputs may be used for distillation; weights open but data not open,https://github.com/deepseek-ai/DeepSeek-R1
+(?i)phi-?[34]|phi-?3\.5,Phi,MIT,no,open_weights_permissive,open weights; training data not open,
+(?i)olmo|tulu|smollm|cosmo|open-?hermes|openthoughts|nemotron-nano,Fully-open generators,Apache-2.0,no,fully_open,,
+(?i)nemotron-?4|nemotron-?340|nemotron-3|nemotron-super|llama-3\.1-nemotron,NVIDIA Nemotron,NVIDIA Open Model License,conditional,open_weights_restricted,licence allows synthetic-data use; attribution terms,https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+(?i)command-?r|aya,Cohere,CC-BY-NC-4.0,yes,open_weights_restricted,non-commercial,
+(?i)falcon,Falcon,Apache-2.0 / TII Falcon licence,conditional,open_weights_restricted,,
+(?i)yi-?\d|internlm|glm-?4|chatglm,Chinese open weights,Apache-2.0 / custom,conditional,open_weights_restricted,check each licence,
+(?i)kimi,Kimi,Modified MIT,no,open_weights_permissive,,
+(?i)ultralm|wizard|vicuna|alpaca|orca,Derived from Llama/OpenAI,inherits base model licence and OpenAI terms,yes,open_weights_restricted,derived from Llama and/or GPT outputs,
+(?i)^llama$|llama-guard,Llama (unspecified version),Llama Community License,yes,open_weights_restricted,version not stated: Llama 2 and 3.0 forbid training other LLMs on output,https://www.llama.com/llama3_1/license/
+(?i)mpt-?\d+b-?chat|mpt-?7b-?chat,MPT chat,CC-BY-NC-SA-4.0,yes,open_weights_restricted,non-commercial,
+(?i)\bmpt\b,MPT,Apache-2.0,no,open_weights_permissive,base MPT is Apache-2.0,
+(?i)starchat|starcoder,BigCode StarCoder/StarChat,BigCode OpenRAIL-M,conditional,open_weights_restricted,responsible-AI use restrictions; data The Stack is open but model data pipeline not fully open,https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement
+(?i)granite,IBM Granite,Apache-2.0,no,open_weights_permissive,open weights; data partly open,
+(?i)glm-?[45],GLM-4.5+,MIT,no,open_weights_permissive,open weights; data not open,
+(?i)minicpm,MiniCPM,Apache-2.0 + MiniCPM model licence,conditional,open_weights_restricted,,
+(?i)poro,Poro,Apache-2.0,no,fully_open,,
+(?i)m2m-?100|nllb,Translation models,MIT / CC-BY-NC,conditional,open_weights_restricted,NLLB is non-commercial; M2M-100 MIT,
+(?i)google translate,Google Translate,Google terms,yes,proprietary,service terms,
+(?i)goedel,Goedel-Prover,Apache-2.0,no,open_weights_permissive,,
+(?i)oasst,OpenAssistant,Apache-2.0 (Pythia/Llama based variants differ),conditional,open_weights_restricted,some oasst SFT models derive from Llama,

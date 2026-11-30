@@ -1,0 +1,20 @@
+{
+ "id": 402,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "data_filtered = data.filter(lambda ex: ex['dataset'] != \"synthetic_conv\")",
+  "raw_sources": true,
+  "raw_quote": "data = load_dataset(\"json\", data_files=\"https://huggingface.co/datasets/nvidia/Daring-Anteater/resolve/main/train.jsonl\")",
+  "config": true,
+  "config_quote": "data_filtered = data.filter(lambda ex: ex['dataset'] != \"synthetic_conv\")",
+  "rebuild": true,
+  "rebuild_quote": "data = load_dataset(\"json\", data_files=\"https://huggingface.co/datasets/nvidia/Daring-Anteater/resolve/main/train.jsonl\")"
+ },
+ "name": "daring-anteater-specialized"
+}

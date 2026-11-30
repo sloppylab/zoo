@@ -1,0 +1,20 @@
+{
+ "id": 228,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We start by extracting the most recently crawled versions of all GitHub repositories and filtering them to retain only the main branch.",
+  "config": true,
+  "config_quote": "we remove files with less than 25% of alphabetic characters for all languages except Motorola 68K Assembly and WebAssembly",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Stack v2 source"
+}

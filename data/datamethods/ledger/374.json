@@ -1,0 +1,47 @@
+{
+ "id": 374,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "Synthetic data collection (tool-use trajectory generation)"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "role": "Synthetic data collection (tool-use trajectory generation)"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking-2507",
+   "role": "Synthetic data collection (tool-use trajectory generation)"
+  },
+  {
+   "model": "Qwen3-32B",
+   "role": "Synthetic data collection (tool-use trajectory generation)"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "Synthetic labeling"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "Synthetic labeling"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Using deepseek-ai/DeepSeek-R1-0528, deepseek-ai/DeepSeek-V3.2, Qwen/Qwen3-235B-A22B-Thinking-2507, Qwen/Qwen3-32B",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-Agentic-Conversational-Tool-Use-v1"
+}

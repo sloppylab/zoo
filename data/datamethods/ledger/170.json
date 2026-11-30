@@ -1,0 +1,31 @@
+{
+ "id": 170,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Llama-3.1-405B-Instruct",
+   "role": "generated Smol-Magpie-Ultra samples via the Magpie pipeline"
+  },
+  {
+   "model": "Qwen2.5-72B-Instruct",
+   "role": "generated Smol-Constraint instructions and responses"
+  }
+ ],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "This is a synthetic dataset designed for supervised finetuning (SFT) of LLMs.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/huggingface/smollm/tree/main/text/data/smoltalk",
+  "code_quote": "All the new datasets were generated with [distilabel](https://github.com/argilla-io/distilabel) and you can find the generation code here https://github.com/huggingface/smollm/tree/main/text/data/smoltalk.",
+  "raw_sources": true,
+  "raw_quote": "we enhanced our SFT mix by incorporating public datasets to strengthen specific capabilities such as mathematics, coding, system prompt following and long-context understanding.",
+  "config": true,
+  "config_quote": "which after decontaminating against IFEval (10 n-gram overlap), yielded 36k pairs.",
+  "rebuild": true,
+  "rebuild_quote": "All the new datasets were generated with [distilabel](https://github.com/argilla-io/distilabel) and you can find the generation code here https://github.com/huggingface/smollm/tree/main/text/data/smoltalk."
+ },
+ "name": "smoltalk"
+}

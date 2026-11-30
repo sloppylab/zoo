@@ -1,0 +1,20 @@
+{
+ "id": 51,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/keirp/OpenWebMath",
+  "code_quote": "We open-source the code needed to reproduce our results.",
+  "raw_sources": true,
+  "raw_quote": "OpenWebMath builds on the massive [Common Crawl](https://commoncrawl.org/) dataset, which contains over 200B HTML documents.",
+  "config": true,
+  "config_quote": "keep documents that exceed a confidence threshold of 0.8",
+  "rebuild": true,
+  "rebuild_quote": "We open-source the code needed to reproduce our results."
+ },
+ "name": "open-web-math"
+}

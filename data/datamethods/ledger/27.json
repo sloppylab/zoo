@@ -1,0 +1,20 @@
+{
+ "id": 27,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The primary source is the GitHub repository above \u2014 please open issues and pull requests there, not here.",
+  "config": true,
+  "config_quote": "`tasks/<task-name>/` \u2014 one directory per task (`task.toml`, `instruction.md`, `environment/`, `tests/`, and usually `solution/`), copied verbatim from the source repo.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "terminal-bench-2.1"
+}

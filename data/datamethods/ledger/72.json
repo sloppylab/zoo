@@ -1,0 +1,27 @@
+{
+ "id": 72,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Nemotron4-340B-Instruct",
+   "role": "converted each OpenWebMath document into a multi-turn math dialogue using one of seven conversational-style prompts"
+  }
+ ],
+ "method": [
+  "rephrasing"
+ ],
+ "synth_quote": "We use the [Nemotron4-340B-Instruct](https://huggingface.co/nvidia/Nemotron-4-340B-Instruct) model to generate the conversations.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We use OpenWebMath (OWM) as our base corpus\u201414.7B tokens of rich, raw math content.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-MIND"
+}

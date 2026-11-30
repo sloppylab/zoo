@@ -1,0 +1,31 @@
+{
+ "id": 99,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "LLM (unnamed in card)",
+   "role": "extraction and validation of environment installation instructions"
+  },
+  {
+   "model": "LLM (unnamed in card)",
+   "role": "annotation of tasks with quality labels (clarity, complexity, test patch validity)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "An automated LLM-based task quality assessment pipeline that annotates tasks with labels such as clarity, complexity, or test patch validity.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It is constructed using a fully automated pipeline that continuously extracts real-world interactive SWE tasks from GitHub repositories at scale",
+  "config": true,
+  "config_quote": "In the following subsections, we show the exact prompts used at each of these stages, along with examples of LLM-generated outputs.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SWE-rebench"
+}

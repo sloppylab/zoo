@@ -1,0 +1,22 @@
+{
+ "id": 96,
+ "synthetic": "partly",
+ "synthetic_share": 66.3,
+ "generators": [],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "Using the [algorithmic corpus](https://huggingface.co/datasets/OpenCoder-LLM/opc-annealing-corpus) as a seed, we generated (instruction, code, test case) triples, validated through a Python compiler.",
+ "repro": {
+  "code": true,
+  "code_url": null,
+  "code_quote": "we release not only model weights and inference code, but also the reproducible training data, complete data processing pipeline, rigorous experimental ablation results",
+  "raw_sources": true,
+  "raw_quote": "Using the [algorithmic corpus](https://huggingface.co/datasets/OpenCoder-LLM/opc-annealing-corpus) as a seed, we generated (instruction, code, test case) triples, validated through a Python compiler.",
+  "config": true,
+  "config_quote": "We set temperature $T=1.0$ for diverse questions.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "opc-sft-stage2"
+}

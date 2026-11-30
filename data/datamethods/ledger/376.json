@@ -1,0 +1,27 @@
+{
+ "id": 376,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "unknown",
+   "role": "generated the bank of identity-probing prompts from human-created seed data"
+  }
+ ],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "This synthetic dataset uses human created seed data to create a bank of prompts which probes a model's identity information: which company created it, and its official name and version number.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-Identity-Following-v1"
+}

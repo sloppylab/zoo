@@ -1,0 +1,20 @@
+{
+ "id": 295,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "- machine-generated",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "- [CoCoNot](https://huggingface.co/datasets/allenai/coconot) (ODC-BY-1.0), 10,983 prompts (Brahman et al., 2024)",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Tulu 3 SFT OLMo-2 mixture"
+}

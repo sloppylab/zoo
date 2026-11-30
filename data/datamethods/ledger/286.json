@@ -1,0 +1,63 @@
+{
+ "id": 286,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "generated responses for prompts and rated all completions (overall_score), which determined chosen/rejected"
+  },
+  {
+   "model": "GPT-3.5",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "Bard",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "LLaMA-2",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "WizardLM",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "Vicuna",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "Falcon",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "MPT",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "StarChat",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  },
+  {
+   "model": "Pythia",
+   "role": "generated candidate responses (one of 4 per prompt)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "~64k prompts each answered by 4 of 17 models (GPT-4, GPT-3.5, Bard, LLaMA-2, WizardLM, Vicuna, Falcon, MPT, StarChat, Pythia, etc.) and rated by GPT-4",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "or the [original UltraFeedback dataset card](https://huggingface.co/datasets/openbmb/UltraFeedback)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "UltraFeedback cleaned"
+}

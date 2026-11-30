@@ -1,0 +1,20 @@
+{
+ "id": 409,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/GAIR-NLP/ProX",
+  "code_quote": "[Code](https://github.com/GAIR-NLP/ProX)",
+  "raw_sources": true,
+  "raw_quote": "fineweb-pro is refined from [fineweb](https://huggingface.co/datasets/HuggingFaceFW/fineweb)(350BT sample) using the **ProX** refining framework.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "FineWeb-Pro"
+}

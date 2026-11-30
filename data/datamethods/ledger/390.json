@@ -1,0 +1,32 @@
+{
+ "id": 390,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "QwQ-32B",
+   "role": "generated up to 16 responses per prompt, which form the assistant turns of the dataset"
+  },
+  {
+   "model": "GPT-4.1",
+   "role": "generated synthetic test cases used to filter responses for correctness (not part of the released messages)"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "other"
+ ],
+ "synth_quote": "then we generate up to 16 responses per prompt from QwQ-32B",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "To create Dolci Think Python Algorithms, we source prompts from AceCoder, the Python subset of The Algorithms, Llama Nemotron Post-training, and OpenCodeReasoning",
+  "config": true,
+  "config_quote": "We filter this roughly by searching for heavily repeated (10x+) sentences, paragraphs, or (50x+) phrases.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolci Think Python Algorithms"
+}

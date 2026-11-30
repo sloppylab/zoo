@@ -1,0 +1,32 @@
+{
+ "id": 412,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Llama 3 70B Instruct",
+   "role": "Generated the user instructions and their responses via Magpie self-synthesis from pre-query templates"
+  },
+  {
+   "model": "Llama 3 70B Instruct",
+   "role": "Extended the selected questions into two-turn conversations"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "augmentation"
+ ],
+ "synth_quote": "We use this method to prompt Llama-3-Instruct and generate 4 million instructions along with their corresponding responses.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/magpie-align/magpie",
+  "code_quote": "Please refer to our [paper](https://arxiv.org/abs/2406.08464) and [codebase](https://github.com/magpie-align/magpie) for implementation details.",
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "- **Instruction Reward**: >=-12",
+  "rebuild": true,
+  "rebuild_quote": "Please refer to our [paper](https://arxiv.org/abs/2406.08464) and [codebase](https://github.com/magpie-align/magpie) for implementation details."
+ },
+ "name": "Magpie-Pro-MT-300K-v0.1"
+}

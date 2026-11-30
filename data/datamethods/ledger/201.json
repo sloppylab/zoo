@@ -1,0 +1,28 @@
+{
+ "id": 201,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "QwQ-32B",
+   "role": "generated the answers/reasoning traces: each question annotated 16 times"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "instruction_generation"
+ ],
+ "synth_quote": "Annotations are done with QwQ-32B.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/open-thoughts/open-thoughts",
+  "code_quote": "- **Repository:** https://github.com/open-thoughts/open-thoughts",
+  "raw_sources": true,
+  "raw_quote": "Examples include StackExchange and ShareGPTCode.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "OpenThoughts 3 (Apache-2.0, extended to 32K)"
+}

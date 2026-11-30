@@ -1,0 +1,20 @@
+{
+ "id": 45,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "\u539f\u59cb\u6765\u6e90\uff1a[https://www.kaggle.com/datasets/erichartford/leetcode-solutions](https://www.kaggle.com/datasets/erichartford/leetcode-solutions)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "tigerbot-kaggle-leetcodesolutions-en-2k"
+}

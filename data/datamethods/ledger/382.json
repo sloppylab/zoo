@@ -1,0 +1,22 @@
+{
+ "id": 382,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "The Nemotron-RL-coding-competitive_coding dataset is a python-only, reasoning-based, synthetic dataset.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "These questions and test cases are collected from CodeContests (deepmind/code_contests), and Open-R1 (open-r1/codeforces)",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-coding-competitive_coding"
+}

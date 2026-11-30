@@ -1,0 +1,27 @@
+{
+ "id": 68,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "openai/gpt-oss-120b",
+   "role": "generated the persona content within the NeMo Data Designer pipeline"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "All data, while mirroring real-world distributions, is completely artificially generated.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": "leverages a proprietary Probabilistic Graphical Model (PGM)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-Personas-USA"
+}

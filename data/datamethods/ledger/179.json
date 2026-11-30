@@ -1,0 +1,31 @@
+{
+ "id": 179,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "role": "Rewrote Python code for CraneCode: first pass for python style-guide compliance (SGCR), second pass to optimize code (SCOR)"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "qa_generation",
+  "reasoning_distillation",
+  "augmentation",
+  "instruction_generation"
+ ],
+ "synth_quote": "Then we applied a two-stage rewriting process, first to generate code data that is more compliant to the python style guides (SGCR), and then to generate optimized code (SCOR); both using the prompts from the original SwallowCode paper and Qwen/Qwen2.5-Coder-32B-Instruct.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Common Crawl (High Q.)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Dolmino 100B mix"
+}

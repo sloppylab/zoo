@@ -1,0 +1,20 @@
+{
+ "id": 400,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "This is a modified version of the [Tulu V2 Mix](https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture) used to train newer",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "allenai/tulu-v2-sft-mixture-olmo-4096"
+}

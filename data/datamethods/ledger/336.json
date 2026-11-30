@@ -1,0 +1,20 @@
+{
+ "id": 336,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "distributed as 224 gated per-source datasets",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "ROOTS (46 languages, 13 programming languages)"
+}

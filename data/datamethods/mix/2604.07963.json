@@ -1,0 +1,23 @@
+{
+ "arxiv": "2604.07963",
+ "title": "Rethinking Data Mixing from the Perspective of Large Language Models",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "DoGraph",
+   "role": "own",
+   "gain": "Competitive performance on GPT-2 models of varying scales; no numeric gain over baseline mix stated in abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Extensive experiments on GPT-2 models of varying scales demonstrate that DoGraph consistently achieves competitive performance.",
+   "anchor": "abstract"
+  }
+ ]
+}

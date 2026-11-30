@@ -1,0 +1,33 @@
+{
+ "id": 219,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Qwen3-Coder-480B-A35B-Instruct",
+   "role": "Synthesized the OpenHands agentic SWE trajectories and regenerated the problem statements from the SWE-Gym and R2E-Gym-Subset prompts"
+  },
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "Produced the candidate responses (8 per prompt, or 4 for SWE-Fixer-Train) for the agentless localization, repair and test-generation samples"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "reasoning_distillation",
+  "other"
+ ],
+ "synth_quote": "The trajectories were synthesized using state-of-the-art Qwen3-Coder-480B-A35B-Instruct and specifically curated for supervised fine-tuning (SFT), aiming to improve model performance on SWE-Bench style tasks.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The issue statements are sourced from SWE-Gym and R2E-Gym-Subset",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-SWE-v2"
+}

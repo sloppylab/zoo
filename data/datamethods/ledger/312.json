@@ -1,0 +1,44 @@
+{
+ "id": 312,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen2.5-32B-Instruct",
+   "role": "generated synthetic reasoning and non-reasoning behaviors from 100+ and ~150 prompt templates"
+  },
+  {
+   "model": "Qwen3-32B",
+   "role": "generated synthetic reasoning and non-reasoning behaviors (without thinking); generated math solutions with thinking"
+  },
+  {
+   "model": "GPT-OSS-120B",
+   "role": "generated math solutions with 'high' reasoning effort"
+  },
+  {
+   "model": "DeepSeek-R1",
+   "role": "generated solutions for the Nemotron-derived split"
+  },
+  {
+   "model": "Qwen3-235B-A22B",
+   "role": "generated solutions for the Nemotron-derived split"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "instruction_generation"
+ ],
+ "synth_quote": "Synthetic data generated with Qwen2.5-32B-Instruct and Qwen3-32B (without thinking) using 100+ reasoning behavior prompt templates.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Queries were obtained by combining English user prompts from [ShareLM](https://huggingface.co/datasets/shachardon/ShareLM), [LMSYS-Chat-1M](https://huggingface.co/datasets/lmsys/lmsys-chat-1m), and [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M), resulting in approximately 1.5M queries.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "TxT360-Midas"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 398,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "These documents were sourced from **Common Crawl** data snapshots (2019\u20132023), filtered to focus on high-quality mathematical and scientific content in both English and Chinese.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "InfiMM-WebMath"
+}

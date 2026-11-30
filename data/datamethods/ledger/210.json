@@ -1,0 +1,22 @@
+{
+ "id": 210,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Code from Common Crawl via Lynx + LLM pipeline.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Code from Common Crawl via Lynx + LLM pipeline.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-CC-Code-v1"
+}

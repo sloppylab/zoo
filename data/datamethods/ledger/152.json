@@ -1,0 +1,27 @@
+{
+ "id": 152,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GLM-5.2",
+   "role": "Generated the user phrasing from programmatically composed identity facets, registers, social contexts, attitudes, and question strategies"
+  }
+ ],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "The dataset is synthetic, and a small fraction of conversations contain awkward or loosely matched user phrasing.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "identity-data"
+}

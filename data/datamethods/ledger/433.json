@@ -1,0 +1,27 @@
+{
+ "id": 433,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "ChatGPT",
+   "role": "generated the assistant responses in the user conversations"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "real user-ChatGPT conversations with metadata",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "WildChat"
+}

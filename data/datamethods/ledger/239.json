@@ -1,0 +1,27 @@
+{
+ "id": 239,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Claude-Sonnet",
+   "role": "generated answers in part to human-authored questions"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "This dataset includes answers that are generated in part from Claude-Sonnet, which is subject to Anthropic's [Terms of Service](https://www.anthropic.com/legal/consumer-terms).",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Molmo2-MultiImageQA"
+}

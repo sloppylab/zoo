@@ -1,0 +1,32 @@
+{
+ "id": 319,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "gpt-oss-120b",
+   "role": "Generated or augmented the reasoning processes and final responses for most subsets, at three reasoning effort levels (low, medium, high)"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "Produced the Japanese translation of the nemotron_agentic_mix_v0.1.1 agentic data"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "translation"
+ ],
+ "synth_quote": "For most subsets, reasoning processes and final responses used for LLM-jp-4.1 SFT were generated or augmented using [gpt-oss-120b]",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "llm-jp-4.1 thinking SFT data"
+}

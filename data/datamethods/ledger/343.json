@@ -1,0 +1,32 @@
+{
+ "id": 343,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "GPT-4o",
+   "role": "generated the dataset outputs (math word problems and solutions)"
+  },
+  {
+   "model": "Claude 3.5 Sonnet",
+   "role": "generated the dataset outputs (math word problems and solutions)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "qa_generation"
+ ],
+ "synth_quote": "This dataset contains **149960** examples and is synthetically created to enhance model's capabilities to answer complex and hard math word problems.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "More details and exact prompts used to construct the dataset can be found in our [paper](https://allenai.org/papers/tulu-3-report.pdf).",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "TULU3 personas math"
+}

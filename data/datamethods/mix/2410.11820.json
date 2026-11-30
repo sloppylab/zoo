@@ -1,0 +1,23 @@
+{
+ "arxiv": "2410.11820",
+ "title": "Adaptive Data Optimization: Dynamic Sample Selection with Scaling Laws",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "Adaptive Data Optimization (ADO)",
+   "role": "own",
+   "gain": "Comparable or better performance than prior methods across computation scales, with no numbers stated in the abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "prior data-mixing methods (not specified in the abstract)",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Experiments demonstrate that ADO can achieve comparable or better performance than prior methods while maintaining computational efficiency across different computation scales, offering a practical solution for dynamically adjusting data distribution without sacrificing flexibility or increasing costs.",
+   "anchor": "abstract"
+  }
+ ]
+}

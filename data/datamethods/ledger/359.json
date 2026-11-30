@@ -1,0 +1,20 @@
+{
+ "id": 359,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "We collect (or synthesize) 18 diverse table-related tasks, which are summarized in the table below.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/microsoft/Table-GPT",
+  "code_quote": "The source code for data generation and task evaluation are available here: https://github.com/microsoft/Table-GPT, which can be used to generate more training data for table-related tasks.",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "TableGPT (Table-GPT)"
+}

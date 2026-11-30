@@ -1,0 +1,38 @@
+{
+ "arxiv": "2506.10952",
+ "title": "Domain2Vec: Vectorizing Datasets to Find the Optimal Data Mixture without Training",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "Domain2Vec",
+   "role": "own",
+   "gain": "Reaches the same validation loss on Pile-CC using 51.5% of the compute needed by training on the original Pile mixture (about 1.94x less compute)",
+   "gain_value": 1.94,
+   "gain_unit": "token_efficiency_x",
+   "baseline": "training on the original mixture of The Pile",
+   "benchmark": "Pile-CC validation loss",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Specifically, \\textsc{Domain2Vec} achieves the same validation loss on Pile-CC using only $51.5\\%$ of the computation required when training on the original mixture of The Pile dataset.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "Domain2Vec",
+   "role": "own",
+   "gain": "Improves downstream performance by an average of 2.83% under equivalent compute budget",
+   "gain_value": 2.83,
+   "gain_unit": "pct_relative",
+   "baseline": "not specified in the abstract",
+   "benchmark": "downstream tasks (average; individual tasks not specified in abstract)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Under equivalent compute budget, \\textsc{Domain2Vec} improves downstream performance by an average of $2.83\\%$.",
+   "anchor": "abstract"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": 221,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-OSS-120B",
+   "role": "generated the questions and the synthetic agent skills, and synthesized user feedback for the question_tool subsets"
+  },
+  {
+   "model": "Qwen3-Coder-480B-A35B-Instruct",
+   "role": "generated the agentic solution traces (rollouts in the OpenCode CLI)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "other"
+ ],
+ "synth_quote": "where the questions and agent skills are synthetically generated using the GPT OSS 120B model and whose agentic solution traces were generated using Qwen3-Coder-480B-A35B-Instruct.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-OpenCode-v1"
+}

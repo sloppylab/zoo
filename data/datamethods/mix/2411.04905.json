@@ -1,0 +1,52 @@
+{
+ "arxiv": "2411.04905",
+ "title": "OpenCoder: The Open Cookbook for Top-Tier Code Large Language Models",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "annealing ablation (removing high-quality data from annealing mix)",
+   "role": "own",
+   "gain": "Removing the Algorithmic Corpus and synthetic high-quality data from the annealing mix causes performance to drop 'a lot' (no number given in excerpts)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "annealing data without Algorithmic Corpus and synthetic high-quality data",
+   "benchmark": "code completion (OpenCodeEval)",
+   "scale_params": 1500000000.0,
+   "scale_tokens": 100000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "From Figure 9, we observe that the performance drops a lot when the high-quality training data is removed, which demonstrates the effectiveness of our constructed high-quality data in the annealing phase.",
+   "anchor": "s6.2p1"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "No gain reported; 84% of annealing data is kept from the original RefineCode distribution, and the authors note this ratio 'might not be ideal' given limited compute",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Original Distribution Data. In the annealing stage, it's necessary to ensure that the overall data distribution remains similar to the pretraining phase.",
+   "anchor": "s2.2p2"
+  },
+  {
+   "method": "annealing stage with high-quality data (MiniCPM-style)",
+   "role": "cited",
+   "gain": "No gain reported in excerpts; annealing with very high-quality data is adopted following MiniCPM",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Following the training strategy in MiniCPM, our model also undergoes a rapid learning rate annealing phase after the general pretraining stage, where very high-quality training data is used to further enhance the model's capabilities.",
+   "anchor": "s2.2p1"
+  }
+ ]
+}

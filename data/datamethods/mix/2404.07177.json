@@ -1,0 +1,23 @@
+{
+ "arxiv": "2404.07177",
+ "title": "Scaling Laws for Data Filtering -- Data Curation cannot be Compute Agnostic",
+ "source": "abstract",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "compute-aware data filtering via neural scaling laws (quality-quantity tradeoff)",
+   "role": "own",
+   "gain": "No numeric gain vs baseline is stated in the abstract; it claims that curating pools with its scaling laws yields the best pool for top DataComp performance at various compute budgets, forming a Pareto frontier.",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "data filtering decisions made independent of training compute",
+   "benchmark": "DataComp",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": true,
+   "quote": "In this paper, we first demonstrate that making filtering decisions independent of training compute is often suboptimal: the limited high-quality data rapidly loses its utility when repeated, eventually requiring the inclusion of 'unseen' but 'lower-quality' data.",
+   "anchor": "abstract"
+  }
+ ]
+}

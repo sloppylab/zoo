@@ -1,0 +1,27 @@
+{
+ "id": 321,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "SFT model",
+   "role": "generated the candidate chosen/rejected analysis and final responses (4 samples per prompt)"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "The fields `chosen_analysis`, `chosen_final`, `rejected_analysis`, and `rejected_final` are generated using a model trained via supervised fine-tuning (SFT).",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "Pairs from SFT model, 4 samples/prompt (T=0.6, top-p 0.95), gpt-oss-120b judge; 305,831 (8B), 269,287 (32B-A3B), 89,023 (33B) pairs.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "LLM-jp-4.1 DPO data (8b, 32b-a3b, 33b variants)"
+}

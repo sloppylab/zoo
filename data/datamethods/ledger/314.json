@@ -1,0 +1,20 @@
+{
+ "id": 314,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/LLM360/amber-data-prep",
+  "code_quote": "- [Code to produce data](https://github.com/LLM360/amber-data-prep)",
+  "raw_sources": true,
+  "raw_quote": "The amber dataset uses the following data mix.",
+  "config": true,
+  "config_quote": "| Total | 1259.13 |",
+  "rebuild": true,
+  "rebuild_quote": "- [Code to produce data](https://github.com/LLM360/amber-data-prep)"
+ },
+ "name": "AmberDatasets"
+}

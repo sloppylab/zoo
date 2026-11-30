@@ -1,0 +1,20 @@
+{
+ "id": 144,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "| TinyGSM-MIND            | Synth Math   | 6.48B  | 25.52GB              | 17M       | ODC-BY                   |",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "In practice we perform stage 2 training with either a 50B, 100B, or 300B token mixture taken from the above sources.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Dolmino-Mix-1124"
+}

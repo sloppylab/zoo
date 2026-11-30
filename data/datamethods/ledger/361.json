@@ -1,0 +1,33 @@
+{
+ "id": 361,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "gpt-4-0314",
+   "role": "augmented instructions with evol-instruct strategies (bulk of generation) and answered each response"
+  },
+  {
+   "model": "gpt-4-0613",
+   "role": "augmented and answered responses"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "augmentation",
+  "qa_generation"
+ ],
+ "synth_quote": "We used the gpt-4-0314 and gpt-4-0613 models to augment and answer each response, with the bulk of generation handled by gpt-4-0314.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/theblackcat102/evol-dataset",
+  "code_quote": "to serve as a testing ground for the [evol-dataset](https://github.com/theblackcat102/evol-dataset) package",
+  "raw_sources": true,
+  "raw_quote": "We used a total of [10 strategies](https://github.com/theblackcat102/evol-dataset/tree/main/evolinstruct/instructions) to augment the [HuggingFaceH4/CodeAlpaca_20K](https://huggingface.co/datasets/HuggingFaceH4/CodeAlpaca_20K) dataset and create our own.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Evol CodeAlpaca"
+}

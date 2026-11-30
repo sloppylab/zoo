@@ -1,0 +1,20 @@
+{
+ "id": 108,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "Long-Context: HotpotQA, Qasper, and MuSiQue extended with longer contexts, plus in-house synthetic data.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Math: union of DAPO, DeepScaler, and DeepMath.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "UltraData-RL-2609"
+}

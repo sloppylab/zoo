@@ -1,0 +1,25 @@
+{
+ "id": 280,
+ "synthetic": "partly",
+ "synthetic_share": 42,
+ "generators": [],
+ "method": [
+  "instruction_generation",
+  "qa_generation",
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "Synthetic instruction/QA/math/code data, generated from permissive seeds (e.g., Magpie, MetaMathQA, OpenMathInstruct, UltraFeedback, Glaive-AI, OpenThoughts).",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Synthetic instruction/QA/math/code data, generated from permissive seeds (e.g., Magpie, MetaMathQA, OpenMathInstruct, UltraFeedback, Glaive-AI, OpenThoughts).",
+  "config": true,
+  "config_quote": "Documents with high internal repetition (sentence duplication rate > 75%) are discarde",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "MixtureVitae-v1"
+}

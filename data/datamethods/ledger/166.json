@@ -1,0 +1,31 @@
+{
+ "id": 166,
+ "synthetic": "partly",
+ "synthetic_share": 75,
+ "generators": [
+  {
+   "model": "DeepSeek-R1",
+   "role": "generated 300k reasoning samples"
+  },
+  {
+   "model": "Gemini 2.0 flash thinking",
+   "role": "generated 300k reasoning samples"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "300k reasoning samples from DeepSeek-R1",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "dolphin-r1"
+}

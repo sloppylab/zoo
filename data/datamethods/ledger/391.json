@@ -1,0 +1,27 @@
+{
+ "id": 391,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "LLM judge scoring every response on four aspects; also one of the 24 response-generation models"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Responses are model outputs and carry no human review; annotations are produced by an LLM judge.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/swiss-ai/posttraining-data",
+  "code_quote": "One response per prompt from each of the 24 models listed at the end of this card, generated with the [swiss-ai/posttraining-data](https://github.com/swiss-ai/posttraining-data) repository.",
+  "raw_sources": true,
+  "raw_quote": "Taken from [Dolci-Instruct-DPO](https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO) (ODC-BY).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "It is derived from Ai2's Olmo 3 [Dolci-Instruct-DPO](https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO), where we **reuse only the prompts** and regenerate every response."
+ },
+ "name": "Responses from 24 models (Apertus-1.5-Preference-Pool)"
+}

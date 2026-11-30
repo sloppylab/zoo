@@ -1,0 +1,22 @@
+{
+ "id": 187,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "rephrasing"
+ ],
+ "synth_quote": "- Tulu 3 rewritten (filtered via F1-score)",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "| AceCoder ([paper](https://arxiv.org/abs/2502.01718)) | 10,107 |",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Dolci-Think-RL-7B"
+}

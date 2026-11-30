@@ -1,0 +1,22 @@
+{
+ "arxiv": "2509.09009",
+ "title": "Open-sci-ref-0.01: open and reproducible reference baselines for language model and dataset comparison",
+ "n_raw": 1,
+ "items": [
+  {
+   "method": "MixtureVitae front-loaded mixture (permissive text plus math, code, reasoning and instruction data in a single pre-training stage)",
+   "role": "own",
+   "gain": "Within 0.01 of the strong non-permissive baseline FineWeb-Edu on the 11-task average at 1.7B/300B (a 0.01 gap, not a gain)",
+   "gain_value": -0.01,
+   "gain_unit": "avg_points",
+   "baseline": "FineWeb-Edu (non-permissive reference)",
+   "benchmark": "11-task average (driven by MMLU and CommonSenseQA)",
+   "scale_params": 1700000000.0,
+   "scale_tokens": 300000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "MixtureVitae comes within 0.01 of the strong non-permissive baseline FineWeb-Edu on the 11-task average, driven by MMLU and CommonSenseQA (Sec. 4.2).",
+   "anchor": "s6p5"
+  }
+ ]
+}

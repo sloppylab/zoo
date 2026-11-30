@@ -1,0 +1,20 @@
+{
+ "id": 59,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "of mathematical educational content filtered from CommonCrawl.",
+  "config": true,
+  "config_quote": "After leaving only pages with a score of 3 or higher, and deduplicating the samples using simple single-band MinHash-LSH, we obtained FineMath-3+ with 34B tokens.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "finemath"
+}

@@ -1,0 +1,22 @@
+{
+ "id": 247,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "qa_generation"
+ ],
+ "synth_quote": "synthetic Q/A from PDFA OCR",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Docmatix"
+}

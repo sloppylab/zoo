@@ -1,0 +1,20 @@
+{
+ "id": 224,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/togethercomputer/RedPajama-Data",
+  "code_quote": "A full set of scripts to recreate the dataset, including the quality signals, can be",
+  "raw_sources": true,
+  "raw_quote": "documents coming from 84 CommonCrawl snapshots and processed using",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "A full set of scripts to recreate the dataset, including the quality signals, can be"
+ },
+ "name": "UltraX-RedPajama-V2"
+}

@@ -1,0 +1,35 @@
+{
+ "id": 206,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-32B",
+   "role": "response in delta-learning preference pairs (compared against Qwen3-0.6B non-thinking)"
+  },
+  {
+   "model": "Qwen3-0.6B",
+   "role": "non-thinking response in delta-learning preference pairs (weaker side)"
+  },
+  {
+   "model": "GPT-4.1",
+   "role": "judge for GPT-judged preference pairs"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "125,000 pairs created with the preference heuristic described in [Delta Learning](https://arxiv.org/abs/2507.06187) (Geng et al. 2025)",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "WildChat capped at 35%",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolci-Instruct-DPO"
+}

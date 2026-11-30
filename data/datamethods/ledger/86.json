@@ -1,0 +1,25 @@
+{
+ "id": 86,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "ChatGPT",
+   "role": "generated the assistant responses in the user-chatbot conversations"
+  }
+ ],
+ "method": [],
+ "synth_quote": "WildChat is a collection of 1 million conversations between human users and ChatGPT, alongside demographic data, including state, country, hashed IP addresses, and request headers.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": false,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "WildChat-1M"
+}

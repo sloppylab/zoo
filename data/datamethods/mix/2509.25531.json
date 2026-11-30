@@ -1,0 +1,37 @@
+{
+ "arxiv": "2509.25531",
+ "title": "MixtureVitae: Open Web-Scale Pretraining Dataset With High Quality Instruction and Reasoning Data Built from Permissive-First Text Sources",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "Removing the instruction/reasoning subset ('w/o Instructions') causes substantial degradation across tasks, far larger than removing the web component; no numeric value stated in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "w/o Instructions ablation (instruction/reasoning subset removed)",
+   "benchmark": "multiple tasks (Fig. 15 ablation; math/code tasks in Tab. 2)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Removing this subset (\u201cw/o Instructions\u201d in Fig. 15) causes a substantial degradation across tasks\u2014far larger than the impact of removing the web component.",
+   "anchor": "s5p2"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "1.7B model on 300B tokens matches or exceeds a 1.7B instruction-tuned baseline on GSM8K, HumanEval, and MBPP using over 36x fewer tokens",
+   "gain_value": 36,
+   "gain_unit": "token_efficiency_x",
+   "baseline": "strong 1.7B instruction-tuned baseline trained on approximately 11T tokens",
+   "benchmark": "GSM8K, HumanEval, MBPP",
+   "scale_params": 1700000000.0,
+   "scale_tokens": 300000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "a 1.7B model pretrained on 300B MixtureVitae tokens matches or exceeds a strong 1.7B instruction\u2011tuned baseline on GSM8K, HumanEval, and MBPP, despite using over 36$\\times$ fewer tokens (300B vs. $\\approx$11T).",
+   "anchor": "abstract"
+  }
+ ]
+}

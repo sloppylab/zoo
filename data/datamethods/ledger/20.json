@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": "Four trained annotators independently construct paired Text and Text+Image TG, SG, and QA instances.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": "We screen 8,489 videos from nine public datasets, retain 6,946 after duration and referential-cue filtering, and select 580 to complement 240 self-collected videos.",
+  "config": true,
+  "config_quote": "Deterministic filtering removes 1,454 candidates shorter than 30 seconds, leaving 7,035 videos.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 20,
+ "name": "OmniCompass"
+}

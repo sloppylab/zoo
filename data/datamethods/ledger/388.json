@@ -1,0 +1,28 @@
+{
+ "id": 388,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "gpt-oss-120b",
+   "role": "solution generation: each problem solved under six settings (high/medium/low reasoning \u00d7 with/without Python TIR)"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "other"
+ ],
+ "synth_quote": "Each problem is solved multiple times by the [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) model under six settings (high/medium/low reasoning \u00d7 with/without Python TIR).",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/NVIDIA-NeMo/Skills",
+  "code_quote": "All components of the pipeline, including problem extraction and data generation, are implemented using [NeMo-Skills](https://github.com/NVIDIA-NeMo/Skills).",
+  "raw_sources": true,
+  "raw_quote": "This dataset is constructed from AoPS and StackExchange-Math forums",
+  "config": true,
+  "config_quote": "Problems with a pass rate above 0.8 under low-reasoning settings are removed",
+  "rebuild": true,
+  "rebuild_quote": "All components of the pipeline, including problem extraction and data generation, are implemented using [NeMo-Skills](https://github.com/NVIDIA-NeMo/Skills)."
+ },
+ "name": "AoPS"
+}

@@ -1,0 +1,27 @@
+{
+ "id": 118,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Llama-3-70B-Instruct",
+   "role": "scored 460,000 sampled webpages for educational quality (0-5) to produce synthetic training annotations for the filter classifier; the scores are not the page text"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "To build the synthetic annotations, we use Llama-3-70B-Instruct to score 460,000 randomly sampled webpages from the FineWeb CC-MAIN-2024-10 snapshot for their educational quality on a scale from 0 to 5.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It is part of the CC-MAIN-2021-43 snapshot and was crawled on 2021-10-15T21:20:12Z",
+  "config": true,
+  "config_quote": "ultimately chose a minimum threshold of 3 for FineWeb-Edu",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "FineWeb-Edu score-3"
+}

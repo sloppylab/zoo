@@ -1,0 +1,27 @@
+{
+ "id": 282,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "DeepSeek-R1",
+   "role": "generated the distilled reasoning traces (responses) for all three domains"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Mixture-of-Thoughts is a curated dataset of 350k verified reasoning traces distilled from [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1)",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "sourced from the `default` subset of [open-r1/OpenR1-Math-220k](https://huggingface.co/datasets/open-r1/OpenR1-Math-220k)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Mixture-of-Thoughts"
+}

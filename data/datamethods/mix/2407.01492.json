@@ -1,0 +1,53 @@
+{
+ "arxiv": "2407.01492",
+ "title": "RegMix: Data Mixture as Regression for Language Model Pre-training",
+ "source": "abstract",
+ "n_raw": 3,
+ "items": [
+  {
+   "method": "RegMix",
+   "role": "own",
+   "gain": "Best predicted mixture trained as a 1B model for 25B tokens performs best among 64 candidate 1B models with other mixtures; consistently outperforms human selection for models up to 7B trained on 100B tokens (no numeric gain stated in abstract)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "64 candidate 1B-parameter models with other mixtures; human-selected data mixture",
+   "benchmark": "downstream performance (benchmark not named in abstract)",
+   "scale_params": 1000000000.0,
+   "scale_tokens": 25000000000.0,
+   "method_cost": "512 proxy models of 1M parameters trained for 1B tokens each to fit the regression model",
+   "open_code": true,
+   "quote": "We propose RegMix to automatically identify a high-performing data mixture by formulating it as a regression task.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "DoReMi",
+   "role": "cited",
+   "gain": "RegMix matches or exceeds DoReMi using just 10% of the computational resources",
+   "gain_value": 10,
+   "gain_unit": "token_efficiency_x",
+   "baseline": "DoReMi",
+   "benchmark": "downstream performance (benchmark not named in abstract)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "while matching or exceeding DoReMi using just 10% of the computational resources.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "hand-tuned mix (human selection)",
+   "role": "cited",
+   "gain": "RegMix consistently outperforms human selection in experiments with models up to 7B parameters trained on 100B tokens (no numeric gain stated)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "human-selected data mixture",
+   "benchmark": "downstream performance (benchmark not named in abstract)",
+   "scale_params": 7000000000.0,
+   "scale_tokens": 100000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Furthermore, RegMix consistently outperforms human selection in experiments involving models up to 7B models trained on 100B tokens, while matching or exceeding DoReMi using just 10% of the computational resources.",
+   "anchor": "abstract"
+  }
+ ]
+}

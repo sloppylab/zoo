@@ -1,0 +1,27 @@
+{
+ "id": 395,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT3",
+   "role": "generated the outputs (answers) in the original Alpaca release, which this dataset cleans"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Many instructions in the original dataset had instructions referencing data on the internet, which just caused GPT3 to hallucinate an answer.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/gururise/AlpacaDataCleaned",
+  "code_quote": "- **Repository:** https://github.com/gururise/AlpacaDataCleaned",
+  "raw_sources": true,
+  "raw_quote": "This is a cleaned version of the original Alpaca Dataset released by Stanford.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "yahma/alpaca-cleaned (presumed source, French translation)"
+}

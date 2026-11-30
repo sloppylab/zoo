@@ -1,0 +1,22 @@
+{
+ "id": 381,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Data Collection Method<br>\n* [Synthetic] <br>",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "RLVR 1: nvidia/Nemotron-RL-agent-workplace_assistant"
+}

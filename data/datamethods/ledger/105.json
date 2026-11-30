@@ -1,0 +1,28 @@
+{
+ "id": 105,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "UltraX refinement model",
+   "role": "predicts structured editing operations (keep_all, remove_all, remove_lines, replace_str, add_line) that are deterministically executed on original web text, so inserted and replaced text is model-generated"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "other"
+ ],
+ "synth_quote": "UltraX trains a lightweight refinement model to predict structured editing operations \u2014 including insertion, deletion, and modification \u2014 which are then deterministically executed on the original text.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/openbmb/UltraX",
+  "code_quote": "codebase, refinement model, and refined datasets are now available on GitHub and Hugging Face.",
+  "raw_sources": true,
+  "raw_quote": "| [UltraX-FineWeb](https://huggingface.co/datasets/openbmb/UltraX-Preview/tree/main/data/UltraX-FineWeb/) | [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) | Large-scale Common Crawl web corpus |",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "codebase, refinement model, and refined datasets are now available on GitHub and Hugging Face."
+ },
+ "name": "UltraX-Preview"
+}

@@ -1,0 +1,35 @@
+{
+ "id": 77,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "DeepSeek R1",
+   "role": "sampled multiple solutions per problem for the LIMO solution dataset"
+  },
+  {
+   "model": "DeepSeek-R1-Distill-Qwen-32B",
+   "role": "sampled multiple solutions per problem for the solution dataset; also sampled 32 attempts per problem to estimate difficulty"
+  },
+  {
+   "model": "QwQ-32B",
+   "role": "sampled multiple solutions per problem for the LIMO solution dataset"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "To develop our solution dataset, we employed three state-of-the-art reasoning models\u2014DeepSeek R1, DeepSeek-R1-Distill-Qwen-32B, and QwQ-32B \u2014sampling multiple solutions from each to generate diverse reasoning approaches.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "Problems that were successfully solved in only 1\u20133 out of 32 attempts were retained",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "LIMO"
+}

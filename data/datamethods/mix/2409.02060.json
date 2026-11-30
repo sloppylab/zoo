@@ -1,0 +1,67 @@
+{
+ "arxiv": "2409.02060",
+ "title": "OLMoE: Open Mixture-of-Experts Language Models",
+ "n_raw": 4,
+ "items": [
+  {
+   "method": "annealing on curated high-quality mix (Dolmino)",
+   "role": "own",
+   "gain": "not reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": 6900000000.0,
+   "scale_tokens": 100000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Following OLMo 2, we anneal this new model on a curated mix of high-quality sources.",
+   "anchor": "sIp2"
+  },
+  {
+   "method": "hand-tuned mix (OLMoE-Mix: DCLM-Baseline + selected Dolma 1.7 components)",
+   "role": "own",
+   "gain": "clear gains on all three downstream metrics, especially MMLU (no numbers in excerpt)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Dolma 1.7 in a controlled setup",
+   "benchmark": "MMLU and two other downstream metrics (not named in excerpt)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We find that OLMoE-Mix leads to clear gains on all three downstream metrics, especially MMLU.",
+   "anchor": "s4.2.1p1"
+  },
+  {
+   "method": "hand-tuned mix ablation (adding Reddit and FLAN to OLMoE-Mix)",
+   "role": "own",
+   "gain": "no consistent performance gains from adding Reddit and FLAN",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "OLMoE-Mix",
+   "benchmark": "downstream metrics (not specified in excerpt)",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We also compare adding Reddit and FLAN to our mix as detailed in Appendix F, but do not find consistent performance gains.",
+   "anchor": "s4.2.1p1"
+  },
+  {
+   "method": "data-ablation-driven curation (DCLM-Baseline)",
+   "role": "cited",
+   "gain": "DCLM-Baseline leads to better language models than Dolma 1.7 as measured on common benchmarks like MMLU (no numbers in excerpt)",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "Dolma 1.7",
+   "benchmark": "MMLU and other common benchmarks",
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "DCLM-Baseline has been created through a series of dataset ablations targeting MMLU and other downstream metrics, which explains these results.",
+   "anchor": "s4.2.1p1"
+  }
+ ]
+}

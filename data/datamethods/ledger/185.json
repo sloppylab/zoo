@@ -1,0 +1,23 @@
+{
+ "id": 185,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "reasoning_distillation",
+  "instruction_generation"
+ ],
+ "synth_quote": "Nemotron-Competitive-Programming-v2 is a large-scale synthetic coding and reasoning dataset designed to push LLM performance on challenging programming and systems tasks.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/NVIDIA/NeMo-Skills",
+  "code_quote": "Access the complete pipeline used to generate the data and perform SFT.",
+  "raw_sources": true,
+  "raw_quote": "ocr2_dataset = load_dataset(\"nvidia/OpenCodeReasoning-2\")",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "Access the complete pipeline used to generate the data and perform SFT."
+ },
+ "name": "Nemotron-SFT-Competitive-Programming-v2"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 267,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Extracts from the Common Crawl project, featuring a rich diversity of internet text including websites, blogs, news articles, and more.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Matrix"
+}

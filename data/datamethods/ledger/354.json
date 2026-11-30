@@ -1,0 +1,27 @@
+{
+ "id": 354,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "Generated TORA-like reasoning paths by executing code until the solution was complete; solutions were then filtered against reference answers"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "We then utilized a pipeline leveraging GPT-4 to generate TORA-like reasoning paths, executing the code and producing results until the solution was complete.",
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/project-numina/aimo-progress-prize",
+  "code_quote": "- **Repository:** https://github.com/project-numina/aimo-progress-prize",
+  "raw_sources": true,
+  "raw_quote": "we selected approximately 70k problems from the NuminaMath-CoT dataset, focusing on those with numerical outputs, most of which are integers.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "NuminaMath-TIR"
+}

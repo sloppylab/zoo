@@ -1,0 +1,40 @@
+{
+ "id": 217,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-OSS",
+   "role": "generated solutions (CoT, Python tool and search tool setups)"
+  },
+  {
+   "model": "Kimi-K2-Instruct",
+   "role": "generated solutions"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "role": "generated solutions"
+  },
+  {
+   "model": "DeepSeek-V4-Pro",
+   "role": "generated solutions"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Nemotron-Science-v2 is a science reasoning dataset with synthetic (synthetic MCQ, RQA) and non-synthetic vendor problems and LLM-generated solutions.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "**SO MCQ**: Multiple-choice questions derived from [Stack Exchange](https://stackexchange.com/) covering physics, biology, and chemistry domains.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-Science-v2"
+}

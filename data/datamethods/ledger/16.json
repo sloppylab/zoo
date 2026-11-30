@@ -1,0 +1,20 @@
+{
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/collinear-ai/yc-bench",
+  "code_quote": "Source: github.com/collinear-ai/yc-bench",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "id": 16,
+ "name": "yc-bench"
+}

@@ -1,0 +1,30 @@
+{
+ "id": 199,
+ "synthetic": "partly",
+ "synthetic_share": 16.0,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "role": "Rewrote code for Python style-guide compliance (SGCR) and optimization (SCOR) in the CraneCode replica of SwallowCode"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "augmentation",
+  "instruction_generation",
+  "other"
+ ],
+ "synth_quote": "| LC-s2pdf-REX 32k-64k | Synth PDFs | 6.08B (12.2%) | 217K |",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We created a replica of SwallowCode by starting with just the python files from The Stack v2 Smol",
+  "config": true,
+  "config_quote": "kept examples with solutions that passed more than 80% of test cases while removing failed test cases",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Longmino Mix 50B (7B)"
+}

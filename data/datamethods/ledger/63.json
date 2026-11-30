@@ -1,0 +1,20 @@
+{
+ "id": 63,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "For dumps preceding `CC-MAIN-2019-47`, this meant checking if the PDFs are `<1MB`",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "finepdfs"
+}

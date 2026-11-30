@@ -1,0 +1,20 @@
+{
+ "id": 198,
+ "synthetic": "partly",
+ "synthetic_share": 5.1,
+ "generators": [],
+ "method": [],
+ "synth_quote": "LC-s2pdf-REX 32k-64k | Synth PDFs | 24.1B | 492K",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Longmino Pool"
+}

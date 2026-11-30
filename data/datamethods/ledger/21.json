@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/eth-sri/matharena",
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "The original questions were sourced from the HMMT February 2026 competition.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 21,
+ "name": "hmmt_feb_2026"
+}

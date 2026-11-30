@@ -1,0 +1,31 @@
+{
+ "id": 186,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-32B",
+   "role": "generated thinking-mode chosen responses"
+  },
+  {
+   "model": "Qwen3-0.6B",
+   "role": "generated rejected responses"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Delta-learning pairs: Qwen3-32B thinking (chosen) vs Qwen3-0.6B (rejected); 150K pairs used",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "We followed the recommended settings from the T\u00fclu 3 Decontamination Procedure and toolkit to filter out the portions of all post-training data (all three stages) that matched the evaluation sets.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolci-Think-DPO-7B"
+}

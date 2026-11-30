@@ -1,0 +1,31 @@
+{
+ "id": 213,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-OSS-120B",
+   "role": "teacher model that generated training responses"
+  },
+  {
+   "model": "DeepSeek-R1",
+   "role": "teacher model that generated training responses"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Teachers include GPT-OSS-120B, DeepSeek-R1.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-Post-Training-v3 collection"
+}

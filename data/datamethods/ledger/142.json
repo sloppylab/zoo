@@ -1,0 +1,20 @@
+{
+ "id": 142,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "subsets Medium, HQ Synth, Medium Low, HQ Actual, Medium High, Low Actual, Low Synth",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-CC"
+}

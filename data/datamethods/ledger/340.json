@@ -1,0 +1,29 @@
+{
+ "id": 340,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "generated the responses for the GPT-4-based source datasets (e.g., ChatBot Arena GPT-4 only, ShareGPT GPT4-Only, Airoboros 2.2, CamelAI, Evol Instruct, GPT4-LLM)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "augmentation",
+  "qa_generation"
+ ],
+ "synth_quote": "reaching 1M, primarily synthetically generated instruction and chat samples.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "By LMSys: https://huggingface.co/datasets/lmsys/lmsys-chat-1m",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "OpenHermes 2.5"
+}

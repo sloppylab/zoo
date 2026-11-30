@@ -1,0 +1,31 @@
+{
+ "id": 126,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "24 models (names not given in card)",
+   "role": "generated the chosen/rejected candidate responses to each prompt"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Instruct-2507",
+   "role": "judge that scored every response with rubric-based rewards"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Every prompt was answered by each of 24 models and every response scored in place by **Qwen3-235B-A22B-Instruct-2507** as judge, using rubric-based rewards over four aspects: instruction following, honesty, truthfulness and helpfulness.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/swiss-ai/posttraining-data",
+  "code_quote": "We applied the decontamination filtering from [swiss-ai/posttraining-data](https://github.com/swiss-ai/posttraining-data) against our evaluation suite of benchmarks",
+  "raw_sources": true,
+  "raw_quote": "The prompts come from Ai2's Olmo 3 [Dolci-Instruct-DPO](https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO) dataset.",
+  "config": true,
+  "config_quote": "We removed all rows where the prompt together with our generated completions exceeded 3600 tokens.",
+  "rebuild": true,
+  "rebuild_quote": "Responses and annotations are released together as [swiss-ai/Apertus-1.5-Preference-Pool](https://huggingface.co/datasets/swiss-ai/Apertus-1.5-Preference-Pool); this dataset is the filtered, decontaminated subset of it."
+ },
+ "name": "Apertus v1.5 Preference Data"
+}

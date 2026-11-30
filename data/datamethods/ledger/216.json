@@ -1,0 +1,32 @@
+{
+ "id": 216,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen2.5-14B-Instruct",
+   "role": "translated prompts and final answers into the target languages"
+  },
+  {
+   "model": "Qwen3-4B-Thinking-2507",
+   "role": "post-edited STEM subsets to fix format mismatches"
+  }
+ ],
+ "method": [
+  "translation",
+  "other"
+ ],
+ "synth_quote": "The original datasets were translated with [Qwen2.5-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct), then filtered with heuristics to remove translation failures and hallucinations.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/NVIDIA-NeMo/Skills/tree/main/recipes/translation",
+  "code_quote": "You can find our recipe for translation [here](https://github.com/NVIDIA-NeMo/Skills/tree/main/recipes/translation)",
+  "raw_sources": true,
+  "raw_quote": "made by translating a subsample of SFT data from [Nemotron-Math-v2](https://huggingface.co/datasets/nvidia/Nemotron-Math-v2), [Nemotron-Competitive-Programming-v1](https://huggingface.co/datasets/nvidia/Nemotron-Competitive-Programming-v1), and [Nemotron-Science-v1](https://huggingface.co/datasets/nvidia/Nemotron-Science-v1)",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-Multilingual-v1"
+}

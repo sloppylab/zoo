@@ -1,0 +1,33 @@
+{
+ "id": 396,
+ "synthetic": "partly",
+ "synthetic_share": 15.3,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "Generated the distilled GPT-4 Alpaca instruction-response samples (20,000 examples)"
+  },
+  {
+   "model": "GPT-4",
+   "role": "Generated the explanation-augmented OpenOrca samples (30,000 examples)"
+  }
+ ],
+ "method": [
+  "instruction_generation",
+  "reasoning_distillation",
+  "augmentation"
+ ],
+ "synth_quote": "We sample 20,000 samples from GPT-4 Alpaca to further include distilled GPT-4 data.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "These are made by taking either just the training set of the subsets or the entire section if no splits are present.",
+  "config": true,
+  "config_quote": "We use all 114,046 from our processed ShareGPT dataset, as we found ShareGPT gave strong performance in prior work.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Tulu 2 SFT mixture"
+}

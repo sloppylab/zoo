@@ -1,0 +1,31 @@
+{
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4o",
+   "role": "generated the additional candidate options that expanded each question from 4 to 10 choices"
+  },
+  {
+   "model": "Claude 3.5",
+   "role": "filtered the GPT-4o-generated candidate options before human review"
+  }
+ ],
+ "method": [
+  "augmentation"
+ ],
+ "synth_quote": "Specifically, GPT-4o generates and Claude 3.5 filters the options, followed by two rounds of human review to refine and verify the augmented options.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It builds upon the original MMMU benchmark by introducing several key improvements that make it more challenging and realistic",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 13,
+ "name": "MMMU_Pro"
+}

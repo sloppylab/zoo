@@ -1,0 +1,27 @@
+{
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4",
+   "role": "Generated additional plausible distractor options, expanding each question from four to ten choices"
+  }
+ ],
+ "method": [
+  "augmentation"
+ ],
+ "synth_quote": "we employed GPT-4 to augment the number of choices per question from four to ten",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Part of the dataset comes from the original MMLU dataset.",
+  "config": true,
+  "config_quote": "You are a helpful assistant to analyze a given exam question and solution.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 4,
+ "name": "MMLU-Pro"
+}

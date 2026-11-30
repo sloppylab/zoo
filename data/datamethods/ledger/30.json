@@ -1,0 +1,20 @@
+{
+ "id": 30,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": "The scorers ship with the open-source [`parse-bench`](https://github.com/run-llama/ParseBench) package.",
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "ParseBench-2"
+}

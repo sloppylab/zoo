@@ -1,0 +1,20 @@
+{
+ "id": 62,
+ "synthetic": "none",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/Essential-AI/eai-taxonomy",
+  "code_quote": "[\ud83d\udda5\ufe0f Code](https://github.com/Essential-AI/eai-taxonomy)",
+  "raw_sources": true,
+  "raw_quote": "89 resiliparse-extracted Common Crawl WARC snapshots (CC-MAIN-2013-20 to CC-MAIN-2022-49)",
+  "config": true,
+  "config_quote": "Snapshot-level deduplication with Jaccard threshold of 0.7 (14 bands, 9 rows per band)",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "essential-web-v1.0"
+}

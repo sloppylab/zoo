@@ -1,0 +1,34 @@
+{
+ "id": 197,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+   "role": "Two-stage rewriting of Python code (style-guide compliance and optimization) to build the CraneCode replica"
+  },
+  {
+   "model": "QWQ",
+   "role": "Generated reasoning traces (Thinking, synth)"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "qa_generation",
+  "reasoning_distillation",
+  "augmentation"
+ ],
+ "synth_quote": "| CraneCode | Python (synth) | 10.0B (10.0%) | 11.7M |",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We created a replica of SwallowCode by starting with just the python files from The Stack v2 Smol, and applying the compilation and linting filters just as in SwallowCode.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Dolma 3 Dolmino Mix 100B (7B, 1025)"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 122,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/swiss-ai/pretrain-data/tree/main/pipelines/gutemberg",
+  "code_quote": "Sampling, filtering and data-preparation scripts can be found in [our dedicated GitHub repository](https://github.com/swiss-ai/pretrain-data/tree/main/pipelines/gutemberg).",
+  "raw_sources": true,
+  "raw_quote": "Our version of the [project gutenberg corpus](https://huggingface.co/datasets/manu/project_gutenberg)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "Sampling, filtering and data-preparation scripts can be found in [our dedicated GitHub repository](https://github.com/swiss-ai/pretrain-data/tree/main/pipelines/gutemberg)."
+ },
+ "name": "Project Gutenberg"
+}

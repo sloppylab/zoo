@@ -1,0 +1,20 @@
+{
+ "id": 308,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "Individual subsets may have undergone source-specific filtering, cleaning, deduplication, quality scoring, or synthetic-data generation.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Math-Reasoning"
+}

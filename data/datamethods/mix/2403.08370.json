@@ -1,0 +1,38 @@
+{
+ "arxiv": "2403.08370",
+ "title": "SMART: Submodular Data Mixture Strategy for Instruction Tuning",
+ "source": "abstract",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "SMART (submodular data mixture strategy)",
+   "role": "own",
+   "gain": "significantly outperforms traditional methods (examples proportional mixing and equal mixing); no numeric gain stated in abstract",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "examples proportional mixing and equal mixing",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": true,
+   "quote": "Experimental results demonstrate that SMART significantly outperforms traditional methods such as examples proportional mixing and equal mixing.",
+   "anchor": "abstract"
+  },
+  {
+   "method": "task pruning / allocating budget among a representative task subset",
+   "role": "own",
+   "gain": "in a limited budget setting, allocating budget among a subset of representative tasks yields superior performance compared to distributing the budget among all tasks; no numeric gain stated",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "distributing the budget among all tasks",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "Furthermore, SMART facilitates the creation of data mixtures based on a few representative subsets of tasks alone and through task pruning analysis, we reveal that in a limited budget setting, allocating budget among a subset of representative tasks yields superior performance compared to distributing the budget among all tasks.",
+   "anchor": "abstract"
+  }
+ ]
+}

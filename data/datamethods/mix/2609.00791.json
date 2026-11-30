@@ -1,0 +1,67 @@
+{
+ "arxiv": "2609.00791",
+ "title": "Instella-MoE Technical Report",
+ "n_raw": 4,
+ "items": [
+  {
+   "method": "model souping across data-mixture variants",
+   "role": "own",
+   "gain": "not reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 100000000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "During mid-training, we train on curated STEM- and reasoning-focused mixtures and combine checkpoints from multiple data-mixture variants through model souping.",
+   "anchor": "s1p5"
+  },
+  {
+   "method": "feedback-driven retrieval-based data curation (query-weight policy with nearest-neighbor selection plus random fill)",
+   "role": "own",
+   "gain": "not reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "uniform random same-domain sampling fills the remaining budget (alpha share); base mixture proportions are used for the per-domain budget split",
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "This random component preserves coverage and prevents the mixture from collapsing onto the retrieved neighborhoods.",
+   "anchor": "sBp3"
+  },
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "not reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": 37320000000.0,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "The Stage 2 mixture is a 37.32B-token curated blend of math, code, and reasoning data drawn from the Dolma 3 Dolmino 100B mix, the full Dolma 3 Dolmino pool, and Instella-GSM8K-synthetic.",
+   "anchor": "sCp4"
+  },
+  {
+   "method": "fixed-ratio domain mixing (IF vs general prompts at IF fraction 0.5)",
+   "role": "own",
+   "gain": "not reported in excerpts",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": null,
+   "benchmark": null,
+   "scale_params": null,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "the MOPD stage mixes the IF RLVR Mixture with the general prompts at an IF fraction of $0.5$, with each prompt domain-tagged so the domain router sends it to either the IF-RL teacher or the frozen DPO anchor teacher.",
+   "anchor": "sCp6"
+  }
+ ]
+}

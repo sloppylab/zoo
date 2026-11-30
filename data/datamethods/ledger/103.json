@@ -1,0 +1,20 @@
+{
+ "id": 103,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Cases are scraped directly from the official websites of the respective courts and tribunals, or are obtained directly from the tribunals through email or other distribution processes.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "canadian-case-law"
+}

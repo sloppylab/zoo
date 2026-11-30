@@ -1,0 +1,28 @@
+{
+ "id": 362,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "role": "generated the function-calling query/answer examples in the distilabel-origin records (model_name field)"
+  }
+ ],
+ "method": [
+  "qa_generation",
+  "instruction_generation"
+ ],
+ "synth_quote": "making over 100K function calling examples following the APIGen recipe.",
+ "repro": {
+  "code": true,
+  "code_url": "https://huggingface.co/datasets/argilla/apigen-function-calling/blob/main/prepare_for_sft.py",
+  "code_quote": "you can run a script like [prepare_for_sft.py](https://huggingface.co/datasets/argilla/apigen-function-calling/blob/main/prepare_for_sft.py)",
+  "raw_sources": true,
+  "raw_quote": "This dataset is a merge of [argilla/Synth-APIGen-v0.1](https://huggingface.co/datasets/argilla/Synth-APIGen-v0.1)",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "APIGen function calling"
+}

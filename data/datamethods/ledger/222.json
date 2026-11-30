@@ -1,0 +1,20 @@
+{
+ "id": 222,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "- [BytedTsinghua-SIA/DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k) (1.36%)",
+  "config": true,
+  "config_quote": "The percentages in parentheses indicate the mixing ratios of the dataset components.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-RL-Super-Training-Blends and Nemotron-RL-* environments"
+}

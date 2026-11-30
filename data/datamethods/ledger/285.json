@@ -1,0 +1,29 @@
+{
+ "id": 285,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "GPT-3.5-Turbo",
+   "role": "Generated the augmented MetaMathQA questions and answers: rephrased GSM8K/MATH training questions, produced rejection-sampled CoT answers, and created backward-reasoning questions (Self-Verification and FOBAR)."
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "qa_generation",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Generated with GPT-3.5-Turbo (per MetaMath paper arXiv 2309.12284).",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "You can check the `original_question` in `meta-math/MetaMathQA`, each item is from the GSM8K or MATH train set.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "MetaMathQA"
+}

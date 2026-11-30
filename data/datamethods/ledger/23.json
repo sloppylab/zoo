@@ -1,0 +1,27 @@
+{
+ "id": 23,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "frontier VLM (unnamed in card)",
+   "role": "auto-labeling of pages to produce annotations, later corrected by humans"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "All annotations are produced through a two-pass pipeline: frontier VLM auto-labeling followed by targeted human correction.",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": "The evaluation code can be found at [ParseBench](https://github.com/run-llama/ParseBench).",
+  "raw_sources": false,
+  "raw_quote": "All documents are sourced from public online channels.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "ParseBench"
+}

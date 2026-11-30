@@ -1,0 +1,20 @@
+{
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": "https://github.com/idavidrein/gpqa",
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 2,
+ "name": "gpqa"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 70,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": "The next largest subset from NuminaMath is the Orca-Math subset ($\\sim150,000$ problems), which is a synthetically generated dataset of grade school math problems.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Finally, we use the NuminaMath dataset, which is composed of roughly 860,000 problems divided into 9 sources (6 of which we retain).",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Big-Math-RL-Verified"
+}

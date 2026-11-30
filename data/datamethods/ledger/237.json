@@ -1,0 +1,31 @@
+{
+ "id": 237,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "GPT-4.1",
+   "role": "Generated questions"
+  },
+  {
+   "model": "GPT-5",
+   "role": "Generated questions"
+  }
+ ],
+ "method": [
+  "instruction_generation"
+ ],
+ "synth_quote": "This dataset includes questions generated from GPT-4.1 and GPT-5, which are subject to OpenAI\u2019s Terms of Use.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "During model training, we used only the examples they marked sure (i.e.`annotator_unsure==false`) by default.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Molmo2-VideoPoint"
+}

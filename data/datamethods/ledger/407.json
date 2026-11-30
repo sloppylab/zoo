@@ -1,0 +1,20 @@
+{
+ "id": 407,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Being a subset of FineWeb (v1.3.0), this data covers websites over the 2013-2024 time period.",
+  "config": true,
+  "config_quote": "FineWeb-HQ was created by selecting the **top 10% of FineWeb documents** based on a deep learning classifier trained to identify **structured and knowledge-rich samples**.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "FineWeb-HQ"
+}

@@ -1,0 +1,20 @@
+{
+ "id": 420,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": null,
+  "raw_quote": null,
+  "config": true,
+  "config_quote": "RoPE theta 1.5M, 50B tokens, sequence_length 32768, train_steps 20000 in the yaml",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SmolLM3 long-context mix 4k-32k (50B)"
+}

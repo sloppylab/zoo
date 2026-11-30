@@ -1,0 +1,37 @@
+{
+ "arxiv": "2512.20848",
+ "title": "NVIDIA Nemotron 3 Nano technical report",
+ "n_raw": 2,
+ "items": [
+  {
+   "method": "hand-tuned mix",
+   "role": "own",
+   "gain": "not reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "not stated",
+   "benchmark": null,
+   "scale_params": 31600000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "We design our data mixtures to balance coverage and quality by assigning comparable weight to sources of similar estimated quality.",
+   "anchor": "s2.3p1"
+  },
+  {
+   "method": "two-phase data curriculum (mixture switch at 94% of training)",
+   "role": "own",
+   "gain": "not reported",
+   "gain_value": null,
+   "gain_unit": null,
+   "baseline": "not stated",
+   "benchmark": null,
+   "scale_params": 31600000000.0,
+   "scale_tokens": null,
+   "method_cost": null,
+   "open_code": null,
+   "quote": "In the first phase, we used a data mixture that promotes diversity in data; in the second phase, we primarily use high-quality datasets (e.g., Wikipedia).",
+   "anchor": "s2.3p2"
+  }
+ ]
+}

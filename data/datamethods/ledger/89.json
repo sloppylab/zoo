@@ -1,0 +1,36 @@
+{
+ "id": 89,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen2.5-32B-Instruct",
+   "role": "preprocessed problems: extracted and refined problem statements"
+  },
+  {
+   "model": "DeepSeek-R1",
+   "role": "generated long chain-of-thought and tool-integrated solutions"
+  },
+  {
+   "model": "QwQ-32B",
+   "role": "generated long chain-of-thought and tool-integrated solutions"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Using this dataset, we then generated 3.2M long-reasoning CoT solutions by prompting DeepSeek-R1 and QwQ-32B.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "306K unique mathematical problems sourced from [AoPS forums](https://artofproblemsolving.com/community) with:",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "OpenMathReasoning"
+}

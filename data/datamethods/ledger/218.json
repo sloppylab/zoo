@@ -1,0 +1,31 @@
+{
+ "id": 218,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "DeepSeek-V3.2-Speciale",
+   "role": "generated the chain-of-thought (CoT) solutions"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "role": "generated the Python Tool-Integrated Reasoning (TIR) solutions"
+  }
+ ],
+ "method": [
+  "reasoning_distillation"
+ ],
+ "synth_quote": "Chain-of-thought (CoT) solutions are generated using [DeepSeek-V3.2-Speciale](https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale), while Python Tool-Integrated Reasoning (TIR) solutions are generated using [DeepSeek-V3.2](https://huggingface.co/deepseek-ai/DeepSeek-V3.2).",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/NVIDIA/NeMo-Skills",
+  "code_quote": "All components of the pipeline, including data generation, are implemented using [NeMo-Skills](https://github.com/NVIDIA/NeMo-Skills).",
+  "raw_sources": true,
+  "raw_quote": "The problems in this dataset are sourced from [nvidia/Nemotron-Math-v2](https://huggingface.co/datasets/nvidia/Nemotron-Math-v2), which contains high-quality mathematical problems derived from the Art of Problem Solving (AoPS) community and Math StackExchange/MathOverflow forums.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Nemotron-SFT-Math-v3"
+}

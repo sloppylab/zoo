@@ -1,0 +1,20 @@
+{
+ "id": 265,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/togethercomputer/RedPajama-Data",
+  "code_quote": "A full set of scripts to recreate the dataset from scratch can be found [here](https://github.com/togethercomputer/RedPajama-Data).",
+  "raw_sources": true,
+  "raw_quote": "We download five dumps from Commoncrawl, and run the dumps through the official `cc_net` pipeline.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "A full set of scripts to recreate the dataset from scratch can be found [here](https://github.com/togethercomputer/RedPajama-Data)."
+ },
+ "name": "RedPajama-Data-1T"
+}

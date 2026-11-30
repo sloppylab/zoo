@@ -1,0 +1,20 @@
+{
+ "id": 41,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "It reconstructs the same 1,355 pages from OmniDocBench v1.5 in every condition, producing 6,775 images in total.",
+  "config": true,
+  "config_quote": "All physical samples are reproduced using a professional-grade Canon C5840 multi-functional printer, configured at 1200dpi for both color printing and scanning.",
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Real5-OmniDocBench"
+}

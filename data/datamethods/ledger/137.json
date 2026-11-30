@@ -1,0 +1,41 @@
+{
+ "id": 137,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-32B",
+   "role": "Generated reasoning-mode responses to SmolTalk prompts (multilingual and other splits)"
+  },
+  {
+   "model": "deepseek-ai/DeepSeek-V3-0324",
+   "role": "Generated tool-calling data with reasoning traces"
+  },
+  {
+   "model": "Qwen3-235B-A22B",
+   "role": "Generated two verifiable turns from Tulu 3 Personas IF prompts"
+  },
+  {
+   "model": "Qwen",
+   "role": "Translated Smol-Magpie-Ultra and Smol-Constraints prompts into 8 languages"
+  }
+ ],
+ "method": [
+  "reasoning_distillation",
+  "translation",
+  "instruction_generation"
+ ],
+ "synth_quote": "(multilingual-8languages): 244736 rows generated with Qwen3-32B with the prompts in SmolTalk.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "We source prompts from [Tulu 3 Personas IF](https://huggingface.co/datasets/allenai/tulu-3-sft-personas-instruction-following), generate 2 verifiable turns using Qwen3-235B-A22B, and generate response",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "SmolTalk2"
+}

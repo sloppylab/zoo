@@ -1,0 +1,20 @@
+{
+ "id": 35,
+ "synthetic": "none",
+ "synthetic_share": 0,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "Domain experts select recent, high-impact publications with clear methodology and reproducible results across 10 scientific disciplines.",
+  "config": true,
+  "config_quote": "Per-item keywords, weights & reasoning",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "ResearchClawBench"
+}

@@ -1,0 +1,22 @@
+{
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [
+  "translation"
+ ],
+ "synth_quote": "as well as both human and machine-authored translations of each non-English subset into English and vice versa",
+ "repro": {
+  "code": false,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "because of our sourcing method, all the topics in MultiLoKo are topics on which information is available on Wikipedia",
+  "config": true,
+  "config_quote": "All prompts and few-shot examples can be found in the MultiLoKo repository.",
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "id": 18,
+ "name": "multiloko"
+}

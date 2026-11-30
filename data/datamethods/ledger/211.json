@@ -1,0 +1,59 @@
+{
+ "id": 211,
+ "synthetic": "fully",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "Qwen3-235B-A22B-Thinking-2507",
+   "role": "Generated long-form STEM reasoning questions from sampled document chunks, plus context-free reasoning and answer rollouts; also generated composite cross-domain problems"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "role": "Generated long-form STEM reasoning questions from sampled document chunks, plus context-free reasoning and answer rollouts"
+  },
+  {
+   "model": "QwQ-32B",
+   "role": "Generated composite cross-domain reasoning problems by cross-breeding code, math, physics, chemistry and scientific corpora"
+  },
+  {
+   "model": "Qwen3-30B-A3B-Instruct-2507",
+   "role": "Rewrote English Wikipedia articles for clarity and formatting"
+  },
+  {
+   "model": "Qwen3-30B-A3B",
+   "role": "Generated educational textbook-style sections from undergraduate and higher math documents"
+  },
+  {
+   "model": "Qwen3-235B-A22B",
+   "role": "Generated textbook-style math sections and graduate- or research-level code-embedded articles with advanced coding problems and stepwise Python solutions"
+  },
+  {
+   "model": "DeepSeek-R1-0528",
+   "role": "Generated refreshed SFT datasets included in Nemotron 3 Nano pretraining"
+  },
+  {
+   "model": "Qwen2.5-32B",
+   "role": "Generated refreshed SFT datasets included in Nemotron 3 Nano pretraining"
+  }
+ ],
+ "method": [
+  "rephrasing",
+  "textbook_generation",
+  "qa_generation",
+  "reasoning_distillation",
+  "other"
+ ],
+ "synth_quote": "Collection of synthetic datasets for specialized areas like STEM reasoning and scientific coding.",
+ "repro": {
+  "code": null,
+  "code_url": null,
+  "code_quote": null,
+  "raw_sources": true,
+  "raw_quote": "STEM documents from Nemotron\u2011CC are used to produce scientific coding data that includes graduate- or research-level code-embedded articles and advanced coding problems with stepwise Python solutions.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": null,
+  "rebuild_quote": null
+ },
+ "name": "Pretraining-Specialized v1/v1.1/v1.2 + Pretraining-SFT-v1"
+}

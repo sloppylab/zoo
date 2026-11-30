@@ -1,0 +1,27 @@
+{
+ "id": 241,
+ "synthetic": "partly",
+ "synthetic_share": null,
+ "generators": [
+  {
+   "model": "LLaVA-1.5-LLaMA3-8B",
+   "role": "recaptioned images, producing the re_caption field"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "first, we fine-tune a LLaMA-3-8B powered LLaVA-1.5 and then employ it to recaption 1.3 billion images from the DataComp-1B dataset.",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/UCSC-VLAA/Recap-DataComp-1B",
+  "code_quote": "- **Repository:** [https://github.com/UCSC-VLAA/Recap-DataComp-1B](https://github.com/UCSC-VLAA/Recap-DataComp-1B)",
+  "raw_sources": true,
+  "raw_quote": "recaption 1.3 billion images from the DataComp-1B dataset.",
+  "config": false,
+  "config_quote": null,
+  "rebuild": false,
+  "rebuild_quote": null
+ },
+ "name": "Recap-DataComp-1B"
+}

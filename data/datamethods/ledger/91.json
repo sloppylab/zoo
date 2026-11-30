@@ -1,0 +1,27 @@
+{
+ "id": 91,
+ "synthetic": "fully",
+ "synthetic_share": 100,
+ "generators": [
+  {
+   "model": "o3-mini-2025-01-31",
+   "role": "Generated each bug by prompting the model to rewrite the modified files so the real PR changes are reversed; the extracted diff is the task patch"
+  }
+ ],
+ "method": [
+  "other"
+ ],
+ "synth_quote": "Workflow to generate bugs by reverting changes made in the diff patch corresponding to a real GitHub pull request (PR).",
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/SWE-bench/SWE-smith",
+  "code_quote": "collected using the SWE-smith toolkit.",
+  "raw_sources": true,
+  "raw_quote": "The SWE-smith Dataset is a training dataset of 50137 task instances from 128 GitHub repositories, collected using the SWE-smith toolkit.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "collected using the SWE-smith toolkit."
+ },
+ "name": "SWE-smith"
+}

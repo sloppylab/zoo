@@ -1,0 +1,20 @@
+{
+ "id": 29,
+ "synthetic": "unknown",
+ "synthetic_share": null,
+ "generators": [],
+ "method": [],
+ "synth_quote": null,
+ "repro": {
+  "code": true,
+  "code_url": "https://github.com/harbor-framework/terminal-bench-science",
+  "code_quote": "The primary source is hosted on [GitHub](https://github.com/harbor-framework/terminal-bench-science), please open",
+  "raw_sources": true,
+  "raw_quote": "copied verbatim from the source repo at tag `v0.1.0`.",
+  "config": null,
+  "config_quote": null,
+  "rebuild": true,
+  "rebuild_quote": "This repo is a mirror of [harbor-framework/terminal-bench-science](https://github.com/harbor-framework/terminal-bench-science)"
+ },
+ "name": "terminal-bench-science"
+}
