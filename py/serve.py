@@ -5,7 +5,7 @@
  - new data arrives by: (a) any importer/loader writing registry.db, (b) dropping research JSON into data/oss_research/ (auto-loaded within seconds),
    (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import os, sys, json, time, threading, subprocess, pgdb
+import os, sys, re, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB_URL") or pgdb.DSN; os.environ["ZOO_DB_URL"] = DB + ("&" if "?" in DB else "?") + "options=-csearch_path%3D" + (os.environ.get("ZOO_SCHEMA") or "live") + ",public"; RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
@@ -244,6 +244,11 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/dm":  # data-mixing methods, synthetic ledger, reproducibility score (#/mixing, #/synthetic, dataset pages): py/datamethods_api.py
                 import datamethods_api; return self._send(200, json.dumps(datamethods_api.build(pgdb.connect("file:%s?mode=ro" % DB, uri=True)), separators=(",", ":"), default=str))
             if p == "/api/open": return self._send(200, open_api.open_cached(ROOT, DB, dbkey()))  # open questions (#/open): ideas x adoption x evidence, untested pairs, divergent benchmarks (py/open_api.py); the Rust serve must port it
+            if p == "/api/study":  # Opus study guide for one paper (data/study/<arxiv>.md), shown on #/learn cards
+                ax = (parse_qs(urlparse(self.path).query).get("id") or [""])[0]
+                f = os.path.join(ROOT, "data", "study", ax + ".md") if re.fullmatch(r"\d{4}\.\d{4,5}", ax or "") else None
+                if not f or not os.path.isfile(f): return self._send(404, '{"error":"no study guide"}')
+                return self._send(200, json.dumps({"ax": ax, "md": open(f).read()}))
             if p == "/api/learn-next":  # one-paper learning card (#/learn, #/learn/<arxiv>): why next, key ideas, questions, what it changed, 2 options to read next (py/learn_api.py); ?id=<arxiv>
                 papers_api.list_page(DB, ROOT, dbkey()); return self._send(200, json.dumps(learn_api.card(ROOT, DB, dbkey(), (parse_qs(urlparse(self.path).query).get("id") or [None])[0]), separators=(",", ":")))
             if p == "/api/learn":  # reading path (#/learn): next unread significant papers, prerequisites first; read status in seeds/paper_read.csv

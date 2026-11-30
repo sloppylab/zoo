@@ -41,6 +41,19 @@ function ideaBlock(i,ax){
   var q=i.quote?'<div><q>'+esc(i.quote.length>220?i.quote.slice(0,217)+'…':i.quote)+'</q> '+(i.anchor?'<a href="'+esc(Z.link('read',ax,{a:i.anchor}))+'" title="open the paragraph">paragraph</a>':'')+'</div>':'';
   var c=i.claim?'<div style="font-size:12px;margin-top:3px"><span style="color:var(--mute)">'+(i.n_claims||1)+' claim'+(i.n_claims===1?'':'s')+' here, e.g. </span>'+esc(i.claim)+(i.claim_anchor?' <a href="'+esc(Z.link('read',ax,{a:i.claim_anchor}))+'">paragraph</a>':'')+'</div>':'';
   return '<div class="ki"><div>'+nm+' '+ev+'</div><div style="margin:3px 0;max-width:110ch">'+esc(i.what||'')+'</div>'+q+c+'</div>'}
+/* Opus study guide (data/study/<arxiv>.md via api/study): tiny markdown -> HTML; [s2.1p1]-style anchors link into the reader */
+function mdLite(md,ax){
+  var out=[],list=false;function inl(t){return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/\[((?:s|T|abstract)[\w.]*)\]/g,function(m,a){return '<a class="fl" href="'+esc(Z.link('read',ax))+'?a='+encodeURIComponent(a)+'">['+esc(a)+']</a>'})
+    .replace(/\b(\d{4}\.\d{4,5})\b/g,function(m,x){return x===ax?m:'<a class="fl" href="'+esc(Z.link('paper',x))+'">'+x+'</a>'})}
+  md.split('\n').forEach(function(l){var m;
+    if(/^\s*[-*] /.test(l)){if(!list){out.push('<ul>');list=true}out.push('<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>');return}
+    if(list){out.push('</ul>');list=false}
+    if((m=l.match(/^(#{1,4}) (.*)/))){var n=Math.min(6,m[1].length+2);out.push('<h'+n+'>'+inl(m[2])+'</h'+n+'>');return}
+    if(l.trim())out.push('<p>'+inl(l)+'</p>')});
+  if(list)out.push('</ul>');return out.join('')}
+function loadStudy(el,ax){fetch('api/study?id='+encodeURIComponent(ax)).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(J){
+  var d=el.querySelector('#sg');if(!J||!d)return;el.querySelector('#sgb').innerHTML=mdLite(J.md,ax);d.hidden=false})}
 function render1(el,ax){
   el.innerHTML='<section class="panel detail lc"><div class="empty">Loading…</div></section>';
   return fetch('api/learn-next'+(ax?'?id='+encodeURIComponent(ax):'')).then(function(r){if(!r.ok)throw new Error('api/learn-next '+r.status);return r.json()}).then(function(D){draw1(el,D)})}
@@ -54,6 +67,7 @@ function draw1(el,D){
   if(ch.length)h+='<div style="font-size:12px;margin-top:4px;color:var(--mute)">'+ch.join(' · ')+'</div>';
   h+='<h3>'+si('key')+'Three key ideas</h3>'+(D.ideas.length?D.ideas.map(function(i){return ideaBlock(i,D.ax)}).join(''):'<div class="empty">No key ideas yet: this paper is not labelled and no reading guide was generated (scripts/learn_cards.py '+esc(D.ax)+').</div>');
   h+='<h3>'+si('q')+'Questions to answer while reading</h3>'+(D.questions.length?'<ol>'+D.questions.map(function(q){return '<li>'+esc(q.q)+(q.where?' <small style="color:var(--mute)">('+esc(q.where)+')</small>':'')+'</li>'}).join('')+'</ol><div style="font-size:11px;color:var(--mute)">Written by Claude Haiku from the abstract, introduction and labels ('+esc(D.q_made||'')+'); cached in seeds/learn_cards.jsonl.</div>':'<div class="empty">No questions generated yet (scripts/learn_cards.py '+esc(D.ax)+').</div>');
+  h+='<details id="sg" style="margin-top:12px" hidden><summary><b>Study guide</b> <small style="color:var(--mute)">written by Opus from the parsed text; numbers cite the paragraph</small></summary><div id="sgb" style="max-width:110ch"></div></details>';
   if(D.read){
     h+='<h3>'+si('chg')+'What this paper changed</h3>';
     var any=false;D.ideas.forEach(function(i){if(i.adopters&&i.adopters.length){any=true;h+='<div style="margin:4px 0"><b>'+esc(i.name)+'</b> was then used by '+i.adopters.map(function(a){return '<a class="fl vchip" href="'+esc(Z.link('read',a.ax,{a:a.anchor}))+'" title="'+esc(a.rel+': '+(a.quote||''))+'">'+esc(a.t)+(a.y?' '+a.y:'')+'</a>'}).join('')+'</div>'}});
@@ -64,6 +78,7 @@ function draw1(el,D){
   if(D.read){h+='<h3>'+si('nxt')+'Read next</h3><div style="display:flex;flex-wrap:wrap;gap:10px">'+(D.next.length?D.next.map(function(n){return '<a class="nx" href="'+esc(Z.link('learn',n.ax))+'"><b>'+esc(n.t)+'</b> <small style="color:var(--mute)">'+(n.role==='main'?'main line':'side branch')+'</small><div style="font-size:12px;margin-top:3px">'+esc(n.why)+'</div></a>'}).join(''):'<span class="empty">Nothing left in this lineage.</span>')+'</div>'}
   h+='</section><section class="panel detail"><details id="more"><summary style="cursor:pointer">Beyond DeepSeek: the general reading path (papers cited by model reports, prerequisites first)</summary><div id="lp" style="margin-top:8px"></div></details></section>';
   el.innerHTML=h;
+  loadStudy(el,D.ax);
   el.querySelector('#rb').appendChild(btn(D.ax,D.read,function(){history.replaceState(null,'',Z.link('learn',D.ax));render1(el,D.ax)}));
   var mo=el.querySelector('#more');mo.addEventListener('toggle',function(){var b=el.querySelector('#lp');if(mo.open&&!b.children.length)fetch('api/learn').then(function(r){return r.json()}).then(function(G){G.path.forEach(function(p,i){b.appendChild(row(p,i,function(){}))})})})}
 Z.view('learn',{title:'Learn',nav:true,render:function(el,arg){return render1(el,arg||'')}});
