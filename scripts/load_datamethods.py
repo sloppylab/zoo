@@ -52,6 +52,10 @@ def main():
         syn = o.get("synthetic") or "unknown"
         if o.get("no_text"): syn = "unknown"
         worst = None; flag = ""
+        SC = re.compile(r"\bscor(e|ed|ing)\b|classif|annotat(e|ed|ion)|\bfilter|\bjudg|\brating|\brated|reward model|quality label", re.I); GN = re.compile(r"generat|rewrit|translat|respons|caption|synthes|paraphras|answer|distill|augment|summar|persona", re.I)
+        gl = o.get("generators") or []
+        if syn in ("partly", "fully") and gl and all(SC.search(g.get("role") or "") and not GN.search(g.get("role") or "") for g in gl):
+            syn = "none"; o["method"] = ["model_scored_filter"]   # the model only scored or filtered real text: not synthetic content
         if syn in ("partly", "fully"):
             seen = set(); unk = False; worst = "clean"; gens = o.get("generators") or []
             for g in gens:
