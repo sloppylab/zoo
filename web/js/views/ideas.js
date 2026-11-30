@@ -61,7 +61,7 @@ function index(el,P){
   function chip(on,href,t){return '<a class="chip" href="'+esc(href)+'" aria-pressed="'+on+'" style="text-decoration:none">'+t+'</a>'}
   el.innerHTML='<section class="panel detail"><div class="empty">Loading ideas…</div></section>';
   var q=['q','status','sort','contested','basis','n'].map(function(k){return P[k]?k+'='+encodeURIComponent(P[k]):''}).filter(Boolean).join('&');
-  return get('api/ideas'+(q?'?'+q:'')).then(function(d){
+  return Promise.all([get('api/ideas'+(q?'?'+q:'')),get('api/idea-evidence').catch(function(){return {}})]).then(function(A){var d=A[0],EV=A[1];window.__EV=EV;
     var st=P.status||'',sort=P.sort||'importance',con=P.contested==='1',bs=P.basis||'',lim=+P.n||150;
     var h='<div class="dh"><div><h2>Ideas <small style="font-weight:400;color:var(--mute)">what the papers propose, and what works and what does not</small></h2><div class="sub"><span>'+n(d.all)+' ideas</span><span>'+n(d.papers_labelled)+' papers labelled</span><span>'+n(d.claims||0)+' claims</span><span>'+d.decided+' merge decisions made</span></div></div></div>';
     h+='<div class="chips" style="margin-top:8px">'+chip(tab==='ideas',link({tab:'',n:''}),'Ranked ideas')+chip(tab==='review',link({tab:'review',n:''}),'Review duplicates <small>'+n(d.queue)+'</small>')+'</div>';
@@ -76,11 +76,11 @@ function index(el,P){
     var rows=d.ideas.map(function(i,k){
       return '<tr><td class="num" style="color:var(--mute)">'+(k+1)+'</td><td style="max-width:300px">'+ilink(i)+(i.nm?' <small style="color:var(--mute)" title="merged ideas">+'+i.nm+'</small>':'')+(i.def?'<div style="font-size:12px;color:var(--mute)">'+short(i.def,110)+'</div>':'')+'</td>'+
         '<td class="num"><a href="'+esc(Z.link('idea',i.slug))+'" title="papers that mention it">'+(i.np||'')+'</a></td><td style="white-space:nowrap">'+stack(i)+'</td>'+
-        '<td>'+(i.contested?'<a href="'+esc(link({contested:'1',n:''}))+'" title="papers disagree: filter" style="color:var(--c4)">⚡ '+i.contested+'</a>':'')+'</td>'+
+        evcells(i)+'<td>'+(i.contested?'<a href="'+esc(link({contested:'1',n:''}))+'" title="papers disagree: filter" style="color:var(--c4)">⚡ '+i.contested+'</a>':'')+'</td>'+
         '<td>'+(i.basis?'<a href="'+esc(link({basis:i.basis,n:''}))+'" title="'+i.meas+' measured, '+i.asrt+' asserted, '+i.cited+' cited claims"><small>'+i.basis+'</small></a>':'')+'</td>'+
         '<td style="white-space:nowrap" title="'+esc(impTip({score:i.score,evidence:i.imp.evidence,measured:i.meas,asserted:i.asrt,cited:i.cited,citations:i.imp.citations,citations_raw:i.imp.citations_raw,n_papers:i.imp.n_papers,contested:i.imp.contested,mentions:i.imp.mentions}))+'"><a href="'+esc(Z.link('idea',i.slug))+'">'+impbar({imp:{score:i.score}},d.max)+'</a></td>'+
         '<td><a href="'+esc(link({status:i.status,n:''}))+'"><small>'+esc(i.status)+'</small></a></td></tr>'});
-    h+='<section class="panel" style="margin-top:10px"><p style="margin:0 0 6px;font-size:13px"><b>'+n(d.total)+'</b> ideas'+(d.total>lim?', top '+lim:'')+'</p>'+Z.tbl(['>#','Idea','>Papers','Claims works / not / mixed','Disagree','Evidence','Importance','Status'],rows,'No ideas match.')+
+    h+='<section class="panel" style="margin-top:10px"><p style="margin:0 0 6px;font-size:13px"><b>'+n(d.total)+'</b> ideas'+(d.total>lim?', top '+lim:'')+'</p>'+Z.tbl(['>#','Idea','>Papers','Claims works / not / mixed','>Results','>Median gain','>% better','Disagree','Evidence','Importance','Status'],rows,'No ideas match.')+
       (d.total>lim?'<p><a href="'+esc(link({n:String(lim+300)}))+'">Show more ('+n(d.total-lim)+' left)</a></p>':'')+
       '<p style="font-size:12px;color:var(--mute);margin:8px 0 0;max-width:110ch">Claims bar: green works, red does not work, amber mixed, grey no clear effect (a claim "A vs B" counts for both, flipped for B); click it to read them. ⚡ = two papers disagree on the same counterpart and outcome. Evidence = strongest basis among its claims (measured in the paper beats asserted beats cited). Importance: hover for the breakdown (formula in docs/PAPERS.md). Most ideas have no claims until their papers are read.</p></section>';
     el.innerHTML=h;
@@ -104,6 +104,45 @@ function adoption(box,i){
       '<div style="font-size:12px;color:var(--mute)">Share of models released each year that have it. Matched by name to a catalogue feature; detector shared with the feature page.</div>';
     if(Z.adopt)Z.adopt.one(row,'half').then(function(x){if(x){var d=document.createElement('div');d.style.marginTop='10px';d.innerHTML='<b>Per half-year</b>'+Z.adopt.panel(x,x.PD);box.appendChild(d)}})}).catch(function(e){box.innerHTML+='<p style="color:var(--mute)">Adoption not available: '+esc(e.message)+'</p>'})}
 
+
+/* evidence: structured results with numbers (table idea_results); every value links to the idea's Evidence section */
+function evcells(i){var e=(window.__EV||{})[i.slug],L=esc(Z.link('idea',i.slug,{ev:'1'}));
+  if(!e)return '<td></td><td></td><td></td>';
+  return '<td class="num"><a href="'+L+'" title="'+e.n+' results from '+e.papers+' papers">'+e.n+'</a></td>'+
+    '<td class="num">'+(e.median_gain==null?'':'<a href="'+L+'" style="color:'+(e.median_gain>0?'var(--c2)':e.median_gain<0?'var(--c4)':'var(--mute)')+'" title="median relative change of A vs the baseline, metric direction applied">'+(e.median_gain>0?'+':'')+e.median_gain+'%</a>')+'</td>'+
+    '<td class="num"><a href="'+L+'" title="'+e.better+' better, '+e.worse+' worse, '+e.same+' no change">'+e.pct_better+'%</a></td>'}
+var GROUPS={};
+function bkey(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function fnum(x){var a=Math.abs(x);return (x>0?'+':x<0?'−':'')+(a>=100?a.toFixed(0):a>=10?a.toFixed(1):+a.toPrecision(3))}
+function forest(box,i){
+  get('api/idea-results?slug='+encodeURIComponent(i.slug)).then(function(D){
+    var R=D.results||[],S=D.summary||{};
+    if(!R.length){box.innerHTML+='<p style="color:var(--mute)">No numeric results extracted for this idea yet.</p>';return}
+    var COL={better:'var(--c2)',worse:'var(--c4)',same:'var(--mute)'},LAB={better:'better',worse:'worse',same:'no change'};
+    var g=R.map(function(r){return Math.abs(r.gain==null?0:r.gain)}).sort(function(a,b){return a-b}),cap=Math.max(5,g[Math.floor(g.length*.9)]||5);
+    var groups={},order=[];R.forEach(function(r){var k=bkey(r.benchmark)||'other';if(!groups[k]){groups[k]={name:r.benchmark||'other',rows:[]};order.push(k)}groups[k].rows.push(r)});
+    order.sort(function(a,b){return groups[b].rows.length-groups[a].rows.length});
+    var W=220,H=14,z=W/2;
+    function plot(r){var v=r.gain==null?0:r.gain,c=Math.max(-cap,Math.min(cap,v)),w=Math.abs(c)/cap*(z-4),x=c>=0?z:z-w;
+      return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(LAB[r.direction])+' '+esc(String(r.gain))+'%"><line x1="'+z+'" x2="'+z+'" y1="0" y2="'+H+'" stroke="var(--line)"/>'+
+        '<rect x="'+x.toFixed(1)+'" y="2" width="'+Math.max(2,w).toFixed(1)+'" height="'+(H-4)+'" rx="2" fill="'+COL[r.direction]+'"'+(Math.abs(v)>cap?' opacity=".6"':'')+'><title>'+esc(LAB[r.direction])+(r.gain==null?'':', '+(v>0?'+':'')+r.gain+'% relative')+(Math.abs(v)>cap?' (bar clipped)':'')+'</title></rect>'+(Math.abs(v)>cap?'<text x="'+(c>0?W-1:1)+'" y="11" font-size="10" text-anchor="'+(c>0?'end':'start')+'" fill="var(--bg)">'+(c>0?'▶':'◀')+'</text>':'')+'</svg>'}
+    var pt={};(i.papers||[]).forEach(function(p){pt[p.id]=p.title});
+    var h='<p style="margin:0 0 6px;font-size:14px"><b>'+S.n+'</b> results from <b>'+S.papers+'</b> papers: <b style="color:var(--c2)">'+S.better+' better</b>, <b style="color:var(--c4)">'+S.worse+' worse</b>, <b style="color:var(--mute)">'+S.same+' no change</b>'+(S.median_gain==null?'':' · median '+(S.median_gain>0?'+':'')+S.median_gain+'%')+'</p>'+
+      '<div style="font-size:12px;color:var(--mute);margin-bottom:6px">Bars: relative change of the idea (A) against its baseline (B), metric direction applied, so right = better; axis ±'+cap.toFixed(0)+'% (clipped bars are paler). Each row opens the table row in the paper.</div>';
+    function row(r){var u=r.unit==='%'?'%':'',lnk=esc(Z.link('read',r.paper,{idea:i.slug,a:r.anchor}));
+      return '<div style="display:grid;grid-template-columns:minmax(160px,1.2fr) '+W+'px 230px minmax(110px,.8fr) minmax(110px,.8fr);gap:10px;align-items:center;font-size:12px;padding:2px 0;border-top:1px solid var(--line)">'+
+        '<span title="'+esc(r.comparison+' · '+(r.metric||'')+(r.setting?' · '+r.setting:''))+'">'+esc(r.a_label)+' <span style="color:var(--mute)">vs</span> '+esc(r.b_label)+'</span>'+plot(r)+
+        '<a href="'+lnk+'" class="mono" style="color:'+COL[r.direction]+'" title="'+esc(r.quote)+'">'+esc(String(r.value_a)+u)+' vs '+esc(String(r.value_b)+u)+' ('+fnum(r.delta)+(r.gain==null?'':', '+fnum(r.gain)+'%')+')</a>'+
+        '<span style="color:var(--mute)">'+esc(r.scale||'')+'</span><a href="'+lnk+'" title="'+esc(pt[r.paper]||r.paper)+'">'+esc(r.paper)+' '+esc(r.anchor||'')+'</a></div>'}
+    var shown=0;
+    order.forEach(function(k){var G=groups[k];if(shown>=80)return;
+      h+='<h4 style="margin:12px 0 2px;font-size:13px">'+esc(G.name)+' <small style="font-weight:400;color:var(--mute)">'+G.rows.length+'</small></h4>';
+      G.rows.slice(0,Math.max(1,80-shown)).forEach(function(r){h+=row(r);shown++})});
+    if(R.length>shown)h+='<p style="font-size:12px;color:var(--mute)">'+(R.length-shown)+' more results not drawn; the biggest groups come first.</p>';
+    var d=document.createElement('div');d.innerHTML=h;box.appendChild(d);
+    if(location.hash.indexOf('ev=1')>=0)box.scrollIntoView();
+  }).catch(function(){box.innerHTML+='<p style="color:var(--mute)">Evidence is not available.</p>'})}
+
 function page(el,slug){
   el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';
   return get('api/idea?slug='+encodeURIComponent(slug)).catch(function(){return null}).then(function(i){
@@ -118,6 +157,7 @@ function page(el,slug){
     if(i.parent||i.children.length)h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Place in the tree</h3>'+(i.parent?'<p style="margin:0 0 6px">Parent: '+nlink(i.parent)+'</p>':'')+
       (i.children.length?'<div class="chips">'+i.children.map(function(c){return '<a class="fl vchip" href="'+esc(Z.link('idea',c))+'">'+esc(NM[c]||c)+'</a>'}).join('')+'</div>':'')+'</section>';
     h+='<section class="panel detail" id="adopt" style="margin-top:10px"><h3 class="h3">Used by models <small>adoption in the model catalogue</small></h3></section>';
+    h+='<section class="panel detail" id="evidence" style="margin-top:10px"><h3 class="h3">Evidence <small>numbers from paper tables and claims, with the row they come from</small></h3></section>';
     h+=impbox(i);
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Papers <small>'+i.papers.length+'; reading view filtered to this idea</small></h3>'+
       Z.tbl(['Paper','>Mentions',''],i.papers.map(function(p){return '<tr><td>'+plink(p)+' <small class="mono" style="color:var(--mute)">'+esc(p.id)+'</small></td><td class="num">'+(p.n||'')+'</td><td>'+(p.n?'<a href="'+esc(Z.link('read',p.id,{idea:i.slug}))+'">read</a>':'')+'</td></tr>'}),'No paper yet.')+'</section>';
@@ -135,7 +175,7 @@ function page(el,slug){
                 '<div style="font-size:12px;color:var(--mute)">'+esc(c.basis)+(c.conditions?' · '+esc(c.conditions):'')+' · <a href="'+esc(Z.link('read',c.paper,{idea:i.slug}))+'">'+short(pt[c.paper]||c.paper,60)+'</a> · “'+short(c.quote,160)+'”</div></div>'}).join('')}).join('')+'</section>'}
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Quotes <small>first '+i.quotes.length+' of '+n(i.mentions)+'</small></h3>'+
       (i.quotes.length?i.quotes.map(function(x){return '<blockquote style="margin:8px 0;padding-left:10px;border-left:3px solid var(--line);max-width:100ch;font-size:13px">“'+esc(x.quote)+'”<div style="font-size:12px;color:var(--mute)">'+esc(REL[x.rel]||x.rel)+' · <a href="'+esc(Z.link('read',x.paper,{idea:i.slug}))+'">'+esc(x.paper)+'</a></div></blockquote>'}).join(''):'<div class="empty">No labelled paragraph mentions this idea yet.</div>')+'</section>';
-    el.innerHTML=h;adoption(el.querySelector('#adopt'),i);
+    el.innerHTML=h;adoption(el.querySelector('#adopt'),i);forest(el.querySelector('#evidence'),i);
   })}
 
 Z.view('ideas',{title:'Ideas',nav:true,render:function(el,arg,P){return index(el,P||{})}});

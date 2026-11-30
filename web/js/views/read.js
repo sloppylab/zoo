@@ -1,4 +1,4 @@
-/* read.js: the fine-grained reading view of one paper. Route: #/read/<arxiv>?type=<t>&idea=<slug>&key=1
+/* read.js: the fine-grained reading view of one paper. Route: #/read/<arxiv>?type=<t>&idea=<slug>&key=1&a=<anchor> (a scrolls to and outlines that chunk)
    Every chunk (paragraph, table, caption) with its label from GET /api/paper-labels?id= (pilot: scripts/pilot/label_paragraphs.py):
    type, plain summary, concepts with relation, claims (v3) or evidence (v1/v2), links to other chunks, citations. Left: minimap coloured by type.
    Right: ideas index (click = filter). Original text one click away. */
@@ -67,7 +67,8 @@ function render(el,ax,P){
       var main=Object.keys(i.rels).sort(function(a,b){return i.rels[b]-i.rels[a]})[0];
       return '<div style="font-size:13px;margin:3px 0"><a href="'+esc(q({idea:fidea===i.slug?'':i.slug}))+'"'+(fidea===i.slug?' style="font-weight:700"':'')+'>'+esc(i.name)+'</a> <small style="color:var(--mute)">'+i.n+' · '+esc(REL[main]||main)+'</small></div>'}).join('')+'</div>';
     h+='<div style="display:grid;grid-template-columns:18px minmax(0,1fr) 260px;gap:16px;margin-top:10px">'+mm+'<section>'+body+'</section>'+side+'</div>';
-    el.innerHTML=h;
+    el.innerHTML=h;Z.readBtn&&Z.readBtn(el,ax);
+    if(P.a){var ta=document.getElementById('c-'+P.a);if(ta)setTimeout(function(){ta.scrollIntoView({block:'center'});ta.style.outline='2px solid var(--accent)'},50)}
     el.querySelectorAll('[data-jump]').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById('c-'+a.dataset.jump);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.style.outline='2px solid var(--accent)';setTimeout(function(){t.style.outline=''},1500)}}});
   })}
 Z.view('read',{title:'Read paper',nav:false,group:'papers',render:function(el,arg,P){if(!arg){location.replace(Z.link('read','2401.02954'));return}return render(el,arg,P)}});
