@@ -162,6 +162,7 @@ function page(el,slug){
       (i.children.length?'<div class="chips">'+i.children.map(function(c){return '<a class="fl vchip" href="'+esc(Z.link('idea',c))+'">'+esc(NM[c]||c)+'</a>'}).join('')+'</div>':'')+'</section>';
     h+='<section class="panel detail" id="adopt" style="margin-top:10px"><h3 class="h3">Used by models <small>adoption in the model catalogue</small></h3></section>';
     h+='<section class="panel detail" id="evidence" style="margin-top:10px"><h3 class="h3">Evidence <small>numbers from paper tables and claims, with the row they come from</small></h3></section>';
+    h+='<section class="panel detail" id="effects" style="margin-top:10px"><h3 class="h3">Does it work? <small>baseline vs baseline + this idea in ablation tables, grouped by model scale · <a href="'+esc(Z.link('effect',i.slug))+'">full page</a> · <a href="'+esc(Z.link('effects'))+'">all ideas</a></small></h3></section>';
     h+=impbox(i);
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Papers <small>'+i.papers.length+'; reading view filtered to this idea</small></h3>'+
       Z.tbl(['Paper','>Mentions',''],i.papers.map(function(p){return '<tr><td>'+plink(p)+' <small class="mono" style="color:var(--mute)">'+esc(p.id)+'</small></td><td class="num">'+(p.n||'')+'</td><td>'+(p.n?'<a href="'+esc(Z.link('read',p.id,{idea:i.slug}))+'">read</a>':'')+'</td></tr>'}),'No paper yet.')+'</section>';
@@ -179,7 +180,7 @@ function page(el,slug){
                 '<div style="font-size:12px;color:var(--mute)">'+esc(c.basis)+(c.conditions?' · '+esc(c.conditions):'')+' · <a href="'+esc(Z.link('read',c.paper,{idea:i.slug}))+'">'+short(pt[c.paper]||c.paper,60)+'</a> · “'+short(c.quote,160)+'”</div></div>'}).join('')}).join('')+'</section>'}
     h+='<section class="panel detail" style="margin-top:10px"><h3 class="h3">Quotes <small>first '+i.quotes.length+' of '+n(i.mentions)+'</small></h3>'+
       (i.quotes.length?i.quotes.map(function(x){return '<blockquote style="margin:8px 0;padding-left:10px;border-left:3px solid var(--line);max-width:100ch;font-size:13px">“'+esc(x.quote)+'”<div style="font-size:12px;color:var(--mute)">'+esc(REL[x.rel]||x.rel)+' · <a href="'+esc(Z.link('read',x.paper,{idea:i.slug}))+'">'+esc(x.paper)+'</a></div></blockquote>'}).join(''):'<div class="empty">No labelled paragraph mentions this idea yet.</div>')+'</section>';
-    el.innerHTML=h;adoption(el.querySelector('#adopt'),i);forest(el.querySelector('#evidence'),i);
+    el.innerHTML=h;adoption(el.querySelector('#adopt'),i);forest(el.querySelector('#evidence'),i);if(Z.effects)Z.effects.chart(el.querySelector('#effects'),i.slug,{idea:1});
   })}
 
 Z.view('ideas',{title:'Ideas',nav:true,render:function(el,arg,P){return index(el,P||{})}});
