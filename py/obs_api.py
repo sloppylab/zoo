@@ -1,12 +1,20 @@
 """JSON for the pipeline page (#/pipeline): summary() for /api/obs and one_run() for /api/obs/run?id=. Reads data/obs.db (py/obs.py); stdlib only."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import os, json, time, glob, pgdb
+import os, json, time, glob, threading, pgdb
 import obs, pipeline_stages
 
 QUALITY = {"parse": ["chunks", "tables", "other_share"], "label": ["aligned_pct", "quote_ok_pct", "claims_kept_pct"], "resolve": ["judged", "new_ideas", "ideas_kept_pct"]}
 
 
+_FUNNEL = [0.0, None]
+
+
 def funnel(root, dbpath):
+    if time.time() - _FUNNEL[0] < 60: return _FUNNEL[1]   # walks 4k library dirs + counts 1M papers: at most once a minute
+    _FUNNEL[:] = [time.time(), _funnel(root, dbpath)]; return _FUNNEL[1]
+
+
+def _funnel(root, dbpath):
     f = p = l = r = 0; stuck_l, stuck_r = [], []
     for st in glob.glob(os.path.join(root, "library", "arxiv", "*", "*", "status.json")):
         d = os.path.dirname(st); ax = os.path.basename(d)
@@ -26,6 +34,9 @@ def _run_row(r):
     keys = ("id", "batch", "step", "item", "version", "host", "pid", "started", "heartbeat", "ended", "status", "error", "log")
     o = dict(zip(keys, r))
     return o
+
+
+_STAGES = [0.0, None]; _BUSY = threading.Event()
 
 
 def summary(root, dbpath, c=None):
@@ -55,12 +66,22 @@ def summary(root, dbpath, c=None):
     for step, keys in QUALITY.items():
         for k in keys:
             sts = {"parse": ("parse",), "label": ("label", "resolve"), "resolve": ("resolve",)}[step]   # label stats are printed by the resolve process
-            q = "select r.id, r.item, r.started, r.version, m.value from metrics m join runs r on r.id=m.run_id where m.key=? and m.value is not null and r.item is not null and r.step in (%s)" % ",".join("?" * len(sts))
-            qual[step + "." + k] = [{"run": i, "ax": it, "ts": ts, "ver": v, "v": val} for i, it, ts, v, val in c.execute(q, (k,) + sts)]
+            q = "select r.id, r.item, r.started, r.version, m.value from metrics m join runs r on r.id=m.run_id where m.key=? and m.value is not null and r.item is not null and r.step in (%s) order by r.started" % ",".join("?" * len(sts))
+            qual[step + "." + k] = [{"run": i, "ax": it, "ts": ts, "ver": v, "v": val} for i, it, ts, v, val in c.execute(q, (k,) + sts)][-500:]   # latest 500 points per metric keep the page light
     evals = [{"ts": ts, "suite": su, "method": me, "metric": mt, "v": v, "git": g} for ts, su, me, mt, v, g in c.execute("select ts,suite,method,metric,value,git from evals order by ts")]
     runs_n = {s: n for s, n in c.execute("select step, count(*) from runs group by 1")}
     try:
-        db = pgdb.connect("file:%s?mode=ro" % dbpath, uri=True); stages = pipeline_stages.build(root, db, c, now); db.close()
+        # catalogue-wide counts scan 1M papers (~8 s): serve the cached copy, rebuild in the background at most every 5 min
+        def rebuild():
+            try:
+                cc = obs.connect(); db = pgdb.connect("file:%s?mode=ro" % dbpath, uri=True)
+                _STAGES[:] = [time.time(), pipeline_stages.build(root, db, cc, time.time())]; db.close()
+            finally: _BUSY.clear()
+        if _STAGES[1] is None:
+            _BUSY.set(); rebuild()
+        elif time.time() - _STAGES[0] > 300 and not _BUSY.is_set():
+            _BUSY.set(); threading.Thread(target=rebuild, daemon=True).start()
+        stages = _STAGES[1]
     except Exception as e: stages = {"now": now, "stages": [], "error": str(e)}
     try:
         import sources; srcs = sources.status(c, now)
