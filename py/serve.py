@@ -252,7 +252,7 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     threading.Thread(target=watcher, daemon=True).start()
     def _warm():  # fill the papers / ideas caches so the first page load is fast
-        try: papers_api.list_page(DB, ROOT, dbkey()); ideas_api.build_index(ROOT, DB)
+        try: papers_api.library_state(ROOT); papers_api.list_page(DB, ROOT, dbkey()); ideas_api.build_index(ROOT, DB)
         except Exception as e: log("warm failed: %s" % e)
     threading.Thread(target=_warm, daemon=True).start()
     log("catalogue on http://127.0.0.1:%d  (db %s)" % (port, DB)); ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
