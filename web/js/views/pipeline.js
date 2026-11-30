@@ -131,11 +131,11 @@ var SRC_COL={fresh:'var(--c2)',running:'var(--c1)',stale:'var(--c3)',failing:'va
 function sourcesTable(R,now){
   if(!R.length)return '<div class="empty">No source list.</div>';
   var ord={failing:0,stale:1,never:2,running:3,fresh:4},S=R.slice().sort(function(a,b){return ord[a.status]-ord[b.status]});
-  return '<div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr style="text-align:left;color:var(--mute)"><th>Source</th><th>Cadence</th><th>State</th><th>Last success</th><th>Age / limit</th><th>Rows +/~</th><th>Run</th></tr></thead><tbody>'+S.map(function(r){
+  return '<div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr style="text-align:left;color:var(--mute)"><th>Source</th><th>Cadence</th><th>State</th><th>Last success</th><th>Age / limit</th><th>Rows +/~</th><th>Down</th><th>Run</th></tr></thead><tbody>'+S.map(function(r){
     var lim=r.limit?ago(now-r.limit,now):'';
     return '<tr style="border-top:1px solid var(--line)"><td title="'+esc(r.pulls)+'"><b>'+esc(r.name)+'</b>'+(r.heavy?' <small style="color:var(--mute)">heavy</small>':'')+'<div style="color:var(--mute);font-size:11px">'+esc(r.id)+(r.own?' via '+esc(r.own):'')+'</div></td><td>'+esc(r.cadence)+'</td>'+
       '<td><span style="color:'+SRC_COL[r.status]+'">&#9679;</span> '+esc(r.status)+(r.error?'<div style="color:var(--mute);font-size:11px;max-width:260px">'+esc(r.error.slice(0,120))+'</div>':'')+'</td><td>'+(r.last_ok?when(r.last_ok):'-')+'</td><td>'+(r.age!=null?ago(now-r.age,now):'-')+' / '+lim+'</td>'+
-      '<td>'+(r.rows_added!=null?nf(r.rows_added)+' / '+nf(r.rows_changed):'-')+'</td><td>'+(r.run?'<a href="api/obs/run?id='+r.run+'" target="_blank" rel="noopener" title="run record with metrics and the log tail">log</a>':'-')+' '+copyBtn(r.cmd||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+      '<td>'+(r.rows_added!=null?nf(r.rows_added)+' / '+nf(r.rows_changed):'-')+'</td><td>'+(r.bytes_down!=null?(r.bytes_down>=1e6?(r.bytes_down/1e6).toFixed(1)+' MB':Math.round(r.bytes_down/1e3)+' kB'):'-')+'</td><td>'+(r.run?'<a href="api/obs/run?id='+r.run+'" target="_blank" rel="noopener" title="run record with metrics and the log tail">log</a>':'-')+' '+copyBtn(r.cmd||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 
 function render(el,arg,P){
   P=P||{};el.innerHTML='<section class="panel detail"><div class="empty">Loading pipeline state…</div></section>';

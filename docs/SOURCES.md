@@ -11,13 +11,13 @@ Network guard: heavy sources (HF bulk, Kaggle dump, big GCS) are skipped on a me
 | `benchmarks` (heavy) | Epoch AI, LMArena, HF eval results and OpenRouter offerings into eval_results | daily | `py py/import_benchmarks.py --full` | never recorded (never) |
 | `artificialanalysis` | artificialanalysis.ai model leaderboard (indices, speed, price) | daily | `py py/import_aa.py` | 2026-11-30 01:02 (fresh) |
 | `llmstats` | vendor-reported benchmark scores per model (aggregator) | daily | `py py/import_llmstats.py` | 2026-11-30 01:04 (fresh) |
-| `terminal-bench` | tbench.ai leaderboard | daily | `py py/import_tbench.py` | 2026-11-30 01:04 (fresh) |
+| `terminal-bench` | tbench.ai leaderboard | daily | `py py/import_tbench.py` | 2026-11-30 01:36 (fresh) |
 | `swe-boards` | software-engineering leaderboards | daily | `py py/import_swe.py` | 2026-11-30 01:04 (fresh) |
 | `more-boards` | further independent leaderboards | daily | `py py/import_more.py` | 2026-11-30 01:05 (fresh) |
 | `boards` | leaderboards that expose data in the page or CSV | daily | `py py/import_boards.py` | 2026-11-30 01:05 (fresh) |
 | `openllm` (heavy) | HF open-llm-leaderboard v2 and v1 (lm-eval-harness) | daily | `py py/import_openllm.py` | never recorded (never) |
 | `helm` (heavy) | crfm-helm-public GCS releases (lite, classic, mmlu, capabilities, safety) | daily | `py py/import_helm.py` | never recorded (never) |
-| `evalplus` | HumanEval(+), MBPP(+) pass@1 from evalplus.github.io/results.json | daily | `py py/import_evalplus.py` | 2026-11-30 01:05 (fresh) |
+| `evalplus` | HumanEval(+), MBPP(+) pass@1 from evalplus.github.io/results.json | daily | `py py/import_evalplus.py` | 2026-11-30 01:36 (fresh) |
 | `model-card-readme` | benchmark tables in each open model's own README (raw_imports) into eval_results | daily | `py py/import_readme.py` | 2026-11-30 01:05 (fresh) |
 | `model-card-tables` | benchmark-per-row tables in open models' READMEs into eval_results | daily | `py py/import_card_tables.py` | 2026-11-30 01:05 (fresh) |
 | `model-specs` | hidden size, layers, params of open models lacking them (config.json + safetensors total) into model_params | daily | `py py/import_model_specs.py fetch && py py/import_model_specs.py apply` | 2026-11-30 01:05 (fresh) |

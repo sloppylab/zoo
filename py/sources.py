@@ -7,7 +7,8 @@
 
 Per-source isolation: each source is its own subprocess and its own obs run (step `import`, item = source id, batch = cadence, metrics
 rows_added / rows_changed / rows_deleted from Postgres table stats of schema `live`, duration_s, attempts). One failure never stops the others;
-the exit code is 1 when any failed. Network guard: heavy sources are skipped on a metered link (cellular or an iPhone hotspot: default gateway
+the exit code is 1 when any failed. Download cap: each source is aborted above ZOO_SOURCE_MAX_MB (default 500; per source `cap_mb`); bytes are the default interface's rx delta during the run (upper bound), metric bytes_down.
+Network guard: heavy sources are skipped on a metered link (cellular or an iPhone hotspot: default gateway
 172.20.10.x, interface pdp_ip*), offline skips every network source, an undetectable link runs heavy ones only before 7:00. Override: ZOO_METERED=1|0.
 Sources run elsewhere (own=...) are listed so their freshness shows, but the runner does not start them."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,8 +20,8 @@ PY = ".venv/bin/python -I"
 DB = "registry.db"   # argument kept by the legacy importers; ignored (Postgres)
 
 
-def S(id, name, pulls, cadence, cmd, heavy=False, net=True, own=None, step="import", item=None):
-    return dict(id=id, name=name, pulls=pulls, cadence=cadence, cmd=cmd, heavy=heavy, net=net, own=own, step=step, item=item or id)
+def S(id, name, pulls, cadence, cmd, heavy=False, net=True, own=None, step="import", item=None, cap_mb=None):
+    return dict(id=id, name=name, pulls=pulls, cadence=cadence, cmd=cmd, heavy=heavy, net=net, own=own, step=step, item=item or id, cap_mb=cap_mb)
 
 
 SOURCES = [
@@ -100,6 +101,38 @@ def skip_reason(s, state, hour):
 
 
 # ---------------------------------------------------------------- runner
+def cap_bytes(s): return int(float(s.get("cap_mb") or os.environ.get("ZOO_SOURCE_MAX_MB") or 500) * 1e6)   # per-source download cap, default 500 MB
+
+
+def rx_bytes():
+    """Bytes received on the default interface so far (netstat -ib). Sources run one after another, so the delta over a run is that source's download
+    (plus whatever else the Mac downloads meanwhile: an upper bound). None when unreadable."""
+    try:
+        ifc = (re.search(r"interface:\s*(\S+)", subprocess.run(["route", "-n", "get", "default"], capture_output=True, text=True, timeout=5).stdout) or [0, ""])[1]
+        for ln in subprocess.run(["netstat", "-ib", "-I", ifc], capture_output=True, text=True, timeout=5).stdout.splitlines()[1:]:
+            f = ln.split()
+            if len(f) >= 10 and f[2].startswith("<Link"): return int(f[6] if len(f) == 11 else f[5])   # Ibytes (column shifts when Address is empty)
+    except Exception: pass
+    return None
+
+
+def run_capped(cmd, cwd, env, lf, cap):
+    """Run cmd in its own process group, sampling rx bytes every 2 s; kill the group when the cap is exceeded. -> (rc, bytes, capped)"""
+    import signal
+    p = subprocess.Popen(["sh", "-c", cmd], cwd=cwd, env=env, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True); r0 = rx_bytes(); t0 = time.time(); used = 0
+    while True:
+        try: rc = p.wait(timeout=2); break
+        except subprocess.TimeoutExpired: pass
+        r = rx_bytes(); used = (r - r0) if (r is not None and r0 is not None) else used
+        if used > cap or time.time() - t0 > 7200:
+            os.killpg(p.pid, signal.SIGTERM); time.sleep(3)
+            try: os.killpg(p.pid, signal.SIGKILL)
+            except Exception: pass
+            p.wait(); lf.write("!! aborted: %s\n" % ("byte cap %d MB exceeded (%d MB)" % (cap // 1e6, used // 1e6) if used > cap else "timeout")); return 124, used, used > cap
+    r = rx_bytes(); used = (r - r0) if (r is not None and r0 is not None) else used
+    return rc, max(0, used), False
+
+
 def _tup(db):
     r = db.execute("select coalesce(sum(n_tup_ins),0), coalesce(sum(n_tup_upd),0), coalesce(sum(n_tup_del),0) from pg_stat_user_tables where schemaname='live'").fetchone()
     return [int(x) for x in r]
@@ -115,7 +148,7 @@ def run_one(s, state, force=False):
     env = dict(os.environ); env["ZOO"] = zoo
     env["ZOO_DB_URL"] = "postgresql://rumata@localhost:5433/zoo?options=-csearch_path%3Dlive" if "$ZOO" in s["cmd"] else "postgresql://rumata@localhost:5433/zoo"
     env["PATH"] = os.path.expanduser("~/.cargo/bin") + ":/opt/homebrew/bin:/usr/local/bin:" + env.get("PATH", "")
-    db = pgdb.connect(autocommit=True); t0 = time.time(); rc = None; attempts = 0
+    db = pgdb.connect(autocommit=True); t0 = time.time(); rc = None; attempts = 0; nbytes = 0
     # Writers queue per target instead of deadlocking: one session-level advisory lock per source id, plus 'paper_load' for anything touching papers
     # (same key as `zoo paper load`). Held on this connection until the run ends.
     for k in sorted({"src:" + s["id"]} | ({"paper_load"} if "paper " in (s["cmd"] or "") else set())): db.execute("select pg_advisory_lock(hashtext(?))", (k,))
@@ -124,17 +157,16 @@ def run_one(s, state, force=False):
         with open(os.path.join(ROOT, logrel), "a") as lf:
             for attempts in (1, 2):   # one retry after a pause: 429 / flaky hosts
                 lf.write("== %s attempt %d: %s\n" % (time.strftime("%F %T"), attempts, s["cmd"])); lf.flush()
-                try: rc = subprocess.run(["sh", "-c", s["cmd"]], cwd=ROOT, env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=7200).returncode
-                except subprocess.TimeoutExpired: rc = 124; lf.write("!! timeout\n")
-                if rc == 0 or not s["net"]: break
+                rc, nb, capped = run_capped(s["cmd"], ROOT, env, lf, cap_bytes(s) - nbytes); nbytes += nb
+                if rc == 0 or not s["net"] or capped: break
                 if attempts == 1: lf.write("!! exit %s, retry in 90 s\n" % rc); lf.flush(); time.sleep(90)
         time.sleep(1.5); a = _tup(db)   # stats flush
         d = [max(0, a[i] - b[i]) for i in range(3)]
-        r.metrics(dict(rows_added=d[0], rows_changed=d[1], rows_deleted=d[2], duration_s=round(time.time() - t0, 1), attempts=attempts, exit=rc))
+        r.metrics(dict(rows_added=d[0], rows_changed=d[1], rows_deleted=d[2], bytes_down=nbytes, duration_s=round(time.time() - t0, 1), attempts=attempts, exit=rc))
         if rc != 0:
             tail = "".join(open(os.path.join(ROOT, logrel), errors="replace").readlines()[-3:]).strip()[-300:]
             r.end("error", "exit %s: %s" % (rc, tail))
-    print("-- %s %s (%ds, +%d rows, ~%d changed)" % ("ok" if rc == 0 else "!! FAILED", s["id"], time.time() - t0, d[0], d[1]), flush=True)
+    print("-- %s %s (%ds, +%d rows, ~%d changed, %.1f MB down)" % ("ok" if rc == 0 else "!! FAILED", s["id"], time.time() - t0, d[0], d[1], nbytes / 1e6), flush=True)
     return dict(id=s["id"], status="ok" if rc == 0 else "error", secs=time.time() - t0, added=d[0], changed=d[1])
 
 
@@ -170,7 +202,7 @@ def status(c=None, now=None):
         else: st = "stale"
         out.append(dict(id=s["id"], name=s["name"], pulls=s["pulls"], cadence=s["cadence"], heavy=s["heavy"], own=s["own"], cmd=s["cmd"] or s["own"], status=st,
                         last_ok=(ok[3] or ok[2]) if ok else None, age=age, run=last[0] if last else None, ok_run=ok[0] if ok else None, error=(last[5] if last and last[1] != "ok" else None),
-                        rows_added=m.get("rows_added"), rows_changed=m.get("rows_changed"), secs=m.get("duration_s"), limit=fresh_limit(s["cadence"])))
+                        rows_added=m.get("rows_added"), rows_changed=m.get("rows_changed"), bytes_down=m.get("bytes_down"), secs=m.get("duration_s"), limit=fresh_limit(s["cadence"])))
     return out
 
 
