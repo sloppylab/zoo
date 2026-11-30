@@ -1,18 +1,21 @@
 //! `zoo paper extract`: `parsed/doc.json` -> `extract/<pass>.<ver>.json`, one file per independent pass (ideas, specs,
 //! data, evals). Each pass reads only the chunks its role/kind selection names, splits them into requests under a
 //! character budget, and is skipped when its file already exists for the same input sha (a hash of exactly what the
-//! pass would send) and version. Model: `deepseek-v4.1-flash` via OpenCode Go only. Every item carries an anchor and a
+//! pass would send) and version. Model: Claude Haiku through the Claude Code CLI on the subscription (`claude`). Every item carries an anchor and a
 //! verbatim quote, checked mechanically (`verify`). Deterministic rules run first (`rules`). No DB writes: loading the
 //! files is `zoo paper load`'s job. Design: docs/PAPERS.md "Extraction passes".
 
 mod batch;
+mod claude;
 mod pass;
 mod rules;
 mod verify;
 
 use std::collections::HashSet;
 use std::path::Path;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result, anyhow, bail};
 use serde_json::{Map, Value, json};
@@ -20,15 +23,10 @@ use sha2::{Digest, Sha256};
 
 use super::latex::{Chunk, Doc};
 use super::{Library, normalize_id};
-use crate::http;
 pub use pass::{ALL as ALL_PASSES, Pass};
 use verify::Stats;
 
-const MODEL: &str = "deepseek-v4.1-flash";
-const ENDPOINT: &str = "https://opencode.ai/zen/go/v1/chat/completions";
-const TIMEOUT: Duration = Duration::from_secs(900);
-/// Flash spends most of its output on reasoning (11k of 14k on the pilot), so the cap must leave room for the JSON.
-const MAX_TOKENS: u64 = 48000;
+const MODEL: &str = claude::MODEL;
 
 /// What a run may do.
 #[derive(Clone, Copy, Default)]
@@ -46,20 +44,6 @@ fn sha_hex(s: &str) -> String {
         .collect()
 }
 
-fn request_body(system: &str, user: &str, json_mode: bool) -> String {
-    let mut body = json!({
-        "model": MODEL,
-        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "temperature": 0,
-        "max_tokens": MAX_TOKENS,
-        "stream": false,
-    });
-    if json_mode {
-        body["response_format"] = json!({"type": "json_object"});
-    }
-    body.to_string()
-}
-
 /// The first JSON object in `text`; tolerates a ```json fence and prose around it.
 fn parse_reply(text: &str) -> Result<Value> {
     let start = text.find('{').context("no JSON object in the reply")?;
@@ -74,68 +58,30 @@ fn parse_reply(text: &str) -> Result<Value> {
     Ok(v)
 }
 
-/// OpenCode Go key: `$OPENCODE_GO_API_KEY`, else `secrets/env` next to the database. Never printed.
-fn api_key(root: &Path) -> Result<String> {
-    if let Ok(k) = std::env::var("OPENCODE_GO_API_KEY")
-        && !k.is_empty()
-    {
-        return Ok(k);
-    }
-    let file = root.join("secrets/env");
-    let text =
-        std::fs::read_to_string(&file).with_context(|| format!("read {} (no OPENCODE_GO_API_KEY)", file.display()))?;
-    text.lines()
-        .filter_map(|l| l.trim().strip_prefix("OPENCODE_GO_API_KEY="))
-        .map(|v| v.trim().trim_matches(['"', '\'']).to_string())
-        .find(|v| !v.is_empty())
-        .ok_or_else(|| anyhow!("OPENCODE_GO_API_KEY missing in {}", file.display()))
-}
-
-/// A random-looking UUID for the `x-opencode-session` header (v4 layout, bits taken from a hash of time, pid, id).
-fn session_id(seed: &str) -> String {
-    let nanos = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_nanos());
-    let h = Sha256::digest(format!("{nanos}{}{seed}", std::process::id()));
-    let mut b = [0u8; 16];
-    b.copy_from_slice(&h[..16]);
-    b[6] = (b[6] & 0x0f) | 0x40;
-    b[8] = (b[8] & 0x3f) | 0x80;
-    let x: String = b.iter().map(|v| format!("{v:02x}")).collect();
-    format!("{}-{}-{}-{}-{}", &x[..8], &x[8..12], &x[12..16], &x[16..20], &x[20..])
-}
-
-/// One chat completion: (assistant text, usage object, other top-level metadata).
-fn chat(client: &http::Client, key: &str, session: &str, system: &str, user: &str) -> Result<(String, Value, Value)> {
-    let auth = format!("Bearer {key}");
-    let headers = [("authorization", auth.as_str()), ("x-opencode-session", session)];
-    let raw = match client.post_json(ENDPOINT, &headers, &request_body(system, user, true), TIMEOUT) {
-        Ok(r) => r,
-        // json mode refused by the endpoint: ask again without it and parse the first object.
-        Err(e) if format!("{e:#}").contains("400") => {
-            client.post_json(ENDPOINT, &headers, &request_body(system, user, false), TIMEOUT)?
-        }
-        Err(e) => return Err(e),
-    };
-    let v: Value = serde_json::from_str(&raw).context("response is not JSON")?;
-    let content = v
-        .pointer("/choices/0/message/content")
-        .and_then(Value::as_str)
-        .with_context(|| format!("response has no choices[0].message.content (usage {})", v["usage"]))?
-        .to_string();
-    if content.trim().is_empty() {
-        bail!(
-            "empty reply, finish_reason {}, usage {}",
-            v.pointer("/choices/0/finish_reason").unwrap_or(&Value::Null),
-            v["usage"]
-        );
-    }
-    let usage = v.get("usage").cloned().unwrap_or(Value::Null);
-    let mut meta = Map::new();
-    for k in ["id", "model", "opencode", "allowance"] {
-        if let Some(x) = v.get(k) {
-            meta.insert(k.into(), x.clone());
+/// One request with rate-limit handling: the gate pauses every worker and the request is asked again (up to 6 times).
+fn ask(gate: &claude::Gate, system: &str, user: &str) -> Result<claude::Reply> {
+    let mut last = String::new();
+    for _ in 0..6 {
+        gate.acquire();
+        let r = claude::chat(system, user);
+        gate.release();
+        match r {
+            Ok(r) => {
+                gate.ok();
+                return Ok(r);
+            }
+            Err(claude::ChatErr::RateLimit(m)) => {
+                let d = gate.rate_limited();
+                eprintln!(
+                    "rate limit ({m}); all workers pause {}s, back to 4 workers",
+                    d.as_secs()
+                );
+                last = m;
+            }
+            Err(claude::ChatErr::Other(e)) => return Err(e),
         }
     }
-    Ok((content, usage, Value::Object(meta)))
+    bail!("rate limit did not clear after 6 pauses: {last}")
 }
 
 fn tokens(usage: &Value, key: &str) -> u64 {
@@ -265,8 +211,7 @@ fn param_keys() -> Vec<String> {
 }
 
 struct Ctx {
-    client: http::Client,
-    key: Option<String>,
+    gate: claude::Gate,
     keys: Vec<String>,
     known: HashSet<String>,
     mode: Mode,
@@ -306,7 +251,7 @@ fn run_one(ctx: &Ctx, lib: &Library, id: &str, pass: Pass) -> Result<Outcome> {
     let key = ctx.keys.clone();
     let system = pass.system(&key);
     let title = doc.title.as_deref().unwrap_or(id);
-    let mut arrays: Map<String, Value> = pass.arrays().iter().map(|k| ((*k).to_string(), json!(()))).collect();
+    let mut arrays: Map<String, Value> = pass.arrays().iter().map(|k| ((*k).to_string(), json!([]))).collect();
     let (mut st, mut reqs, mut errors) = (Stats::default(), Vec::new(), Vec::new());
     let (mut tin, mut tout, mut cost) = (0u64, 0u64, 0.0f64);
     if pass == Pass::Specs {
@@ -315,14 +260,13 @@ fn run_one(ctx: &Ctx, lib: &Library, id: &str, pass: Pass) -> Result<Outcome> {
         st.verified += p.rules.iter().filter(|f| f["verified"] == true).count();
     }
     if !ctx.mode.rules_only {
-        let api = ctx.key.as_deref().context("no API key")?;
         let n = p.requests.len();
         for (i, blocks) in p.requests.iter().enumerate() {
             let mut user = batch::user_message(title, i + 1, n, blocks);
             user.push_str(&p.known_line);
-            let session = session_id(id);
-            match chat(&ctx.client, api, &session, &system, &user) {
-                Ok((content, usage, meta)) => {
+            match ask(&ctx.gate, &system, &user) {
+                Ok(rep) => {
+                    let (content, usage) = (rep.text, rep.usage);
                     let mut reply = match parse_reply(&content) {
                         Ok(r) => r,
                         Err(e) => {
@@ -343,14 +287,11 @@ fn run_one(ctx: &Ctx, lib: &Library, id: &str, pass: Pass) -> Result<Outcome> {
                     }
                     tin += tokens(&usage, "prompt_tokens");
                     tout += tokens(&usage, "completion_tokens");
-                    cost += usage
-                        .pointer("/opencode/list_cost")
-                        .and_then(Value::as_f64)
-                        .unwrap_or(0.0);
+                    cost += rep.cost;
                     reqs.push(json!({
                         "chunks": unique_chunks(blocks).len(),
                         "chars": blocks.iter().map(|b| b.text.len()).sum::<usize>(),
-                        "session": session, "usage": usage, "response_meta": meta,
+                        "usage": usage, "cost": rep.cost,
                     }));
                 }
                 Err(e) => errors.push(format!("request {}: {e:#}", i + 1)),
@@ -395,6 +336,74 @@ fn is_rule_duplicate(item: &Value, rules: &[Value]) -> bool {
         })
 }
 
+#[derive(Default)]
+struct Totals {
+    done: usize,
+    skipped: usize,
+    failed: usize,
+    tin: u64,
+    tout: u64,
+    cost: f64,
+    dry_req: usize,
+    dry_chars: usize,
+}
+
+impl Totals {
+    #[allow(clippy::print_stdout)]
+    fn record(&mut self, id: &str, pass: Pass, r: Result<Outcome>, finished: &AtomicUsize) {
+        match r {
+            Ok(Outcome::Skipped) => self.skipped += 1,
+            Ok(Outcome::Dry {
+                requests,
+                chars,
+                rules,
+                covered,
+                selected,
+            }) => {
+                self.dry_req += requests;
+                self.dry_chars += chars;
+                println!(
+                    "{id} [{}]: {selected} chunks selected, {requests} requests, {chars} chars (~{} tokens in), {rules} rule facts, {covered} tables covered by rules",
+                    pass.name(),
+                    chars * 2 / 7
+                );
+            }
+            Ok(Outcome::Done(o)) => {
+                self.done += 1;
+                finished.fetch_add(1, Ordering::SeqCst);
+                let u = &o["usage"];
+                let (i, ou, c) = (
+                    tokens(u, "prompt_tokens"),
+                    tokens(u, "completion_tokens"),
+                    u["list_cost"].as_f64().unwrap_or(0.0),
+                );
+                self.tin += i;
+                self.tout += ou;
+                self.cost += c;
+                let n: usize = pass.arrays().iter().map(|k| o[*k].as_array().map_or(0, Vec::len)).sum();
+                println!(
+                    "{id} [{}]: {n} items ({} from rules); quotes verified {}/{} ({} anchors fixed); {} requests, {} errors; tokens {i} in / {ou} out; list cost ${c:.4}{}",
+                    pass.name(),
+                    o["stats"]["rule_items"],
+                    o["stats"]["verified"],
+                    o["stats"]["items"],
+                    o["stats"]["anchor_fixed"],
+                    o["request_count"],
+                    o["errors"].as_array().map_or(0, Vec::len),
+                    if o["complete"] == true { "" } else { " (incomplete)" },
+                );
+                for e in o["errors"].as_array().into_iter().flatten() {
+                    eprintln!("{id} [{}]: {e}", pass.name());
+                }
+            }
+            Err(e) => {
+                self.failed += 1;
+                eprintln!("{id} [{}]: {e:#}", pass.name());
+            }
+        }
+    }
+}
+
 #[allow(clippy::print_stdout)]
 pub fn run(lib: &Library, ids: &[String], limit: Option<usize>, passes: &[Pass], mode: Mode) -> Result<()> {
     let ids: Vec<String> = if ids.is_empty() {
@@ -410,75 +419,52 @@ pub fn run(lib: &Library, ids: &[String], limit: Option<usize>, passes: &[Pass],
     let keys = param_keys();
     let mut all_keys = keys.clone();
     all_keys.extend(rules::EXTRA_KEYS.iter().map(|s| (*s).to_string()));
-    let key = if mode.dry_run || mode.rules_only {
-        None
-    } else {
-        Some(api_key(Path::new(""))?)
-    };
     let ctx = Ctx {
-        client: http::Client::new(),
-        key,
+        gate: claude::Gate::new(),
         known: keys.iter().cloned().collect(),
         keys: all_keys,
         mode,
     };
-    let (mut done, mut skipped, mut failed) = (0usize, 0usize, 0usize);
-    let (mut tin, mut tout, mut cost) = (0u64, 0u64, 0.0f64);
-    let (mut dry_req, mut dry_chars) = (0usize, 0usize);
-    for id in &ids {
-        if limit.is_some_and(|n| done >= n) {
-            break;
-        }
-        for &pass in passes {
-            match run_one(&ctx, lib, id, pass) {
-                Ok(Outcome::Skipped) => skipped += 1,
-                Ok(Outcome::Dry {
-                    requests,
-                    chars,
-                    rules,
-                    covered,
-                    selected,
-                }) => {
-                    dry_req += requests;
-                    dry_chars += chars;
-                    println!(
-                        "{id} [{}]: {selected} chunks selected, {requests} requests, {chars} chars (~{} tokens in), {rules} rule facts, {covered} tables covered by rules",
-                        pass.name(),
-                        chars * 2 / 7
-                    );
-                }
-                Ok(Outcome::Done(o)) => {
-                    done += 1;
-                    let u = &o["usage"];
-                    let (i, ou, c) = (
-                        tokens(u, "prompt_tokens"),
-                        tokens(u, "completion_tokens"),
-                        u["list_cost"].as_f64().unwrap_or(0.0),
-                    );
-                    tin += i;
-                    tout += ou;
-                    cost += c;
-                    let n: usize = pass.arrays().iter().map(|k| o[*k].as_array().map_or(0, Vec::len)).sum();
-                    println!(
-                        "{id} [{}]: {n} items ({} from rules); quotes verified {}/{} ({} anchors fixed); {} requests, {} errors; tokens {i} in / {ou} out; list cost ${c:.4}{}",
-                        pass.name(),
-                        o["stats"]["rule_items"],
-                        o["stats"]["verified"],
-                        o["stats"]["items"],
-                        o["stats"]["anchor_fixed"],
-                        o["request_count"],
-                        o["errors"].as_array().map_or(0, Vec::len),
-                        if o["complete"] == true { "" } else { " (incomplete)" },
-                    );
-                    for e in o["errors"].as_array().into_iter().flatten() {
-                        eprintln!("{id} [{}]: {e}", pass.name());
+    // One job per (paper, pass); up to 16 worker threads (the gate lets 4 run, then ramps 8, 16) take them in order.
+    let jobs: Vec<(&String, Pass)> = ids.iter().flat_map(|id| passes.iter().map(move |&p| (id, p))).collect();
+    let next = AtomicUsize::new(0);
+    let finished = AtomicUsize::new(0);
+    let tot = Mutex::new(Totals::default());
+    let workers = if mode.dry_run || mode.rules_only { 1 } else { 16 };
+    std::thread::scope(|sc| {
+        for _ in 0..workers {
+            sc.spawn(|| {
+                loop {
+                    if limit.is_some_and(|n| finished.load(Ordering::SeqCst) >= n) {
+                        return;
                     }
+                    let i = next.fetch_add(1, Ordering::SeqCst);
+                    let Some(&(id, pass)) = jobs.get(i) else { return };
+                    let r = run_one(&ctx, lib, id, pass);
+                    let Ok(mut t) = tot.lock() else { return };
+                    t.record(id, pass, r, &finished);
                 }
-                Err(e) => {
-                    failed += 1;
-                    eprintln!("{id} [{}]: {e:#}", pass.name());
-                }
-            }
+            });
+        }
+    });
+    let t = tot.into_inner().unwrap_or_default();
+    let (done, skipped, failed, tin, tout, cost) = (t.done, t.skipped, t.failed, t.tin, t.tout, t.cost);
+    let (dry_req, dry_chars) = (t.dry_req, t.dry_chars);
+    if !mode.dry_run && !mode.rules_only {
+        let tp = ctx.gate.throughput();
+        println!(
+            "throughput per level: {tp}; rate-limit pauses {}",
+            ctx.gate.rate_limit_hits()
+        );
+        let line = json!({"at": SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs()), "passes": passes.iter().map(|p| p.name()).collect::<Vec<_>>(),
+            "papers": ids.len(), "written": done, "failed": failed, "tokens_in": tin, "tokens_out": tout, "cost_usd_list": cost, "levels": tp, "rate_limit_hits": ctx.gate.rate_limit_hits()});
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(lib.root().join("_extract_runs.jsonl"))
+        {
+            use std::io::Write;
+            let _ = writeln!(f, "{line}");
         }
     }
     if mode.dry_run {
@@ -683,29 +669,6 @@ Done."#;
         std::fs::write(&p, r#"{"input_sha":"abc","complete":true}"#)?;
         assert!(already_done(&p, "abc", true));
         assert!(!already_done(&p, "other", true));
-        Ok(())
-    }
-
-    #[test]
-    fn session_ids_look_like_uuids_and_differ() {
-        let (a, b) = (session_id("x"), session_id("y"));
-        assert_eq!(a.len(), 36);
-        assert_eq!(a.matches('-').count(), 4);
-        assert_eq!(&a[14..15], "4");
-        assert_ne!(a, b);
-    }
-
-    #[test]
-    fn key_comes_from_secrets_env_next_to_the_db_without_quotes() -> Result<()> {
-        let tmp = tempfile::tempdir()?;
-        std::fs::create_dir(tmp.path().join("secrets"))?;
-        std::fs::write(
-            tmp.path().join("secrets/env"),
-            "HF_TOKEN=a\nOPENCODE_GO_API_KEY=\"k123\"\n",
-        )?;
-        if std::env::var_os("OPENCODE_GO_API_KEY").is_none() {
-            assert_eq!(api_key(tmp.path())?, "k123");
-        }
         Ok(())
     }
 }

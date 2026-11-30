@@ -23,6 +23,7 @@ pub struct SpecStats {
     pub loaded: usize,
     pub unverified: usize,
     pub unresolved: usize,
+    pub facts2: super::facts_load::FactStats,
 }
 
 /// Source row of the facts (created on first use).
@@ -32,7 +33,7 @@ pub fn paper_source(tx: &Transaction) -> Result<i64> {
     }
     Ok(tx.insert(
         "insert into sources(name, priority, default_trust_tier, notes) values ('paper', 45, 'C',
-         'Facts extracted from a paper by zoo paper extract (rules and deepseek-v4.1-flash); quote and anchor in raw_value; never selected by the loader')",
+         'Facts extracted from a paper by zoo paper extract (rules and Claude Haiku); quote and anchor in raw_value; never selected by the loader')",
         (),
     )?)
 }
@@ -88,7 +89,7 @@ pub fn resolve_model(name: Option<&str>, cands: &[Cand]) -> Option<i64> {
     (hits.len() == 1).then(|| hits[0].id)
 }
 
-fn candidates(tx: &Transaction, paper_id: i64) -> Result<Vec<Cand>> {
+pub fn candidates(tx: &Transaction, paper_id: i64) -> Result<Vec<Cand>> {
     let mut st = tx.prepare(
         "select distinct m.id, m.name, m.slug, l.role from paper_links l join models m on m.id=l.target_id
          where l.paper_id=?1 and l.target_kind='model' order by m.id",
@@ -133,6 +134,7 @@ pub fn load_paper(
     id: &str,
     paper_id: i64,
     source: i64,
+    lk: &super::facts_load::Lookups,
     st: &mut SpecStats,
 ) -> Result<()> {
     let dir = lib.dir(id).join("extract");
@@ -175,6 +177,8 @@ pub fn load_paper(
             ],
         )?;
     }
+    let cands = candidates(tx, paper_id)?;
+    super::facts_load::load_paper(tx, lib, id, paper_id, source, &cands, lk, &mut st.facts2)?;
     // Facts: the newest specs file only.
     let Some((_, specs)) = files
         .iter()
@@ -183,7 +187,6 @@ pub fn load_paper(
     else {
         return Ok(());
     };
-    let cands = candidates(tx, paper_id)?;
     let mut seen: HashSet<String> = HashSet::new();
     for f in specs["facts"].as_array().into_iter().flatten() {
         st.facts += 1;
@@ -222,6 +225,15 @@ pub fn load_paper(
             ],
         )?;
         st.loaded += 1;
+        if key == "knowledge_cutoff" {
+            // the catalogue's own field: one more row beside the other sources, never selected
+            tx.execute(
+                "insert into field_provenance(entity, entity_id, field, value, raw_value, source_id, method, confidence,
+                                              is_override, is_selected, fetched_at)
+                 values ('models', ?1, 'knowledge_cutoff', ?2, ?3, ?4, 'paper', ?5, 0, 0, to_char(to_timestamp(?6) at time zone 'utc', 'YYYY-MM-DD HH24:MI:SS'))",
+                params![model_id, value.to_string(), raw.to_string(), source, confidence(f), specs["run_at_unix"].as_i64().unwrap_or(0)],
+            )?;
+        }
     }
     Ok(())
 }
