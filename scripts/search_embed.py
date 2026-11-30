@@ -1,46 +1,30 @@
-"""Embed papers for meaning search: "passage: <title>. <abstract>" with multilingual-e5-small int8 (CPU), int8 vectors (x300, clipped).
+"""Embed papers for meaning search with the model ZOO_SEARCH_MODEL (default py/search_models.DEFAULT; prefix and pooling from there), text "<title>. <abstract>", int8 vectors (x300, clipped).
 usage (mop's venv has onnxruntime + tokenizers + numpy):
-  ~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/search_embed.py bench [N]      # throughput on N abstracts
-  ~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python scripts/search_embed.py run [all|priority]   # resumable, chunks of 20000
-Index dir data/search_index (symlink to ~/backups/loppylab/zoo/search_index): ids.<k>.npy (paper ids int64), vec.<k>.npy (int8 n x 384),
+  ZOO_SEARCH_MODEL=bge-small ~/disk/sloppylab/mop/classifiers/v2/.venv/bin/python -I scripts/search_embed.py bench [N]        # throughput on N abstracts
+  ... scripts/search_embed.py run [all|priority]   # resumable, chunks of 20000, each chunk loaded into pgvector as it finishes
+  ... scripts/search_embed.py gold                 # the gold-set papers into chunk 900 (eval on a half-built index)
+Index dir data/search_index/<model> (e5-small: data/search_index itself; symlink to ~/backups/loppylab/zoo/search_index): ids.<k>.npy (paper ids int64), vec.<k>.npy (int8 n x dim),
 order.npy (the full processing order). Chunk k holds order[k*CH:(k+1)*CH]; a finished chunk is never redone."""
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'py'))
 import os, sys, time, pgdb
-import numpy as np, onnxruntime as ort
-from tokenizers import Tokenizer
+import numpy as np
+import search_models as sm
 
 ZOO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDX = os.path.join(ZOO, "data/search_index"); CH = 20000; MAXTOK = int(os.environ.get("MAXTOK", "256")); SCALE = 300
-E5 = os.path.expanduser("~/disk/sloppylab/mop/classifiers/v2/emb/e5s")
+MODEL = os.environ.get("ZOO_SEARCH_MODEL", sm.DEFAULT); IDX = sm.index_dir(MODEL); CH = 20000; MAXTOK = int(os.environ.get("MAXTOK", "256")); SCALE = 300
 PRIO_CATS = ("cs.CL", "cs.AI", "cs.LG", "cs.SE", "cs.IR", "cs.CV", "stat.ML")
 
 
-def load():
-    tok = Tokenizer.from_file(f"{E5}/tokenizer.json"); tok.enable_truncation(MAXTOK); tok.enable_padding(pad_id=1, pad_token="<pad>")
-    so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ.get("THREADS", "10"))
-    sess = ort.InferenceSession(f"{E5}/onnx/model_int8.onnx", so, providers=["CPUExecutionProvider"])
-    return tok, sess
+def load(): return sm.Embedder(MODEL, maxtok=MAXTOK, threads=int(os.environ.get("THREADS", "10"))), None
 
 
-def embed(tok, sess, texts, bs=32):
-    inp = [i.name for i in sess.get_inputs()]; out = np.zeros((len(texts), 384), np.float32)
-    # sort by length so batches pad little
-    enc = [tok.encode(t) for t in texts]; order = sorted(range(len(texts)), key=lambda i: len(enc[i].ids))
-    for s in range(0, len(order), bs):
-        ix = order[s:s + bs]; L = max(len(enc[i].ids) for i in ix)
-        ids = np.ones((len(ix), L), np.int64); am = np.zeros((len(ix), L), np.int64)
-        for r, i in enumerate(ix): n = len(enc[i].ids); ids[r, :n] = enc[i].ids; am[r, :n] = 1
-        feed = {"input_ids": ids, "attention_mask": am}
-        if "token_type_ids" in inp: feed["token_type_ids"] = np.zeros_like(ids)
-        h = sess.run(None, feed)[0]; m = am[..., None]; v = (h * m).sum(1) / m.sum(1)
-        out[ix] = v / np.linalg.norm(v, axis=1, keepdims=True)
-    return out
+def embed(tok, sess, texts, bs=32): return tok.embed(texts, bs=bs)
 
 
 def q8(v): return np.clip(np.rint(v * SCALE), -127, 127).astype(np.int8)
 
 
-def text(t, a): return "passage: " + (t or "").strip() + ". " + " ".join((a or "").split())[:1500]
+def text(t, a): return sm.passage_text(t, a)
 
 
 def fetch(db, ids):
@@ -59,7 +43,7 @@ def make_order(db):
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]; db = pgdb.connect(f"file:{ZOO}/registry.db?mode=ro", uri=True); tok, sess = load()
+    cmd = sys.argv[1]; db = pgdb.connect(f"file:{ZOO}/registry.db?mode=ro", uri=True); tok, sess = load(); print('model', MODEL, flush=True)
     if cmd == "bench":
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
         ids = [r[0] for r in db.execute("select id from papers where primary_category='cs.CL' and published>='2022' and abstract<>'' limit ?", (n,))]
@@ -100,6 +84,6 @@ if __name__ == "__main__":
             if k * CH >= limit: break
             v = embed(tok, sess, fetch(db, ids.tolist()))
             np.save(f"{IDX}/ids.{k:03d}.npy", ids); np.save(vf + ".tmp.npy", q8(v)); os.rename(vf + ".tmp.npy", vf)   # vec last = chunk done
-            try: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pg_load_vectors; pg_load_vectors.load()   # incremental: the new chunk goes into paper_vec
+            try: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pg_load_vectors; pg_load_vectors.load(model=MODEL)   # incremental: the new chunk goes into paper_vec
             except Exception as e: print("pg load skipped:", e, flush=True)
             done += len(ids); print(f"chunk {k} done, {done/(time.time()-t0):.1f}/s, {done} this run", flush=True)

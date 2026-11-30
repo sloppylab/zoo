@@ -369,16 +369,19 @@ Papers for/against and outcome balance are reported, not scored. Adoption by mod
 ## Search (`/api/paper-search?q=`, `?mode=word` forces words only)
 Three methods over the 1.07M papers, all in `py/papers_api.py`:
 - **word**: FTS5 `papers_fts` (title+abstract, bm25 title weight 8), crude stem + prefix, all words required.
-- **semantic**: `py/search_sem.py`: multilingual-e5-small int8 ONNX (mop's `classifiers/v2/emb/e5s`) embeds `"query: ..."`, dot product against
-  `"passage: title. abstract"` vectors (first 256 tokens, int8 x300, 384 dims = 384 B/paper). Needs numpy, so `py/serve.py` (system python, no numpy)
-  talks to one long-lived worker `py/search_worker.py` in mop's venv via `py/search_client.py`. No index, no venv or a dead worker: the route answers with words only
-  (`mode: "word"` in the reply, and the UI note says so).
+- **semantic**: `py/search_sem.py` + `py/search_models.py` (model table: path, pooling, prefixes, pgvector table). Live model: **BAAI/bge-small-en-v1.5** (fp32 ONNX in
+  `~/backups/loppylab/models`, CLS pooling, query prefix "Represent this sentence for searching relevant passages: ", 384 dims, `"title. abstract"` first 256 tokens, int8 x300,
+  halfvec in `paper_vec_bge_small`, HNSW cosine). It replaced multilingual-e5-small (`paper_vec`, scores compressed 0.80-0.89). Needs numpy, so `py/serve.py` (system python, no numpy)
+  talks to one long-lived worker `py/search_worker.py` in mop's venv via `py/search_client.py`. No index, no venv or a dead worker: the route answers with words only.
+- **expansion** (`py/search_expand.py`): one Claude Haiku call per short query through the `claude -p` CLI on the subscription (env without ANTHROPIC_API_KEY; about 8 s), cached by query in
+  `data/search_index/expand.jsonl`. It yields 2-3 abstract-like descriptions (their embeddings are added to the query vector) and 4-8 title phrases/synonyms (an extra FTS list, weight `ZOO_PHRASE_W` 0.5).
+  Too slow for the request path: an uncached query is searched plain and expanded in a background thread, so the next identical query is expanded. `ZOO_EXPAND=0` turns it off.
 - **hybrid** (default): weighted reciprocal rank fusion, meaning list weight 1, word list 0.5 (`ZOO_WORD_W`); duplicate rows of one paper are merged by title;
   a query equal to a whole title, or a bare arXiv id, puts that paper first.
 
-Index: `scripts/search_embed.py run priority|all` (resumable, chunks of 20000 in `data/search_index/` -> `~/backups/loppylab/zoo/search_index`, about 170 MB for
-439k papers, 410 MB for all). Order: `fetch_tier='linked'` first, then cs.CL/AI/LG/SE/IR/CV + stat.ML from 2020 (newest first), then the rest. Throughput on the M5 CPU
-about 20-24 papers/s under load (other jobs running): priority subset (439k) ~5 h, all 1.07M ~12-14 h. `search_embed.py gold` embeds the gold papers into chunk 900 so the eval works on a half-built index.
+Index: `ZOO_SEARCH_MODEL=bge-small scripts/search_embed.py run priority|all` (resumable, chunks of 20000 in `data/search_index/<model>/` -> `~/backups/loppylab/zoo/search_index`, 170 MB int8 for
+439k papers; each finished chunk is loaded into pgvector by `scripts/pg_load_vectors.py <model>`; old e5-small chunks sit in `data/search_index/` itself). Order: `fetch_tier='linked'` first, then cs.CL/AI/LG/SE/IR/CV + stat.ML from 2020 (newest first), then the rest. Throughput on the M5 CPU
+bge-small about 30 papers/s (e5-small int8 was 15/s: the fp32 BERT-small is faster than the int8 multilingual one): priority subset (439k) ~4 h. The HNSW table for 1.07M would be about 2 GB, so only the priority subset goes into pgvector unless the owner raises the 1.5 GB budget. `search_embed.py gold` embeds the gold papers into chunk 900 so the eval works on a half-built index.
 Papers not yet embedded are found by words only.
 
 Gold set `tests/search/gold.csv` (query, expected arXiv ids, source, note): the owner's "Digital workers" case, 19 paraphrase queries whose expected papers were
@@ -414,3 +417,13 @@ loaded into pgvector), then `py/new_feed.py` (ranking). Every step runs under `p
   30 top-importance ideas 25 (cosine, scaled within the week). Each part that fired is a chip on the page. Org track record is not scored: arXiv listings carry no affiliations.
 - **Output**: `reports/new_feed.json` (read by `GET /api/new`), `reports/new_digest_<YYYY-Www>.md` (weekly digest), both gitignored. Clusters: k-means (k=10) over the top 400 vectors, named by title words.
 - **Schedule**: `scripts/daily_new.sh` by hand, or daily 07:30 via launchd: `scripts/install-daily-new.sh` (not installed by default; `--remove` uninstalls). Log: `logs/daily-new-<date>.log`.
+
+
+## Results with numbers (`idea_results`, 2026-11-30)
+`scripts/extract_results.py` writes `extract/results.v1.json` per labelled paper: A vs baseline B, metric, benchmark, values, delta (abs and relative), direction
+(better / worse / same, metric direction applied), scale, anchor, verbatim row(s). Sources: parsed tables of roles eval, ablation, training, data (Claude Haiku via the
+subscription CLI only points at cells: idea, A, B, with copied names that are checked against the table; code reads the numbers) and v3 claims with a numeric value and a
+named numeric baseline (both numbers must sit in the verbatim quote). Cached per paper by input sha plus code version; Haiku answers are cached in `results.v1.raw.json`.
+`scripts/load_idea_results.py` loads them (schema `schema/idea_results.sql`), `py/results_api.py` serves `/api/idea-results?slug=` and `/api/idea-evidence`; the idea page has an
+Evidence forest plot and the ranked list shows results, median gain and % better. `scripts/judge_results.py` = Sonnet judge of a seeded sample (obs eval suite `idea-results`).
+Links to a table row: `#/read/<paper>?a=<anchor>`.
