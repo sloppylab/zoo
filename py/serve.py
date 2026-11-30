@@ -9,7 +9,7 @@ import os, sys, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB_URL") or pgdb.DSN; os.environ["ZOO_DB_URL"] = DB + ("&" if "?" in DB else "?") + "options=-csearch_path%3D" + (os.environ.get("ZOO_SCHEMA") or "live") + ",public"; RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_api, changes_api, export_catalog, papers_api, ideas_api, results_api, graph_api, obs_api, search_client, recipe_api, open_api, topics_api
+sys.path.insert(0, HERE); import export_api, changes_api, export_catalog, papers_api, ideas_api, results_api, graph_api, obs_api, search_client, recipe_api, open_api, topics_api, datarank_api
 _lock2 = threading.Lock(); _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 _kc = None
 def dbkey():
@@ -195,6 +195,8 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps(results_api.all_summary(ROOT, DB), separators=(",", ":")))
             if p == "/api/paper-ideas":  # ideas and claims one paper contributes (from its paragraph labels); ?id=<arxiv>
                 return self._send(200, json.dumps(ideas_api.paper_ideas(ROOT, DB, (parse_qs(urlparse(self.path).query).get("id") or [""])[0]), separators=(",", ":")))
+            if p == "/api/datarank":  # dataset ranking at equal compute (#/datarank): DataDecide scales x seeds, decision accuracy, cross-source agreement, mix picker (py/datarank_api.py)
+                return self._send(200, json.dumps(datarank_api.cached(DB, ROOT), separators=(",", ":"), default=str))
             if p == "/api/recipe":  # recipe compare (#/recipe): ?models=a,b (slugs; default smollm3-3b,olmo-3-1025-7b) -> stages, mixes, dedup/filter steps per model (py/recipe_api.py)
                 ms = ((parse_qs(urlparse(self.path).query).get("models") or [""])[0] or "smollm3-3b,olmo-3-1025-7b").split(",")[:4]
                 return self._send(200, json.dumps({"models": recipe_api.build(DB, ROOT, ms), "candidates": recipe_api.candidates(DB, ROOT)}, separators=(",", ":"), default=str))
