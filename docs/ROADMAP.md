@@ -72,3 +72,14 @@ Fresh seeded sample (Sonnet verdicts, Opus disputes) for text fidelity + role ac
 Ramp concurrency 4 → 8 → 16 claude -p workers; measure throughput, errors, rate-limit responses (obs); keep the highest
 error-free level. Shares the owner's Claude plan limits with interactive sessions: a guard pauses the batch on rate-limit
 errors. Each worker ≈ 200–300 MB RAM. Prefer larger calls (section batches) over more calls.
+
+## Status 2026-11-30 01:55
+Done today: A1 idea fragmentation (P/R .89/.69) · A3 evidence with numbers (Opus check 30/30) · A4 #/graph · A5 #/open + #/learn ·
+A6 #/new + daily ingest · saved topics (#/topic/digital-workers, 172 papers indexed) · B3 parser latex-6 + PDF fallback ·
+B5 Postgres leftovers (SQL check 0, papers cold start 6 s, make check green) · D1 exports + #/changes · D2 lineage, mixes,
+steps · D3 tokenizers, archdiff, adoption per period · E catalogue fixes · dataset/model/benchmark gap fills ·
+connectors: 29 sources on launchd (hourly/daily/weekly) with freshness + byte caps · search on bge-small.
+Running: bge-small embedding (60k/440k, ~12 h) · Extract facts (tech reports → catalogue).
+Next (no owner input needed): parse re-audit (latex-6) · prompt v3.3 · near-duplicate concepts (15.7%) · full PG rebuild
+(hung in add_many.sh) then retire registry.db · Sources first heavy run (Sunday) · icons/UX polish from screenshots.
+Needs owner: B1 top-100 labelling go · GPU for proxy experiments · push · publish on sloppylab.org.
