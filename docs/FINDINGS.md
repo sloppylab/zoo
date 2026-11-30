@@ -1,0 +1,65 @@
+# Findings and decisions log
+
+Every measured result and every decision, newest first per section. Agents: append here when you measure or decide
+something (one line: date, finding, number, source file/commit). Never delete; mark superseded lines with ~~strike~~.
+
+## Model per pipeline stage (decided by measurement)
+| Stage | Model | Why (evidence) |
+|---|---|---|
+| Labelling (concepts + claims per chunk) | **Haiku**, prompt v3.1 | DS vs Haiku blind h2h, Opus tie-break: equal (wrong+partly 18% both); Haiku free on subscription (tests/audit/H2H_DS_HAIKU.md) |
+| Idea pair judge (same/child/parent/different) | **Haiku**, prompt j2 | gold: Haiku P 0.80 R 0.84, Sonnet worse (fragmentation agent, 2026-11-30) |
+| Result facts from tables (numbers, labels) | **Haiku** + verbatim check | 96% facts precision on two fresh 40-item samples |
+| Result idea-fit ("does A vs B test this idea?") | **Sonnet** | Haiku 76% strict precision, Haiku vetting didn't help (2026-11-30) |
+| Query expansion (search) | **Haiku**, cached | +0.12 R@10 on gold; ~8 s/call so cached + background |
+| Verification / audits | **Sonnet** verdicts, **Opus** (capped) tie-breaks on disputes | owner rule 2026-11-29 |
+| DeepSeek / OpenCode Go | **not used** since 2026-11-29 (owner limit over) | |
+| All `claude -p` calls | subscription only: ANTHROPIC_API_KEY/AUTH_TOKEN/BASE_URL stripped from env | verified with a bogus key |
+
+## Search
+- 2026-11-30: **bge-small-en-v1.5** chosen. 20k+gold bake-off (hybrid + Haiku expansion + title-phrase boost): R@10 .605, R@50 .883, MRR .717, "Digital workers"→SWE-CoWork rank 6; e5-small .452/.610/.546/rank 25. gte/e5-base not finished (stopped: too slow to embed). Commit ae83c7d.
+- 2026-11-30: title-phrase boost gives most of the gain (e5-small R@10 .19 → .45 with expansion + boost).
+- 2026-11-29: multilingual-e5-small int8 too weak: similarity band 0.80–0.89 (unrelated pairs 0.817); "digital workers" ≈ "digital employees" 0.958, so synonyms were not the problem — short query vs whole abstract is.
+- 2026-11-29: word search (FTS) finds only exact titles/ids; plain "digital workers" → 7,498 junk hits.
+- Gold set: tests/search/gold.csv (25 queries); eval scripts/eval_search.py.
+
+## Ideas graph / linking
+- 2026-11-30: fragmentation fix: concepts/paper 92 → 54, cross-paper 8.8% → 12.5%, depth 10 → 3, near-dups 22% → 6.9%, merge recall .43 → .65, but precision .84 → .73 (narrower merged into broader). Decision: merge only "same", narrower = child link + roll-up (in progress).
+- 2026-11-30: "papers disagree" flag: 0 real disagreements in 32 papers once it requires measured numbers both sides, same counterpart, same outcome (was 6 then 2 flags, all false). Empty is correct.
+- 2026-11-29: e5 shortlist floor 0.9 loses 15% of true pairs (median partner rank 1); new k=4, floor 0.85 + name-overlap → 93% link recall in simulation.
+- 2026-11-29: SWE-CoWork and TheAgentCompany had no shared concept; TheAgentCompany had 3 duplicates of "LLM-simulated colleagues".
+- Gold: tests/ideas/gold_pairs.csv (121 pairs); eval scripts/pilot/eval_linking.py.
+
+## Labelling (audits: tests/audit/REPORT.md)
+- 2026-11-30: prompt **v3.2 worse** than v3.1 (wrong+partly 32.5% vs 20%, n=40 seed 2027) → reverted to v3.1 (b757448).
+- 2026-11-30: v3.1 + Haiku, independent sample: wrong 3%, wrong+partly 20% (CI 10–35). Remaining errors: unsupported subject (4/8), measured marked asserted.
+- 2026-11-29: original v3 + DeepSeek: wrong+partly 40% (n=50). The fix agent's self-graded "8/50" was optimistic: strict blind grading 12/50.
+- Rule learned: never let an agent grade its own change; re-audit on a new seed.
+
+## Results evidence ("what works with numbers")
+- 2026-11-30: 606 results, 59 ideas, 32 papers; facts precision 96%, strict (idea-fit) 76% with Haiku → Sonnet for fit (in progress). Commit 3d9bc1d.
+
+## Parsing
+- 2026-11-30: table recall: parser fixes 0.832 → 0.843; metric corrected (top-level tables outside figures, files reachable from main .tex) → 0.982. Most "missing" tables were never real tables of the paper.
+- 2026-11-30: dangling refs 17.4/paper (latex-4) → 2.0 (latex-5); 496 chunks by the corrected count.
+- 2026-11-30: 18 PDF-only papers → PDF fallback parser (pdf-1, confidence 0.6, no table structure). Commit 14cf88e.
+- 2026-11-29: first parse audit (pre-fix): text fidelity 57%, wrong+partly 53% (n=30). **Not re-audited after fixes yet** (roadmap).
+- 2026-11-30: two concurrent `zoo paper load` runs deadlock → advisory lock (in progress).
+
+## Catalogue coverage (models 410: 282 open, 128 API)
+- 2026-11-30 open models: params 98%, specs 98%, ctx 88%, licence 86%, results 72% → 77% (card tables + EvalPlus), training data 48% → 55%, knowledge cutoff 12% → 13% (API 32% → 35%).
+- 2026-11-30: only 81 catalogue values came from 1,200 parsed papers → "Extract facts" stage (in progress).
+- 2026-11-30 datasets: dated pretrain rows 49 → 65 of 143; linked components 206 → 290; lineage 172 → 282; datasets 421 → 480.
+- 2026-11-30: citation counts missing for classics (ChatDev, AutoGen, CAMEL, Generative Agents) because counts were fetched only for linked papers.
+- 2026-11-30: daily update launchd job last exit 1; not all importers scheduled (connectors agent in progress).
+
+## Infrastructure
+- 2026-11-29: SQLite → Postgres 18 + pgvector (owner). pgloader: 89 tables, 6.83M rows, counts match. Dirty data found: text in token columns, NaN/Infinity in JSON, FK orphans (importers deleted without cascade), NULL PK parts.
+- 2026-11-30: one database `zoo`, schemas live + obs; temporary `build` schema only during a rebuild (importers are separate processes, one transaction can't span them); tests drop their schemas.
+- 2026-11-30: DB 6.6 GB (papers 3.9 GB); registry.db 3.6 GB kept until a full PG rebuild succeeds (last attempt hung in add_many.sh).
+- 2026-11-29: ~20 GB of registry.db copies in /private/tmp scratchpads deleted; rule: never copy DBs.
+- 2026-11-30: Mac: RAM fine (judge by memory pressure); CPU is the limit (load 50–150 with parallel agents); bge embed 32/s idle vs 9/s under load.
+- 2026-11-30: /api/paper-library took 22 s per visit (disk scan) → cached with background refresh (1cb5ce7).
+
+## Selection and process
+- Paper selection: 24-month citations + builder citations + young-and-fast; after top-100: snowball, gaps, topics, feed; stop by saturation (roadmap).
+- Owner rules: never ask for a go within goals/caps; commit locally always; push only with OK; models verify, owner does direction.

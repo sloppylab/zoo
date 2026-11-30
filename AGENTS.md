@@ -36,6 +36,9 @@ grade, hardware, prices, and benchmark results from many published sources with 
 - Never wake or use the `ryzen` box. Everything runs on this Mac (M-series, CPU, ~33 GB free disk).
 - Never hand-edit `registry.db`; `backups/` (2.1 GB) is kept.
 
+## Findings log
+Every measurement and decision goes into [`docs/FINDINGS.md`](docs/FINDINGS.md) (one line: date, finding, number, file/commit), including which model is used for which pipeline stage and why. Nothing measured may live only in a chat or an agent report.
+
 ## Commands
 - Postgres 18 (port 5433, db `zoo`, user rumata, trust auth): `pg_ctl -D ~/backups/loppylab/pg18 -l ~/backups/loppylab/pg18/server.log start` (binaries in `/opt/homebrew/opt/postgresql@18/bin`). `ZOO_DB_URL` overrides the DSN, `ZOO_SCHEMA` the schema (default `live`).
 - Python needs `zoo/.venv` (psycopg; the venv lives in `~/backups/loppylab/zoo/.venv`): `.venv/bin/python -I py/serve.py 8766`. `py/pgdb.py` is the sqlite3-like shim all Python uses. `scripts/pg_sqlcheck.py` PREPAREs every SQL literal, `scripts/pg_parity.py` compares two servers.
