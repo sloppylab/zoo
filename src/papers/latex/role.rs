@@ -249,9 +249,14 @@ fn words(title: &str) -> Vec<String> {
         .collect()
 }
 
+/// Keys that match a whole word only: "Models" (a list of the models run) is not an architecture section.
+const WHOLE_WORD: &[&str] = &["model"];
+
 fn matches(lower: &str, ws: &[String], key: &str) -> bool {
     if key.contains(' ') {
         lower.contains(key)
+    } else if WHOLE_WORD.contains(&key) {
+        ws.iter().any(|w| w == key)
     } else {
         ws.iter().any(|w| w.starts_with(key))
     }
@@ -340,6 +345,13 @@ mod tests {
             ("Single-Turn Setting", None),
             ("Configuration", None),
             ("Ablation: design choices", Some("ablation")),
+            // 2211.01786 s3.2 "Models" lists the finetuned models: inherit the parent role, not architecture
+            ("Models", None),
+            ("Baseline Models", None),
+            ("Model", Some("architecture")),
+            ("Model Architecture", Some("architecture")),
+            // 2608.15073 appendix: convergence plots are results
+            ("Convergence", Some("eval")),
         ] {
             assert_eq!(classify(title), want, "{title}");
         }

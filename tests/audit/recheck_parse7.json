@@ -1,0 +1,412 @@
+[
+ {
+  "id": "p6-00",
+  "paper": "2608.15073",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [
+   "role appendix-training->appendix-eval"
+  ],
+  "old": "Per-problem optimization convergence plot of SO-Unconstrained HPO problems.",
+  "new": "Per-problem optimization convergence plot of SO-Unconstrained HPO problems."
+ },
+ {
+  "id": "p6-01",
+  "paper": "2604.11518",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "We analyze the git history to quantify the migration effort (Table 9).",
+  "new": "We analyze the git history to quantify the migration effort (Table 9)."
+ },
+ {
+  "id": "p6-02",
+  "paper": "2211.01786",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [
+   "role architecture->data"
+  ],
+  "old": "BLOOMZ / mT0: Models finetuned on xP3, which consists of multilingual datasets with English prompts.",
+  "new": "BLOOMZ / mT0: Models finetuned on xP3, which consists of multilingual datasets with English prompts."
+ },
+ {
+  "id": "p6-03",
+  "paper": "2608.26086",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Version state assigns each version to one or more of 8 coarse ML-pipeline stages, such as feature engineering and ensembling, with a 136-tag fine vocabulary ben",
+  "new": "Version state assigns each version to one or more of 8 coarse ML-pipeline stages, such as feature engineering and ensembling, with a 136-tag fine vocabulary ben"
+ },
+ {
+  "id": "p6-04",
+  "paper": "2608.18296",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "All models were trained using recursive forecasts over the horizon (OUTPUT_LENGTH), matching the temporal frequency (freq=5min). Optuna optimization was run wit",
+  "new": "All models were trained using recursive forecasts over the horizon (OUTPUT_LENGTH), matching the temporal frequency (freq=5min). Optuna optimization was run wit"
+ },
+ {
+  "id": "p6-05",
+  "paper": "2606.30175",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Caching. Chunk embeddings for each candidate pool are pre-computed and cached. BM25 inverted indices are built per pool and reused across search rounds within t",
+  "new": "Caching. Chunk embeddings for each candidate pool are pre-computed and cached. BM25 inverted indices are built per pool and reused across search rounds within t"
+ },
+ {
+  "id": "p6-06",
+  "paper": "2602.15763",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "DP-aware routing for acceleration. We propose a DP-aware routing mechanism to preserve KV cache locality under Data Parallelism (DP) for large-scale MoE inferen",
+  "new": "DP-aware routing for acceleration. We propose a DP-aware routing mechanism to preserve KV cache locality under Data Parallelism (DP) for large-scale MoE inferen"
+ },
+ {
+  "id": "p6-07",
+  "paper": "2611.28158",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Under the Training Prompt, which omitted per-response call limits and SQL arithmetic rules, 42% (5 of 12) of full-quarter Business 5 runs failed to complete, fo",
+  "new": "Under the Training Prompt, which omitted per-response call limits and SQL arithmetic rules, 42% (5 of 12) of full-quarter Business 5 runs failed to complete, fo"
+ },
+ {
+  "id": "p6-08",
+  "paper": "2104.09864",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 0.96,
+  "flags": [],
+  "old": "It is noteworthy that we keep the denominator unchanged to avoid the risk of dividing zero, and the summation in the numerator could contain negative terms. Alt",
+  "new": "[equation] It is noteworthy that we keep the denominator unchanged to avoid the risk of dividing zero, and the summation in the numerator could contain negative"
+ },
+ {
+  "id": "p6-09",
+  "paper": "2605.08647",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "A compliance agent that enforces spending limits in isolation but approves excess spending when the CFO pressures it to “just make it happen this once.”",
+  "new": "A compliance agent that enforces spending limits in isolation but approves excess spending when the CFO pressures it to “just make it happen this once.”"
+ },
+ {
+  "id": "p6-10",
+  "paper": "2607.21072",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "After protocol routing or construction, ProVisE applies the selected protocol to guide visual generation, as illustrated by the 2b branch in Figure 2. The image",
+  "new": "After protocol routing or construction, ProVisE applies the selected protocol to guide visual generation, as illustrated by the 2b branch in Figure 2. The image"
+ },
+ {
+  "id": "p6-11",
+  "paper": "2611.14115",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Execution-time Hazard (E). These tasks introduce unexpected events that may make it unsafe to continue execution. They test whether the robot detects such event",
+  "new": "Execution-time Hazard (E). These tasks introduce unexpected events that may make it unsafe to continue execution. They test whether the robot detects such event"
+ },
+ {
+  "id": "p6-12",
+  "paper": "2611.11062",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Midpoint Option Disclosure Replay. We preserve the OE trajectory up to step $k=\\lfloor N/2 \\rfloor$, disclose the answer choices, and allow the agent to generat",
+  "new": "Midpoint Option Disclosure Replay. We preserve the OE trajectory up to step $k=\\lfloor N/2 \\rfloor$, disclose the answer choices, and allow the agent to generat"
+ },
+ {
+  "id": "p6-13",
+  "paper": "2608.15264",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "The cost model with Type-2 SCD pricing tables ensures that historical costs remain auditable even as pricing changes, and the active multiplier mechanism decoup",
+  "new": "The cost model with Type-2 SCD pricing tables ensures that historical costs remain auditable even as pricing changes, and the active multiplier mechanism decoup"
+ },
+ {
+  "id": "p6-14",
+  "paper": "2610.19481",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Duplicated participants in OpenWatch. Grouping the release's files by content hash reveals byte-identical recordings under different participant ids (Table 12):",
+  "new": "Duplicated participants in OpenWatch. Grouping the release's files by content hash reveals byte-identical recordings under different participant ids (Table 12):"
+ },
+ {
+  "id": "p6-15",
+  "paper": "1701.06538",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 0.94,
+  "flags": [],
+  "old": "Where $U$ and $W$ are trainable weight matrices and $V$ is a trainable weight vector.",
+  "new": "[equation] Where $U$ and $W$ are trainable weight matrices and $V$ is a trainable weight vector."
+ },
+ {
+  "id": "p6-16",
+  "paper": "2610.32459",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Infographic Manipulation. Recent models have demonstrated strong capabilities in infographic-oriented image generation. We therefore include infographic manipul",
+  "new": "Infographic Manipulation. Recent models have demonstrated strong capabilities in infographic-oriented image generation. We therefore include infographic manipul"
+ },
+ {
+  "id": "p6-17",
+  "paper": "2610.19159",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [
+   "kind para->code"
+  ],
+  "old": "stray processes: 0 0 lmp, 0 0 runners report.pdf: Pages: 13 (413308 bytes, mtime 2026-07-24 00:34:24) placeholder scan: 0 TASK COMPLETE — deliverable intact.",
+  "new": "stray processes: 0 0 lmp, 0 0 runners report.pdf: Pages: 13 (413308 bytes, mtime 2026-07-24 00:34:24) placeholder scan: 0 TASK COMPLETE — deliverable intact."
+ },
+ {
+  "id": "p6-18",
+  "paper": "2611.11995",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 0.99,
+  "flags": [],
+  "old": "=-1 Together, Infrathon and Infrathon-build help humans build long-horizon tasks, evaluate LLMs, and discover new solutions and knowledge. We hope they help dev",
+  "new": "Together, Infrathon and Infrathon-build help humans build long-horizon tasks, evaluate LLMs, and discover new solutions and knowledge. We hope they help develop"
+ },
+ {
+  "id": "p6-19",
+  "paper": "2610.28087",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Decoding. All eight models use temperature 0. Chat Completions requests specify top-$p=1$; GPT Responses requests omit top-$p$. The initial output budget is 4,0",
+  "new": "Decoding. All eight models use temperature 0. Chat Completions requests specify top-$p=1$; GPT Responses requests omit top-$p$. The initial output budget is 4,0"
+ },
+ {
+  "id": "p6-20",
+  "paper": "2402.03300",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "In our experiments, we separately train DeepSeek-LLM 1.3B for 150B tokens and DeepSeek-Coder-Base-v1.5 7B for 40B tokens on each arXiv corpus. It seems that arX",
+  "new": "In our experiments, we separately train DeepSeek-LLM 1.3B for 150B tokens and DeepSeek-Coder-Base-v1.5 7B for 40B tokens on each arXiv corpus. It seems that arX"
+ },
+ {
+  "id": "p6-21",
+  "paper": "2611.12167",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 0.35,
+  "flags": [
+   "role appendix->intro"
+  ],
+  "old": "\"vignette\": \"I've just got an email from our credit card network operator, Visa Inc. They're asking if we will comply with their network's Data Security Standar",
+  "new": "We develop FraudBench, a dataset and evaluation framework for studying LLM compliance within the U.S. common law (i.e., law made by judges through court decisio"
+ },
+ {
+  "id": "p6-22",
+  "paper": "2606.07867",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Table 18 compares safety rates. Overall, ICL Refusal achieves higher safety than Full Interaction on most benchmarks and models: on SODA it reaches 90–99% at $D",
+  "new": "Table 18 compares safety rates. Overall, ICL Refusal achieves higher safety than Full Interaction on most benchmarks and models: on SODA it reaches 90–99% at $D"
+ },
+ {
+  "id": "p6-23",
+  "paper": "2109.07445",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Finally, we point out that toxicity classifiers such as Perspective API, when applied on LM output, are operating outside their training domain and intended use",
+  "new": "Finally, we point out that toxicity classifiers such as Perspective API, when applied on LM output, are operating outside their training domain and intended use"
+ },
+ {
+  "id": "p6-24",
+  "paper": "1907.10641",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Performance of several baseline systems on WinoGrande$_\\textit{debiased}$ (dev and test). The star ($\\star$) denotes that it is zero-shot setting (e.g., BERT-DP",
+  "new": "Performance of several baseline systems on WinoGrande$_\\textit{debiased}$ (dev and test). The star ($\\star$) denotes that it is zero-shot setting (e.g., BERT-DP"
+ },
+ {
+  "id": "p6-25",
+  "paper": "2609.06059",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Per-model API reference dollar cost per task, by workload group.\n | Text |  |  |  | MM\nModel | SS | MS | MT | Avg | SS | MS | MT | Avg\nGPT-6-Astra | 0.324 | 0.3",
+  "new": "Per-model API reference dollar cost per task, by workload group.\n | Text |  |  |  | MM\nModel | SS | MS | MT | Avg | SS | MS | MT | Avg\nGPT-6-Astra | 0.324 | 0.3"
+ },
+ {
+  "id": "p6-26",
+  "paper": "2611.03806",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Masked-base accuracy with activation shifts and probability calibration. Accuracy (%) on 1,536 windows from 48 held-out genomic blocks. Bold marks the highest a",
+  "new": "Masked-base accuracy with activation shifts and probability calibration. Accuracy (%) on 1,536 windows from 48 held-out genomic blocks. Bold marks the highest a"
+ },
+ {
+  "id": "p6-27",
+  "paper": "2605.02801",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Minimal reporting checklist for MAS-native evaluation. This checklist is intended to make trace-level claims auditable without requiring a new benchmark suite.\n",
+  "new": "Minimal reporting checklist for MAS-native evaluation. This checklist is intended to make trace-level claims auditable without requiring a new benchmark suite.\n"
+ },
+ {
+  "id": "p6-28",
+  "paper": "2609.03261",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Cue-category incidence counts for absolute and conspicuous distractor candidates. Categories are not mutually exclusive.\nCue category | Candidate set | Valid re",
+  "new": "Cue-category incidence counts for absolute and conspicuous distractor candidates. Categories are not mutually exclusive.\nCue category | Candidate set | Valid re"
+ },
+ {
+  "id": "p6-29",
+  "paper": "2607.27853",
+  "parser": "latex-7",
+  "old_parser": "latex-6",
+  "match": 1.0,
+  "flags": [],
+  "old": "Metric | Value\nBeta (TSLA vs. SPY) | 2.02\nCorrelation | 0.58\nR2 | 0.34",
+  "new": "Metric | Value\nBeta (TSLA vs. SPY) | 2.02\nCorrelation | 0.58\nR2 | 0.34"
+ },
+ {
+  "id": "p6-30",
+  "paper": "2609.27036",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 0.99,
+  "flags": [],
+  "old": "Additionally, atomic positions are recorded in double precision, to ensure accurate finite differencing within TRAVIS. To maximize the speed of the Fast Fourier",
+  "new": "Additionally, atomic positions are recorded in double precision, to ensure accurate finite differencing within TRAVIS. To maximize the speed of the Fast Fourier"
+ },
+ {
+  "id": "p6-31",
+  "paper": "2610.24061",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 0.26,
+  "flags": [
+   "role appendix->other"
+  ],
+  "old": "A.3 Choosing packages for a world . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19",
+  "new": "7 Each condition has one run. Session limits are 30 minutes for Sol and 60 minutes for Opus. The Sol and Opus comparisons also use different clusters for the de"
+ },
+ {
+  "id": "p6-32",
+  "paper": "2610.01427",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "- Infer the likely assimilated spoken pronunciation. - If the ل of ال is not pronounced, do not place any diacritic on ل. - Mark the solar consonant with shadda",
+  "new": "- Infer the likely assimilated spoken pronunciation. - If the ل of ال is not pronounced, do not place any diacritic on ل. - Mark the solar consonant with shadda"
+ },
+ {
+  "id": "p6-33",
+  "paper": "2606.11869",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 0.99,
+  "flags": [],
+  "old": "2. A novel quality-assurance discipline (P5): agent-tests-agent. Classical software-engi­ neering testing provides typing, unit tests, integration tests, and en",
+  "new": "2. A novel quality-assurance discipline (P5): agent-tests-agent. Classical software-engineering testing provides typing, unit tests, integration tests, and end-"
+ },
+ {
+  "id": "p6-34",
+  "paper": "2610.01427",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "**Levantine consonant extensions:** - **č**: Palestinian rural affrication of /k/ → [tʃ]. Use č when ك is realized as an affricate (e.g. كبير → čbīr in rural Pa",
+  "new": "**Levantine consonant extensions:** - **č**: Palestinian rural affrication of /k/ → [tʃ]. Use č when ك is realized as an affricate (e.g. كبير → čbīr in rural Pa"
+ },
+ {
+  "id": "p6-35",
+  "paper": "2607.23806",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "We report measured results for a different contract between a model and its knowledge. The system is called Galahad; its storage and integrity layer is a determ",
+  "new": "We report measured results for a different contract between a model and its knowledge. The system is called Galahad; its storage and integrity layer is a determ"
+ },
+ {
+  "id": "p6-36",
+  "paper": "2609.27036",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "Among the evaluated methods, graph-based models provided the lowest errors for homopolymers and alternating copolymers, maintained their relative performance as",
+  "new": "Among the evaluated methods, graph-based models provided the lowest errors for homopolymers and alternating copolymers, maintained their relative performance as"
+ },
+ {
+  "id": "p6-37",
+  "paper": "2609.14811",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "The rubric and the gates ask different questions. The rubric asks whether the accounting is right; the gates additionally require the journal structure the orga",
+  "new": "The rubric and the gates ask different questions. The rubric asks whether the accounting is right; the gates additionally require the journal structure the orga"
+ },
+ {
+  "id": "p6-38",
+  "paper": "2609.04173",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 1.0,
+  "flags": [],
+  "old": "Translation benchmarks. Translation evaluation typically uses test sets with references. These benchmarks are diverse, but typically sampled from naturally occu",
+  "new": "Translation benchmarks. Translation evaluation typically uses test sets with references. These benchmarks are diverse, but typically sampled from naturally occu"
+ },
+ {
+  "id": "p6-39",
+  "paper": "2608.25512",
+  "parser": "pdf-2",
+  "old_parser": "pdf-1",
+  "match": 0.98,
+  "flags": [],
+  "old": "Proof. Take any (𝛾, 𝜑) ∈ 𝜕Γ, and let (𝛿, 𝑠) = 𝑔(𝛾) and (𝜀, 𝑡) = 𝑓(𝛿), so that (𝑓 ⋄ 𝑔)(𝛾) = (𝜀, 𝑠 ∘ 𝑡) and pr 1 ∘ (𝑓 ⋄ 𝑔) = (pr 1 ∘ 𝑓) ∘ (pr 1 ∘ 𝑔). Then",
+  "new": "Proof. Take any (𝛾, 𝜑) ∈ 𝜕Γ, and let (𝛿, 𝑠) = 𝑔(𝛾) and (𝜀, 𝑡) = 𝑓(𝛿), so that (𝑓 ⋄ 𝑔)(𝛾) = (𝜀, 𝑠 ∘ 𝑡) and pr_1 ∘ (𝑓 ⋄ 𝑔) = (pr_1 ∘ 𝑓) ∘ (pr_1 ∘ 𝑔). Then"
+ }
+]
