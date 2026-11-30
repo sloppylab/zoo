@@ -414,6 +414,15 @@ fn command(s: &str, i: usize, out: &mut String, acc: &mut Inline) -> usize {
             }
         }
         "c" | "v" => accent_arg(s, name, j, out),
+        "enlargethispage" | "addvspace" | "vskip" | "hskip" | "kern" | "penalty" => {
+            // `\enlargethispage{2\baselineskip}`, `\vskip -2pt`: layout only, no text
+            let k = skip_ws(s, j1);
+            match group(s, k) {
+                Some((_, _, a0)) => a0,
+                None => skip_dimen(s, k),
+            }
+        }
+        _ if is_assignment(name) => skip_dimen(s, skip_ws(s, j)),
         _ => {
             if let Some(lit) = literal(name) {
                 out.push_str(lit);
@@ -440,6 +449,87 @@ fn command(s: &str, i: usize, out: &mut String, acc: &mut Inline) -> usize {
             j
         }
     }
+}
+
+/// TeX parameter assignments that leak as `=-1` or `=2pt` when only the name is dropped.
+fn is_assignment(name: &str) -> bool {
+    matches!(
+        name,
+        "looseness"
+            | "parindent"
+            | "parskip"
+            | "baselineskip"
+            | "lineskip"
+            | "tolerance"
+            | "emergencystretch"
+            | "hbadness"
+            | "vbadness"
+            | "hfuzz"
+            | "vfuzz"
+            | "widowpenalty"
+            | "clubpenalty"
+            | "spaceskip"
+            | "xspaceskip"
+            | "hsize"
+            | "vsize"
+            | "hoffset"
+            | "voffset"
+            | "linewidth"
+            | "textwidth"
+            | "abovedisplayskip"
+            | "belowdisplayskip"
+    )
+}
+
+/// Skip `=`, a signed number, a unit or a length macro, and a `plus`/`minus` part after `from`.
+fn skip_dimen(s: &str, from: usize) -> usize {
+    let b = s.as_bytes();
+    let mut i = from;
+    let mut end = from;
+    for part in 0..3 {
+        if part > 0 {
+            let rest = s[i..].trim_start();
+            let off = s.len() - rest.len();
+            if rest.starts_with("plus ") || rest.starts_with("minus ") {
+                i = off + rest.find(' ').unwrap_or(0) + 1;
+            } else {
+                break;
+            }
+        }
+        if i < b.len() && b[i] == b'=' {
+            i = skip_ws(s, i + 1);
+        }
+        let start = i;
+        while i < b.len() && matches!(b[i], b'+' | b'-') {
+            i += 1;
+        }
+        while i < b.len() && (b[i].is_ascii_digit() || b[i] == b'.') {
+            i += 1;
+        }
+        if i == start {
+            break;
+        }
+        if i < b.len() && b[i] == b'\\' {
+            if let Some((_, j)) = cmd_at(s, i) {
+                i = j;
+            }
+        } else {
+            let u = i;
+            while i < b.len() && b[i].is_ascii_alphabetic() && i - u < 4 {
+                i += 1;
+            }
+            if i > u
+                && !matches!(
+                    &s[u..i],
+                    "pt" | "em" | "ex" | "cm" | "mm" | "in" | "bp" | "sp" | "pc" | "fil" | "fill" | "dd" | "cc" | "mu"
+                )
+            {
+                i = u;
+            }
+        }
+        end = i;
+    }
+    end
 }
 
 fn symbol(s: &str, name: &str, j: usize, out: &mut String) -> usize {

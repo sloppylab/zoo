@@ -13,7 +13,7 @@ use super::latex::bib::{find_arxiv, find_doi};
 use super::latex::role;
 use super::latex::{BibEntry, Chunk, ChunkKind, Doc, UrlRef};
 
-pub const VERSION: &str = "pdf-1";
+pub const VERSION: &str = "pdf-2";
 const CONF_TEXT: f64 = 0.6;
 const CONF_TABLE: f64 = 0.4;
 
@@ -34,6 +34,8 @@ pub fn parse_pdf(path: &Path, sha: &str) -> Result<Doc> {
 struct Word {
     x0: f64,
     x1: f64,
+    y0: f64,
+    y1: f64,
     text: String,
 }
 
@@ -43,9 +45,61 @@ struct Line {
 }
 
 impl Line {
+    /// Words joined by spaces; a smaller word raised or lowered next to its base is written `x^2` / `x_i`.
     fn text(&self) -> String {
-        self.words.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")
+        let mut out = String::new();
+        let mut base: Option<&Word> = None;
+        for w in &self.words {
+            let script = base.and_then(|b| {
+                let (bh, wh) = (b.y1 - b.y0, w.y1 - w.y0);
+                let (bc, wc) = ((b.y0 + b.y1) / 2.0, (w.y0 + w.y1) / 2.0);
+                let near = w.x0 - b.x1 < bh * 0.5 && w.text.chars().count() <= 6;
+                (near && bh > 0.0 && wh < bh * 0.8 && (wc - bc).abs() > bh * 0.15).then_some(if wc < bc {
+                    '^'
+                } else {
+                    '_'
+                })
+            });
+            match script {
+                Some(mark) => {
+                    out.push(mark);
+                    if w.text.chars().count() > 1 {
+                        out.push('{');
+                        out.push_str(&w.text);
+                        out.push('}');
+                    } else {
+                        out.push_str(&w.text);
+                    }
+                }
+                None => {
+                    if !out.is_empty() {
+                        out.push(' ');
+                    }
+                    out.push_str(&w.text);
+                    base = Some(w);
+                }
+            }
+        }
+        out
     }
+}
+
+/// Append a line to running text: a soft hyphen or a line-break hyphen joins the word halves; a hyphen inside an
+/// already hyphenated compound (`agent-tests-` + `agent`) stays.
+fn join_line(out: &mut String, t: &str) {
+    if out.ends_with('\u{ad}') {
+        out.pop();
+    } else if out.ends_with('-') && t.starts_with(|c: char| c.is_lowercase()) {
+        let word = out.rsplit(' ').next().unwrap_or("");
+        if word.trim_end_matches('-').contains('-') {
+            // keep: compound word
+        } else {
+            out.pop();
+        }
+    } else if !out.is_empty() {
+        out.push(' ');
+    }
+    out.push_str(t);
 }
 
 struct Block {
@@ -57,13 +111,7 @@ impl Block {
     fn text(&self) -> String {
         let mut out = String::new();
         for l in &self.lines {
-            let t = l.text();
-            if out.ends_with('-') && t.starts_with(|c: char| c.is_lowercase()) {
-                out.pop();
-            } else if !out.is_empty() {
-                out.push(' ');
-            }
-            out.push_str(&t);
+            join_line(&mut out, &l.text());
         }
         out
     }
@@ -115,6 +163,8 @@ fn read_blocks(xml: &str) -> Vec<Block> {
             let w = Word {
                 x0: attr(tag, "xMin").unwrap_or(0.0),
                 x1: attr(tag, "xMax").unwrap_or(0.0),
+                y0: attr(tag, "yMin").unwrap_or(0.0),
+                y1: attr(tag, "yMax").unwrap_or(0.0),
                 text: unescape(&after[..end]),
             };
             if let Some(l) = blocks.last_mut().and_then(|b| b.lines.last_mut()) {
@@ -123,8 +173,48 @@ fn read_blocks(xml: &str) -> Vec<Block> {
         }
         rest = after;
     }
+    for b in &mut blocks {
+        b.lines.retain(|l| !is_toc_line(&l.text()));
+    }
     blocks.retain(|b| b.lines.iter().any(|l| !l.words.is_empty()));
     blocks
+}
+
+/// A table-of-contents entry: dot leaders ending in a page number.
+fn is_toc_line(t: &str) -> bool {
+    let t = t.trim();
+    let dots = t.chars().filter(|&c| c == '.').count();
+    dots >= 8 && t.ends_with(|c: char| c.is_ascii_digit()) && (t.contains(". . . .") || t.contains("...."))
+}
+
+/// Characters that mark a display equation, not a title.
+fn has_math(t: &str) -> bool {
+    t.chars().any(|c| {
+        matches!(
+            c,
+            '=' | '∘'
+                | '⋄'
+                | '∈'
+                | '∀'
+                | '∃'
+                | '∑'
+                | '∏'
+                | '∫'
+                | '→'
+                | '⊕'
+                | '⊗'
+                | '≤'
+                | '≥'
+                | '≠'
+                | '≈'
+                | '⊆'
+                | '⊂'
+                | '∪'
+                | '∩'
+                | '±'
+                | '×'
+        ) || ('\u{1D400}'..='\u{1D7FF}').contains(&c)
+    })
 }
 
 fn norm_digits(s: &str) -> String {
@@ -193,7 +283,7 @@ fn is_heading(b: &Block, body: f64) -> bool {
         return false;
     }
     let n = t.chars().count();
-    if n == 0 || n > 120 || b.lines.len() > 2 {
+    if n == 0 || n > 120 || b.lines.len() > 2 || has_math(&t) {
         return false;
     }
     let low = t.to_lowercase();
@@ -339,6 +429,7 @@ pub fn parse_bbox(xml: &str, sha: &str) -> Result<Doc> {
     let mut ref_text = String::new();
     let mut last_page = 0;
     let mut mergeable = false; // the last chunk is a paragraph that may continue
+    let mut skip_toc = false; // under a "Contents" heading: everything up to the next heading is the listing
 
     for b in &blocks {
         let text = b.text();
@@ -358,6 +449,10 @@ pub fn parse_bbox(xml: &str, sha: &str) -> Result<Doc> {
             table_idx = None;
             mergeable = false;
             in_abstract = low == "abstract";
+            skip_toc = low.ends_with("contents");
+            if skip_toc {
+                continue;
+            }
             if low == "references" || low == "bibliography" {
                 in_refs = true;
                 seen_refs = true;
@@ -390,6 +485,9 @@ pub fn parse_bbox(xml: &str, sha: &str) -> Result<Doc> {
             };
             para = 0;
             section = Some(text.clone());
+            continue;
+        }
+        if skip_toc {
             continue;
         }
         let tidy = text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -463,12 +561,7 @@ pub fn parse_bbox(xml: &str, sha: &str) -> Result<Doc> {
             && let Some(prev) = chunks.last_mut()
             && !prev.text.ends_with(['.', '?', '!', ':'])
         {
-            if prev.text.ends_with('-') {
-                prev.text.pop();
-            } else {
-                prev.text.push(' ');
-            }
-            prev.text.push_str(&tidy);
+            join_line(&mut prev.text, &tidy);
             last_page = b.page;
             continue;
         }
@@ -579,7 +672,7 @@ mod tests {
         ]);
         let xml = format!("<doc>{p1}</doc>");
         let d = parse_bbox(&xml, "sha").unwrap();
-        assert_eq!(d.version, "pdf-1");
+        assert_eq!(d.version, "pdf-2");
         assert_eq!(d.title.as_deref(), Some("Big Title"));
         assert_eq!(d.abstract_text.as_deref(), Some("We train a model on data."));
         let c = d.chunks.iter().find(|c| c.anchor == "s1p1").unwrap();
@@ -587,6 +680,89 @@ mod tests {
         assert_eq!(c.source.as_deref(), Some("pdf"));
         assert_eq!(c.confidence, Some(0.6));
         assert_eq!(c.role.as_deref(), Some("intro"));
+    }
+
+    fn word(x: f64, y: f64, h: f64, t: &str) -> String {
+        format!(
+            "<word xMin=\"{x}\" yMin=\"{y}\" xMax=\"{}\" yMax=\"{}\">{t}</word>",
+            x + 10.0 * t.chars().count() as f64,
+            y + h
+        )
+    }
+
+    fn doc_of(blocks: &[String]) -> Doc {
+        parse_bbox(&format!("<doc>{}</doc>", page(blocks)), "sha").unwrap()
+    }
+
+    #[test]
+    fn toc_lines_are_dropped() {
+        // audited p6-31: a contents line with dot leaders kept as a paragraph
+        let d = doc_of(&[
+            line(10.0, 10.0, "1 Introduction"),
+            line(22.0, 10.0, "We study agents in depth here."),
+            line(
+                60.0,
+                10.0,
+                "A.3 Choosing packages . . . . . . . . . . . . . . . . . . . . 19",
+            ),
+        ]);
+        assert!(!d.chunks.iter().any(|c| c.text.contains(". . . .")), "{:?}", d.chunks);
+        assert!(d.chunks.iter().any(|c| c.text.starts_with("We study")));
+    }
+
+    #[test]
+    fn equation_is_not_a_heading() {
+        // audited p6-39: a display equation set in taller type became a section heading
+        let d = doc_of(&[
+            line(10.0, 10.0, "1 Introduction"),
+            line(22.0, 10.0, "Body text goes on and on here."),
+            line(40.0, 14.0, "effect Γ (𝑓) ⋄ effect Γ (𝑔) = effect Γ (𝑓 ⋄ 𝑔)"),
+            line(60.0, 10.0, "Proof. Take any element of the set."),
+        ]);
+        assert!(
+            !d.chunks
+                .iter()
+                .any(|c| c.section.as_deref().is_some_and(|s| s.contains('⋄'))),
+            "{:?}",
+            d.chunks
+        );
+    }
+
+    #[test]
+    fn scripts_stay_readable() {
+        // audited p6-30: "window size of 2 15 = 32768" lost the exponent
+        let l = format!(
+            "<line xMin=\"50\" yMin=\"0\" xMax=\"500\" yMax=\"12\">{}{}{}{}</line>",
+            word(50.0, 2.0, 10.0, "size"),
+            word(100.0, 2.0, 10.0, "2"),
+            word(110.0, 0.0, 6.0, "15"),
+            word(140.0, 2.0, 10.0, "frames"),
+        );
+        let b = Block {
+            page: 1,
+            lines: read_blocks(&format!("<page><block>{l}</block></page>")).remove(0).lines,
+        };
+        assert_eq!(b.text(), "size 2^{15} frames");
+        let l = format!(
+            "<line xMin=\"50\" yMin=\"0\" xMax=\"500\" yMax=\"12\">{}{}</line>",
+            word(50.0, 0.0, 10.0, "pr"),
+            word(70.0, 6.0, 6.0, "1"),
+        );
+        let b = &read_blocks(&format!("<page><block>{l}</block></page>"))[0];
+        assert_eq!(b.text(), "pr_1");
+    }
+
+    #[test]
+    fn hyphens_at_line_breaks() {
+        // audited p6-33: soft hyphen kept ("engi- neering"), a real hyphen lost ("testsagent")
+        let mut s = String::from("Classical software-engi\u{ad}");
+        join_line(&mut s, "neering testing and agent-tests-");
+        join_line(&mut s, "agent plus infra-");
+        join_line(&mut s, "structure");
+        assert_eq!(
+            s,
+            "Classical software-engineering testing and agent-tests-agent plus infrastructure"
+        );
     }
 
     #[test]

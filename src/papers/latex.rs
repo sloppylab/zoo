@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use tex::Files;
 
-pub const VERSION: &str = "latex-6";
+pub const VERSION: &str = "latex-7";
 const MAX_UNPACKED: u64 = 256 << 20;
 const MAX_FILE: u64 = 32 << 20;
 
@@ -35,6 +35,8 @@ pub enum ChunkKind {
     Footnote,
     /// A tabular environment: `text` is the caption plus the plain rendering, `table` the structure.
     Table,
+    /// Verbatim, listing, terminal or JSON-looking blocks: kept for reading, skipped by the prose passes.
+    Code,
 }
 
 impl ChunkKind {
@@ -46,6 +48,7 @@ impl ChunkKind {
             ChunkKind::Caption => "caption",
             ChunkKind::Footnote => "footnote",
             ChunkKind::Table => "table",
+            ChunkKind::Code => "code",
         }
     }
 }

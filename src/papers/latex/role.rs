@@ -90,6 +90,7 @@ const RULES: &[(&str, &[&str])] = &[
         "eval",
         &[
             "pipeline validation",
+            "convergence",
             "evaluat",
             "result",
             "experiment",
@@ -205,7 +206,6 @@ const RULES: &[(&str, &[&str])] = &[
             "model overview",
             "modeling",
             "the model",
-            "models",
             "model",
             "framework",
             "formulation",

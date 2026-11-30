@@ -153,3 +153,13 @@ Error types, ranked, with concrete fixes:
 2. Junk chunks kept as prose (p6-17 agent terminal output, p6-21 JSON example, p6-15 orphan sentence after a dropped equation): treat `trajectoryCode`/verbatim/lstlisting/JSON-looking blocks as `kind=code` (skipped by labelling); keep a one-line equation placeholder so following "Where ..." sentences have a referent.
 3. Leaked TeX tokens (p6-18 `\looseness=-1`, p6-21 `example_2`): strip `\looseness`, `\needspace`, `\vspace`-style assignments with their `=-1` argument in `inline.rs`.
 4. Role by section heading (p6-00 convergence plot -> training, p6-02 "Models" -> architecture): in `role.rs` map "convergence", "results plot", "models" under an evaluation paper to eval/other; captions inherit from their float's text, not the appendix parent.
+
+## Prompt v3.3 (v3.1 + only the two v3.2 fixes), same seed-2027 sample (2026-11-30)
+v3.3 = v3.1 plus (a) basis measured for rankings/results from the paper's own runs, (b) `uses` never when the chunk says "we propose/design". Haiku via `claude -p`, same harness (`relabel_v33_haiku.json`, $0.16). 14 items to one Opus tie-break (`disputed_v33.jsonl`, `verdicts_opus_v33.jsonl`).
+
+| | v3.1 | v3.3 |
+|---|---|---|
+| wrong | 1 (3%) | 2 (5%) |
+| wrong + partly | 8 (20%) | 9 (22.5%) |
+
+**Not adopted; v3.1 stays the default** (needs < 20% and wrong <= 3%). Fixed: proposes/design (v31-10 ok), measured rankings. Remaining: model results filed under the evaluation-method concept (v31-18, 28, 33, 17, 08), invented concepts from tables (v31-36, 39), and basis `asserted` for own-run observations (03, 13). The grounding defect needs a different fix than prompt wording (e.g. a post-check that `about` appears in the quote).

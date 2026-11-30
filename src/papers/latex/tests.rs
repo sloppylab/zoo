@@ -33,7 +33,7 @@ fn chunk<'a>(d: &'a Doc, anchor: &str) -> &'a Chunk {
 fn single_gzipped_tex() {
     let tex = "\\documentclass{article}\n\\title{A \\emph{Fine} Paper}\n\\begin{document}\n\\begin{abstract}\nWe study 50\\% of things~here \\cite{k1}.\n\\end{abstract}\n\\section{Intro}\nHello \\textbf{world}, see \\url{https://example.org/x_y}. % comment\n\nSecond para.\n\\end{document}\n";
     let d = parse_eprint(&gz(tex.as_bytes())).unwrap();
-    assert_eq!(d.version, "latex-6");
+    assert_eq!(d.version, "latex-7");
     assert_eq!(d.input_sha.len(), 64);
     assert_eq!(d.title.as_deref(), Some("A Fine Paper"));
     assert_eq!(chunk(&d, "abstract").text, "We study 50% of things here.");
@@ -193,4 +193,67 @@ fn input_without_braces_and_with_path_macro() {
     let d = parse_eprint(&tar).unwrap();
     assert!(d.chunks.iter().any(|c| c.text == "First para."));
     assert!(d.chunks.iter().any(|c| c.kind == ChunkKind::Table));
+}
+
+fn parse_body(body: &str) -> Doc {
+    let tex = format!(
+        "\\documentclass{{article}}\n\\begin{{document}}\n\\section{{Introduction}}\n{body}\n\\end{{document}}\n"
+    );
+    parse_eprint(&gz(tex.as_bytes())).unwrap()
+}
+
+#[test]
+fn layout_macros_do_not_leak() {
+    // audited p6-18: `\looseness=-1` left "=-1" at the start of the paragraph
+    let d = parse_body(
+        "\\needspace{2\\baselineskip}\n\\looseness=-1\nTogether, we help.\n\n\\enlargethispage{2\\baselineskip}\\vspace*{-2pt}\\vskip 3pt plus 1pt\nNext one.",
+    );
+    assert_eq!(chunk(&d, "s1p1").text, "Together, we help.");
+    assert_eq!(chunk(&d, "s1p2").text, "Next one.");
+}
+
+#[test]
+fn verbatim_and_terminal_blocks_are_code() {
+    // audited p6-17: agent terminal output inside a custom code environment, kept as prose
+    let tex = "\\newenvironment{trajectoryCode}{}{}\nBefore.\n\n\\begin{trajectoryCode}\\begin{quote}\\noindent stray processes: 0\n0 runners\nTASK COMPLETE\\end{quote}\\end{trajectoryCode}\n\nAfter.\n\n\\begin{lstlisting}[language=Python]\nx = 1\n\\end{lstlisting}";
+    let d = parse_body(tex);
+    let kinds: Vec<_> = d.chunks.iter().map(|c| (c.kind, c.text.as_str())).collect();
+    assert!(
+        kinds
+            .iter()
+            .any(|(k, t)| *k == ChunkKind::Code && t.contains("stray processes")),
+        "{kinds:?}"
+    );
+    assert!(
+        kinds.iter().any(|(k, t)| *k == ChunkKind::Code && *t == "x = 1"),
+        "{kinds:?}"
+    );
+    assert!(
+        kinds.iter().any(|(k, t)| *k == ChunkKind::Para && *t == "After."),
+        "{kinds:?}"
+    );
+}
+
+#[test]
+fn json_paragraph_is_code() {
+    // audited p6-21: a prompt's JSON example
+    let d = parse_body(
+        "Prose here.\n\n\"vignette\": \"I've just got an email\", \"fraud victim\": \"Visa Inc.\", \"actual facts\": \"x\"",
+    );
+    assert_eq!(chunk(&d, "s1p1").kind, ChunkKind::Para);
+    assert_eq!(chunk(&d, "s1p2").kind, ChunkKind::Code);
+}
+
+#[test]
+fn equation_leaves_a_referent() {
+    // audited p6-15: "Where U and W ..." had lost the equation it explains
+    let d = parse_body(
+        "It can be expressed as:\n\n\\begin{equation}\nA = \\sum_d V_d\n\\end{equation}\n\nWhere $U$ and $W$ are trainable.",
+    );
+    assert!(
+        d.chunks.iter().any(|c| c.text.starts_with("[equation] Where $U$")),
+        "{:?}",
+        d.chunks
+    );
+    assert!(!d.chunks.iter().any(|c| c.text == "[equation]"));
 }

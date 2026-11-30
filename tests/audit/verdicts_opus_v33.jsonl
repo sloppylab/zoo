@@ -1,0 +1,14 @@
+{"id":"v31-03","verdict":"partly","note":"Concepts fine; claim basis should be measured (\"We find a clear valley\"), not asserted."}
+{"id":"v31-10","verdict":"ok","note":"RL uses and designed template proposes match chunk; no results to claim."}
+{"id":"v31-18","verdict":"wrong","note":"R1 result attributed to contamination-check method; concept stretched; AMC 143.7 / USAMO-threshold claim missed."}
+{"id":"v31-28","verdict":"partly","note":"Concepts fine; all three claims are DeepSeek-V3 results but about the evaluation method."}
+{"id":"v31-33","verdict":"partly","note":"Claim 1 is R1's safety result filed about benchmark evaluation; risk-control claim fine."}
+{"id":"v31-34","verdict":"ok","note":"Checkpoint evaluators proposed per 'novel contribution'; long-horizon tasks arguably proposes too, minor."}
+{"id":"v31-36","verdict":"partly","note":"Table-only chunk; concept invented from column headers, though caption loosely supports benchmark statistics."}
+{"id":"v31-39","verdict":"wrong","note":"Both concepts invented from table rows/caption; chunk names no method or concept."}
+{"id":"v31-05","verdict":"ok","note":"Asserted cost trade-off captured; 'coding' slightly over-specific in about."}
+{"id":"v31-07","verdict":"ok","note":"UA-Single per-turn underspecification prompt correctly captured; no claims present."}
+{"id":"v31-02","verdict":"ok","note":"Measured platform struggle captured; asserted 'lack communication skills' interpretation not extracted, minor."}
+{"id":"v31-17","verdict":"partly","note":"Concept from table; R1 vs human result filed about the comparison method, not the model."}
+{"id":"v31-13","verdict":"partly","note":"Concepts fine; 'best qualitative accuracy in preliminary experiments' is measured, not asserted."}
+{"id":"v31-08","verdict":"partly","note":"Claim 3 model result filed about human-baseline method; coding/science claim shown in figure, should be measured."}

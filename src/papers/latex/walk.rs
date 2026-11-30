@@ -36,6 +36,43 @@ pub struct Walk {
     nalg: u32,
     /// "Table 3" of a `\captionof` just emitted: a `\label` right after it names that float.
     pending_cap: Option<String>,
+    /// A display equation stood alone in its paragraph: its `[equation]` marker leads the next paragraph.
+    carry_eq: bool,
+}
+
+/// Environments whose body is program text, a transcript or a prompt, not prose.
+fn code_env(base: &str) -> bool {
+    let l = base.to_lowercase();
+    [
+        "verbatim",
+        "lstlisting",
+        "minted",
+        "alltt",
+        "listing",
+        "terminal",
+        "console",
+        "code",
+        "jsonblock",
+    ]
+    .iter()
+    .any(|k| l.contains(k))
+        && !l.contains("algorithm")
+}
+
+/// Text that is a JSON object or a run of `"key": value` pairs.
+pub fn looks_like_json(t: &str) -> bool {
+    let t = t.trim();
+    let pairs = t.matches("\": ").count() + t.matches("\":\"").count();
+    (t.starts_with('{') && t.contains("\":"))
+        || (t.starts_with("[{") && pairs >= 1)
+        || pairs >= 3
+        || (pairs >= 1
+            && t.starts_with('"')
+            && t[1..]
+                .split('"')
+                .next()
+                .is_some_and(|k| k.len() < 40 && !k.contains(' '))
+            && t.contains("\": "))
 }
 
 /// Every `\label{key}` in `s` with its byte position.
@@ -192,18 +229,69 @@ impl Walk {
             return;
         }
         self.pending_cap = None;
+        let mut raw = raw;
+        if std::mem::take(&mut self.carry_eq) {
+            raw.insert_str(0, "[equation] ");
+        }
         let inl = clean(&raw);
+        if inl.text == "[equation]" {
+            self.carry_eq = true;
+            return;
+        }
         let anchor = if inl.text.is_empty() {
             format!("{}p0", self.prefix)
         } else {
             self.para += 1;
             format!("{}p{}", self.prefix, self.para)
         };
-        self.emit(&anchor, ChunkKind::Para, inl);
+        let kind = if looks_like_json(&inl.text) {
+            ChunkKind::Code
+        } else {
+            ChunkKind::Para
+        };
+        self.emit(&anchor, kind, inl);
+    }
+
+    /// A verbatim-like environment: one `code` chunk with the body (raw for true verbatim, cleaned for custom ones).
+    fn code(&mut self, base: &str, body: &str) {
+        self.flush();
+        let verbatim = matches!(
+            base,
+            "verbatim" | "Verbatim" | "lstlisting" | "minted" | "alltt" | "BVerbatim" | "LVerbatim"
+        );
+        let mut body = body;
+        if matches!(base, "lstlisting" | "minted" | "Verbatim") {
+            let k = skip_ws(body, 0);
+            let k = opt(body, k).map_or(k, |o| o.2);
+            body = match (base, group(body, skip_ws(body, k))) {
+                ("minted", Some((_, _, a))) => &body[a..],
+                _ => &body[k..],
+            };
+        }
+        let text = if verbatim {
+            body.trim_matches('\n').to_string()
+        } else {
+            clean(body).text
+        };
+        let text: String = text.chars().take(4000).collect();
+        if text.trim().is_empty() {
+            return;
+        }
+        self.para += 1;
+        let anchor = format!("{}p{}", self.prefix, self.para);
+        self.emit(
+            &anchor,
+            ChunkKind::Code,
+            Inline {
+                text,
+                ..Inline::default()
+            },
+        );
     }
 
     fn heading(&mut self, level: u8, starred: bool, title_raw: &str) {
         self.flush();
+        self.carry_eq = false;
         let title = clean(title_raw).text;
         self.para = 0;
         let depth = usize::from(level.clamp(1, 3));
@@ -639,12 +727,16 @@ impl Walk {
         let en = &s[n0..n1];
         let base = en.trim_end_matches('*');
         let kind = float_kind(base);
-        let end = if kind.is_some() || skipped_env(base) || table::is_tabular(en) {
+        let end = if kind.is_some() || skipped_env(base) || code_env(base) || table::is_tabular(en) {
             env_end(s, a0, en)
         } else {
             None
         };
         if let Some((ie, ae)) = end {
+            if kind.is_none() && code_env(base) {
+                self.code(base, &s[a0..ie]);
+                return ae;
+            }
             match kind {
                 Some(k) => self.float(&s[a0..ie], k),
                 None if table::is_tabular(en) => {
@@ -665,7 +757,13 @@ impl Walk {
                 }
                 None => {
                     self.equation(en, &s[a0..ie]);
-                    self.raw.push(' ');
+                    self.raw.push_str(
+                        if base.contains("align") || base.contains("equation") || base == "gather" {
+                            " [equation] "
+                        } else {
+                            " "
+                        },
+                    );
                 }
             }
             return ae;
