@@ -14,7 +14,7 @@ function idearow(p){return '<div style="border-top:1px solid var(--line);padding
 function quad(D){
   var P=D.points,W=900,H=420,L=56,R=16,T=16,B=40,mx=Math.log1p(Math.max.apply(null,P.map(function(p){return p.models})))*1.02,my=Math.log1p(Math.max.apply(null,P.map(function(p){return p.ev})))*1.02;
   var X=function(v){return L+(W-L-R)*Math.log1p(v)/mx},Y=function(v){return H-B-(H-T-B)*Math.log1p(v)/my},xa=X(D.adopt_min),ya=Y(2);
-  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:620px;height:auto" role="img" aria-label="Ideas by adoption and evidence">';
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:620px;max-width:1100px;height:auto" role="img" aria-label="Ideas by adoption and evidence">';
   s+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="none" stroke="var(--line)"/><line x1="'+xa+'" x2="'+xa+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+ya+'" y2="'+ya+'" stroke="var(--line)" stroke-dasharray="4 4"/>';
   [[xa+8,H-B-8,'adopted without proof','var(--c4)','start'],[W-R-6,H-B-8,'','',''],[L+8,T+14,'proven but unused','var(--c3)','start'],[W-R-8,T+14,'adopted and proven','var(--c2)','end'],[L+8,H-B-8,'untested, unused','var(--mute)','start']].forEach(function(q){if(q[2])s+='<text x="'+q[0]+'" y="'+q[1]+'" fill="'+q[3]+'" font-size="12" font-weight="600" text-anchor="'+q[4]+'">'+q[2]+'</text>'});
   [0,1,3,10,30,100].forEach(function(v){if(Math.log1p(v)<=mx)s+='<text x="'+X(v)+'" y="'+(H-B+16)+'" fill="var(--mute)" font-size="11" text-anchor="middle">'+v+'</text>'});
