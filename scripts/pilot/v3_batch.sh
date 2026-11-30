@@ -11,7 +11,7 @@ raw() { echo "library/arxiv/${1%%.*}/$1/extract/paragraphs.v3.json.raw.json"; }
 TODO=(); for a in "$@"; do if [ -z "$FORCE" ] && [ -s "$(raw "$a")" ]; then echo "cached labels, skip labelling $a"; else TODO+=("$a"); fi; done
 if [ ${#TODO[@]} -gt 0 ]; then
   lab() { OBS_LOG=logs/v3-label-$1.log LABEL_ONLY=1 $PY scripts/pilot/label_v3.py . $1 > logs/v3-label-$1.log 2>&1; echo "labelled $1: $(tail -1 logs/v3-label-$1.log | cut -c1-120)"; }
-  for a in "${TODO[@]}"; do lab "$a" & while (( $(jobs -r | wc -l) >= 2 )); do sleep 2; done; done; wait   # 2 papers at a time (BSD xargs -I caps commands at 255 bytes)
+  for a in "${TODO[@]}"; do lab "$a" & while (( $(jobs -r | wc -l) >= ${LABEL_PAPERS:-1} )); do sleep 2; done; done; wait   # LABEL_PAPERS at a time (default 1) (BSD xargs -I caps commands at 255 bytes)
 fi
 echo LABELLED
 for a in "$@"; do OBS_LOG=logs/v3-resolve-$a.log REUSE=1 $PY scripts/pilot/label_v3.py . $a > logs/v3-resolve-$a.log 2>&1; echo "resolved $a: $(tail -1 logs/v3-resolve-$a.log | cut -c1-200)"; done

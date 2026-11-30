@@ -234,7 +234,7 @@ RAW = OUT + ".raw.json"
 if os.environ.get("REUSE") and os.path.exists(RAW):
     labels = json.load(open(RAW)); print("reusing cached labels", RAW, flush=True); B = []
     if labels.pop("_prompt", None) != PROMPT: print("  warning: cached labels were made with another prompt than", PROMPT, flush=True)
-with cf.ThreadPoolExecutor(4) as ex:
+with cf.ThreadPoolExecutor(int(os.environ.get("LABEL_THREADS", "2"))) as ex:
     for (res, cs), batch in zip(ex.map(label, B), B):
         labels.update(res)
         for c in batch: offered[c["anchor"]] = cs
@@ -242,7 +242,7 @@ miss = [c for c in CH if c["anchor"] not in labels]
 if miss:   # retry missing chunks in small groups (2 per request)
     print(f"retrying {len(miss)} missing chunks", flush=True)
     small = [miss[i:i + 2] for i in range(0, len(miss), 2)]
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get("LABEL_THREADS", "2"))) as ex:
         for (res, cs), batch in zip(ex.map(label, small), small):
             labels.update({k: v for k, v in res.items() if k in {c["anchor"] for c in batch}})
             for c in batch: offered[c["anchor"]] = cs
@@ -334,7 +334,7 @@ if keys:
         r = res.get("r") or []
         return list(zip(ps, r)) if len(r) == len(ps) else []
     batches = [pairs[i:i + 12] for i in range(0, len(pairs), 12)]
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get("LABEL_THREADS", "2"))) as ex:
         for out in ex.map(jbatch, batches): judge += out
     with open(JUDGE_LOG, "a") as jl:
         for (a, b), rel in judge: jl.write(json.dumps({"paper": AX, "a": ntext(NODES[a]), "b": ntext(NODES[b]), "rel": rel}) + "\n")
