@@ -38,6 +38,8 @@ something (one line: date, finding, number, source file/commit). Never delete; m
 ## Results evidence ("what works with numbers")
 - 2026-11-30: 606 results, 59 ideas, 32 papers; facts precision 96%, strict (idea-fit) 76% with Haiku → Sonnet for fit (in progress). Commit 3d9bc1d.
 
+- 2026-11-30: Sonnet idea-fit on all 877 results: 320 fit, 451 partial, 106 no-fit. Strict precision on shown (fit) results 90% (72/80, seeds 92.5/87.5), facts 100%. Caveat: fit judge and precision judge both Sonnet → Opus independent check pending. Commit e039436.
+
 ## Parsing
 - 2026-11-30: table recall: parser fixes 0.832 → 0.843; metric corrected (top-level tables outside figures, files reachable from main .tex) → 0.982. Most "missing" tables were never real tables of the paper.
 - 2026-11-30: dangling refs 17.4/paper (latex-4) → 2.0 (latex-5); 496 chunks by the corrected count.
