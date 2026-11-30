@@ -3,7 +3,7 @@
 usage: python3 -I py/apply_model_fixes.py registry.db   Only the fields in FIELDS; a missing slug is skipped. The source URL lives in the seed."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import csv, pgdb
-FIELDS = {"params_total": int, "params_active": int, "is_moe": int, "architecture_class": str, "paradigm": str, "model_card_url": str}
+FIELDS = {"params_total": int, "params_active": int, "is_moe": int, "architecture_class": str, "paradigm": str, "model_card_url": str, "release_date": str, "context_length": int}
 db = pgdb.connect(sys.argv[1], timeout=900)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 n = 0

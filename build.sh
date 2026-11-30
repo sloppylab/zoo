@@ -47,9 +47,10 @@ $PY -I py/import_meta.py registry.db
 $PY -I py/import_card_tables.py registry.db   # HF README tables of open models (after import_readme: skips models it covered) -> eval_results
 $PY -I py/import_evalplus.py registry.db   # EvalPlus leaderboard (needs external_ids hf_config)
 ./py/add_many.sh seeds/models/true_oss.txt 4
+./py/add_many.sh seeds/models/landmarks.txt 1   # landmark models (MoE, big dense) missing from other lists; sequential (HF 429)
 ./py/add_many.sh seeds/models/compare.txt 4          # models that papers/leaderboards compare against (divergence)
 ./py/add_many.sh seeds/models/registry_backfill.txt 4   # registry models added by other importers (load_oss, catalogs) that had no config
-grep -v '^$' seeds/models/compare.txt | xargs $PY -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
+cat seeds/models/compare.txt seeds/models/landmarks_gated.txt | grep -v '^$' | xargs $PY -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
 $PY -I py/run_sql.py -c "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 $PY -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
 $PY -I py/load_oss.py registry.db data/oss_research/olmo.json data/oss_research/apertus.json data/oss_research/smol_marin.json data/oss_research/smollm3_stages.json data/oss_research/instella_pleias_pythia.json data/oss_research/audit_big.json data/oss_research/audit_small.json data/oss_research/w2_a.json data/oss_research/w2_b.json data/oss_research/w2_c.json data/oss_research/w2_d.json

@@ -1,0 +1,5 @@
+ai21labs/AI21-Jamba-1.5-Mini
+ai21labs/AI21-Jamba-1.5-Large
+tencent/Tencent-Hunyuan-Large
+tiiuae/falcon-180B
+meta-llama/Meta-Llama-3.1-405B

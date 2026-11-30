@@ -77,7 +77,7 @@ def main():
                 logical = numel * 2
             else:
                 logical = numel
-            db.execute("INSERT INTO tensors(artifact_id,name,dtype,shape,n_params,layer_index,component,expert_index,bytes,shard,params_logical) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("INSERT OR IGNORE INTO tensors(artifact_id,name,dtype,shape,n_params,layer_index,component,expert_index,bytes,shard,params_logical) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                        (art_id, name, t["dtype"], json.dumps(t["shape"]), numel, layer, comp, expert, nbytes, path, logical))
             n += 1
     db.commit()

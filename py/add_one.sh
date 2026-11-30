@@ -2,7 +2,7 @@
 # Import one HF repo (config + safetensors headers) unless its tensors are already in Postgres (ZOO_SCHEMA, default live). Used by add_many.sh.
 cd "$(dirname "$0")/.."
 export PATH=/opt/homebrew/opt/postgresql@18/bin:$PATH
-URL="${ZOO_DB_URL:-postgresql://rumata@localhost:5433/zoo}"; [ -n "$ZOO_SCHEMA" ] && case "$URL" in *options=*) ;; *) URL="$URL?options=-csearch_path%3D$ZOO_SCHEMA,public";; esac
+URL="${ZOO_DB_URL:-postgresql://rumata@localhost:5433/zoo}"; case "$URL" in *options=*) ;; *) URL="$URL?options=-csearch_path%3D${ZOO_SCHEMA:-live},public";; esac
 repo="$1"; slug=$(basename "$repo" | tr 'A-Z' 'a-z'); err="${TMPDIR:-/tmp}/imp_$slug.err"
 if [ -n "$(psql "$URL" -Atc "select 1 from tensors t join artifacts a on a.id=t.artifact_id join models m on m.id=a.model_id where m.slug='$slug' limit 1" </dev/null)" ]; then
   echo "SKIP $repo (already imported)"; exit 0; fi

@@ -1,4 +1,4 @@
-# slug,field,value,source,note: applied by py/apply_model_fixes.py after every importer. Fields: params_total, params_active, is_moe, architecture_class, paradigm, model_card_url.
+# slug,field,value,source,note: applied by py/apply_model_fixes.py after every importer. Fields: release_date, context_length, params_total, params_active, is_moe, architecture_class, paradigm, model_card_url.
 # source = URL of the HF page/config the value comes from; closed API-only models have no public parameter counts and stay NULL.
 slug,field,value,source,note
 apertus-v1.5-70b,params_total,72005819139,https://huggingface.co/swiss-ai/Apertus-v1.5-70B,safetensors total from HF API
@@ -34,3 +34,213 @@ nvidia-nemotron-3-ultra-550b-a55b-nvfp4,params_active,56058843136,https://huggin
 nvidia-nemotron-nano-9b-v2-base,architecture_class,hybrid,https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base/blob/main/config.json,NemotronH hybrid_override_pattern: Mamba2 layers with 4 attention layers
 deepseek-v3,model_card_url,https://huggingface.co/deepseek-ai/DeepSeek-V3,https://huggingface.co/deepseek-ai/DeepSeek-V3,671B main + 14B MTP module = 684.5B safetensors total (HF API); 37B active
 cerebras-gpt-13b,params_total,12853386240,https://huggingface.co/cerebras-archive/Cerebras-GPT-13B/blob/main/config.json,computed from config.json with the GPT-2 formula 12*L*d^2+13*L*d+(V+P)*d+2d (tied embeddings); .bin size/4 (fp32) = 12.895B agrees within 0.3%
+mixtral-8x7b-v0.1,params_active,12900000000,https://huggingface.co/mistralai/Mixtral-8x7B-v0.1,"announcement https://mistral.ai/news/mixtral-of-experts; 8 experts top-2, GQA"
+mixtral-8x7b-v0.1,is_moe,1,https://huggingface.co/mistralai/Mixtral-8x7B-v0.1,"announcement https://mistral.ai/news/mixtral-of-experts; 8 experts top-2, GQA"
+mixtral-8x7b-v0.1,release_date,2023-12-11,https://huggingface.co/mistralai/Mixtral-8x7B-v0.1,"announcement https://mistral.ai/news/mixtral-of-experts; 8 experts top-2, GQA"
+mixtral-8x7b-v0.1,context_length,32768,https://huggingface.co/mistralai/Mixtral-8x7B-v0.1,"announcement https://mistral.ai/news/mixtral-of-experts; 8 experts top-2, GQA"
+mixtral-8x22b-v0.1,params_active,39000000000,https://huggingface.co/mistralai/Mixtral-8x22B-v0.1,"https://mistral.ai/news/mixtral-8x22b; 8 experts top-2, 39B active of 141B"
+mixtral-8x22b-v0.1,is_moe,1,https://huggingface.co/mistralai/Mixtral-8x22B-v0.1,"https://mistral.ai/news/mixtral-8x22b; 8 experts top-2, 39B active of 141B"
+mixtral-8x22b-v0.1,release_date,2024-04-10,https://huggingface.co/mistralai/Mixtral-8x22B-v0.1,"https://mistral.ai/news/mixtral-8x22b; 8 experts top-2, 39B active of 141B"
+mixtral-8x22b-v0.1,context_length,65536,https://huggingface.co/mistralai/Mixtral-8x22B-v0.1,"https://mistral.ai/news/mixtral-8x22b; 8 experts top-2, 39B active of 141B"
+dbrx-base,params_active,36000000000,https://huggingface.co/databricks/dbrx-base,"https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm; 16 experts top-4, 132B total, 36B active; config from mirror LnL-AI/dbrx-base-converted-v2"
+dbrx-base,is_moe,1,https://huggingface.co/databricks/dbrx-base,"https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm; 16 experts top-4, 132B total, 36B active; config from mirror LnL-AI/dbrx-base-converted-v2"
+dbrx-base,release_date,2024-03-27,https://huggingface.co/databricks/dbrx-base,"https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm; 16 experts top-4, 132B total, 36B active; config from mirror LnL-AI/dbrx-base-converted-v2"
+dbrx-base,context_length,32768,https://huggingface.co/databricks/dbrx-base,"https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm; 16 experts top-4, 132B total, 36B active; config from mirror LnL-AI/dbrx-base-converted-v2"
+deepseek-v2,params_active,21000000000,https://huggingface.co/deepseek-ai/DeepSeek-V2,"arXiv 2405.04434; MLA, 160 routed + 2 shared top-6; 236B total 21B active; 128K context (config says 163840 after YaRN)"
+deepseek-v2,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-V2,"arXiv 2405.04434; MLA, 160 routed + 2 shared top-6; 236B total 21B active; 128K context (config says 163840 after YaRN)"
+deepseek-v2,release_date,2024-05-06,https://huggingface.co/deepseek-ai/DeepSeek-V2,"arXiv 2405.04434; MLA, 160 routed + 2 shared top-6; 236B total 21B active; 128K context (config says 163840 after YaRN)"
+deepseek-v2,context_length,131072,https://huggingface.co/deepseek-ai/DeepSeek-V2,"arXiv 2405.04434; MLA, 160 routed + 2 shared top-6; 236B total 21B active; 128K context (config says 163840 after YaRN)"
+deepseek-v2-lite,params_active,2400000000,https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite,"model card: 15.7B total 2.4B active, 32K context"
+deepseek-v2-lite,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite,"model card: 15.7B total 2.4B active, 32K context"
+deepseek-v2-lite,release_date,2024-05-16,https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite,"model card: 15.7B total 2.4B active, 32K context"
+deepseek-v2-lite,context_length,32768,https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite,"model card: 15.7B total 2.4B active, 32K context"
+deepseek-v2.5,params_active,21000000000,https://huggingface.co/deepseek-ai/DeepSeek-V2.5,model card: merge of V2-Chat and Coder-V2; 236B total 21B active
+deepseek-v2.5,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-V2.5,model card: merge of V2-Chat and Coder-V2; 236B total 21B active
+deepseek-v2.5,release_date,2024-09-05,https://huggingface.co/deepseek-ai/DeepSeek-V2.5,model card: merge of V2-Chat and Coder-V2; 236B total 21B active
+deepseek-v2.5,context_length,131072,https://huggingface.co/deepseek-ai/DeepSeek-V2.5,model card: merge of V2-Chat and Coder-V2; 236B total 21B active
+deepseek-moe-16b-base,params_active,2800000000,https://huggingface.co/deepseek-ai/deepseek-moe-16b-base,"arXiv 2401.06066; 64 routed + 2 shared top-6, 16.4B total 2.8B active"
+deepseek-moe-16b-base,is_moe,1,https://huggingface.co/deepseek-ai/deepseek-moe-16b-base,"arXiv 2401.06066; 64 routed + 2 shared top-6, 16.4B total 2.8B active"
+deepseek-moe-16b-base,release_date,2024-01-11,https://huggingface.co/deepseek-ai/deepseek-moe-16b-base,"arXiv 2401.06066; 64 routed + 2 shared top-6, 16.4B total 2.8B active"
+deepseek-moe-16b-base,context_length,4096,https://huggingface.co/deepseek-ai/deepseek-moe-16b-base,"arXiv 2401.06066; 64 routed + 2 shared top-6, 16.4B total 2.8B active"
+deepseek-r1,params_active,37000000000,https://huggingface.co/deepseek-ai/DeepSeek-R1,"arXiv 2501.12948; 671B total 37B active, 128K context"
+deepseek-r1,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-R1,"arXiv 2501.12948; 671B total 37B active, 128K context"
+deepseek-r1,release_date,2025-01-20,https://huggingface.co/deepseek-ai/DeepSeek-R1,"arXiv 2501.12948; 671B total 37B active, 128K context"
+deepseek-r1,context_length,131072,https://huggingface.co/deepseek-ai/DeepSeek-R1,"arXiv 2501.12948; 671B total 37B active, 128K context"
+deepseek-v3.1,params_active,37000000000,https://huggingface.co/deepseek-ai/DeepSeek-V3.1,"model card: 671B total 37B active, 128K"
+deepseek-v3.1,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-V3.1,"model card: 671B total 37B active, 128K"
+deepseek-v3.1,release_date,2025-08-21,https://huggingface.co/deepseek-ai/DeepSeek-V3.1,"model card: 671B total 37B active, 128K"
+deepseek-v3.1,context_length,131072,https://huggingface.co/deepseek-ai/DeepSeek-V3.1,"model card: 671B total 37B active, 128K"
+deepseek-v3.2-exp,params_active,37000000000,https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp,"model card: 685B total incl. MTP, 37B active, DeepSeek Sparse Attention"
+deepseek-v3.2-exp,is_moe,1,https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp,"model card: 685B total incl. MTP, 37B active, DeepSeek Sparse Attention"
+deepseek-v3.2-exp,release_date,2025-09-29,https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp,"model card: 685B total incl. MTP, 37B active, DeepSeek Sparse Attention"
+deepseek-v3.2-exp,context_length,131072,https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp,"model card: 685B total incl. MTP, 37B active, DeepSeek Sparse Attention"
+qwen1.5-moe-a2.7b,params_active,2700000000,https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B,https://qwenlm.github.io/blog/qwen-moe/; 60 routed + 4 shared top-4; 14.3B total 2.7B active
+qwen1.5-moe-a2.7b,is_moe,1,https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B,https://qwenlm.github.io/blog/qwen-moe/; 60 routed + 4 shared top-4; 14.3B total 2.7B active
+qwen1.5-moe-a2.7b,release_date,2024-03-28,https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B,https://qwenlm.github.io/blog/qwen-moe/; 60 routed + 4 shared top-4; 14.3B total 2.7B active
+qwen1.5-moe-a2.7b,context_length,8192,https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B,https://qwenlm.github.io/blog/qwen-moe/; 60 routed + 4 shared top-4; 14.3B total 2.7B active
+qwen2-57b-a14b,params_active,14000000000,https://huggingface.co/Qwen/Qwen2-57B-A14B,"Qwen2 tech report arXiv 2407.10671; 57B total 14B active, 64 experts top-8 + shared, 64K (YaRN 128K)"
+qwen2-57b-a14b,is_moe,1,https://huggingface.co/Qwen/Qwen2-57B-A14B,"Qwen2 tech report arXiv 2407.10671; 57B total 14B active, 64 experts top-8 + shared, 64K (YaRN 128K)"
+qwen2-57b-a14b,release_date,2024-06-07,https://huggingface.co/Qwen/Qwen2-57B-A14B,"Qwen2 tech report arXiv 2407.10671; 57B total 14B active, 64 experts top-8 + shared, 64K (YaRN 128K)"
+qwen2-57b-a14b,context_length,65536,https://huggingface.co/Qwen/Qwen2-57B-A14B,"Qwen2 tech report arXiv 2407.10671; 57B total 14B active, 64 experts top-8 + shared, 64K (YaRN 128K)"
+qwen3-30b-a3b,params_active,3300000000,https://huggingface.co/Qwen/Qwen3-30B-A3B,"arXiv 2505.09388; 128 experts top-8, 30.5B total 3.3B active, 32K native (131K YaRN)"
+qwen3-30b-a3b,is_moe,1,https://huggingface.co/Qwen/Qwen3-30B-A3B,"arXiv 2505.09388; 128 experts top-8, 30.5B total 3.3B active, 32K native (131K YaRN)"
+qwen3-30b-a3b,release_date,2025-04-29,https://huggingface.co/Qwen/Qwen3-30B-A3B,"arXiv 2505.09388; 128 experts top-8, 30.5B total 3.3B active, 32K native (131K YaRN)"
+qwen3-30b-a3b,context_length,32768,https://huggingface.co/Qwen/Qwen3-30B-A3B,"arXiv 2505.09388; 128 experts top-8, 30.5B total 3.3B active, 32K native (131K YaRN)"
+qwen3-235b-a22b,params_active,22000000000,https://huggingface.co/Qwen/Qwen3-235B-A22B,"arXiv 2505.09388; 128 experts top-8, 235B total 22B active, 32K native"
+qwen3-235b-a22b,is_moe,1,https://huggingface.co/Qwen/Qwen3-235B-A22B,"arXiv 2505.09388; 128 experts top-8, 235B total 22B active, 32K native"
+qwen3-235b-a22b,release_date,2025-04-29,https://huggingface.co/Qwen/Qwen3-235B-A22B,"arXiv 2505.09388; 128 experts top-8, 235B total 22B active, 32K native"
+qwen3-235b-a22b,context_length,32768,https://huggingface.co/Qwen/Qwen3-235B-A22B,"arXiv 2505.09388; 128 experts top-8, 235B total 22B active, 32K native"
+qwen3-235b-a22b-instruct-2507,params_active,22000000000,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,"model card: 235B/22B, 262144 native"
+qwen3-235b-a22b-instruct-2507,is_moe,1,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,"model card: 235B/22B, 262144 native"
+qwen3-235b-a22b-instruct-2507,release_date,2025-07-21,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,"model card: 235B/22B, 262144 native"
+qwen3-235b-a22b-instruct-2507,context_length,262144,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,"model card: 235B/22B, 262144 native"
+qwen3-30b-a3b-instruct-2507,params_active,3300000000,https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507,"model card: 30.5B/3.3B, 262144 native"
+qwen3-30b-a3b-instruct-2507,is_moe,1,https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507,"model card: 30.5B/3.3B, 262144 native"
+qwen3-30b-a3b-instruct-2507,release_date,2025-07-29,https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507,"model card: 30.5B/3.3B, 262144 native"
+qwen3-30b-a3b-instruct-2507,context_length,262144,https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507,"model card: 30.5B/3.3B, 262144 native"
+qwen3-coder-480b-a35b-instruct,params_active,35000000000,https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct,"model card: 480B total 35B active, 256K native"
+qwen3-coder-480b-a35b-instruct,is_moe,1,https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct,"model card: 480B total 35B active, 256K native"
+qwen3-coder-480b-a35b-instruct,release_date,2025-07-22,https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct,"model card: 480B total 35B active, 256K native"
+qwen3-coder-480b-a35b-instruct,context_length,262144,https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct,"model card: 480B total 35B active, 256K native"
+qwen3-next-80b-a3b-instruct,params_active,3000000000,https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct,"model card: 80B total 3B active, Gated DeltaNet + gated attention hybrid, 512 experts top-10 + 1 shared"
+qwen3-next-80b-a3b-instruct,is_moe,1,https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct,"model card: 80B total 3B active, Gated DeltaNet + gated attention hybrid, 512 experts top-10 + 1 shared"
+qwen3-next-80b-a3b-instruct,architecture_class,hybrid,https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct,"model card: 80B total 3B active, Gated DeltaNet + gated attention hybrid, 512 experts top-10 + 1 shared"
+qwen3-next-80b-a3b-instruct,release_date,2025-09-10,https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct,"model card: 80B total 3B active, Gated DeltaNet + gated attention hybrid, 512 experts top-10 + 1 shared"
+qwen3-next-80b-a3b-instruct,context_length,262144,https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct,"model card: 80B total 3B active, Gated DeltaNet + gated attention hybrid, 512 experts top-10 + 1 shared"
+gpt-oss-20b,params_active,3600000000,https://huggingface.co/openai/gpt-oss-20b,"model card: 21B total 3.6B active, 32 experts top-4, alternating sliding-window/full attention, 128K"
+gpt-oss-20b,is_moe,1,https://huggingface.co/openai/gpt-oss-20b,"model card: 21B total 3.6B active, 32 experts top-4, alternating sliding-window/full attention, 128K"
+gpt-oss-20b,release_date,2025-08-05,https://huggingface.co/openai/gpt-oss-20b,"model card: 21B total 3.6B active, 32 experts top-4, alternating sliding-window/full attention, 128K"
+gpt-oss-20b,context_length,131072,https://huggingface.co/openai/gpt-oss-20b,"model card: 21B total 3.6B active, 32 experts top-4, alternating sliding-window/full attention, 128K"
+gpt-oss-120b,params_active,5100000000,https://huggingface.co/openai/gpt-oss-120b,"model card: 117B total 5.1B active, 128 experts top-4, 128K"
+gpt-oss-120b,is_moe,1,https://huggingface.co/openai/gpt-oss-120b,"model card: 117B total 5.1B active, 128 experts top-4, 128K"
+gpt-oss-120b,release_date,2025-08-05,https://huggingface.co/openai/gpt-oss-120b,"model card: 117B total 5.1B active, 128 experts top-4, 128K"
+gpt-oss-120b,context_length,131072,https://huggingface.co/openai/gpt-oss-120b,"model card: 117B total 5.1B active, 128 experts top-4, 128K"
+llama-4-scout-17b-16e,params_active,17000000000,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E,"https://ai.meta.com/blog/llama-4-multimodal-intelligence/; 109B total 17B active, 16 experts top-1 + shared, 10M context; config from unsloth mirror (gated upstream)"
+llama-4-scout-17b-16e,is_moe,1,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E,"https://ai.meta.com/blog/llama-4-multimodal-intelligence/; 109B total 17B active, 16 experts top-1 + shared, 10M context; config from unsloth mirror (gated upstream)"
+llama-4-scout-17b-16e,release_date,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E,"https://ai.meta.com/blog/llama-4-multimodal-intelligence/; 109B total 17B active, 16 experts top-1 + shared, 10M context; config from unsloth mirror (gated upstream)"
+llama-4-scout-17b-16e,context_length,10485760,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E,"https://ai.meta.com/blog/llama-4-multimodal-intelligence/; 109B total 17B active, 16 experts top-1 + shared, 10M context; config from unsloth mirror (gated upstream)"
+llama-4-maverick-17b-128e,params_active,17000000000,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E,"same blog; 400B total 17B active, 128 experts, 1M context; mirror config"
+llama-4-maverick-17b-128e,is_moe,1,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E,"same blog; 400B total 17B active, 128 experts, 1M context; mirror config"
+llama-4-maverick-17b-128e,release_date,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E,"same blog; 400B total 17B active, 128 experts, 1M context; mirror config"
+llama-4-maverick-17b-128e,context_length,1048576,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E,"same blog; 400B total 17B active, 128 experts, 1M context; mirror config"
+jamba-v0.1,params_active,12000000000,https://huggingface.co/ai21labs/Jamba-v0.1,"arXiv 2403.19887; Mamba+attention 1:7, MoE 16 experts top-2; 52B total 12B active, 256K"
+jamba-v0.1,is_moe,1,https://huggingface.co/ai21labs/Jamba-v0.1,"arXiv 2403.19887; Mamba+attention 1:7, MoE 16 experts top-2; 52B total 12B active, 256K"
+jamba-v0.1,architecture_class,hybrid,https://huggingface.co/ai21labs/Jamba-v0.1,"arXiv 2403.19887; Mamba+attention 1:7, MoE 16 experts top-2; 52B total 12B active, 256K"
+jamba-v0.1,release_date,2024-03-28,https://huggingface.co/ai21labs/Jamba-v0.1,"arXiv 2403.19887; Mamba+attention 1:7, MoE 16 experts top-2; 52B total 12B active, 256K"
+jamba-v0.1,context_length,262144,https://huggingface.co/ai21labs/Jamba-v0.1,"arXiv 2403.19887; Mamba+attention 1:7, MoE 16 experts top-2; 52B total 12B active, 256K"
+ai21-jamba-1.5-mini,params_total,52000000000,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-mini,params_active,12000000000,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-mini,is_moe,1,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-mini,architecture_class,hybrid,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-mini,release_date,2024-08-22,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-mini,context_length,262144,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Mini,"arXiv 2408.12570; 52B total 12B active, 256K; gated repo, stub from HF API metadata"
+ai21-jamba-1.5-large,params_total,398000000000,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+ai21-jamba-1.5-large,params_active,94000000000,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+ai21-jamba-1.5-large,is_moe,1,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+ai21-jamba-1.5-large,architecture_class,hybrid,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+ai21-jamba-1.5-large,release_date,2024-08-22,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+ai21-jamba-1.5-large,context_length,262144,https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large,"arXiv 2408.12570; 398B total 94B active, 256K; gated repo stub"
+granite-3.0-3b-a800m-base,params_active,800000000,https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-base,"arXiv 2408.13359; 40 experts top-8, 3.3B total 0.8B active"
+granite-3.0-3b-a800m-base,is_moe,1,https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-base,"arXiv 2408.13359; 40 experts top-8, 3.3B total 0.8B active"
+granite-3.0-3b-a800m-base,release_date,2024-10-21,https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-base,"arXiv 2408.13359; 40 experts top-8, 3.3B total 0.8B active"
+granite-3.0-3b-a800m-base,context_length,4096,https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-base,"arXiv 2408.13359; 40 experts top-8, 3.3B total 0.8B active"
+granite-3.0-1b-a400m-base,params_active,400000000,https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-base,"arXiv 2408.13359; 32 experts top-8, 1.3B total 0.4B active"
+granite-3.0-1b-a400m-base,is_moe,1,https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-base,"arXiv 2408.13359; 32 experts top-8, 1.3B total 0.4B active"
+granite-3.0-1b-a400m-base,release_date,2024-10-21,https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-base,"arXiv 2408.13359; 32 experts top-8, 1.3B total 0.4B active"
+granite-3.0-1b-a400m-base,context_length,4096,https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-base,"arXiv 2408.13359; 32 experts top-8, 1.3B total 0.4B active"
+phi-3.5-moe-instruct,params_active,6600000000,https://huggingface.co/microsoft/Phi-3.5-MoE-instruct,"model card: 16 experts top-2, 42B total 6.6B active, 128K"
+phi-3.5-moe-instruct,is_moe,1,https://huggingface.co/microsoft/Phi-3.5-MoE-instruct,"model card: 16 experts top-2, 42B total 6.6B active, 128K"
+phi-3.5-moe-instruct,release_date,2024-08-20,https://huggingface.co/microsoft/Phi-3.5-MoE-instruct,"model card: 16 experts top-2, 42B total 6.6B active, 128K"
+phi-3.5-moe-instruct,context_length,131072,https://huggingface.co/microsoft/Phi-3.5-MoE-instruct,"model card: 16 experts top-2, 42B total 6.6B active, 128K"
+snowflake-arctic-base,params_active,17000000000,https://huggingface.co/Snowflake/snowflake-arctic-base,https://www.snowflake.com/blog/arctic-open-efficient-foundation-language-models-snowflake/; dense 10B + residual MoE 128x3.66B top-2: 480B total 17B active
+snowflake-arctic-base,is_moe,1,https://huggingface.co/Snowflake/snowflake-arctic-base,https://www.snowflake.com/blog/arctic-open-efficient-foundation-language-models-snowflake/; dense 10B + residual MoE 128x3.66B top-2: 480B total 17B active
+snowflake-arctic-base,release_date,2024-04-24,https://huggingface.co/Snowflake/snowflake-arctic-base,https://www.snowflake.com/blog/arctic-open-efficient-foundation-language-models-snowflake/; dense 10B + residual MoE 128x3.66B top-2: 480B total 17B active
+snowflake-arctic-base,context_length,4096,https://huggingface.co/Snowflake/snowflake-arctic-base,https://www.snowflake.com/blog/arctic-open-efficient-foundation-language-models-snowflake/; dense 10B + residual MoE 128x3.66B top-2: 480B total 17B active
+grok-1,params_total,314000000000,https://huggingface.co/xai-org/grok-1,"https://x.ai/news/grok-os; 314B MoE 8 experts top-2, ~25% of weights active on a token (86B); config from hpcai-tech/grok-1 mirror"
+grok-1,params_active,86000000000,https://huggingface.co/xai-org/grok-1,"https://x.ai/news/grok-os; 314B MoE 8 experts top-2, ~25% of weights active on a token (86B); config from hpcai-tech/grok-1 mirror"
+grok-1,is_moe,1,https://huggingface.co/xai-org/grok-1,"https://x.ai/news/grok-os; 314B MoE 8 experts top-2, ~25% of weights active on a token (86B); config from hpcai-tech/grok-1 mirror"
+grok-1,release_date,2024-03-17,https://huggingface.co/xai-org/grok-1,"https://x.ai/news/grok-os; 314B MoE 8 experts top-2, ~25% of weights active on a token (86B); config from hpcai-tech/grok-1 mirror"
+grok-1,context_length,8192,https://huggingface.co/xai-org/grok-1,"https://x.ai/news/grok-os; 314B MoE 8 experts top-2, ~25% of weights active on a token (86B); config from hpcai-tech/grok-1 mirror"
+kimi-k2-base,params_active,32000000000,https://huggingface.co/moonshotai/Kimi-K2-Base,"arXiv 2507.20534; 384 experts top-8 + 1 shared, MLA; 1.04T total 32B active, 128K"
+kimi-k2-base,is_moe,1,https://huggingface.co/moonshotai/Kimi-K2-Base,"arXiv 2507.20534; 384 experts top-8 + 1 shared, MLA; 1.04T total 32B active, 128K"
+kimi-k2-base,release_date,2025-07-11,https://huggingface.co/moonshotai/Kimi-K2-Base,"arXiv 2507.20534; 384 experts top-8 + 1 shared, MLA; 1.04T total 32B active, 128K"
+kimi-k2-base,context_length,131072,https://huggingface.co/moonshotai/Kimi-K2-Base,"arXiv 2507.20534; 384 experts top-8 + 1 shared, MLA; 1.04T total 32B active, 128K"
+kimi-k2-instruct,params_active,32000000000,https://huggingface.co/moonshotai/Kimi-K2-Instruct,"arXiv 2507.20534; 1T total 32B active, 128K"
+kimi-k2-instruct,is_moe,1,https://huggingface.co/moonshotai/Kimi-K2-Instruct,"arXiv 2507.20534; 1T total 32B active, 128K"
+kimi-k2-instruct,release_date,2025-07-11,https://huggingface.co/moonshotai/Kimi-K2-Instruct,"arXiv 2507.20534; 1T total 32B active, 128K"
+kimi-k2-instruct,context_length,131072,https://huggingface.co/moonshotai/Kimi-K2-Instruct,"arXiv 2507.20534; 1T total 32B active, 128K"
+kimi-k2-instruct-0905,params_active,32000000000,https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905,model card: 256K context
+kimi-k2-instruct-0905,is_moe,1,https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905,model card: 256K context
+kimi-k2-instruct-0905,release_date,2025-09-05,https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905,model card: 256K context
+kimi-k2-instruct-0905,context_length,262144,https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905,model card: 256K context
+glm-4.5,params_active,32000000000,https://huggingface.co/zai-org/GLM-4.5,"arXiv 2508.06471; 355B total 32B active, 128K"
+glm-4.5,is_moe,1,https://huggingface.co/zai-org/GLM-4.5,"arXiv 2508.06471; 355B total 32B active, 128K"
+glm-4.5,release_date,2025-07-28,https://huggingface.co/zai-org/GLM-4.5,"arXiv 2508.06471; 355B total 32B active, 128K"
+glm-4.5,context_length,131072,https://huggingface.co/zai-org/GLM-4.5,"arXiv 2508.06471; 355B total 32B active, 128K"
+glm-4.5-air,params_active,12000000000,https://huggingface.co/zai-org/GLM-4.5-Air,arXiv 2508.06471; 106B total 12B active
+glm-4.5-air,is_moe,1,https://huggingface.co/zai-org/GLM-4.5-Air,arXiv 2508.06471; 106B total 12B active
+glm-4.5-air,release_date,2025-07-28,https://huggingface.co/zai-org/GLM-4.5-Air,arXiv 2508.06471; 106B total 12B active
+glm-4.5-air,context_length,131072,https://huggingface.co/zai-org/GLM-4.5-Air,arXiv 2508.06471; 106B total 12B active
+glm-4.6,params_active,32000000000,https://huggingface.co/zai-org/GLM-4.6,"model card: 355B/32B, 200K context"
+glm-4.6,is_moe,1,https://huggingface.co/zai-org/GLM-4.6,"model card: 355B/32B, 200K context"
+glm-4.6,release_date,2025-09-30,https://huggingface.co/zai-org/GLM-4.6,"model card: 355B/32B, 200K context"
+glm-4.6,context_length,202752,https://huggingface.co/zai-org/GLM-4.6,"model card: 355B/32B, 200K context"
+minimax-text-01,params_active,45900000000,https://huggingface.co/MiniMaxAI/MiniMax-Text-01,"arXiv 2501.08313; lightning attention + softmax every 8th layer, 32 experts top-2; 456B total 45.9B active; 1M train / 4M inference context"
+minimax-text-01,is_moe,1,https://huggingface.co/MiniMaxAI/MiniMax-Text-01,"arXiv 2501.08313; lightning attention + softmax every 8th layer, 32 experts top-2; 456B total 45.9B active; 1M train / 4M inference context"
+minimax-text-01,architecture_class,hybrid,https://huggingface.co/MiniMaxAI/MiniMax-Text-01,"arXiv 2501.08313; lightning attention + softmax every 8th layer, 32 experts top-2; 456B total 45.9B active; 1M train / 4M inference context"
+minimax-text-01,release_date,2025-01-14,https://huggingface.co/MiniMaxAI/MiniMax-Text-01,"arXiv 2501.08313; lightning attention + softmax every 8th layer, 32 experts top-2; 456B total 45.9B active; 1M train / 4M inference context"
+minimax-text-01,context_length,4000000,https://huggingface.co/MiniMaxAI/MiniMax-Text-01,"arXiv 2501.08313; lightning attention + softmax every 8th layer, 32 experts top-2; 456B total 45.9B active; 1M train / 4M inference context"
+minimax-m1-80k,params_active,45900000000,https://huggingface.co/MiniMaxAI/MiniMax-M1-80k,"arXiv 2506.13585; 456B/45.9B, 1M context"
+minimax-m1-80k,is_moe,1,https://huggingface.co/MiniMaxAI/MiniMax-M1-80k,"arXiv 2506.13585; 456B/45.9B, 1M context"
+minimax-m1-80k,architecture_class,hybrid,https://huggingface.co/MiniMaxAI/MiniMax-M1-80k,"arXiv 2506.13585; 456B/45.9B, 1M context"
+minimax-m1-80k,release_date,2025-06-16,https://huggingface.co/MiniMaxAI/MiniMax-M1-80k,"arXiv 2506.13585; 456B/45.9B, 1M context"
+minimax-m1-80k,context_length,1000000,https://huggingface.co/MiniMaxAI/MiniMax-M1-80k,"arXiv 2506.13585; 456B/45.9B, 1M context"
+minimax-m2,params_active,10000000000,https://huggingface.co/MiniMaxAI/MiniMax-M2,model card: 230B total 10B active
+minimax-m2,is_moe,1,https://huggingface.co/MiniMaxAI/MiniMax-M2,model card: 230B total 10B active
+minimax-m2,release_date,2025-10-27,https://huggingface.co/MiniMaxAI/MiniMax-M2,model card: 230B total 10B active
+minimax-m2,context_length,196608,https://huggingface.co/MiniMaxAI/MiniMax-M2,model card: 230B total 10B active
+tencent-hunyuan-large,params_total,389000000000,https://huggingface.co/tencent/Tencent-Hunyuan-Large,"arXiv 2411.02265; 389B total 52B active, 1 shared + 16 routed top-1, 256K; config under subfolder, stub"
+tencent-hunyuan-large,params_active,52000000000,https://huggingface.co/tencent/Tencent-Hunyuan-Large,"arXiv 2411.02265; 389B total 52B active, 1 shared + 16 routed top-1, 256K; config under subfolder, stub"
+tencent-hunyuan-large,is_moe,1,https://huggingface.co/tencent/Tencent-Hunyuan-Large,"arXiv 2411.02265; 389B total 52B active, 1 shared + 16 routed top-1, 256K; config under subfolder, stub"
+tencent-hunyuan-large,release_date,2024-11-05,https://huggingface.co/tencent/Tencent-Hunyuan-Large,"arXiv 2411.02265; 389B total 52B active, 1 shared + 16 routed top-1, 256K; config under subfolder, stub"
+tencent-hunyuan-large,context_length,262144,https://huggingface.co/tencent/Tencent-Hunyuan-Large,"arXiv 2411.02265; 389B total 52B active, 1 shared + 16 routed top-1, 256K; config under subfolder, stub"
+hunyuan-a13b-instruct,params_active,13000000000,https://huggingface.co/tencent/Hunyuan-A13B-Instruct,"model card: 80B total 13B active, 64 experts + 1 shared top-8, 256K"
+hunyuan-a13b-instruct,is_moe,1,https://huggingface.co/tencent/Hunyuan-A13B-Instruct,"model card: 80B total 13B active, 64 experts + 1 shared top-8, 256K"
+hunyuan-a13b-instruct,release_date,2025-06-27,https://huggingface.co/tencent/Hunyuan-A13B-Instruct,"model card: 80B total 13B active, 64 experts + 1 shared top-8, 256K"
+hunyuan-a13b-instruct,context_length,262144,https://huggingface.co/tencent/Hunyuan-A13B-Instruct,"model card: 80B total 13B active, 64 experts + 1 shared top-8, 256K"
+ernie-4.5-300b-a47b-pt,params_active,47000000000,https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT,"ERNIE 4.5 technical report; 300B total 47B active, 64 experts top-8; config lacks standard expert field so is_moe set here"
+ernie-4.5-300b-a47b-pt,is_moe,1,https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT,"ERNIE 4.5 technical report; 300B total 47B active, 64 experts top-8; config lacks standard expert field so is_moe set here"
+ernie-4.5-300b-a47b-pt,release_date,2025-06-30,https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT,"ERNIE 4.5 technical report; 300B total 47B active, 64 experts top-8; config lacks standard expert field so is_moe set here"
+ernie-4.5-300b-a47b-pt,context_length,131072,https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-PT,"ERNIE 4.5 technical report; 300B total 47B active, 64 experts top-8; config lacks standard expert field so is_moe set here"
+ernie-4.5-21b-a3b-pt,params_active,3000000000,https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT,"21B total 3B active, 64 experts top-6"
+ernie-4.5-21b-a3b-pt,is_moe,1,https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT,"21B total 3B active, 64 experts top-6"
+ernie-4.5-21b-a3b-pt,release_date,2025-06-30,https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT,"21B total 3B active, 64 experts top-6"
+ernie-4.5-21b-a3b-pt,context_length,131072,https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT,"21B total 3B active, 64 experts top-6"
+llama-2-70b-hf,release_date,2023-07-18,https://huggingface.co/meta-llama/Llama-2-70b-hf,arXiv 2307.09288
+llama-2-70b-hf,context_length,4096,https://huggingface.co/meta-llama/Llama-2-70b-hf,arXiv 2307.09288
+yi-34b,release_date,2023-11-02,https://huggingface.co/01-ai/Yi-34B,arXiv 2403.04652
+yi-34b,context_length,4096,https://huggingface.co/01-ai/Yi-34B,arXiv 2403.04652
+gemma-7b,release_date,2024-02-21,https://huggingface.co/google/gemma-7b,arXiv 2403.08295; 8.5B incl. embeddings
+gemma-7b,context_length,8192,https://huggingface.co/google/gemma-7b,arXiv 2403.08295; 8.5B incl. embeddings
+mistral-nemo-instruct-2407,release_date,2024-07-18,https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407,https://mistral.ai/news/mistral-nemo
+mistral-nemo-instruct-2407,context_length,131072,https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407,https://mistral.ai/news/mistral-nemo
+meta-llama-3.1-405b,is_moe,0,https://huggingface.co/meta-llama/Llama-3.1-405B,arXiv 2407.21783; gated repo stub
+meta-llama-3.1-405b,release_date,2024-07-23,https://huggingface.co/meta-llama/Llama-3.1-405B,arXiv 2407.21783; gated repo stub
+meta-llama-3.1-405b,context_length,131072,https://huggingface.co/meta-llama/Llama-3.1-405B,arXiv 2407.21783; gated repo stub
+qwen2.5-72b-instruct,release_date,2024-09-19,https://huggingface.co/Qwen/Qwen2.5-72B-Instruct,arXiv 2412.15115; 128K with YaRN
+qwen2.5-72b-instruct,context_length,131072,https://huggingface.co/Qwen/Qwen2.5-72B-Instruct,arXiv 2412.15115; 128K with YaRN
+llama-3.3-70b-instruct,release_date,2024-12-06,https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct,model card; config from unsloth mirror
+llama-3.3-70b-instruct,context_length,131072,https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct,model card; config from unsloth mirror
+phi-4,release_date,2024-12-12,https://huggingface.co/microsoft/phi-4,arXiv 2412.08905
+phi-4,context_length,16384,https://huggingface.co/microsoft/phi-4,arXiv 2412.08905
+mistral-small-24b-instruct-2501,release_date,2025-01-30,https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501,https://mistral.ai/news/mistral-small-3
+mistral-small-24b-instruct-2501,context_length,32768,https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501,https://mistral.ai/news/mistral-small-3
+gemma-3-12b-it,release_date,2025-03-12,https://huggingface.co/google/gemma-3-12b-it,arXiv 2503.19786
+gemma-3-12b-it,context_length,131072,https://huggingface.co/google/gemma-3-12b-it,arXiv 2503.19786
+gemma-3-4b-it,release_date,2025-03-12,https://huggingface.co/google/gemma-3-4b-it,arXiv 2503.19786
+gemma-3-4b-it,context_length,131072,https://huggingface.co/google/gemma-3-4b-it,arXiv 2503.19786
+qwen3-14b,release_date,2025-04-29,https://huggingface.co/Qwen/Qwen3-14B,arXiv 2505.09388
+qwen3-14b,context_length,32768,https://huggingface.co/Qwen/Qwen3-14B,arXiv 2505.09388
+falcon-180b,is_moe,0,https://huggingface.co/tiiuae/falcon-180B,https://huggingface.co/blog/falcon-180b; gated stub
+falcon-180b,release_date,2023-09-06,https://huggingface.co/tiiuae/falcon-180B,https://huggingface.co/blog/falcon-180b; gated stub
+falcon-180b,context_length,2048,https://huggingface.co/tiiuae/falcon-180B,https://huggingface.co/blog/falcon-180b; gated stub
