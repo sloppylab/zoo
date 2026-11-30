@@ -127,3 +127,10 @@ v3.2 (`SYS` in `scripts/pilot/label_v3.py`): GROUNDING rule (concept/about/vs on
 | wrong + partly | 8 (20%, CI 10-35) | 13 (32%, CI 20-48) |
 
 **v3.2 is not better; the point estimate is worse (CIs overlap).** Fixed: basis `asserted` on measured rankings (v31-01 ok), `proposes` for "we propose" (v31-32 concept). Not fixed: ungrounded subjects (v31-02, 05, 15, 33 still attach to an imported or evaluation-method concept). New regressions: the "no claim" rules now drop measured results (v31-17, 18, 28: missed result = wrong) and a corpus-statistics table gets 3 invented concepts (v31-39). Next: restrict the no-claim rule to non-result chunks, and require a claim when the quote has a number plus a named system; keep v3.1 as the default until a v3.3 beats 20%.
+
+## Opus independent check (results) (2026-11-30)
+Seeded random sample (Python `random.Random(4242).sample`, rows ordered by paper, uid) of 30 of the 320 `live.idea_results` rows with fit='fit'. Each judged against its cited chunk in `library/arxiv/<yymm>/<id>/parsed/doc.json` (by anchor) without reading the earlier Sonnet verdicts: numbers exact, A vs B a fair test of the named idea, direction right. Verdicts in `verdicts_opus_results.jsonl`.
+
+**Precision 30/30 = 100% (Wilson 95% CI 89-100).** No wrong rows. Numbers matched the source in every case, column mapping included (multi-column tables in 2401.02954 T5/T7, 2406.17557 T2, 2605.08366 T1), and lower-is-better perplexity got the right direction.
+Minor, not counted as wrong: r11 (2603.26233) marks queries per task as higher-better, which follows the paper's "improved" framing but is a count, not a score; r17 unit '%' while the values are fractions; r10 benchmark label "Pass" stands for Pass^3.
+Caveat: the sample is concentrated (2401.02954 is 12 of 30 and 2406.17557 is 5), so it says little about the long tail of papers.
