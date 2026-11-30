@@ -17,6 +17,7 @@ var ICON={  /* 14px line icons, currentColor, with a tooltip; one per library st
   l:['M2.5 8.5 8 3h5v5l-5.5 5.5zM10.5 5.5h.01','labelled: ideas and claims extracted'],
   r:['M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1','in the registry: tied to a model, dataset or benchmark']};
 function ico(k,on){var x=ICON[k];return '<span title="'+x[1]+'" style="display:inline-flex;vertical-align:-2px;margin-right:3px;color:'+(on?'var(--c1)':'var(--line)')+'"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="'+x[1]+'">'+'<path d="'+x[0]+'"/></svg></span>'}
+Z.ico=ico;
 function badges(h,reg){h=h||{};if(!h.f&&!h.p&&!h.l&&!reg)return '';return '<span style="white-space:nowrap">'+ico('f',h.f||h.p)+ico('p',h.p)+ico('l',h.l)+(reg?ico('r',1):'')+'</span>'}
 var NOW=new Date(),CY=NOW.getFullYear(),FRAC=Math.max(0.05,(NOW-new Date(CY,0,1))/(365.25*864e5));   /* share of the current year elapsed */
 var KINDS=[['research','Research'],['model report','Model reports'],['benchmark','Benchmarks'],['dataset','Datasets'],['survey','Surveys']];

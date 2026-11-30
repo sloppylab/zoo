@@ -372,7 +372,11 @@ function drawNav(active){
   var items=order.map(function(n){return views[n]}).filter(function(v){return v.nav});
   PLANNED.forEach(function(p){if(views[p[0]]||views[ALIAS[p[0]]])return;if(!items.some(function(v){return v.name===p[0]||(ALIAS[p[0]]===v.name)}))items.push({name:p[0],title:p[1],group:p[0],soon:!views[ALIAS[p[0]]||p[0]]})});
   var TOP=['models','datasets','benches','papers','ideas','gpu','oss'];items.sort(function(x,y){var i=TOP.indexOf(x.name),j=TOP.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});
-  nav.innerHTML=items.map(function(v){var B=BADGE[v.name];return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+(B?' title="'+esc(B[1])+'"':'')+'>'+esc(v.title||v.name)+(B?' <small class="nbadge">'+esc(B[0])+'</small>':'')+'</a>'}).join('');
+  var A=function(v){var B=BADGE[v.name];return '<a href="'+Z.link(v.name)+'"'+(v.soon?' class="soon"':'')+(v.group===active||v.name===active?' aria-current="page"':'')+(B?' title="'+esc(B[1])+'"':'')+'>'+esc(v.title||v.name)+(B?' <small class="nbadge">'+esc(B[0])+'</small>':'')+'</a>'};
+  var MAIN=['models','datasets','benches','papers','ideas'],main=items.filter(function(v){return MAIN.indexOf(v.name)>=0}),more=items.filter(function(v){return MAIN.indexOf(v.name)<0});
+  var inMore=more.some(function(v){return v.group===active||v.name===active});
+  nav.innerHTML=main.map(A).join('')+(more.length?'<details class="more"'+(inMore?' data-on="1"':'')+'><summary>More</summary><div class="menu">'+more.map(A).join('')+'</div></details>':'');
+  var d=nav.querySelector('details.more');if(d)d.onclick=function(e){if(e.target.closest('a'))d.open=false};
 }
 /* counts live in the nav tabs (badge + hover breakdown); one line instead of a separate stats row */
 var BADGE={};

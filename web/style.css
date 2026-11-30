@@ -164,7 +164,9 @@ header.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15;flex:none}
 .brand b{font-family:'Space Grotesk',var(--font,inherit);font-size:17px;font-weight:600}
 .brand small{font-size:11px;color:var(--mute)}
-header.topbar .nav{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+header.topbar .nav{flex:1;min-width:0;flex-wrap:wrap;overflow:visible}
+.nav details.more{position:relative;display:inline-block}.nav details.more summary{list-style:none;cursor:pointer;padding:6px 10px;border-radius:8px;color:var(--mute)}.nav details.more summary::-webkit-details-marker{display:none}.nav details.more summary::after{content:' \25BE'}.nav details.more[data-on] summary{color:var(--ink);font-weight:600}
+.nav details.more .menu{position:absolute;left:0;top:100%;z-index:40;min-width:180px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.nav details.more .menu a{display:block}
 header.topbar .hdr-act{position:static;flex:none;display:flex;gap:8px;align-items:center}
 #srch-slot{display:contents}
 .hdr-act #pal-btn{display:inline-flex;gap:8px;align-items:center;min-width:240px;justify-content:flex-start;background:var(--panel);border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:8px;font:inherit;font-size:13px;cursor:text;margin:0}
