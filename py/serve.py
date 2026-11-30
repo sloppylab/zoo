@@ -218,6 +218,10 @@ class H(BaseHTTPRequestHandler):
                 elif p == "/api/steps": r = lineage_api.steps()
                 else: r = lineage_api.step(g("type"))
                 return self._send(200, json.dumps(r, separators=(",", ":"), default=str)) if r is not None else self._send(404, '{"error":"not found"}')
+            if p in ("/api/dcard", "/api/dcindex", "/api/mixtrends"):  # dataset nutrition label, true-OSS audit index, mix trends (py/datacard_api.py)
+                import datacard_api; qs = parse_qs(urlparse(self.path).query); g = lambda x, d="": (qs.get(x) or [d])[0]
+                r = datacard_api.cards(g("ids") or g("id")) if p == "/api/dcard" else (datacard_api.index() if p == "/api/dcindex" else datacard_api.trends())
+                return self._send(200, json.dumps(r, separators=(",", ":"), default=str))
             if p == "/api/idea-queue":  # duplicate-review queue, gold set first
                 return self._send(200, json.dumps(ideas_api.queue(ROOT, DB), separators=(",", ":")))
             if p == "/api/open": return self._send(200, open_api.open_cached(ROOT, DB, dbkey()))  # open questions (#/open): ideas x adoption x evidence, untested pairs, divergent benchmarks (py/open_api.py); the Rust serve must port it

@@ -88,6 +88,7 @@ psql "$ZOO_DB_URL" -q -c "$(sed -n '/CREATE VIEW v_eval_pick/,/;$/p' schema/pg_p
 $PY -I py/import_hf_datasets.py registry.db   # HF api/tree/size/README per dataset -> library/datasets/, fills NULL fields, components by bytes, relations, papers, domain, data_from/data_to
 $PY -I py/extract_dataset_cards.py registry.db   # cached LLM replies (library/datasets/*/extract.json) -> components, pipeline steps, lineage, size_tokens, data_from/data_to; LLM calls only with ZOO_LLM=1
 $PY -I py/apply_dataset_fixes.py registry.db   # again: hand-reviewed setfield rows win over the automatic passes above (idempotent)
+$PY -I py/datacard_build.py   # dataset nutrition label + true-OSS audit -> dataset_card, dataset_openness (data/datacards/llm.jsonl is filled by py/datacard_extract.py, Haiku, a separate step)
 $PY -I py/import_languages.py registry.db   # claimed / trained / measured languages (seeds/languages.csv, dataset_languages.csv, bench_languages.csv); needs datasets fixed + v_eval_pick
 $PY -I py/import_model_specs.py apply   # seeds/model_specs.csv: fit/architecture specs of open-weights models from HF config (before physics/derive)
 $PY -I py/import_card_datasets.py apply   # seeds/model_dataset_links.csv: HF model-card `datasets:` -> model_datasets (needs datasets imported)
