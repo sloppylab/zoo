@@ -141,7 +141,26 @@ def pg_tsquery(q):
     return "to_tsquery('english', %s)", " & ".join(_stem(w) + ":*" for w in ws)
 
 
+_LIBC = {}
+
+
 def library_state(root):
+    """Cached: the scan reads ~4k library folders and every doc.json (20+ s under load). Fresh for 10 min; after that the
+    stale value is returned at once and a background thread refreshes it, so no request waits for the scan."""
+    import threading, time as _t
+    hit = _LIBC.get(root)
+    if hit:
+        if _t.time() - hit[0] > 600 and not _LIBC.get(("busy", root)):
+            _LIBC[("busy", root)] = True
+            def _refresh():
+                try: _LIBC[root] = (_t.time(), _library_state(root))
+                finally: _LIBC[("busy", root)] = False
+            threading.Thread(target=_refresh, daemon=True).start()
+        return hit[1]
+    v = _library_state(root); _LIBC[root] = (_t.time(), v); return v
+
+
+def _library_state(root):
     """{arxiv: {"f": source fetched, "p": parsed, "l": labelled (v3 claims)}} from library/arxiv/<yymm>/<id>/, plus parse stats."""
     have, chunks, tables, other, notab = {}, [], [], [], 0
     for st in glob.glob(os.path.join(root, "library", "arxiv", "*", "*", "status.json")):
