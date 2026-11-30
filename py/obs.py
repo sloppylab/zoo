@@ -17,7 +17,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import os, sys, json, time, pgdb, socket, threading, subprocess, glob, re, signal
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-STEPS = ("fetch", "parse", "label", "resolve", "embed", "ingest", "eval", "import", "other")
+STEPS = ("fetch", "parse", "label", "resolve", "embed", "ingest", "eval", "import", "extract", "other")
 HEARTBEAT_S = 30; DEAD_AFTER_S = 180
 SCHEMA = """
 create table if not exists runs (id integer primary key, key text unique, batch text, step text not null, item text, version text, params text,

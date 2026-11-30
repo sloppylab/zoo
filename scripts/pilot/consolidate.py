@@ -309,6 +309,36 @@ def run_stage3():
             SL[slug] = {"slug": slug, "name": c, "aliases": [], "definition": "", "status": "category", "papers": [], "parent": None}; REG.append(SL[slug])
         SL[s]["parent"] = slug
     print(f"stage 3: {len(assign)} concepts assigned to {len(set(assign.values()))} categories", flush=True)
+# ---------- stage 4: within-paper strict duplicate pass (lexically close pairs only, both orders must say same) ----------
+S4 = """Two concepts from the SAME research paper. Answer "same" only if a survey reader would treat them as one entry: identical technique/metric/setup, differing only in wording, word order, plural, a vague vs specific phrasing, an added "pipeline"/"for long trajectories"/"evaluation" vs "scoring" suffix, or analysis vs categorization of the same thing.
+Answer "different" if one adds a component, design parameter or restriction, they are siblings (e.g. text vs visual, coherence vs naturalness), or one is a method and the other its metric, taxonomy, tool or benchmark.
+same: "observation collapsing" / "observation collapsing for long trajectories"; "difficulty-aware task formulation" / "difficulty-aware task formulation pipeline"; "requirement-recovery scoring" / "requirements recovery evaluation"; "agent failure mode analysis" / "agent failure mode categorization"; "human annotation of dialogue naturalness and coherence" / "human annotation of dialogue coherence and naturalness".
+different: "text-based web browsing" / "visual web browsing"; "human annotation of dialogue coherence" / "human annotation of dialogue naturalness"; "Cosine learning-rate schedule" / "Cosine learning rate schedule matched to token horizon"; "autonomous dependency installation" / "reproducible dependency installation"; "bug taxonomy curation" / "bug taxonomy mapping"; "customer dialogue violation judging" / "customer dialogue violation taxonomy"; "LLM-based user simulation" / "hidden-instruction user simulation".
+Input lines "n. A = ... / B = ...". Return ONLY JSON {"r":["same"|"different",...]} one per pair in order."""
+def run_stage4():
+    pairs = []
+    for ax in PAPERS:
+        S = paper_slugs(ax); T = {s: toks(SL[s]["name"]) for s in S}
+        for i, a in enumerate(S):
+            for b in S[i + 1:]:
+                ta, tb = T[a], T[b]
+                if len(ta & tb) >= 2 and len(ta & tb) / max(1, len(ta | tb)) >= 0.5 and SL[a].get("status") != "category" and SL[b].get("status") != "category": pairs.append((a, b))
+    def jb(ps, swap=False):
+        txt = "\n".join(f"{n}. A = {rtext(SL[b if swap else a])}\n   B = {rtext(SL[a if swap else b])}" for n, (a, b) in enumerate(ps))
+        r = llm(S4, txt, 4000).get("r") or []; return list(zip(ps, r)) if len(r) == len(ps) else []
+    ch = [pairs[i:i + 12] for i in range(0, len(pairs), 12)]; fw = {}; sw = {}
+    with cf.ThreadPoolExecutor(8) as ex:
+        for out in ex.map(jb, ch):
+            for k, r in out: fw[k] = r
+    ch = [[k for k in c if fw.get(k) == "same"] for c in ch]; ch = [c for c in ch if c]
+    with cf.ThreadPoolExecutor(8) as ex:
+        for out in ex.map(lambda ps: jb(ps, True), ch):
+            for k, r in out: sw[k] = r
+    rm = {}
+    for (a, b), r in sw.items():
+        if r == "same" and fw.get((a, b)) == "same":
+            sv = pick_survivor([a, b]); rm[b if sv == a else a] = sv
+    n = apply_remap(rm); print(f"stage 4: {len(pairs)} close pairs, {n} merged (same in both orders)", flush=True)
 def flatten():
     """concept levels 0..2 under a category: root concepts -> category, deeper chains cut to the level-1 ancestor (max chain: concept -> concept -> concept -> category)"""
     isc = lambda s: SL[s].get("status") == "category"
@@ -341,6 +371,7 @@ t0 = time.time()
 if "1" in STAGES: run_stage1()
 if "2" in STAGES: run_stage2()
 if "3" in STAGES: run_stage3()
+if "4" in STAGES: run_stage4()
 flatten(); save()
 print(f"done in {time.time() - t0:.0f}s, registry {len(REG)}, LLM calls {len(USAGE)}, tokens in {sum(u.get('prompt_tokens', 0) for u in USAGE)} out {sum(u.get('completion_tokens', 0) for u in USAGE)}, list cost ${sum((u.get('opencode') or {}).get('list_cost') or 0 for u in USAGE):.3f}")
 RUN.metrics({"registry": len(REG), "calls": len(USAGE)}); RUN.end()
