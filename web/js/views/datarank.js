@@ -42,7 +42,7 @@ function val(D,sz,b,k){var x=D.scores[sz][b][k];return ST.metric==='ll'?x[x.leng
 function ranksOf(D,sz,b){var v=RC.map(function(_,k){return val(D,sz,b,k)}),o=v.map(function(_,i){return i}).sort(function(a,c){return v[c]-v[a]}),r=[];o.forEach(function(i,j){r[i]=j+1});return r}
 function tied(D,sz,b,k,lead){var x=D.scores[sz][b][k],y=D.scores[sz][b][lead];return Math.abs(x[0]-y[0])<2*Math.sqrt((x[1]*x[1]+y[1]*y[1])/3)}
 function fam(label){return /^DCLM-Baseline \(QC/.test(label)?'dclm':/^DCLM-Baseline \d/.test(label)?'mix':/^DCLM-Baseline$/.test(label)?'dclm0':/^Falcon/.test(label)?'falcon':/^Dolma/.test(label)?'dolma':/^FineWeb/.test(label)?'fw':/^C4/.test(label)?'c4':'o'}
-var FC={dclm:'var(--c1)',dclm0:'var(--c6)',falcon:'var(--c3)',dolma:'var(--c4)',fw:'var(--c2)',mix:'var(--c5)',c4:'var(--c7)',o:'var(--mute)'};
+var FC={dclm:'var(--c1)',dclm0:'var(--c6)',falcon:'var(--c3)',dolma:'var(--c4)',fw:'var(--c8)',mix:'var(--c5)',c4:'var(--c7)',o:'var(--mute)'};
 var FN={dclm:'DCLM-Baseline filter variants',dclm0:'DCLM-Baseline (as released)',falcon:'Falcon / RefinedWeb (+CommonCrawl)',dolma:'Dolma',fw:'FineWeb-Edu / -Pro',mix:'DCLM + Dolma mixes',c4:'C4'};
 function chips(label,items,key,cur,tipf){return '<div class="ctl"><span class="lab">'+label+'</span>'+items.map(function(it){var p={};p[key]=it[0];return '<a class="chip'+(String(cur)===String(it[0])?' on':'')+'" href="'+href(p)+'"'+(tipf?' title="'+esc(tipf(it))+'"':'')+'>'+it[1]+'</a>'}).join('')+'</div>'}
 function sec(t,sub,body,id){return '<section class="panel detail"'+(id?' id="'+id+'"':'')+'><h2 class="sec">'+t+'</h2>'+(sub?'<p class="sec-sub">'+sub+'</p>':'')+'<div class="body">'+body+'</div></section>'}

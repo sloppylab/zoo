@@ -168,10 +168,8 @@ def _pick(recipes, ridx, vari, ids, hf, acc, scores, sizes, da, rank_by_scale, x
         for x in ev:
             v = x["dd"]["150M"]["verdict"]; ties += v == "tie"; wins += v == "agree"; dis += v == "disagree"
         gaps = []
-        if not h: gaps.append("not released as a dataset: a classifier-filtered variant built inside DataDecide, we would have to re-create the filter")
         if r150[k] <= 3 and r1b[k] > 10: gaps.append("wins at 150M but ranks %d of %d at 1B: the filter is too strict to transfer to a longer run" % (r1b[k], N))
         if r1b[k] <= 3 and r150[k] > 10: gaps.append("ranks %d of %d at 150M but top 3 at 1B: pays off only with more compute" % (r150[k], N))
-        if scores["150M"]["mmlu"][k][0] < 30: gaps.append("MMLU %.1f at 150M is within 5 points of chance (25)" % scores["150M"]["mmlu"][k][0])
         if "dolma" in l.lower() or "flan" in l.lower(): gaps.append("includes code and math but OLMES does not score code or math, so the benefit is invisible here")
         tie150 = abs(top150 - m150[k][0]) < 2 * math.sqrt((_sd([acc["150M"]["macro"][k][h] for h in range(3)]) ** 2 + _sd([acc["150M"]["macro"][bk][h] for h in range(3)]) ** 2) / 3)
         tie1b = abs(top1b - m1b[k][0]) < 2 * math.sqrt((_sd([acc["1B"]["macro"][k][h] for h in range(3)]) ** 2 + _sd([acc["1B"]["macro"][b1][h] for h in range(3)]) ** 2) / 3)
