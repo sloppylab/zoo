@@ -4,7 +4,7 @@
 usage: python3 py/import_tensors.py registry.db <repo_id> <model_slug>
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import json, re, pgdb, struct, sys, urllib.request
+import json, re, pgdb, struct, sys, urllib.request, hfnet
 from concurrent.futures import ThreadPoolExecutor
 
 HF = "https://huggingface.co"
@@ -14,7 +14,7 @@ BYTES = {"F64": 8, "F32": 4, "I32": 4, "BF16": 2, "F16": 2, "I16": 2,
 
 def rng(url, a, b):
     req = urllib.request.Request(url, headers={"Range": f"bytes={a}-{b}", "User-Agent": "model-registry-edu"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with hfnet.urlopen(req, timeout=120) as r:
         return r.read()
 
 

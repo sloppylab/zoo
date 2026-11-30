@@ -28,8 +28,8 @@ $PY -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash-DSpark --slug d
 $PY -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-DSpark deepseek-v4-flash-dspark
 $PY -I py/import_hf.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 --slug deepseek-v4-flash-0731
 $PY -I py/import_tensors.py registry.db deepseek-ai/DeepSeek-V4-Flash-0731 deepseek-v4-flash-0731
-./py/add_many.sh seeds/models/modern.txt 16
-./py/add_many.sh seeds/models/small.txt 8          # small models (<=4B): base + instruct of the main families
+./py/add_many.sh seeds/models/modern.txt 4
+./py/add_many.sh seeds/models/small.txt 4          # small models (<=4B): base + instruct of the main families
 $PY -I py/backfill_raw.py registry.db
 $PY -I py/run_sql.py sql/seed_cost_case.sql
 $PY -I py/run_sql.py sql/seed_hardware.sql
@@ -46,9 +46,9 @@ $PY -I py/import_readme.py registry.db
 $PY -I py/import_meta.py registry.db
 $PY -I py/import_card_tables.py registry.db   # HF README tables of open models (after import_readme: skips models it covered) -> eval_results
 $PY -I py/import_evalplus.py registry.db   # EvalPlus leaderboard (needs external_ids hf_config)
-./py/add_many.sh seeds/models/true_oss.txt 8
-./py/add_many.sh seeds/models/compare.txt 6          # models that papers/leaderboards compare against (divergence)
-./py/add_many.sh seeds/models/registry_backfill.txt 6   # registry models added by other importers (load_oss, catalogs) that had no config
+./py/add_many.sh seeds/models/true_oss.txt 4
+./py/add_many.sh seeds/models/compare.txt 4          # models that papers/leaderboards compare against (divergence)
+./py/add_many.sh seeds/models/registry_backfill.txt 4   # registry models added by other importers (load_oss, catalogs) that had no config
 grep -v '^$' seeds/models/compare.txt | xargs $PY -I py/add_stub.py registry.db   # gated repos -> stubs (no-op for imported ones)
 $PY -I py/run_sql.py -c "insert or ignore into external_ids(model_id,source_id,external_id,url) select id,(select id from sources where name='hf_config'),'LLM360/Amber','https://huggingface.co/LLM360/Amber' from models where slug='amber'"
 $PY -I py/fill_dates.py registry.db   # release_date from HF createdAt when unknown (approx), hf_last_modified
@@ -104,4 +104,4 @@ $PY -I py/compare.py deepseek-v4.1-flash qwen3.8-27b > reports/compare_report.tx
 echo "done: reports/{physics,cost,bench,compare}_report.txt"
 python3 -I runs/rollup_runs.py registry.db runs.db   # TODO(port): runs.db stays SQLite (sloppybench), reads the old registry.db until ported
 scripts/pg_swap.sh "$ZOO_SCHEMA"
-$PY -I py/changes_api.py snapshot live "$ZOO_SCHEMA"   # what-changed feed: row hashes vs the previous build (py/changes_api.py)
+[ -n "$ZOO_NO_SWAP" ] || $PY -I py/changes_api.py snapshot live "$ZOO_SCHEMA"   # what-changed feed: row hashes vs the previous build (skipped with ZOO_NO_SWAP=1: run it after the manual swap)

@@ -6,5 +6,8 @@ URL="${ZOO_DB_URL:-postgresql://rumata@localhost:5433/zoo}"; [ -n "$ZOO_SCHEMA" 
 repo="$1"; slug=$(basename "$repo" | tr 'A-Z' 'a-z'); err="${TMPDIR:-/tmp}/imp_$slug.err"
 if [ -n "$(psql "$URL" -Atc "select 1 from tensors t join artifacts a on a.id=t.artifact_id join models m on m.id=a.model_id where m.slug='$slug' limit 1" </dev/null)" ]; then
   echo "SKIP $repo (already imported)"; exit 0; fi
-if .venv/bin/python -I py/import_hf.py registry.db "$repo" --slug "$slug" >/dev/null 2>"$err" </dev/null && .venv/bin/python -I py/import_tensors.py registry.db "$repo" "$slug" >/dev/null 2>>"$err" </dev/null; then
-  echo "OK   $repo"; else echo "FAIL $repo: $(tail -1 "$err" | cut -c1-140)"; fi
+ok=0; for try in 1 2 3 4; do   # HF answers 429 under parallel load: back off and retry
+  if .venv/bin/python -I py/import_hf.py registry.db "$repo" --slug "$slug" >/dev/null 2>"$err" </dev/null && .venv/bin/python -I py/import_tensors.py registry.db "$repo" "$slug" >/dev/null 2>>"$err" </dev/null; then ok=1; break; fi
+  grep -q "429" "$err" || break; sleep $((try * 20))
+done
+if [ $ok = 1 ]; then echo "OK   $repo"; else echo "FAIL $repo: $(tail -1 "$err" | cut -c1-140)"; fi

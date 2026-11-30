@@ -9,14 +9,14 @@ param_definitions.hf_keys, builds the per-layer table, the artifact row, and
 computed fields (KV cache / recurrent state). Every value gets a field_provenance row.
 """
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import argparse, hashlib, json, pgdb, urllib.request
+import argparse, hashlib, json, pgdb, urllib.request, hfnet
 
 HF = "https://huggingface.co"
 DTYPE_BYTES = {"F32": 4, "BF16": 2, "F16": 2, "F8_E4M3": 1, "F8_E5M2": 1, "F8_E8M0": 1, "I8": 1, "U8": 1, "I32": 4, "I64": 8}
 
 
 def get_json(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "model-registry-edu"}), timeout=60) as r:
+    with hfnet.urlopen(urllib.request.Request(url, headers={"User-Agent": "model-registry-edu"}), timeout=60) as r:
         return json.load(r)
 
 
@@ -81,7 +81,7 @@ def main():
     def opt(url, text=False):                                   # optional files: absent in many repos
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "model-registry-edu"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with hfnet.urlopen(req, timeout=60) as r:
                 raw = r.read().decode("utf-8", "replace")
             return raw if text else json.loads(raw)
         except Exception:
