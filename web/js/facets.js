@@ -36,6 +36,8 @@ function eng(m){
 }
 F.eng=eng;
 /* ---------- derived features (cached per model object) ---------- */
+/* Qwen2/2.5 and similar configs carry sliding_window but use_sliding_window=false: the window is not used */
+function swOff(m){var u=P(m,'use_sliding_window');return u!=null&&/^(0|false)$/i.test(String(u))}
 function feat(m){
   if(m._ft)return m._ft;
   var f={},fa=m.facts||{};
@@ -44,7 +46,7 @@ function feat(m){
   if(P(m,'kv_lora_rank')!=null)at.push('MLA');
   else if(kv!=null&&nh!=null){at.push(kv===1?'MQA':kv<nh?'GQA':'MHA')}
   var lt=String(P(m,'layer_types')||'');
-  if(m.layers.some(function(l){return l.attention_scope==='sliding'})||/sliding/.test(lt)||(num(P(m,'sliding_window'))>0))at.push('sliding window');
+  if(m.layers.some(function(l){return l.attention_scope==='sliding'})||/sliding/.test(lt)||(num(P(m,'sliding_window'))>0&&!swOff(m)))at.push('sliding window');
   if(m.layers.some(function(l){return l.block_type==='linear_attn'})||P(m,'linear_key_head_dim')!=null||/linear_attention/.test(lt))at.push('linear hybrid');
   if(P(m,'sparse_attn_topk')!=null||/sparse_attention/.test(lt))at.push('sparse attention');
   if(P(m,'kv_compress_ratios')!=null)at.push('KV compression');
@@ -105,7 +107,7 @@ function feat(m){
   f.shared=num(P(m,'num_shared_experts'));
   var nl=m.layers.reduce(function(a,l){return a+(l.n||0)},0)||num(P(m,'num_layers'));f.layers=nl||null;
   f.kvheads=kv;f.heads=nh;f.headdim=hd!=null?hd:(hid&&nh?Math.round(hid/nh):null);f.hidden=hid;
-  f.vocab=num(P(m,'vocab_size'));f.kvbytes=num(P(m,'kv_cache_bytes_per_token'));f.window=maxL(m,'win')||num(P(m,'sliding_window'))||null;
+  f.vocab=num(P(m,'vocab_size'));f.kvbytes=num(P(m,'kv_cache_bytes_per_token'));f.window=maxL(m,'win')||(swOff(m)?null:num(P(m,'sliding_window')))||null;
   f.mtp=num(P(m,'num_nextn_predict_layers'));
   f.tie=P(m,'tie_word_embeddings')==null?[]:[num(P(m,'tie_word_embeddings'))?'tied':'untied'];
   f.act=P(m,'activation')?[String(P(m,'activation'))]:[];
