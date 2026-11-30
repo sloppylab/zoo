@@ -116,8 +116,8 @@ function bkey(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').t
 function fnum(x){var a=Math.abs(x);return (x>0?'+':x<0?'−':'')+(a>=100?a.toFixed(0):a>=10?a.toFixed(1):+a.toPrecision(3))}
 function forest(box,i){
   get('api/idea-results?slug='+encodeURIComponent(i.slug)).then(function(D){
-    var R=D.results||[],S=D.summary||{};
-    if(!R.length){box.innerHTML+='<p style="color:var(--mute)">No numeric results extracted for this idea yet.</p>';return}
+    var ALL=D.results||[],S=D.summary||{},R=ALL.filter(function(r){return r.fit!=='nofit'}),X=ALL.filter(function(r){return r.fit==='nofit'});
+    if(!R.length&&!X.length){box.innerHTML+='<p style="color:var(--mute)">No numeric results extracted for this idea yet.</p>';return}
     var COL={better:'var(--c2)',worse:'var(--c4)',same:'var(--mute)'},LAB={better:'better',worse:'worse',same:'no change'};
     var g=R.map(function(r){return Math.abs(r.gain==null?0:r.gain)}).sort(function(a,b){return a-b}),cap=Math.max(5,g[Math.floor(g.length*.9)]||5);
     var groups={},order=[];R.forEach(function(r){var k=bkey(r.benchmark)||'other';if(!groups[k]){groups[k]={name:r.benchmark||'other',rows:[]};order.push(k)}groups[k].rows.push(r)});
@@ -125,10 +125,10 @@ function forest(box,i){
     var W=220,H=14,z=W/2;
     function plot(r){var v=r.gain==null?0:r.gain,c=Math.max(-cap,Math.min(cap,v)),w=Math.abs(c)/cap*(z-4),x=c>=0?z:z-w;
       return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(LAB[r.direction])+' '+esc(String(r.gain))+'%"><line x1="'+z+'" x2="'+z+'" y1="0" y2="'+H+'" stroke="var(--line)"/>'+
-        '<rect x="'+x.toFixed(1)+'" y="2" width="'+Math.max(2,w).toFixed(1)+'" height="'+(H-4)+'" rx="2" fill="'+COL[r.direction]+'"'+(Math.abs(v)>cap?' opacity=".6"':'')+'><title>'+esc(LAB[r.direction])+(r.gain==null?'':', '+(v>0?'+':'')+r.gain+'% relative')+(Math.abs(v)>cap?' (bar clipped)':'')+'</title></rect>'+(Math.abs(v)>cap?'<text x="'+(c>0?W-1:1)+'" y="11" font-size="10" text-anchor="'+(c>0?'end':'start')+'" fill="var(--bg)">'+(c>0?'▶':'◀')+'</text>':'')+'</svg>'}
+        '<rect x="'+x.toFixed(1)+'" y="2" width="'+Math.max(2,w).toFixed(1)+'" height="'+(H-4)+'" rx="2" fill="'+(r.fit==='partial'?'var(--mute)':COL[r.direction])+'"'+(r.fit==='partial'?' opacity=".45"':Math.abs(v)>cap?' opacity=".6"':'')+'><title>'+esc(LAB[r.direction])+(r.gain==null?'':', '+(v>0?'+':'')+r.gain+'% relative')+(Math.abs(v)>cap?' (bar clipped)':'')+'</title></rect>'+(Math.abs(v)>cap?'<text x="'+(c>0?W-1:1)+'" y="11" font-size="10" text-anchor="'+(c>0?'end':'start')+'" fill="var(--bg)">'+(c>0?'▶':'◀')+'</text>':'')+'</svg>'}
     var pt={};(i.papers||[]).forEach(function(p){pt[p.id]=p.title});
-    var h='<p style="margin:0 0 6px;font-size:14px"><b>'+S.n+'</b> results from <b>'+S.papers+'</b> papers: <b style="color:var(--c2)">'+S.better+' better</b>, <b style="color:var(--c4)">'+S.worse+' worse</b>, <b style="color:var(--mute)">'+S.same+' no change</b>'+(S.median_gain==null?'':' · median '+(S.median_gain>0?'+':'')+S.median_gain+'%')+'</p>'+
-      '<div style="font-size:12px;color:var(--mute);margin-bottom:6px">Bars: relative change of the idea (A) against its baseline (B), metric direction applied, so right = better; axis ±'+cap.toFixed(0)+'% (clipped bars are paler). Each row opens the table row in the paper.</div>';
+    var h='<p style="margin:0 0 6px;font-size:14px"><b>'+S.n+'</b> results from <b>'+S.papers+'</b> papers: <b style="color:var(--c2)">'+S.better+' better</b>, <b style="color:var(--c4)">'+S.worse+' worse</b>, <b style="color:var(--mute)">'+S.same+' no change</b>'+(S.median_gain==null?'':' · median '+(S.median_gain>0?'+':'')+S.median_gain+'%')+(S.partial?' · <span style="color:var(--mute)">'+S.partial+' partial (greyed)</span>':'')+(S.excluded?' · <span style="color:var(--mute)">'+S.excluded+' excluded</span>':'')+'</p>'+
+      '<div style="font-size:12px;color:var(--mute);margin-bottom:6px">Bars: relative change of the idea (A) against its baseline (B), metric direction applied, so right = better; axis ±'+cap.toFixed(0)+'% (clipped bars are paler). Only comparisons that isolate the idea are counted; partial fits are greyed. Each row opens the table row in the paper.</div>';
     function row(r){var u=r.unit==='%'?'%':'',lnk=esc(Z.link('read',r.paper,{idea:i.slug,a:r.anchor}));
       return '<div style="display:grid;grid-template-columns:minmax(160px,1.2fr) '+W+'px 230px minmax(110px,.8fr) minmax(110px,.8fr);gap:10px;align-items:center;font-size:12px;padding:2px 0;border-top:1px solid var(--line)">'+
         '<span title="'+esc(r.comparison+' · '+(r.metric||'')+(r.setting?' · '+r.setting:''))+'">'+esc(r.a_label)+' <span style="color:var(--mute)">vs</span> '+esc(r.b_label)+'</span>'+plot(r)+
@@ -138,7 +138,11 @@ function forest(box,i){
     order.forEach(function(k){var G=groups[k];if(shown>=80)return;
       h+='<h4 style="margin:12px 0 2px;font-size:13px">'+esc(G.name)+' <small style="font-weight:400;color:var(--mute)">'+G.rows.length+'</small></h4>';
       G.rows.slice(0,Math.max(1,80-shown)).forEach(function(r){h+=row(r);shown++})});
+    if(!R.length)h+='<p style="color:var(--mute)">No comparison isolates this idea.</p>';
     if(R.length>shown)h+='<p style="font-size:12px;color:var(--mute)">'+(R.length-shown)+' more results not drawn; the biggest groups come first.</p>';
+    if(X.length){var xg={};X.forEach(function(r){var k=r.paper+'|'+r.anchor+'|'+r.a_label+'|'+r.b_label;(xg[k]=xg[k]||[]).push(r)});
+      h+='<details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px">Excluded comparisons <small style="color:var(--mute)">'+X.length+' numbers in '+Object.keys(xg).length+' comparisons that do not isolate this idea</small></summary>'+Object.keys(xg).map(function(k){var g=xg[k],r=g[0];
+        return '<div style="font-size:12px;margin:4px 0;color:var(--mute)">'+esc(r.a_label)+' vs '+esc(r.b_label)+' <a href="'+esc(Z.link('read',r.paper,{idea:i.slug,a:r.anchor}))+'">'+esc(r.paper)+' '+esc(r.anchor||'')+'</a> · '+g.length+' numbers · '+esc(r.fit_reason||'')+'</div>'}).join('')+'</details>'}
     var d=document.createElement('div');d.innerHTML=h;box.appendChild(d);
     if(location.hash.indexOf('ev=1')>=0)box.scrollIntoView();
   }).catch(function(){box.innerHTML+='<p style="color:var(--mute)">Evidence is not available.</p>'})}

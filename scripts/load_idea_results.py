@@ -5,7 +5,7 @@ import glob, json, os, sys
 ZOO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ZOO, "py"))
 import pgdb
 COLS = ("uid paper idea idea_name source anchor comparison a_label b_label metric benchmark value_a value_b unit delta delta_rel higher_better direction "
-        "scale params_b tokens_b setting quote section caption vs_slug input_sha").split()
+        "scale params_b tokens_b setting quote section caption vs_slug fit fit_reason input_sha").split()
 
 
 def load(db=None):

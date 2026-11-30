@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, "pilot"))
 VERSION = "v1"
-CODE = "c12"   # bump when parsing code changes: results are re-derived from the cached Haiku answers (free)
+CODE = "c14"   # bump when parsing code changes: results are re-derived from the cached Haiku answers (free)
 ROLES = ("eval", "ablation", "training", "data")
 MAXROWS = 60
 NUM = re.compile(r"^[\s~≈]*([+\-−]?\d[\d,]*\.?\d*)\s*(%|pp|pts)?\s*(?:[±(\[].*)?[*†‡§¶a-d]?\s*$")
@@ -267,32 +267,42 @@ def claim_results(ax, lab, doc, reg, stats):
     return out
 
 
-VSYS = """You vet comparisons extracted from a paper. Each item: an idea (name), A, B, the table/claim caption. Answer keep=true ONLY if A and B differ by that idea (A uses/adds the idea or is its variant or a size/scale step for a scaling idea; B is the matching baseline with everything else the same) so that A vs B is evidence for or against the idea. keep=false for: two different named systems/frameworks/model families/versions, a plain leaderboard, a stage-to-stage comparison that does not isolate the idea, the idea being B instead of A, subsets of one system, counts not outcomes.
-Output ONLY JSON: {"v":[{"i":<n>,"keep":true|false}]}"""
+FSYS = """You judge whether a comparison extracted from a paper is evidence for a named research idea. Each item: idea (name, definition), A, B, the table caption/section, an example benchmark.
+fit = A and B differ by that idea (A uses/adds the idea, is its variant, or is a size/scale step for a scaling idea; B is the matching baseline, everything else the same), so A vs B directly tests it.
+partial = related (the idea is part of the difference, or A and B are adjacent stages/versions that include the idea among other changes).
+nofit = two different named systems, frameworks, model families or versions; a leaderboard; the idea is B or unrelated; subsets of one system; counts that are not outcomes.
+Be conservative: fit ONLY when the match is unambiguous; any doubt = partial. A scale step (70B vs 7B) is fit only for ideas about scaling or allocation. Chat vs Base, stage-to-stage (Dev2 vs Dev3), A different from the idea's own definition = partial or nofit. A claim whose numbers are a range bound, a count, or whose baseline is not a clean counterpart = nofit. A tie or an irrelevant sub-domain row does not matter: judge the comparison, not the numbers.\nOutput ONLY JSON: {"v":[{"i":<n>,"fit":"fit|partial|nofit","why":"<one line, max 15 words>"}]}"""
 
 
-def vet(res, cache, stats):
-    """Second pass (Haiku): drop comparisons that do not isolate their idea. One verdict per (idea, anchor, A, B) group, cached."""
+def judge_fit(res, cache, stats, reg, workers=8):
+    """Sonnet fit judgment per (idea, anchor, A, B) group, cached; sets r["fit"], r["fit_reason"] on every result (nothing is dropped)."""
+    import llm_claude
     groups = {}
     for r in res: groups.setdefault((r["idea"], r["anchor"], r["a_label"], r["b_label"]), []).append(r)
-    keys = list(groups); verdict = {}
-    todo = []
-    for k in keys:
-        item = "idea: %s\nA: %s\nB: %s\ncontext: %s | %s | benchmark e.g. %s" % (groups[k][0]["idea_name"], k[2], k[3], groups[k][0].get("caption"), groups[k][0].get("section"), groups[k][0]["benchmark"])
-        ck = "vet:" + sha(VSYS, item)
+    verdict, todo = {}, []
+    for k, rs in groups.items():
+        r0 = rs[0]
+        item = "idea: %s - %s\nA: %s\nB: %s\ncontext: %s | %s | benchmark e.g. %s (%s vs %s)\nsource text: %s" % (r0["idea_name"], ((reg.get(k[0]) or {}).get("definition") or "")[:200], k[2], k[3], r0.get("caption"), r0.get("section"), r0["benchmark"], r0["value_a_text"], r0["value_b_text"], (r0["quote"] if r0["source"] == "claim" else r0["quote"].split(chr(10))[0])[:300])
+        ck = "fit:" + sha(FSYS, item)
         if ck in cache: verdict[k] = cache[ck]
         else: todo.append((k, item, ck))
-    import llm_claude
-    for b in range(0, len(todo), 12):
-        part = todo[b:b + 12]
+    def call(part):
         try:
-            txt, _u = llm_claude.chat(VSYS, "\n".join("### item %d\n%s" % (i, it) for i, (_k, it, _c) in enumerate(part)), model="haiku", timeout=300)
+            txt, _u = llm_claude.chat(FSYS, "\n".join("### item %d\n%s" % (i, it) for i, (_k, it, _c) in enumerate(part)), model="sonnet", timeout=600)
+            out = {}
             for v in json.JSONDecoder().raw_decode(txt[txt.index("{"):])[0]["v"]:
-                k, _it, ck = part[int(v["i"])]; verdict[k] = cache[ck] = bool(v["keep"])
-        except Exception as e: stats["vet_errors"] = stats.get("vet_errors", 0) + 1
-    out = [r for k in keys for r in groups[k] if verdict.get(k, True)]
-    stats["vet_dropped"] = len(res) - len(out)
-    return out
+                k, _it, ck = part[int(v["i"])]; out[ck] = (k, {"fit": v["fit"] if v["fit"] in ("fit", "partial", "nofit") else "partial", "why": ws(v.get("why"))[:160]})
+            return out
+        except Exception: stats["fit_errors"] = stats.get("fit_errors", 0) + 1; return {}
+    parts = [todo[b:b + 8] for b in range(0, len(todo), 8)]
+    with ThreadPoolExecutor(workers) as ex:
+        for out in ex.map(call, parts):
+            for ck, (k, v) in out.items(): verdict[k] = cache[ck] = v
+    for k, rs in groups.items():
+        v = verdict.get(k) or {"fit": "partial", "why": "not judged"}
+        for r in rs: r["fit"] = v["fit"]; r["fit_reason"] = v["why"]
+    stats["fit"] = {x: sum(1 for r in res if r["fit"] == x) for x in ("fit", "partial", "nofit")}
+    return res
 
 
 def dedupe(rs):
@@ -334,9 +344,8 @@ def run_paper(ax, workers=1, dry=False):
             if ans[1]: stats["calls"] += 1
             res += table_results(ax, j[0], j[1], j[2], ans[0], ideas, stats)
     os.makedirs(os.path.dirname(raw_f), exist_ok=True); json.dump(cache, open(raw_f, "w"))
-    res = vet(res, cache, stats)
-    json.dump(cache, open(raw_f, "w"))
     res += claim_results(ax, lab, doc, reg, stats)
+    res = judge_fit(dedupe(res), cache, stats, reg); json.dump(cache, open(raw_f, "w"))
     res = dedupe(res); stats["results"] = len(res)
     o = {"paper": ax, "version": VERSION, "input_sha": insha, "complete": not errors, "errors": errors, "stats": stats, "run_at_unix": int(time.time()), "results": res}
     json.dump(o, open(out_f, "w"), ensure_ascii=False)

@@ -15,7 +15,11 @@ CREATE TABLE IF NOT EXISTS idea_results (
   direction text NOT NULL,           -- better | worse | same (A relative to B, metric direction applied)
   scale text, params_b double precision, tokens_b double precision, setting text,
   quote text, section text, caption text, vs_slug text,
+  fit text,                          -- fit | partial | nofit: Sonnet judgment that A vs B isolates the idea
+  fit_reason text,
   input_sha text NOT NULL,
   PRIMARY KEY (paper, uid)
 );
 CREATE INDEX IF NOT EXISTS idea_results_idea ON idea_results (idea);
+ALTER TABLE idea_results ADD COLUMN IF NOT EXISTS fit text;
+ALTER TABLE idea_results ADD COLUMN IF NOT EXISTS fit_reason text;
