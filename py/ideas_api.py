@@ -280,7 +280,19 @@ def build(root, db_path=None):
     kids = {}
     for c, x in out.items():
         if x["parent"]: kids.setdefault(x["parent"], []).append(c)
+    def _desc(s, seen=None):
+        seen = seen if seen is not None else {s}; r = []
+        for c in kids.get(s, []):
+            if c not in seen: seen.add(c); r.append(c); r += _desc(c, seen)
+        return r
+    roll = {}
+    for s, o in out.items():   # roll-up: a broader idea also counts the papers and mentions of its narrower ideas (shown as "including N narrower ideas")
+        ds = _desc(s); roll[s] = ds
+        o["narrower"] = len(ds); o["papers_rolled"] = set(o["papers"]).union(*[out[c]["papers"] for c in ds]) if ds else set(o["papers"])
+        o["mentions_rolled"] = o["mentions"] + sum(out[c]["mentions"] for c in ds)
+        o["rollup_note"] = ("including %d narrower idea%s" % (len(ds), "" if len(ds) == 1 else "s")) if ds else ""
     for s, o in out.items():
+        o["np_rolled"] = len(o.pop("papers_rolled"))
         o["children"] = sorted(kids.get(s, []))
         o["papers"] = [{"id": ax, "title": titles_db.get(ax) or titles.get(ax) or "", "n": o["pm"].get(ax, 0)}
                        for ax in sorted(o["papers"], key=lambda a: (-o["pm"].get(a, 0), a))]
@@ -334,7 +346,7 @@ def build_index(root, db_path=None):
 def _row(o):
     m = o["imp"]; dr = o["dir"]
     return {"slug": o["slug"], "name": o["name"], "status": o["status"], "def": (o["definition"] or "")[:200], "mentions": o["mentions"], "np": len(o["papers"]),
-            "dir": dr, "contested": len(o["contested"]), "cp": o["claim_papers"], "nm": len(o["merged"]), "parent": o["parent"],
+            "dir": dr, "contested": len(o["contested"]), "cp": o["claim_papers"], "nm": len(o["merged"]), "parent": o["parent"], "nn": o.get("narrower", 0), "np_rolled": o.get("np_rolled", 0), "rollup_note": o.get("rollup_note", ""),
             "score": m["score"], "meas": m["measured"], "asrt": m["asserted"], "cited": m["cited"], "imp": {k: m[k] for k in ("evidence", "citations", "contested", "mentions", "citations_raw", "n_papers")},
             "basis": "measured" if m["measured"] else "asserted" if m["asserted"] else "cited" if m["cited"] else ""}
 

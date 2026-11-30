@@ -145,27 +145,63 @@ def stage1(ax):
         if i.get("variant") and i.get("slug") not in var: var[i["slug"]] = i["variant"]
     txt = "\n".join(f"{n}. {SL[s]['name']} | {(SL[s].get('definition') or '')[:110]} | {(var.get(s) or '')[:70]}" for n, s in enumerate(S))
     r = llm(S1, f"Paper: {DOCS[ax]['title']}\n\n{txt}"); groups = r.get("groups") or []
-    seen = set(); rm = {}; ren = {}
+    seen = set(); out = []
     for g in groups:
         m = [S[i] for i in g.get("members", []) if isinstance(i, int) and 0 <= i < len(S) and i not in seen]
         seen |= {i for i in g.get("members", []) if isinstance(i, int)}
-        if len(m) < 2: continue
-        sv = pick_survivor(m)
-        for s in m:
-            if s != sv: rm[s] = sv
-        if g.get("name") and SL[sv].get("status") != "seed": ren[sv] = g["name"].strip()
-    return rm, ren
-def run_stage1():
-    allrm = {}; allren = {}
+        if len(m) >= 2:
+            sv = pick_survivor(m); out += [(sv, x) for x in m if x != sv]
+    return out
+FLIP = {"child_of": "parent_of", "parent_of": "child_of"}
+def judge_rel(pairs):
+    """pairs of slugs (a, b) -> {(a, b): same | child_of (a narrower than b) | parent_of | different}; a decision needs both orders to agree (judge decisions cached in judge_log.jsonl)"""
+    JS = judge_sys(); cache = {}
+    if os.path.exists(JUDGE_LOG):
+        for l in open(JUDGE_LOG):
+            try: o = json.loads(l); cache[(o["a"], o["b"])] = o["rel"]
+            except Exception: pass
+    fw = {}; todo = []
+    for a, b in pairs:
+        ta, tb = rtext(SL[a]), rtext(SL[b])
+        if (ta, tb) in cache: fw[(a, b)] = cache[(ta, tb)]
+        elif (tb, ta) in cache: fw[(a, b)] = FLIP.get(cache[(tb, ta)], cache[(tb, ta)])
+        else: todo.append((a, b))
+    def jb(ps, swap=False):
+        txt = "\n".join(f"{n}. A = {rtext(SL[b if swap else a])}\n   B = {rtext(SL[a if swap else b])}" for n, (a, b) in enumerate(ps))
+        r = (llm(JS, txt, 8000).get("r") or []); return list(zip(ps, r)) if len(r) == len(ps) else []
+    chunks = lambda L: [L[i:i + 12] for i in range(0, len(L), 12)]
     with cf.ThreadPoolExecutor(4) as ex:
-        for ax, (rm, ren) in zip(PAPERS, ex.map(stage1, PAPERS)):
-            before = len(paper_slugs(ax)); print(f"  {ax}: {before} concepts, merging {len(rm)}", flush=True); allrm.update(rm); allren.update(ren)
-    n = apply_remap(allrm)
-    for s, name in allren.items():
-        if s in SL and norm(name) != norm(SL[s]["name"]):
-            if SL[s]["name"] not in SL[s].setdefault("aliases", []): SL[s]["aliases"].append(SL[s]["name"])
-            SL[s]["name"] = name
-    print(f"stage 1: merged {n} concepts, renamed {len(allren)}", flush=True)
+        for out in ex.map(jb, chunks(todo)):
+            for k, r in out: fw[k] = r
+    with open(JUDGE_LOG, "a") as jl:
+        for (a, b) in todo:
+            if (a, b) in fw: jl.write(json.dumps({"paper": "consolidate", "a": rtext(SL[a]), "b": rtext(SL[b]), "rel": fw[(a, b)]}) + "\n")
+    cand = [k for k in pairs if fw.get(k) in ("same", "child_of", "parent_of")]; sw = {}
+    with cf.ThreadPoolExecutor(4) as ex:
+        for out in ex.map(lambda ps: jb(ps, True), chunks(cand)):
+            for k, r in out: sw[k] = r
+    return {k: (fw[k] if fw.get(k) in ("same", "child_of", "parent_of") and sw.get(k) == (fw[k] if fw[k] == "same" else FLIP[fw[k]]) else "different") for k in pairs if k in fw}
+def set_parent(c, p):
+    """child c under parent p unless c has a parent already (or is a seed) or it would make a cycle"""
+    if c == p or c not in SL or p not in SL or SL[c].get("status") == "seed" or SL[c].get("status") == "category": return False
+    if SL[c].get("parent") and SL.get(SL[c]["parent"], {}).get("status") != "category": return False   # a concept-level parent is kept; a taxonomy category is replaced
+    x, seen = p, set()
+    while x and x not in seen and x != c: seen.add(x); x = SL.get(x, {}).get("parent")
+    if x == c: return False
+    SL[c]["parent"] = p; return True
+def run_stage1():
+    pairs = []
+    with cf.ThreadPoolExecutor(4) as ex:
+        for ax, ps in zip(PAPERS, ex.map(stage1, PAPERS)): print(f"  {ax}: {len(paper_slugs(ax))} concepts, {len(ps)} grouped members", flush=True); pairs += ps
+    pairs = sorted(set(pairs)); rel = judge_rel(pairs); rm = {}; nl = 0
+    for (sv, m), r in rel.items():
+        if r == "same": rm[m] = sv
+    n = apply_remap(rm); rmr = lambda x: rm.get(x, x)
+    for (sv, m), r in rel.items():   # narrower stays a concept of its own, linked to the broader one
+        a, b = rmr(sv), rmr(m)
+        if r == "child_of": nl += set_parent(a, b)      # judged on (sv, m): sv narrower than m
+        elif r == "parent_of": nl += set_parent(b, a)
+    print(f"stage 1: {len(pairs)} grouped pairs judged: merged {n} (same), {nl} narrower->broader links, rest kept apart", flush=True)
 
 # ---------- stage 2: cross-paper re-merge ----------
 def run_stage2():
@@ -234,11 +270,7 @@ def run_stage2():
             sv = pick_survivor(m); rm.update({s: sv for s in m if s != sv})
     n = apply_remap(rm); rmr = lambda s: rm.get(s, s)
     for c, p in links:   # child_of links: only when the child has no parent yet, never a cycle
-        c, p = rmr(c), rmr(p)
-        if c == p or c not in SL or p not in SL or SL[c].get("parent") or SL[c].get("status") == "seed": continue
-        x, seen = p, set()
-        while x and x not in seen and x != c: seen.add(x); x = SL.get(x, {}).get("parent")
-        if x != c: SL[c]["parent"] = p
+        set_parent(rmr(c), rmr(p))
     print(f"stage 2: judged same -> merged {n} concepts (refused {refused} joins over the cluster cap), {len(links)} child links proposed", flush=True)
 
 # ---------- stage 3: taxonomy ----------
@@ -254,7 +286,8 @@ Merge only categories that a reader would treat as one chapter (wording variants
 def run_stage3():
     cats = {x["name"]: x["slug"] for x in REG if x.get("status") == "category"}
     isc = lambda s: SL[s].get("status") == "category"
-    todo = sorted(s for s in live_slugs() if not isc(s) and not (SL[s].get("parent") and isc(SL[s]["parent"])))
+    # only root concepts get a category; a concept with a concept-level parent inherits it through that parent
+    todo = sorted(s for s in live_slugs() if not isc(s) and not SL[s].get("parent"))
     print(f"stage 3: {len(todo)} concepts to categorise, {len(cats)} categories so far", flush=True)
     assign = {}
     for i in range(0, len(todo), 110):
