@@ -316,14 +316,18 @@ struct Stats {
 
 pub fn run(conn: &mut crate::db::Connection, lib: &Library) -> Result<()> {
     let tx = conn.transaction()?;
+    // Scheduled runs may overlap: queue behind the other loader (released at commit) instead of deadlocking on the same rows.
+    tx.execute("select pg_advisory_xact_lock(hashtext('paper_load'))", ())?;
     let reg = Registry::load(&tx)?;
     tx.execute(&format!("delete from paper_links where method in ({OWN_METHODS})"), ())?;
     // OpenAlex rows (bib_key 'openalex') come from `paper discover`, not from library/: keep them.
     tx.execute("delete from citations where bib_key is distinct from 'openalex'", ())?;
 
     // Facts from papers are rebuilt from extract/*.json like the links above.
-    tx.execute("delete from field_provenance where method='paper'", ())?;
     let paper_src = super::specs_load::paper_source(&tx)?;
+    super::facts_load::clear(&tx, paper_src)?;
+    tx.execute("delete from field_provenance where method='paper'", ())?;
+    let lookups = super::facts_load::Lookups::load(&tx)?;
     let mut specs = super::specs_load::SpecStats::default();
     let mut st = Stats::default();
     for id in lib.ids()? {
@@ -340,7 +344,7 @@ pub fn run(conn: &mut crate::db::Connection, lib: &Library) -> Result<()> {
         };
         st.papers += 1;
         load_paper(&tx, &reg, lib, &id, paper_id, &mut st).with_context(|| format!("paper {id}"))?;
-        super::specs_load::load_paper(&tx, lib, &id, paper_id, paper_src, &mut specs)
+        super::specs_load::load_paper(&tx, lib, &id, paper_id, paper_src, &lookups, &mut specs)
             .with_context(|| format!("extract files of {id}"))?;
     }
 
@@ -364,6 +368,14 @@ pub fn run(conn: &mut crate::db::Connection, lib: &Library) -> Result<()> {
     eprintln!(
         "paper load: {} extract files, {} spec facts ({} loaded to field_provenance, {} unverified, {} without a resolved model)",
         specs.files, specs.facts, specs.loaded, specs.unverified, specs.unresolved
+    );
+    eprintln!(
+        "paper load: data {} training facts ({} new model_datasets rows), {} dataset components; evals {} results ({} without a registry model or benchmark)",
+        specs.facts2.train_loaded,
+        specs.facts2.train_rows,
+        specs.facts2.comps,
+        specs.facts2.evals,
+        specs.facts2.evals_unmatched
     );
     eprintln!(
         "paper load: {} ideas ({} with a parent), {} proposes links, {} seed source papers not in DB",

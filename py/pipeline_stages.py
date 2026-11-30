@@ -5,6 +5,8 @@ Link specs ["route", {params}] are turned into hash links by the page. Read-only
 import os, re, json, glob, time, subprocess
 
 STAGES = [
+    dict(id="sources", name="Sources", what="Connectors that pull fresh data from every outside source (OpenRouter, leaderboards, HF, arXiv, OpenAlex): hourly, daily, weekly; each run recorded.", inp="outside websites and APIs", out="rows in live.*",
+         tool="py/sources.py (scripts/sources.sh, scripts/update.sh)", after=[], probe="sources", step="import", done_link=["pipeline", {"step": "import"}]),
     dict(id="index", name="Index", what="arXiv metadata (CS, stat.ML) into the papers table: title, abstract, categories.", inp="Kaggle arXiv dump / Atom API", out="papers rows",
          tool="zoo paper discover --source arxiv", after=[], probe="index", done_link=["papers", {}]),
     dict(id="ingest_new", name="Ingest new", what="Daily: new arXiv CS/stat.ML papers and HF daily upvotes into papers, vectors for them, then the what's-new ranking (#/new).", inp="arXiv API listing, HF daily papers", out="papers rows, vectors, reports/new_feed.json",
@@ -19,6 +21,8 @@ STAGES = [
          tool="zoo paper parse", after=["fetch"], probe="parse", step="parse", audit="Parse", done_link=["papers", {"have": "p", "sort": "new"}]),
     dict(id="load", name="Load", what="Parsed chunks into the database for search and reading.", inp="parsed/doc.json", out="paper_chunks rows",
          tool="zoo paper load", after=["parse"], probe="load", done_link=["papers", {"have": "p"}]),
+    dict(id="extract", name="Extract facts", what="Claude Haiku (subscription) reads model tech reports, dataset papers and benchmark papers: specs, training data, eval tables. Every value keeps a verbatim quote verified against the chunk or table row; unverified values are dropped. Loaded as one more source (field_provenance, model_datasets, dataset_components, eval_results; source 'paper').", inp="parsed/doc.json of linked papers", out="extract/{specs,data,evals}.haiku.*.json, catalogue rows",
+         tool="scripts/extract_facts.sh (zoo paper extract; zoo paper load)", after=["parse", "link"], probe="extract", step="extract", llm=True, audit="Extract", done_link=["papers", {"have": "p"}]),
     dict(id="label", name="Label", what="LLM writes concepts and claims for every chunk (labels cached, nothing merged yet).", inp="chunks", out="extract/paragraphs.v3.json.raw.json",
          tool="LABEL_ONLY=1 scripts/pilot/label_v3.py", after=["parse"], probe="label", step="label", llm=True, audit="Label", done_link=["papers", {"have": "l", "sort": "new"}]),
     dict(id="resolve", name="Resolve", what="Link each concept to the same idea in other papers: e5 shortlist, then an LLM judge.", inp="labels + idea registry", out="paragraphs.v3.json, ideas_registry",
@@ -100,6 +104,12 @@ def build(root, db, c, now=None):
     for step, u, n in c.execute("select r.step, sum(l.usd), count(*) from llm_calls l left join runs r on r.id=l.run_id group by 1"): cost[step] = (u or 0, n)
     cost7 = {step: u or 0 for step, u in c.execute("select r.step, sum(l.usd) from llm_calls l left join runs r on r.id=l.run_id where l.ts>? group by 1", (now - 7 * 86400,))}
     P = {}
+    try:
+        import sources as _src
+        sr = _src.status(c, now); nf_ = sum(r["status"] in ("fresh", "running") for r in sr)
+        P["sources"] = dict(done=nf_, pending=len(sr) - nf_, total=len(sr), last=max([r["last_ok"] for r in sr if r["last_ok"]] or [0]) or None,
+                            note="%d of %d sources fresh (%.0f%%); %d failing" % (nf_, len(sr), 100 * nf_ / len(sr), sum(r["status"] == "failing" for r in sr)))
+    except Exception as e: P["sources"] = dict(note="sources unavailable: %s" % e)
     tot, nc, na, nl = q1("select count(*), count(*) filter (where citations_at is not null), count(*) filter (where arxiv_id is not null), count(*) filter (where fetch_tier='linked') from papers") or (None,) * 4
     lastc = q1("select max(citations_at) from papers"); lastc = lastc[0] if lastc else None
     chunk_p = (q1("select count(distinct paper_id) from paper_chunks") or (None,))[0]
@@ -114,6 +124,7 @@ def build(root, db, c, now=None):
     vers = ", ".join("%s x%d" % kv for kv in sorted(L["versions"].items())) or None
     P["parse"] = dict(done=L["parsed"], pending=max(0, L["fetched"] - L["parsed"]), last=L["last_parse"] or None, version=vers)
     P["load"] = dict(done=chunk_p, pending=max(0, L["parsed"] - (chunk_p or 0)), note="papers whose chunks are in paper_chunks")
+    P["extract"] = _extract_probe(root, q1)
     P["label"] = dict(done=L["labelled"], pending=max(0, L["parsed"] - L["labelled"]), version="prompt v3, deepseek-v4.1-flash", pending_ids=L["parsed_only"][:20])
     P["resolve"] = dict(done=L["resolved"], pending=len(L["raw_only"]), version="v3", pending_ids=L["raw_only"][:20])
     done, ptot, mt = search_index(root); alive = job_alive("search_embed.py run")
@@ -147,6 +158,22 @@ def build(root, db, c, now=None):
     return {"now": now, "stages": out}
 
 
+def _extract_probe(root, q1):
+    """Haiku extraction files per paper (library/arxiv/*/*/extract/<pass>.haiku.*.json) against the target set (scripts/extract_targets.py)."""
+    done = set(); items = ver = 0; last = 0
+    for f in glob.glob(os.path.join(root, "library", "arxiv", "*", "*", "extract", "*.haiku.*.json")):
+        try: j = json.load(open(f))
+        except Exception: continue
+        if j.get("complete"): done.add(j["paper"]); items += (j.get("stats") or {}).get("verified", 0); last = max(last, j.get("run_at_unix") or 0)
+    tg = 0
+    try:
+        r = q1("select count(distinct p.arxiv_id) from papers p where p.arxiv_id is not null and (p.id in (select paper_id from model_papers where role in ('tech_report','introduces')) or p.id in (select paper_id from dataset_papers) or p.id in (select paper_id from paper_links where target_kind='benchmark' and role='introduces'))")
+        tg = r[0] if r else 0
+    except Exception: pass
+    return dict(done=len(done), total=tg or None, pending=max(0, (tg or 0) - len(done)) if tg else None, last=last or None, version="haiku, passes specs/data/evals",
+                running=job_alive("zoo paper extract"), note="papers with a complete Haiku file; %s verified values; target = tech reports, dataset papers and benchmark papers (parsed ones are extracted)" % "{:,}".format(items))
+
+
 def _ts(v):
     if v is None: return None
     if isinstance(v, (int, float)): return float(v)
@@ -174,6 +201,7 @@ def M(id, kind, name, defn, how, fn, green=None, amber=None, dir="up", fmt="pct"
 STAGES_BY_ID = {s["id"]: s for s in STAGES}
 
 LOOKS = {
+    "sources": "Every source is younger than 1.5 times its cadence (hourly 2.5 h, daily 36 h, weekly 10.5 days) and its last run succeeded.",
     "ingest_new": "The newest papers are at most 3 days old (the arXiv API lags about 2), have vectors, and the week's top list names real signals, not noise.",
     "index": "Every arXiv CS / stat.ML paper of the last years is present once, with an abstract, and the newest paper is days old.",
     "counts": "Every paper we care about has a citation count that is less than a month old.",
@@ -181,6 +209,7 @@ LOOKS = {
     "fetch": "Every linked paper has its LaTeX source in library/; PDF-only is the exception; failures say why.",
     "parse": "Chunks read like the paper: every table present, no holes where references were, sections have the right role. One parser version for the whole library.",
     "load": "The database holds exactly the chunks of parsed/doc.json for every parsed paper.",
+    "extract": "Every model tech report, dataset paper and benchmark paper gives its training datasets, token counts, cutoff, architecture specs and result tables, each with a quote that can be found in the paper; the catalogue shows them beside the other sources, and where they differ the difference is visible.",
     "label": "Claims are findings that the text states, with verified quotes and an honest basis; no finding is missed; cost per paper stays small.",
     "resolve": "The same idea in two papers is one concept; one idea in one paper is one concept (not five variants); the graph links papers.",
     "search_embed": "A query in other words finds the right papers: gold queries rank their papers in the top 10, every priority paper has a vector, answers come in well under a second.",
@@ -189,6 +218,8 @@ LOOKS = {
 }
 
 METRICS = {
+ "sources": [
+  M("src_fresh", "right", "Sources fresh", "Share of connectors whose last success is younger than 1.5 times their cadence; stale or failing sources show on #/pipeline Sources.", "fresh or running sources / all sources (py/sources.py status)", "src_fresh", .9, .7)],
  "index": [
   M("idx_cov", "right", "Coverage vs arXiv listing", "Share of the papers arXiv lists for CS per month that we hold; a gap means whole months are invisible.", "not measured: arXiv listing totals vs papers per month", "idx_coverage", .98, .9),
   M("idx_abs", "good", "Missing abstracts", "Share of papers without an abstract; they cannot be searched or embedded.", "papers.abstract null or empty", "idx_missing_abstract", .001, .01, "down"),
@@ -212,6 +243,16 @@ METRICS = {
   M("p_role", "good", "Role accuracy (audit)", "Audited parse items whose section role is right.", "tests/audit verdicts, error types role_*", "p_role", .9, .8),
   M("p_old", "right", "Papers needing re-parse", "Share of parsed papers on an older parser version than the newest.", "doc.json version", "p_reparse", 0, .2, "down")],
  "load": [M("ld_eq", "good", "DB chunks equal doc.json", "Papers whose chunk count in the database equals the parsed document; a mismatch means search and reading disagree.", "paper_chunks count vs doc.json", "load_match", 1, .98)],
+ "extract": [
+  M("ex_prec", "good", "Value precision (audit)", "Sampled extracted values (seeded, 40) judged correct against the quote and the table header: right model, benchmark, setting, number.", "tests/audit/extract_audit.json (scripts/extract_audit_sample.py <n> <seed>; read by a Sonnet reviewer)", "ex_precision", .9, .8),
+  M("ex_ver", "good", "Quotes verified", "Share of extracted items whose verbatim quote is found in the chunk or table row it names (the rest is dropped, never loaded).", "stats.verified / stats.items of the haiku files", "ex_verified", .98, .9),
+  M("ex_vpp", "right", "Values per paper", "Median verified values per extracted paper (specs + datasets + results).", "haiku extract files", "ex_values_per_paper", 20, 5, "up", "num"),
+  M("ex_load", "right", "Loaded into the catalogue", "Share of verified eval results that matched a registry model and benchmark (the rest cannot be shown).", "eval_results source paper vs verified results", "ex_loaded", .5, .25),
+  M("ex_gm", "right", "Models with training data", "Coverage gain: models with a training dataset (model_datasets), now vs before the stage (tests/audit/extract_coverage_before.json).", "model_datasets roles pretrain..anneal", "ex_gain_train", None, None),
+  M("ex_gc", "right", "Models with a knowledge cutoff", "Coverage gain: models with any knowledge_cutoff value from any source.", "field_provenance models/knowledge_cutoff", "ex_gain_cutoff", None, None),
+  M("ex_ge", "right", "Models with eval results", "Coverage gain: models with at least one eval result.", "eval_results", "ex_gain_evals", None, None),
+  M("ex_gs", "right", "Models with architecture specs", "Coverage gain: models with hidden size or layer count from any source.", "field_provenance model_params", "ex_gain_arch", None, None),
+  M("ex_gd", "right", "Datasets with composition", "Coverage gain: datasets with dataset_components rows.", "dataset_components", "ex_gain_comp", None, None)],
  "label": [
   M("lb_prec", "good", "Claim precision (audit)", "Audited label items without a claim defect (not-a-finding, wrong direction, overclaim).", "audit verdicts stage label", "lab_claim_prec", .9, .75),
   M("lb_miss", "right", "No missed claims (audit)", "Of long chunks with no claim, the share where nothing important was missed.", "audit: 8 long no-claim chunks", "lab_missed", .95, .85),

@@ -181,6 +181,16 @@ def _from_eval(ctx, suite, metric, method=None):
     return dict(value=s[-1][1], series=[[time.strftime("%m-%d %H:%M", time.localtime(t)), v] for t, v in s[-12:]], detail="latest of %d recorded runs, %s" % (len(s), time.strftime("%Y-%m-%d", time.localtime(s[-1][0]))))
 
 
+# ---------------- Sources
+def src_fresh(ctx):
+    import sources
+    try: import obs; c = ctx.setdefault("obs", obs.connect())
+    except Exception: return dict(value=None, todo="obs unavailable")
+    rows = sources.status(c); bad = [r for r in rows if r["status"] not in ("fresh", "running")]
+    return dict(value=sources.fresh_pct(rows), n=len(rows), detail="%d of %d sources fresh" % (len(rows) - len(bad), len(rows)),
+                worst=[dict(label=r["id"], link=["pipeline", "", {"step": "import"}], note="%s, %s" % (r["status"], r["cadence"])) for r in bad[:12]])
+
+
 # ---------------- Index
 def idx_missing_abstract(ctx):
     r = _q(ctx, "select count(*), count(*) filter (where abstract is null or abstract='') from papers")[0]
@@ -435,6 +445,19 @@ def r_cross(ctx):
                                                               worst=[dict(label=s, link=["idea", s, {}]) for s, _ in collections.Counter({s: c for s, c in collections.Counter(s for p in library(ctx["root"]).values() if "label" in p for s in p["label"]["ideas"]).items() if c == 1}).most_common(0)])
 
 
+def r_cross_rolled(ctx):
+    """Cross-paper share in the rolled-up view: a paper that has a narrower concept also counts for every broader concept above it (taxonomy categories excluded)."""
+    L = library(ctx["root"]); RG = {i["slug"]: i for i in _registry(ctx["root"])}; P = collections.defaultdict(set)
+    for ax, p in L.items():
+        if "label" not in p: continue
+        for s in p["label"]["ideas"]:
+            x, seen = s, set()
+            while x in RG and x not in seen and RG[x].get("status") != "category": seen.add(x); P[x].add(ax); x = RG[x].get("parent")
+    if not P: return dict(value=None, todo="no v3 labels")
+    k = sum(1 for v in P.values() if len(v) >= 2)
+    return dict(value=k / len(P), n=len(P), ci=wilson(k, len(P)), detail="share of concepts in 2+ papers when a broader concept also counts the papers of its narrower concepts (own-view number is the metric above)")
+
+
 def r_neardup(ctx):
     L = library(ctx["root"]); tot = inc = 0; rows = []
     for p in L.values():
@@ -569,6 +592,58 @@ def q_fresh(ctx):
     if not A["date"]: return dict(value=None, todo="no audit report")
     age = (time.time() - time.mktime(time.strptime(A["date"], "%Y-%m-%d"))) / 86400
     return dict(value=age, text="%.0f days" % age, detail="age of tests/audit/REPORT.md (%s). Re-audit after every parser, prompt or judge change" % A["date"])
+
+
+# ---------------- Extract facts
+def _haiku_files(root):
+    out = []
+    for f in glob.glob(os.path.join(root, "library", "arxiv", "*", "*", "extract", "*.haiku.*.json")):
+        try: out.append(json.load(open(f)))
+        except Exception: pass
+    return out
+
+
+def ex_precision(ctx):
+    try: a = json.load(open(os.path.join(ctx["root"], "tests", "audit", "extract_audit.json")))
+    except Exception: return dict(value=None, todo="Run scripts/extract_audit_sample.py 40 <seed>, read each item, write tests/audit/extract_audit.json")
+    o = _frac(a["correct"], a["n"]); o.update(detail="seed %s, %d values from %d pilot papers; strata: %s" % (a["seed"], a["n"], len(a["pilot_papers"]), "; ".join("%s %d/%d" % (k, v["correct"], v["n"]) for k, v in a["strata"].items())),
+                                              worst=[dict(label="item %s" % w["item"], note=w["why"]) for w in a.get("wrong", [])]); return o
+
+
+def ex_verified(ctx):
+    F = [j for j in _haiku_files(ctx["root"]) if j.get("stats")]; n = sum(j["stats"]["items"] for j in F); k = sum(j["stats"]["verified"] for j in F)
+    o = _frac(k, n); o.update(detail="%d extract files, %d items" % (len(F), n)); return o
+
+
+def ex_values_per_paper(ctx):
+    P = collections.defaultdict(int)
+    for j in _haiku_files(ctx["root"]):
+        if j.get("complete"): P[j["paper"]] += j["stats"]["verified"]
+    if not P: return dict(value=None, todo="no Haiku extraction yet")
+    v = sorted(P.values()); return dict(value=statistics.median(v), n=len(v), detail="median of %d papers; max %d, total %d" % (len(v), v[-1], sum(v)))
+
+
+def ex_loaded(ctx):
+    ver = sum((j["stats"]["verified"]) for j in _haiku_files(ctx["root"]) if j.get("pass") == "evals" and j.get("complete"))
+    r = _q(ctx, "select count(*) from eval_results e join sources s on s.id=e.source_id where s.name='paper'")[0][0]
+    return _frac(r, ver) if ver else dict(value=None, todo="no eval results extracted yet")
+
+
+_GAIN = {"ex_gain_train": ("select count(distinct model_id) from model_datasets where role in ('pretrain','midtrain','sft','rl','preference','anneal')", "train_data_models"),
+         "ex_gain_cutoff": ("select count(distinct entity_id) from field_provenance where entity='models' and field='knowledge_cutoff'", "cutoff_any_src"),
+         "ex_gain_evals": ("select count(distinct model_id) from eval_results", "eval_models"),
+         "ex_gain_arch": ("select count(distinct entity_id) from field_provenance where entity='model_params' and field in ('hidden_size','num_layers','num_hidden_layers')", "arch_spec_models"),
+         "ex_gain_comp": ("select count(distinct parent_id) from dataset_components", "datasets_with_components")}
+
+
+def _gain(ctx, fn):
+    sql, key = _GAIN[fn]
+    try: before = json.load(open(os.path.join(ctx["root"], "tests", "audit", "extract_coverage_before.json")))["values"]
+    except Exception: return dict(value=None, todo="tests/audit/extract_coverage_before.json missing")
+    now = _q(ctx, sql)[0][0]; tot = before.get("datasets_total") if fn == "ex_gain_comp" else before.get("models", 410)
+    return dict(value=now / tot if tot else None, n=tot, detail="%d now vs %d before the stage (+%d)" % (now, before[key], now - before[key]) + (" of %d datasets" % tot if fn == "ex_gain_comp" else " of %d models" % tot))
+
+for _k in _GAIN: globals()[_k] = (lambda k: (lambda ctx: _gain(ctx, k)))(_k)
 
 
 FUNCS = {k[0]: k[1] for k in []}

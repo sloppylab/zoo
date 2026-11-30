@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- zoo weekly sources (scripts/sources.sh weekly). Installed by scripts/install-sources.sh, which fills in ZOO_DIR. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.sloppylab.zoo-sources-weekly</string>
+  <key>ProgramArguments</key><array><string>/bin/sh</string><string>ZOO_DIR/scripts/sources.sh</string><string>weekly</string></array>
+  <key>StartCalendarInterval</key><dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>ZOO_DIR/logs/launchd-sources-weekly.log</string>
+  <key>StandardErrorPath</key><string>ZOO_DIR/logs/launchd-sources-weekly.log</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

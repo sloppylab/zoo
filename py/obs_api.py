@@ -62,7 +62,10 @@ def summary(root, dbpath, c=None):
     try:
         db = pgdb.connect("file:%s?mode=ro" % dbpath, uri=True); stages = pipeline_stages.build(root, db, c, now); db.close()
     except Exception as e: stages = {"now": now, "stages": [], "error": str(e)}
-    return {"now": now, "budget": b, "funnel": funnel(root, dbpath), "running": running, "failed": failed, "recent": recent, "daily": daily, "by_step": steps,
+    try:
+        import sources; srcs = sources.status(c, now)
+    except Exception as e: srcs = []
+    return {"now": now, "sources": srcs, "budget": b, "funnel": funnel(root, dbpath), "running": running, "failed": failed, "recent": recent, "daily": daily, "by_step": steps,
             "stages": stages, "quality": qual, "quality_keys": QUALITY, "evals": evals, "runs": runs_n}
 
 

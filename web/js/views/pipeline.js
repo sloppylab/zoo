@@ -127,12 +127,23 @@ function evals(E){
     var lastv=ms.map(function(m,i){var P=G.m[m],e=P[P.length-1];return '<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+VCOL[i%VCOL.length]+'"></i> '+esc(m)+' <b>'+(Math.round(e.v*1000)/1000)+'</b>'}).join(' &nbsp; ');
     return '<div><b style="font-size:13px">'+esc(G.suite)+' · '+esc(G.metric)+'</b>'+s+'<div style="font-size:12px">'+lastv+'</div></div>'}).join('')+'</div>'}
 
+var SRC_COL={fresh:'var(--c2)',running:'var(--c1)',stale:'var(--c3)',failing:'var(--c4)',never:'var(--mute)'};
+function sourcesTable(R,now){
+  if(!R.length)return '<div class="empty">No source list.</div>';
+  var ord={failing:0,stale:1,never:2,running:3,fresh:4},S=R.slice().sort(function(a,b){return ord[a.status]-ord[b.status]});
+  return '<div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr style="text-align:left;color:var(--mute)"><th>Source</th><th>Cadence</th><th>State</th><th>Last success</th><th>Age / limit</th><th>Rows +/~</th><th>Run</th></tr></thead><tbody>'+S.map(function(r){
+    var lim=r.limit?ago(now-r.limit,now):'';
+    return '<tr style="border-top:1px solid var(--line)"><td title="'+esc(r.pulls)+'"><b>'+esc(r.name)+'</b>'+(r.heavy?' <small style="color:var(--mute)">heavy</small>':'')+'<div style="color:var(--mute);font-size:11px">'+esc(r.id)+(r.own?' via '+esc(r.own):'')+'</div></td><td>'+esc(r.cadence)+'</td>'+
+      '<td><span style="color:'+SRC_COL[r.status]+'">&#9679;</span> '+esc(r.status)+(r.error?'<div style="color:var(--mute);font-size:11px;max-width:260px">'+esc(r.error.slice(0,120))+'</div>':'')+'</td><td>'+(r.last_ok?when(r.last_ok):'-')+'</td><td>'+(r.age!=null?ago(now-r.age,now):'-')+' / '+lim+'</td>'+
+      '<td>'+(r.rows_added!=null?nf(r.rows_added)+' / '+nf(r.rows_changed):'-')+'</td><td>'+(r.run?'<a href="api/obs/run?id='+r.run+'" target="_blank" rel="noopener" title="run record with metrics and the log tail">log</a>':'-')+' '+copyBtn(r.cmd||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+
 function render(el,arg,P){
   P=P||{};el.innerHTML='<section class="panel detail"><div class="empty">Loading pipeline state…</div></section>';
   return fetch('api/obs').then(function(r){if(!r.ok)throw new Error('api/obs '+r.status);return r.json()}).then(function(D){
     var now=D.now,B=D.budget,fs=P.step||'',fst=P.status||'';
     var h='<div class="dh"><div><h2>Pipeline <small style="font-weight:400;color:var(--mute)">what ran, what failed, what it cost</small></h2><div class="sub"><span>'+nf(Object.keys(D.runs).reduce(function(a,k){return a+D.runs[k]},0))+' runs recorded in data/obs.db</span></div></div></div>';
     h+=panel('Stage map','what each stage does, what it has done and what is waiting; one card per stage, declared in py/pipeline_stages.py',stageMap(D.stages,now));
+    h+=panel('Sources','every connector, last success against its cadence; rows are from the last run; click a source for its run log ('+(D.sources||[]).filter(function(s){return s.status==='fresh'||s.status==='running'}).length+' of '+(D.sources||[]).length+' fresh)',sourcesTable(D.sources||[],now));
     h+=panel('Live runs',D.running.length+' running',D.running.length?D.running.map(function(r){return runRow(r,now,true)}).join(''):'<div class="empty">Nothing running. A run is "running" while its heartbeat is under 3 minutes old.</div>');
     h+=panel('Failed or killed','last 14 days, not fixed by a later successful run of the same paper and step',D.failed.length?D.failed.map(function(r){return runRow(r,now,false)}).join(''):'<div class="empty">No unresolved failures.</div>');
     h+=panel('LLM spend','OpenCode Go list price, caps from the owner: rolling 5 hours and 7 days','<div style="display:flex;gap:24px;flex-wrap:wrap">'+gauge('Last 5 hours',B.h5,B.caps.h5,'')+gauge('Last 7 days',B.d7,B.caps.d7,'')+'</div>'+
