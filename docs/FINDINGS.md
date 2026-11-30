@@ -45,6 +45,9 @@ something (one line: date, finding, number, source file/commit). Never delete; m
 - 2026-11-29: first parse audit (pre-fix): text fidelity 57%, wrong+partly 53% (n=30). **Not re-audited after fixes yet** (roadmap).
 - 2026-11-30: two concurrent `zoo paper load` runs deadlock → advisory lock (in progress).
 
+## Data sources (docs/SOURCES.md)
+- 2026-11-30: 29 sources inventoried (py/sources.py); launchd: hourly OpenRouter, daily 06:15 update.sh, daily 07:30 daily_new.sh, weekly Sun 05:00. Old daily job failed on an HF daily-papers 429. First light test: 17/19 ok; heavy sources (benchmarks, openllm, helm, hf-datasets, hf-meta, bench-meta, bench-catalog, kaggle-arxiv) never run yet; sources fresh 69%. openalex-refs slow (738 s / 200 papers). Advisory locks stop concurrent-load deadlocks. Heavy sources skipped on cellular/iPhone hotspot.
+
 ## Catalogue coverage (models 410: 282 open, 128 API)
 - 2026-11-30 open models: params 98%, specs 98%, ctx 88%, licence 86%, results 72% → 77% (card tables + EvalPlus), training data 48% → 55%, knowledge cutoff 12% → 13% (API 32% → 35%).
 - 2026-11-30: only 81 catalogue values came from 1,200 parsed papers → "Extract facts" stage (in progress).
