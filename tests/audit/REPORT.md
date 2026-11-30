@@ -163,3 +163,21 @@ v3.3 = v3.1 plus (a) basis measured for rankings/results from the paper's own ru
 | wrong + partly | 8 (20%) | 9 (22.5%) |
 
 **Not adopted; v3.1 stays the default** (needs < 20% and wrong <= 3%). Fixed: proposes/design (v31-10 ok), measured rankings. Remaining: model results filed under the evaluation-method concept (v31-18, 28, 33, 17, 08), invented concepts from tables (v31-36, 39), and basis `asserted` for own-run observations (03, 13). The grounding defect needs a different fix than prompt wording (e.g. a post-check that `about` appears in the quote).
+
+## Parser latex-7 / pdf-2: recheck of the latex-6 sample (2026-11-30)
+Fixes from the ranked list above (commits 4b51543, role fix after it), all 1,390 sourced papers re-parsed (1,372 latex-7, 18 pdf-2, 0 failed; 3,911 `code` chunks now kept out of prose). `scripts/audit/recheck_parse7.py` finds each of the 40 audited chunks in the new docs by text; the 10 partly/wrong items were judged again by hand against the Opus notes (`recheck_parse7.json`).
+
+| item | was | now |
+|---|---|---|
+| p6-00 convergence caption role | training | eval: fixed |
+| p6-02 "3.2 Models" role | architecture | data (parent "Finetuning data and models"): defensible, training would be better |
+| p6-15 orphan "Where U and W ..." | no referent | `[equation]` marker leads the paragraph: fixed |
+| p6-17 terminal output | prose | code: fixed |
+| p6-18 `=-1` leak | leaked | gone: fixed |
+| p6-21 JSON prompt example | prose | code: fixed |
+| p6-30 "2 15" | flattened | `2^{15}`: fixed |
+| p6-31 TOC line | kept | dropped (0 dot-leader lines left in the doc): fixed |
+| p6-33 hyphens | "engi- neering", "testsagent" | "engineering", "agent-tests-agent": fixed |
+| p6-39 equation heading, subscripts | wrong | `pr_1`, no equation heading: text fixed, role still `other` |
+
+Same-sample result: text fidelity 40/40, role 38/40, wrong+partly 2/40 (suite `parse-audit-latex7`). **Optimistic**: the fixes targeted exactly these chunks, so this is a regression check, not a quality number. The next independent number needs a fresh seed.
