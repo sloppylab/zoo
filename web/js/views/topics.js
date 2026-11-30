@@ -7,8 +7,11 @@ var Z=window.Z,esc=Z.esc;
 function post(url,b){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);return j})})}
 function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'topic'}
 var KC={seed:'var(--c1)',words:'var(--c2)',meaning:'var(--c3)',neighbour:'var(--c3)',cites:'var(--c4)',cited:'var(--c4)'};
-function chip(w){var lab={seed:'seed',words:'words',meaning:'meaning',neighbour:'near seeds',cites:'cites seed',cited:'cited by seed'}[w.k]||w.k;
-  return '<span class="vchip" style="border-color:'+(KC[w.k]||'var(--line)')+'" title="'+esc(w.t+(w.r?' (rank '+w.r+')':''))+'">'+esc(lab)+(w.k==='words'||w.k==='meaning'?': '+esc(w.t):w.k==='cites'||w.k==='cited'?': '+esc(w.t.replace(/^(cites|cited by) /,'')):'')+'</span>'}
+var TI={seed:'M8 2.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.1l-3.4 1.8.7-3.8L2.5 6.5l3.8-.5z',words:'M3 4.5h10M3 8h10M3 11.5h6',meaning:'M8 2.5a4 4 0 0 0-2 7.4V11h4V9.9A4 4 0 0 0 8 2.5zM6.5 13.5h3',neighbour:'M4 4.5a1.5 1.5 0 1 0 0 .01M12 4.5a1.5 1.5 0 1 0 0 .01M8 12a1.5 1.5 0 1 0 0 .01M5.2 5.5 7 10.7M10.8 5.5 9 10.7',cites:'M3 8h9M9 4.5 12.5 8 9 11.5',cited:'M13 8H4M7 4.5 3.5 8 7 11.5'};
+var TL={seed:'seed paper',words:'matches the query words',meaning:'close in meaning to a query',neighbour:'near the seed papers (vectors)',cites:'cites a seed paper',cited:'cited by a seed paper'};
+function chip(w){var col=KC[w.k]||'var(--mute)',txt=w.k==='words'||w.k==='meaning'?w.t:w.k==='cites'||w.k==='cited'?w.t.replace(/^(cites|cited by) /,''):'';
+  var tip=(TL[w.k]||w.k)+': '+w.t+(w.r?' (rank '+w.r+')':'');
+  return '<span title="'+esc(tip)+'" style="display:inline-flex;gap:4px;align-items:flex-start;margin:1px 12px 1px 0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px" aria-label="'+esc(TL[w.k]||w.k)+'"><path d="'+(TI[w.k]||TI.words)+'"/></svg>'+(txt?'<span>'+esc(txt.length>60?txt.slice(0,59)+'…':txt)+'</span>':'')+'</span>'}
 Z.view('topics',{title:'Topics',nav:true,render:function(el){
   el.innerHTML='<section class="panel detail"><div class="empty">Loading…</div></section>';
   return fetch('api/topics').then(function(r){if(!r.ok)throw new Error('api/topics '+r.status);return r.json()}).then(function(D){
