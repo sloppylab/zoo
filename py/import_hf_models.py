@@ -24,7 +24,7 @@ def repos(db):
         if REPO.match(r): out[slug] = r
     return out
 
-EXPAND = "expand%5B%5D=downloads&expand%5B%5D=likes&expand%5B%5D=lastModified&expand%5B%5D=gated"   # ~150 B per repo instead of ~150 KB
+EXPAND = "expand%5B%5D=downloads&expand%5B%5D=likes&expand%5B%5D=lastModified&expand%5B%5D=gated&expand%5B%5D=baseModels"   # ~150 B per repo instead of ~150 KB
 
 
 def refresh(limit=100000, workers=8):
@@ -36,7 +36,7 @@ def refresh(limit=100000, workers=8):
     def one(kv):
         try: return kv, get(f"https://huggingface.co/api/models/{kv[1]}?{EXPAND}")
         except Exception as e: return kv, str(e)[:60]
-    n = bad = 0
+    n = bad = links = 0; ids = dict(db.execute("SELECT slug, id FROM models").fetchall()); by_repo = {r.lower(): sl for sl, r in repos(db).items()}; missing = {}
     with ThreadPoolExecutor(workers) as ex:
         for (slug, repo), j in ex.map(one, todo):
             if isinstance(j, str): bad += 1; print("skip", repo, j); continue
@@ -45,7 +45,17 @@ def refresh(limit=100000, workers=8):
             db.execute("""UPDATE models SET hf_last_modified=COALESCE(?,hf_last_modified), gated=?,
                           extra=jsonb_set(COALESCE(extra,'{}'::jsonb),'{hf_stats}',?::jsonb) WHERE slug=?""", (lm, 1 if j.get("gated") else 0, stats, slug))
             n += 1
-    db.commit(); print(f"hf-models refresh: {n} updated, {bad} failed, of {len(todo)}")
+            bm = j.get("baseModels") or {}; rel = bm.get("relation")   # lineage from the card's base_model: finetune / merge only (quantized and adapter are not new models)
+            for b in (bm.get("models") or []) if rel in ("finetune", "merge") else []:
+                par = by_repo.get(b["id"].lower())
+                if par and par != slug:
+                    db.execute("INSERT OR IGNORE INTO model_relations(child_id,parent_id,relation) VALUES (?,?,?)", (ids[slug], ids[par], rel)); links += 1
+                elif not par: missing[b["id"]] = missing.get(b["id"], 0) + 1
+    seen = {l.strip().lower() for l in open(CAND) if l.strip()} if os.path.exists(CAND) else set()
+    add = [b for b in missing if b.lower() not in seen and not SKIP.search(b)]   # parents of registered models that the registry lacks
+    if add:
+        with open(CAND, "a") as f: f.write("".join(b + "\n" for b in add))
+    db.commit(); print(f"hf-models refresh: {n} updated, {bad} failed, of {len(todo)}; base-model links {links}, {len(add)} missing parents -> candidates")
 
 PIPES = {"text-generation", "image-text-to-text", "any-to-any", "text2text-generation", "video-text-to-text", "audio-text-to-text", "feature-extraction", None}
 BASE = re.compile(r"^base_model:([\w.-]+/[\w.-]+)$")   # plain base_model tag; quantized:/finetune:/adapter: variants carry an extra segment
