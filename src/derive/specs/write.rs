@@ -261,7 +261,8 @@ impl<'a> Writer<'a> {
                 params![model_id, col],
                 |r| r.get(0),
             )?;
-            if has {
+            // physics.py recomputes params_active whenever tensor classes change: its provenance row must follow, not freeze the first value seen
+            if has && !(col == "params_active" && active_calc) {
                 continue;
             }
             let v: Sql = self
