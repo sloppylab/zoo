@@ -28,5 +28,4 @@ data/data_provenance
 scripts/pilot/emb_cache.npz
 
 # zoo: observability history (survives build.sh)
-data/obs.db*
 scripts/pilot/.resolve.lock

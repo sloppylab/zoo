@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- zoo source tick every 10 min (scripts/sources.sh due): runs only the sources that are due by cadence; a no-op most ticks. Installed by scripts/install-sources.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.sloppylab.zoo-sources-tick</string>
+  <key>ProgramArguments</key><array><string>/bin/sh</string><string>ZOO_DIR/scripts/sources.sh</string><string>due</string></array>
+  <key>StartInterval</key><integer>600</integer>
+  <key>StandardOutPath</key><string>ZOO_DIR/logs/launchd-sources-tick.log</string>
+  <key>StandardErrorPath</key><string>ZOO_DIR/logs/launchd-sources-tick.log</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

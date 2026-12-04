@@ -19,7 +19,7 @@ grade, hardware, prices, and benchmark results from many published sources with 
 | `data/` | checked-in inputs: `catalogs/`, `oss_research/` (auto-loaded by the server), `research/` |
 | `web/index.html` | the catalogue page (kept as is; Rust embeds it) |
 | `runs/` | inspect_ai eval harness; stays Python (belongs to sloppybench), out of the port |
-| `reports/`, `logs/`, `backups/`, `secrets/`, `registry.db` | generated or private; gitignored |
+| `reports/`, `logs/`, `backups/`, `secrets/` | generated or private; gitignored |
 
 ## Rules: read before you touch
 | Touching | Read |
@@ -34,18 +34,17 @@ grade, hardware, prices, and benchmark results from many published sources with 
 - The catalogue is a live app reading the DB, never a static snapshot.
 - Free OSS only. LLM calls (if any) via OpenCode Go (`secrets/env`, header `x-opencode-session`), never a paid API.
 - Never wake or use the `ryzen` box. Everything runs on this Mac (M-series, CPU, ~33 GB free disk).
-- Never hand-edit `registry.db`; `backups/` (2.1 GB) is kept.
+- The SQLite `registry.db` is gone (everything is in Postgres); `backups/` (2.1 GB) is kept.
 
 ## Findings log
 Every measurement and decision goes into [`docs/FINDINGS.md`](docs/FINDINGS.md) (one line: date, finding, number, file/commit), including which model is used for which pipeline stage and why. Nothing measured may live only in a chat or an agent report.
 
 ## Commands
 - Postgres 18 (port 5433, db `zoo`, user rumata, trust auth): `pg_ctl -D ~/backups/loppylab/pg18 -l ~/backups/loppylab/pg18/server.log start` (binaries in `/opt/homebrew/opt/postgresql@18/bin`). `ZOO_DB_URL` overrides the DSN, `ZOO_SCHEMA` the schema (default `live`).
-- Python needs `zoo/.venv` (psycopg; the venv lives in `~/backups/loppylab/zoo/.venv`): `.venv/bin/python -I py/serve.py 8766`. `py/pgdb.py` is the sqlite3-like shim all Python uses. `scripts/pg_sqlcheck.py` PREPAREs every SQL literal, `scripts/pg_parity.py` compares two servers.
+- Python needs `zoo/.venv` (psycopg; the venv lives in `~/backups/loppylab/zoo/.venv`): `.venv/bin/python -I py/serve.py 8766`. `py/pgdb.py` is the Postgres shim (sqlite3-style API) all Python uses. `scripts/pg_sqlcheck.py` PREPAREs every SQL literal,
 - Vectors: `scripts/search_embed.py run priority` (mop's venv; resumable; loads each chunk via `scripts/pg_load_vectors.py <model>`). Models: `py/search_models.py`. Query expansion: `py/search_expand.py` (Claude subscription CLI, never the API key).
 - `make check`: the gate (rustfmt, clippy `-D warnings`, tests). Run it before every commit and before saying "done".
 - `make test T=<name>`: run only the test you wrote or changed. Report the real output.
-- `make parity A=py.db B=rs.db T="<tables>"`: row-level diff of two databases.
 - `make build`: full rebuild (network, slow). Do not run it unless the task is the build itself.
 - Builds share one target dir and sccache via `~/disk/sloppylab/.cargo/config.toml`: [`docs/rules/rust/builds.md`](docs/rules/rust/builds.md).
 

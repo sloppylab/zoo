@@ -1,9 +1,9 @@
 #!/bin/sh
-# Scheduled runner for the hourly and weekly sources (the daily ones run inside scripts/update.sh). usage: scripts/sources.sh hourly|weekly|daily
+# Scheduled runner for the hourly and weekly sources (the daily ones run inside scripts/update.sh). usage: scripts/sources.sh hourly|weekly|daily|due
 # One lock per cadence, one log per day, per-source isolation and obs runs in py/sources.py; exit 1 when any source failed.
 # Install the launchd jobs with scripts/install-sources.sh.
 set -u
-CAD="${1:?usage: sources.sh hourly|daily|weekly}"
+CAD="${1:?usage: sources.sh hourly|daily|weekly|due}"
 export ZOO_DB_URL="${ZOO_DB_URL:-postgresql://rumata@localhost:5433/zoo}"
 cd "$(dirname "$0")/.."
 mkdir -p logs
