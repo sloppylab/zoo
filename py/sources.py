@@ -48,8 +48,8 @@ SOURCES = [
     # ---- daily: HF metadata of models (small JSON)
     S("model-specs", "HF config.json specs", "hidden size, layers, params of open models lacking them (config.json + safetensors total) into model_params", "daily",
       f"{PY} py/import_model_specs.py fetch && {PY} py/import_model_specs.py apply"),
-    S("hf-models-refresh", "HF model repos (stats)", "downloads, likes, last-modified, gated of the 60 stalest registered open repos per run (small JSON), whole registry rolls over in a day", "hourly",
-      f"{PY} py/import_hf_models.py refresh 60"),
+    S("hf-models-refresh", "HF model repos (stats)", "downloads, likes, last-modified, gated of EVERY registered open repo each run (150-byte expand= requests, 8 in parallel)", "hourly",
+      f"{PY} py/import_hf_models.py refresh"),
     S("hf-models-discover", "HF new model repos", "repos created in the last 14 days by orgs already in the registry, into seeds/models/hf_candidates.txt (not auto-added)", "daily",
       f"{PY} py/import_hf_models.py discover"),
     S("card-datasets", "HF card datasets links", "datasets: list of each open model's card metadata into model_datasets", "daily",

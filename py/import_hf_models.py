@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sync Hugging Face model repos.
-usage: py/import_hf_models.py refresh [N=60]  for the N stalest of every registered open-weights repo: GET /api/models/<repo> (small JSON, no weights) and update
+usage: py/import_hf_models.py refresh [N=all]  for the N stalest of every registered open-weights repo: GET /api/models/<repo> (small JSON, no weights) and update
                                           models.hf_last_modified, models.gated and extra.hf_stats {downloads, likes, fetched}.
        py/import_hf_models.py discover   for every HF org already in the registry: newest text-generation repos (createdAt desc) that are not registered
                                           and not quant/adapter re-uploads are appended to seeds/models/hf_candidates.txt. Nothing is added to the registry:
@@ -24,20 +24,28 @@ def repos(db):
         if REPO.match(r): out[slug] = r
     return out
 
-def refresh(limit=60):
-    """Light: the `limit` repos refreshed longest ago (never-refreshed first), so a tick every hour rolls through the whole registry in a day."""
-    db = pgdb.connect("x"); n = bad = 0; now = datetime.datetime.utcnow().strftime("%F %T")
+EXPAND = "expand%5B%5D=downloads&expand%5B%5D=likes&expand%5B%5D=lastModified&expand%5B%5D=gated"   # ~150 B per repo instead of ~150 KB
+
+
+def refresh(limit=100000, workers=8):
+    """Every registered open repo in one run: tiny expand= requests, `workers` in parallel (the hfnet back-off handles 429). Stalest first when limited."""
+    from concurrent.futures import ThreadPoolExecutor
+    db = pgdb.connect("x"); now = datetime.datetime.utcnow().strftime("%F %T")
     fetched = dict(db.execute("SELECT slug, COALESCE(extra->'hf_stats'->>'fetched','') FROM models").fetchall())
     todo = sorted(repos(db).items(), key=lambda kv: fetched.get(kv[0], ""))[:limit]
-    for slug, repo in todo:
-        try: j = get(f"https://huggingface.co/api/models/{repo}")
-        except Exception as e: bad += 1; print("skip", repo, str(e)[:60]); continue
-        lm = (j.get("lastModified") or "")[:10] or None
-        stats = json.dumps({"downloads": j.get("downloads"), "likes": j.get("likes"), "fetched": now})
-        db.execute("""UPDATE models SET hf_last_modified=COALESCE(?,hf_last_modified), gated=?,
-                      extra=jsonb_set(COALESCE(extra,'{}'::jsonb),'{hf_stats}',?::jsonb) WHERE slug=?""", (lm, 1 if j.get("gated") else 0, stats, slug))
-        n += 1; time.sleep(0.2)
-    db.commit(); print(f"hf-models refresh: {n} updated, {bad} failed")
+    def one(kv):
+        try: return kv, get(f"https://huggingface.co/api/models/{kv[1]}?{EXPAND}")
+        except Exception as e: return kv, str(e)[:60]
+    n = bad = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for (slug, repo), j in ex.map(one, todo):
+            if isinstance(j, str): bad += 1; print("skip", repo, j); continue
+            lm = (j.get("lastModified") or "")[:10] or None
+            stats = json.dumps({"downloads": j.get("downloads"), "likes": j.get("likes"), "fetched": now})
+            db.execute("""UPDATE models SET hf_last_modified=COALESCE(?,hf_last_modified), gated=?,
+                          extra=jsonb_set(COALESCE(extra,'{}'::jsonb),'{hf_stats}',?::jsonb) WHERE slug=?""", (lm, 1 if j.get("gated") else 0, stats, slug))
+            n += 1
+    db.commit(); print(f"hf-models refresh: {n} updated, {bad} failed, of {len(todo)}")
 
 PIPES = {"text-generation", "image-text-to-text", "any-to-any", "text2text-generation", "video-text-to-text", "audio-text-to-text", "feature-extraction", None}
 BASE = re.compile(r"^base_model:([\w.-]+/[\w.-]+)$")   # plain base_model tag; quantized:/finetune:/adapter: variants carry an extra segment
@@ -87,4 +95,4 @@ def discover():
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("refresh", "discover"): sys.exit(__doc__)
-    refresh(int(sys.argv[2]) if len(sys.argv) > 2 else 60) if sys.argv[1] == "refresh" else discover()
+    refresh(int(sys.argv[2]) if len(sys.argv) > 2 else 100000) if sys.argv[1] == "refresh" else discover()

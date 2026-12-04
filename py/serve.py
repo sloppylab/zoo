@@ -4,7 +4,7 @@
  - every request reads the DB live (cached until registry.db changes)
  - new data arrives by: (a) any importer/loader writing registry.db, (b) dropping research JSON into data/oss_research/ (auto-loaded within seconds),
    (c) POST /api/ingest with a research JSON body (the 'Add data' button in the page)."""
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gzip, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import os, sys, re, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -76,7 +76,11 @@ def watcher():
 class H(BaseHTTPRequestHandler):
     def _send(self, code, body, ct="application/json"):
         b = body if isinstance(body, bytes) else body.encode()
-        self.send_response(code); self.send_header("Content-Type", ct); self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b)
+        gz = len(b) > 20000 and "gzip" in (self.headers.get("Accept-Encoding") or "")   # catalogue JSON is 17 MB raw, ~2 MB gzipped
+        if gz: b = gzip.compress(b, 1)
+        self.send_response(code); self.send_header("Content-Type", ct); self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store")
+        if gz: self.send_header("Content-Encoding", "gzip"); self.send_header("Vary", "Accept-Encoding")
+        self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         p = self.path.split("?")[0]
         try:
