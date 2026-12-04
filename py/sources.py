@@ -69,7 +69,7 @@ SOURCES = [
       "ls library/_discovery/kaggle-arxiv/*.zip >/dev/null 2>&1 && $ZOO paper discover --source kaggle-arxiv || echo 'no zip: skipped'", heavy=True, net=False),
     S("hf-datasets", "HF dataset cards", "huggingface.co/api/datasets/<id>?full=true: license, languages, size, tasks, tags, papers, relations per registry dataset", "weekly",
       f"{PY} py/import_hf_datasets.py {DB} --refresh", heavy=True, cap_mb=2000),
-    S("hf-meta", "HF dataset discovery and metadata", "orgs, licenses, papers, datasets and benchmark-to-dataset links from the HF dataset API", "weekly", f"{PY} py/import_meta.py {DB}", heavy=True),
+    S("hf-meta", "HF dataset discovery and metadata", "orgs, licenses, papers, datasets and benchmark-to-dataset links from the HF dataset API", "weekly", f"{PY} py/import_meta.py {DB}", heavy=True, cap_mb=2000),
     S("bench-meta", "HF benchmark cards", "datasets tagged `benchmark`: license, languages, modalities, size, links", "weekly", f"{PY} py/import_bench_meta.py {DB}", heavy=True),
     S("bench-catalog", "Benchmark catalogue discovery", "all public benchmarks from harness indexes (lm-eval, OpenCompass, HELM, inspect_evals, HF)", "weekly", f"{PY} py/import_bench_catalog.py {DB}", heavy=True),
     S("data-provenance", "Data Provenance Initiative", "git pull of Data-Provenance-Collection, then lineage, licences, languages of datasets", "weekly",

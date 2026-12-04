@@ -101,7 +101,7 @@ for attempt in range(30):   # one short write transaction; retry while the other
         db.execute("DELETE FROM dataset_tags WHERE tag LIKE 'dpi-task:%'")
         for i, fld, val, raw in fills:
             if fld == "tag": cnt["tags"] += db.execute("INSERT OR IGNORE INTO dataset_tags VALUES (?,?)", (i, val)).rowcount; continue
-            if not db.execute(f"UPDATE datasets SET {fld}=? WHERE id=? AND ({fld} IS NULL OR {fld}='')", (val, i)).rowcount: continue
+            if not db.execute(f"UPDATE datasets SET {fld}=? WHERE id=? AND ({fld} IS NULL OR {fld}::text='')", (val, i)).rowcount: continue
             cnt[fld] += 1
             db.execute("INSERT INTO field_provenance(entity,entity_id,field,value,raw_value,source_id,method,confidence,fetched_at) VALUES ('datasets',?,?,?,?,?,'import',0.6,date('now'))",
                        (i, fld, json.dumps(val), json.dumps(raw) if raw is not None else None, S))
