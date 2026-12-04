@@ -31,7 +31,9 @@ for mid, slug, ext in db.execute("select m.id,m.slug,e.external_id from models m
     repo = ext
     org = repo.split('/')[0]
     db.execute("insert or ignore into organizations(name,hf_org,website) values(?,?,?)", (org, org, f"https://huggingface.co/{org}"))
-    oid = db.execute("select id from organizations where hf_org=?", (org,)).fetchone()[0]
+    row = db.execute("select id from organizations where hf_org=? or lower(name)=lower(?) order by (hf_org=?) desc limit 1", (org, org, org)).fetchone()   # orgs_apply merges aliases, so hf_org may be set on another row
+    if not row: continue
+    oid = row[0]
     db.execute("insert or ignore into model_orgs(model_id,org_id) values(?,?)", (mid, oid))
     r = db.execute("select payload from raw_imports where external_id=?", (repo + "#model_info_full",)).fetchone()
     tags = json.loads(r[0]).get("tags", []) if r else []

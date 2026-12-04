@@ -30,7 +30,7 @@ EXPAND = "expand%5B%5D=downloads&expand%5B%5D=likes&expand%5B%5D=lastModified&ex
 def refresh(limit=100000, workers=8):
     """Every registered open repo in one run: tiny expand= requests, `workers` in parallel (the hfnet back-off handles 429). Stalest first when limited."""
     from concurrent.futures import ThreadPoolExecutor
-    db = pgdb.connect("x"); now = datetime.datetime.utcnow().strftime("%F %T")
+    db = pgdb.connect("x"); now = datetime.datetime.now(datetime.timezone.utc).strftime("%F %T")
     fetched = dict(db.execute("SELECT slug, COALESCE(extra->'hf_stats'->>'fetched','') FROM models").fetchall())
     todo = sorted(repos(db).items(), key=lambda kv: fetched.get(kv[0], ""))[:limit]
     def one(kv):

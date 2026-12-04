@@ -9,7 +9,7 @@ import os, sys, re, json, time, threading, subprocess, pgdb
 from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); DB = os.environ.get("ZOO_DB_URL") or pgdb.DSN; os.environ["ZOO_DB_URL"] = DB + ("&" if "?" in DB else "?") + "options=-csearch_path%3D" + (os.environ.get("ZOO_SCHEMA") or "live") + ",public"; RES = os.path.join(ROOT, "data", "oss_research"); WEB = os.path.join(ROOT, "web")
-sys.path.insert(0, HERE); import export_api, changes_api, export_catalog, papers_api, ideas_api, results_api, graph_api, obs_api, search_client, recipe_api, open_api, topics_api, datarank_api, effects_api, learn_api
+sys.path.insert(0, HERE); import export_api, changes_api, export_catalog, papers_api, ideas_api, results_api, graph_api, obs_api, sync_api, search_client, recipe_api, open_api, topics_api, datarank_api, effects_api, learn_api
 _lock2 = threading.Lock(); _cache = {"key": None, "data": None}; _lock = threading.Lock(); _log = []; _bench_cache = {}
 _kc = None
 def dbkey():
@@ -190,6 +190,7 @@ class H(BaseHTTPRequestHandler):
             if p == "/api/new":  # what's new: this week's papers ranked without citations (py/new_feed.py; reports/new_feed.json, built by scripts/daily_new.sh)
                 import new_feed
                 return self._send(200, json.dumps(new_feed.load(ROOT), separators=(",", ":")))
+            if p == "/api/sync": return self._send(200, json.dumps(sync_api.summary(), separators=(",", ":")))   # sync page: sources, tick, coverage bars (py/sync_api.py)
             if p == "/api/obs": return self._send(200, json.dumps(obs_api.summary(ROOT, DB), separators=(",", ":")))  # pipeline observability (py/obs.py, data/obs.db)
             if p == "/api/obs/run":
                 one = obs_api.one_run(ROOT, int((qs.get("id") or ["0"])[0] or 0)); return self._send(200 if one else 404, json.dumps(one or {"error": "no such run"}))

@@ -90,7 +90,7 @@ with open(os.path.join(root, "data", "dpi_candidates.csv"), "w", newline="", enc
 cnt = collections.Counter()
 for attempt in range(30):   # one short write transaction; retry while the other importer holds the lock
     try:
-        db.execute("BEGIN IMMEDIATE"); cnt.clear()
+        cnt.clear()   # pgdb opens the transaction itself
         r = db.execute("SELECT id FROM sources WHERE name='data_provenance'").fetchone()
         if not r:
             db.execute("INSERT INTO sources(name,base_url,priority,license,default_trust_tier,notes) VALUES ('data_provenance','https://github.com/Data-Provenance-Initiative/Data-Provenance-Collection',58,'Apache-2.0','B',"

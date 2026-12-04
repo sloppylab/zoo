@@ -104,8 +104,8 @@ SELECT m.id AS model_id, m.slug,
   (SELECT count(*) FROM req r WHERE r.mid=m.id) AS n_required,
   (SELECT count(*) FROM req r WHERE r.mid=m.id AND r.status='open' AND (r.gate=0 OR COALESCE(r.osi_ok,1)=1)) AS n_open,
   (SELECT count(*) FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS n_closed,
-  (SELECT group_concat(r.comp) FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status='unknown')) AS unchecked,
-  (SELECT group_concat(r.comp) FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS blockers,
+  (SELECT string_agg(r.comp, ',') FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status='unknown')) AS unchecked,
+  (SELECT string_agg(r.comp, ',') FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) AS blockers,
   CASE WHEN EXISTS (SELECT 1 FROM req r WHERE r.mid=m.id AND (r.status IN ('closed','partial') OR (r.status='open' AND r.gate=1 AND r.osi_ok=0))) THEN 0
        WHEN NOT EXISTS (SELECT 1 FROM req r WHERE r.mid=m.id AND (r.status IS NULL OR r.status<>'open')) THEN 1
        ELSE NULL END AS true_oss   -- 1 yes, 0 a required part is closed/partial/non-OSI software, NULL = not fully checked
