@@ -231,7 +231,10 @@ mod tests {
         assert_eq!(classify("model.layers.0.linear_attn.A_log").component, "linear_attn");
         assert_eq!(classify("model.embed_tokens.weight").component, "embed_in");
         // Qwen4 per-layer n-gram embedding shards: a lookup table (a few rows read per token), never active compute
-        assert_eq!(classify("model.language_model.layers.3.ple.ple_embedding.ngram_embedding.shard_7.weight").component, "lookup_table");
+        assert_eq!(
+            classify("model.language_model.layers.3.ple.ple_embedding.ngram_embedding.shard_7.weight").component,
+            "lookup_table"
+        );
         assert_eq!(classify("lm_head.weight").component, "lm_head");
     }
 

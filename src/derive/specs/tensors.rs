@@ -165,7 +165,14 @@ impl Summary {
         if let Some(l) = r.layer
             && matches!(
                 r.component,
-                "attention" | "linear_attn" | "dense_mlp" | "routed_expert" | "shared_expert" | "router" | "norm" | "other"
+                "attention"
+                    | "linear_attn"
+                    | "dense_mlp"
+                    | "routed_expert"
+                    | "shared_expert"
+                    | "router"
+                    | "norm"
+                    | "other"
             )
         {
             *self.layer_params.entry(l).or_default() += r.logical;
@@ -179,8 +186,13 @@ impl Summary {
                 self.mlp_gated = true;
             }
         }
-        if matches!(r.component, "attention" | "dense_mlp" | "routed_expert" | "shared_expert") {
-            let norm = ["norm", "ln_", "dt_bias", "e_score", "layernorm"].iter().any(|k| n.contains(k));
+        if matches!(
+            r.component,
+            "attention" | "dense_mlp" | "routed_expert" | "shared_expert"
+        ) {
+            let norm = ["norm", "ln_", "dt_bias", "e_score", "layernorm"]
+                .iter()
+                .any(|k| n.contains(k));
             if n.ends_with(".weight") && !norm {
                 self.lin_seen = true;
             }
