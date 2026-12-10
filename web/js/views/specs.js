@@ -5,9 +5,9 @@
 (function(){
 var Z=window.Z,esc=Z.esc,FA=Z.facet;
 Z.specExtra=Z.specExtra||[];
-var MLAB={file_header:'tensor headers',config:'config files',calc:'calculated',api:'hub / provider API',legacy:'recorded earlier',card:'model card',paper:'paper',manual:'manual entry',table:'registry table',recorded:'recorded'};
+var MLAB={file_header:'tensor headers',config:'config files',calc:'calculated',measured:'measured by us',api:'hub / provider API',legacy:'recorded earlier',card:'model card',paper:'paper',manual:'manual entry',table:'registry table',recorded:'recorded'};
 var MTIP={file_header:'Counted from the safetensors headers of the released files.',config:'Read from config.json, tokenizer_config.json, generation_config.json or the file listing.',
-  calc:'Calculated from other values of this model.',api:'Reported by the Hugging Face API or the hosting provider (OpenRouter).',
+  calc:'Calculated from other values of this model.',measured:'Measured by Sloppy Lab from the weights (elbowgrease ckpt.py) or a short forward pass (probe.py); device, dtype and sample size are in the raw value.',api:'Reported by the Hugging Face API or the hosting provider (OpenRouter).',
   legacy:'Stored before provenance was recorded: the origin is not logged.',card:'Claimed by the model card.',paper:'Claimed by a paper. Never overrides a file or config value.',
   manual:'Entered by hand from a source the registry cites.',table:'Aggregated from another table of the registry.',recorded:'Recorded in the registry.'};
 var FACT={architecture_class:'class',paradigm:'paradigm',model_type:'mtype',is_moe:'moe',is_multimodal:'mm',params_total:'params',params_active:'active',context_length:'ctx',

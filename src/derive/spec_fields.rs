@@ -12,10 +12,11 @@ const FIELDS: &str = include_str!("../../seeds/spec_fields.csv");
 const GROUPS: &str = include_str!("../../seeds/spec_groups.csv");
 
 /// Methods a value can come from, best first by default. `legacy` = recorded before provenance existed.
-pub const METHOD_ORDER: [&str; 8] = [
+pub const METHOD_ORDER: [&str; 9] = [
     "file_header",
     "config",
     "calc",
+    "measured",
     "api",
     "legacy",
     "card",

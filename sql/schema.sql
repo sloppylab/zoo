@@ -138,7 +138,7 @@ CREATE TABLE param_definitions (
   spec_order INTEGER,           -- position inside the group
   label TEXT,                   -- human name
   store TEXT,                   -- param | models:<column> | sql:<query with ?1 = model id>
-  sources TEXT,                 -- ordered methods that may fill it: file_header|config|calc|api|card|paper|manual (first wins)
+  sources TEXT,                 -- ordered methods that may fill it: file_header|config|calc|measured|api|card|paper|manual (first wins)
   derivable TEXT,               -- how it can be derived offline, or 'no'
   spec_applies TEXT,            -- all|open|api|moe|multimodal
   needs TEXT                    -- source classes that could still fill it: config,tensors,tree,small_files,tokenizer_json,api,card,paper

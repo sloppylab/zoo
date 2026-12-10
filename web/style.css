@@ -183,7 +183,7 @@ table.sheet td.pv{overflow-wrap:anywhere}
 table.sheet .kn{border-bottom:1px dotted var(--line);cursor:help}
 .srcb{font:inherit;font-size:11px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:99px;padding:1px 9px;cursor:pointer;white-space:nowrap}
 .srcb:hover{border-color:var(--mute);color:var(--ink)}
-.srcb.m-file_header{border-color:var(--c2)}.srcb.m-config{border-color:var(--c1)}.srcb.m-calc{border-color:var(--c5)}.srcb.m-api{border-color:var(--c6)}
+.srcb.m-file_header{border-color:var(--c2)}.srcb.m-config{border-color:var(--c1)}.srcb.m-calc{border-color:var(--c5)}.srcb.m-measured{border-color:var(--c4)}.srcb.m-api{border-color:var(--c6)}
 .srcb.m-card,.srcb.m-paper{border-color:var(--c3)}.srcb.m-manual,.srcb.m-legacy{border-style:dashed}.srcb.m-none{color:var(--na)}
 .srcb .cf{color:var(--closed);margin-left:3px}
 tr.pv-row>td{background:var(--soft);padding:10px 12px}

@@ -26,7 +26,10 @@ pub struct Row {
 
 /// Methods that describe the model itself; the others only report what somebody wrote about it.
 fn is_evidence(method: &str) -> bool {
-    matches!(method, "file_header" | "config" | "calc" | "api" | "legacy")
+    matches!(
+        method,
+        "file_header" | "config" | "calc" | "measured" | "api" | "legacy"
+    )
 }
 
 fn rank(method: &str, order: &[&str]) -> usize {

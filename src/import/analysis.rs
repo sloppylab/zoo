@@ -23,8 +23,8 @@ use crate::db::{self, Connection, OptionalExt, params};
 use crate::derive::spec_fields;
 use crate::derive::specs::write::Writer;
 
-/// The provenance method: the closest existing one for a value computed by us from the weights or from a forward pass.
-const METHOD: &str = "calc";
+/// The provenance method: a value measured by us from the weights or from a forward pass.
+const METHOD: &str = "measured";
 const CONF: f64 = 0.8;
 
 #[derive(ClapArgs)]

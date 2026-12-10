@@ -13,7 +13,7 @@ function coverage(el,CAT,DS){
 }
 /* spec catalogue coverage (zoo report specs --coverage): per group and field, how many models have a value, from which method, and what is still to fetch */
 var PEND={config:'config.json',tensors:'tensor headers (wifi)',tree:'file tree',small_files:'small files (KB)',tokenizer_json:'tokenizer.json (wifi)',api:'API payload',card:'model card',paper:'paper'};
-var MLAB={file_header:'tensor headers',config:'config files',calc:'calculated',api:'hub/provider API',legacy:'recorded earlier',card:'model card',paper:'paper',manual:'manual',recorded:'recorded'};
+var MLAB={file_header:'tensor headers',config:'config files',calc:'calculated',measured:'measured by us',api:'hub/provider API',legacy:'recorded earlier',card:'model card',paper:'paper',manual:'manual',recorded:'recorded'};
 function pct(a,b){return b?Math.round(a*100/b):0}
 function specCoverage(el){
   return fetch('api/spec-coverage').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(C){

@@ -74,7 +74,10 @@ fn measurements_land_in_model_params_with_calc_provenance_and_their_context() ->
         (),
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
     )?;
-    assert_eq!((method.as_str(), source.as_str(), selected), ("calc", "probe_mps", 1));
+    assert_eq!(
+        (method.as_str(), source.as_str(), selected),
+        ("measured", "probe_mps", 1)
+    );
     let raw: serde_json::Value = serde_json::from_str(&raw)?;
     assert_eq!(raw["device"], "mps");
     assert_eq!(raw["dtype"], "bfloat16");
