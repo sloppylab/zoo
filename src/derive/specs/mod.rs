@@ -9,6 +9,7 @@
 
 pub mod api;
 pub mod config;
+pub mod extras;
 pub mod files;
 pub mod select;
 pub mod tensors;
@@ -186,6 +187,7 @@ fn derive_model(
                 let f = config::flatten(c);
                 outs.extend(config::generic(defs, &f, Raw::Config, "config", "hf_config"));
                 outs.extend(config::derived(&f, pre.as_ref()));
+                outs.extend(extras::from_config(&f));
                 if let Some(mt) = c.get("model_type").and_then(Value::as_str) {
                     outs.push(Out::new(
                         "model_type",
@@ -252,6 +254,7 @@ fn derive_model(
             .as_ref()
             .and_then(|f| f.get("num_hidden_layers").and_then(Value::as_i64));
         outs.extend(tensors::derive(&ts, top_k, have.unwrap_or(0.0) > 0.0, layers));
+        outs.extend(extras::derive(flat.as_ref(), &ts, top_k, layers));
     }
     cache.summaries.insert(m.id, ts);
     Ok((outs, flat))

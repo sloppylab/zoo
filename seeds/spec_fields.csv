@@ -59,7 +59,7 @@ attention_type,attention,0,Attention type,,text,param,calc,"calc: heads, KV head
 num_attention_heads,attention,1,Attention heads,count,int,param,config,"config: num_attention_heads,n_head",open,config,num_attention_heads|n_head,Query heads
 num_key_value_heads,attention,2,KV heads,count,int,param,config|file_header,file_header: k_proj_shape_0_div_head_dim,open,"config,tensors",num_key_value_heads,KV heads (GQA/MQA)
 gqa_group_size,attention,3,Query heads per KV head,count,int,param,calc,calc: heads / KV heads,open,config,,
-head_dim,attention,4,Head dimension,count,int,param,config,calc: hidden_size/num_attention_heads,open,config,head_dim,Per-head dimension
+head_dim,attention,4,Head dimension,count,int,param,config|calc,config: head_dim; calc: hidden_size/num_attention_heads,open,config,head_dim|attention_head_dim|kv_channels,Per-head dimension
 sliding_window,attention,5,Sliding-window size,tokens,int,param,config,config: sliding_window,open,config,sliding_window,Local attention window
 full_attention_layers,attention,6,Full-attention layers,count,int,param,calc,calc: layer types,open,config,,
 sliding_attention_layers,attention,7,Sliding-window layers,count,int,param,calc,calc: layer types,open,config,,
@@ -71,7 +71,7 @@ rope_scaling,attention,12,RoPE scaling,,json,param,config,config: rope_scaling,o
 rope_scaling_factor,attention,13,RoPE scaling factor,,real,param,config,config,open,config,rope_scaling.factor|rope_parameters.factor,Context extension factor
 rope_original_max_position,attention,14,RoPE original max position,tokens,int,param,config,config,open,config,rope_scaling.original_max_position_embeddings|rope_parameters.original_max_position_embeddings,Context length before extension
 partial_rotary_factor,attention,15,Rotary fraction,,real,param,config,"config: partial_rotary_factor,rope_parameters.partial_rotary_factor",open,config,partial_rotary_factor|rope_parameters.partial_rotary_factor,Fraction of head dim that is rotated
-kv_cache_bytes_per_token,attention,16,KV cache per token,bytes,int,param,calc,calc: 2 * num_layers * num_key_value_heads * head_dim * 2,open,,,KV cache per token at bf16
+kv_cache_bytes_per_token,attention,16,KV cache per token,bytes,int,param,calc,"calc: KV-bearing layers * 2 * kv heads * head_dim * 2 bytes (MLA: latent rank + rope dim); sliding layers counted in full",open,config,,KV cache per token at bf16
 state_bytes_per_sequence,attention,17,Recurrent state per sequence,bytes,int,param,calc,calc: linear_layers * v_heads * k_dim * v_dim * bytes,open,,,Fixed recurrent/linear-attention state per sequence
 attention_dropout,attention,18,Attention dropout,,real,param,config,config,open,config,attention_dropout,
 qk_norm,attention,19,QK normalisation,,bool,param,file_header|config,file_header: q_norm and k_norm tensors; config: qk_norm,open,"config,tensors",qk_norm,Queries and keys are normalised before the dot product
@@ -234,3 +234,37 @@ api_supported_parameters,api,6,Supported request parameters,,json,param,api,api:
 api_tokenizer_family,api,7,Tokenizer (provider-stated),,text,param,api,api: OpenRouter architecture.tokenizer,api,api,,
 api_input_price_usd_mtok,api,8,Input price,usd,real,sql:select min(p.usd_per_mtok) from api_prices p join api_offerings o on o.id=p.offering_id where o.model_id=?1 and p.token_kind='input',api,api,api,api,,"USD per million tokens, cheapest provider"
 api_output_price_usd_mtok,api,9,Output price,usd,real,sql:select min(p.usd_per_mtok) from api_prices p join api_offerings o on o.id=p.offering_id where o.model_id=?1 and p.token_kind='output',api,api,api,api,,"USD per million tokens, cheapest provider"
+activation_variant,architecture,41,Activation variant,,text,param,file_header|config,"file_header: gate_proj/up_proj tensors plus hidden_act (SwiGLU, GeGLU, ReLU², GELU...); config: hidden_act alone for silu and squared ReLU",open,"config,tensors",,"FFN activation with gating: SwiGLU, GeGLU, ReGLU, GELU, ReLU²"
+linear_bias,architecture,42,Bias in linear layers,,bool,param,file_header|config,"file_header: any .bias tensor in attention or MLP projections; config: attention_bias, mlp_bias, use_bias",open,"config,tensors",,Whether attention or MLP projections carry bias terms
+residual_multiplier,architecture,43,Residual multiplier,,real,param,config|calc,config: residual_multiplier; calc: scale_depth/sqrt(num_layers) (MiniCPM),open,config,,muP-style scale on each residual branch
+logits_scaling,architecture,44,Logit divisor,,real,param,config|calc,config: logits_scaling; calc: hidden_size/dim_model_base (MiniCPM),open,config,,muP-style divisor applied to output logits
+attention_multiplier,architecture,45,Attention multiplier,,real,param,config,config: attention_multiplier,open,config,,Replaces 1/sqrt(head_dim) in the attention scores (Granite)
+uses_mup,architecture,46,Uses muP multipliers,,bool,param,config,"config: any of embedding, residual, logit or attention multiplier present",open,config,,"Embedding, residual, logit or attention scaling in muP style"
+hidden_dropout,architecture,47,Hidden dropout,,real,param,config,"config: hidden_dropout, hidden_dropout_prob, resid_pdrop, dropout, embd_pdrop",open,config,,Dropout probability on hidden states (usually 0 in modern LLMs)
+params_per_layer,architecture,48,Parameters per layer,count,int,param,calc,calc: mean of the per-layer tensor sizes,open,tensors,,Mean parameters of one transformer block
+layer_params_profile,architecture,49,Parameters per layer (profile),count,json,param,file_header,file_header: tensor sizes summed per layer index,open,tensors,,Parameters of every layer in order; shows non-uniform stacks
+layer_params_uniform,architecture,50,Uniform layers,,bool,param,calc,calc: smallest and largest layer within 1 %,open,tensors,,"False for non-uniform models (first dense layers, OpenELM...)"
+active_total_ratio,architecture,51,Active / total parameters,,real,param,calc,"calc: matmul parameters per token (dense part, head, routed share) over total parameters; 1 for dense",open,tensors,,Share of weights used per token
+depth_width_ratio,architecture,52,Depth / width ratio,,real,param,calc,calc: layers / hidden_size,open,"config,tensors",,Aspect ratio of the stack
+embedding_share_pct,architecture,53,Embedding share,pct,real,param,calc,calc: (embed_in + lm_head) / total parameters,open,tensors,,Percentage of all parameters in input embedding and output head
+flops_per_token,architecture,54,Forward FLOPs per token,flops,int,param,calc,calc: 2 * matmul parameters used per token (attention scores excluded),open,tensors,,Dense forward cost per generated token
+head_dim_decoupled,attention,56,Head dim differs from width / heads,,bool,param,calc,calc: head_dim * heads != hidden_size,open,config,,"True when head dimension is set independently (Gemma, Qwen3)"
+rotary_dim,attention,57,Rotary dimension,count,int,param,config|calc,"config: rotary_dim, qk_rope_head_dim; calc: partial_rotary_factor * head_dim, else whole head when RoPE is on",open,config,,Number of head dimensions that are rotated
+attention_sinks,attention,58,Attention sinks,,bool,param,file_header|config,file_header: sinks tensor in attention; config: attention-sink keys,open,"config,tensors",,Learned or fixed sink tokens/logits in attention
+kv_cache_bytes_per_token_int8,attention,59,KV cache per token (int8),bytes,int,param,calc,calc: bf16 value * 1/2,open,config,,KV cache per token at int8
+kv_cache_bytes_per_token_int4,attention,60,KV cache per token (int4),bytes,int,param,calc,calc: bf16 value * 0.5/2,open,config,,KV cache per token at int4
+kv_cache_bytes_full_context_bf16,attention,61,KV cache at full context (bf16),bytes,int,param,calc,calc: per-token bytes * max_position_embeddings; sliding layers capped at the window,open,config,,KV cache for one sequence of max_position_embeddings tokens at bf16
+kv_cache_bytes_full_context_int8,attention,62,KV cache at full context (int8),bytes,int,param,calc,calc: per-token bytes * max_position_embeddings; sliding layers capped at the window,open,config,,KV cache for one sequence of max_position_embeddings tokens at int8
+kv_cache_bytes_full_context_int4,attention,63,KV cache at full context (int4),bytes,int,param,calc,calc: per-token bytes * max_position_embeddings; sliding layers capped at the window,open,config,,KV cache for one sequence of max_position_embeddings tokens at int4
+attention_flops_per_token_4k,attention,64,Attention FLOPs per token at 4k,flops,int,param,calc,calc: attention layers * 4 * heads * head_dim * 4096 (QK and AV),open,config,,Extra forward cost per token when 4096 tokens are in context
+attention_flops_per_token_max_context,attention,65,Attention FLOPs per token at full context,flops,int,param,calc,calc: as at 4k with context = max_position_embeddings,open,config,,Extra forward cost per token at the full context
+min_vram_bf16_bytes,weights,16,"Minimum memory, weights (bf16)",bytes,int,param,calc,calc: total parameters at bf16,open,tensors,,Memory for the weights alone at bf16
+min_vram_bf16_with_kv_bytes,weights,17,Minimum memory with KV cache (bf16),bytes,int,param,calc,calc: weights at bf16 plus bf16 KV cache at full context,open,"tensors,config",,Weights at bf16 plus one full-context bf16 KV cache
+min_vram_int8_bytes,weights,18,"Minimum memory, weights (int8)",bytes,int,param,calc,calc: total parameters at int8,open,tensors,,Memory for the weights alone at int8
+min_vram_int8_with_kv_bytes,weights,19,Minimum memory with KV cache (int8),bytes,int,param,calc,calc: weights at int8 plus bf16 KV cache at full context,open,"tensors,config",,Weights at int8 plus one full-context bf16 KV cache
+min_vram_int4_bytes,weights,20,"Minimum memory, weights (int4)",bytes,int,param,calc,calc: total parameters at int4,open,tensors,,Memory for the weights alone at int4
+min_vram_int4_with_kv_bytes,weights,21,Minimum memory with KV cache (int4),bytes,int,param,calc,calc: weights at int4 plus bf16 KV cache at full context,open,"tensors,config",,Weights at int4 plus one full-context bf16 KV cache
+fits_24gb,weights,22,Fits a 24 GB GPU (int4 weights),,bool,param,calc,calc: int4 weights <= 24 GiB,open,tensors,,"Fits a 4090 at 4 bits, weights only"
+fits_24gb_with_kv,weights,23,Fits a 24 GB GPU with KV cache,,bool,param,calc,calc: int4 weights + full-context bf16 KV <= 24 GiB,open,"tensors,config",,Fits a 4090 at 4 bits with one full-context KV cache
+fits_mac,weights,24,Fits this Mac (int4 weights),,bool,param,calc,calc: int4 weights <= 32 GiB unified memory,open,tensors,,"Fits a 32 GiB Mac at 4 bits, weights only"
+fits_mac_with_kv,weights,25,Fits this Mac with KV cache,,bool,param,calc,calc: int4 weights + full-context bf16 KV <= 32 GiB,open,"tensors,config",,Fits a 32 GiB Mac at 4 bits with one full-context KV cache

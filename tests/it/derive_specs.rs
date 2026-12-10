@@ -141,3 +141,48 @@ fn second_run_changes_nothing_and_sheet_and_coverage_render() -> Result<()> {
     );
     Ok(())
 }
+
+/// A small gated GQA model: activation, head dim, KV cache, memory flags and their provenance rows.
+#[test]
+fn architecture_and_memory_budget_fields_are_derived_with_provenance() -> Result<()> {
+    let db = crate::Scratch::new()?;
+    let c = db.conn()?;
+    c.execute_batch(
+        "INSERT INTO models(id,slug,name,access_type) VALUES (1,'gqa','Gqa','open_weights');
+         INSERT INTO external_ids(model_id,source_id,external_id) VALUES (1,(SELECT id FROM sources WHERE name='hf_config'),'o/gqa');
+         INSERT INTO artifacts(id,model_id,format) VALUES (1,1,'safetensors');
+         INSERT INTO tensors(artifact_id,name,dtype,shape,n_params,layer_index,component,bytes,shard,params_logical) VALUES
+           (1,'model.embed_tokens.weight','BF16','[100,8]',800,NULL,'embed_in',1600,'a',800),
+           (1,'lm_head.weight','BF16','[100,8]',800,NULL,'lm_head',1600,'a',800),
+           (1,'model.layers.0.self_attn.q_proj.weight','BF16','[8,8]',64,0,'attention',128,'a',64),
+           (1,'model.layers.0.mlp.gate_proj.weight','BF16','[16,8]',128,0,'dense_mlp',256,'a',128),
+           (1,'model.layers.1.self_attn.q_proj.weight','BF16','[8,8]',64,1,'attention',128,'a',64),
+           (1,'model.layers.1.mlp.gate_proj.weight','BF16','[16,8]',128,1,'dense_mlp',256,'a',128);",
+    )?;
+    raw(
+        &c,
+        "o/gqa#config.json",
+        r#"{"model_type":"llama","architectures":["LlamaForCausalLM"],"hidden_size":8,"num_hidden_layers":2,"num_attention_heads":4,"num_key_value_heads":2,"max_position_embeddings":100,"hidden_act":"silu","rope_theta":10000.0,"attention_bias":false}"#,
+    )?;
+    drop(c);
+    crate::zoo(&db, &["derive", "tensor-classes"])?;
+    crate::zoo(&db, &["derive", "specs"])?;
+    let c = db.conn()?;
+    assert_eq!(param(&c, "head_dim")?.as_deref(), Some("2"));
+    assert_eq!(param(&c, "activation_variant")?.as_deref(), Some("SwiGLU"));
+    // 2 layers * 2 (k and v) * 2 kv heads * head_dim 2 = 16 elements, bf16 = 32 bytes
+    assert_eq!(param(&c, "kv_cache_bytes_per_token")?.as_deref(), Some("32"));
+    assert_eq!(param(&c, "kv_cache_bytes_full_context_bf16")?.as_deref(), Some("3200"));
+    assert_eq!(param(&c, "rotary_dim")?.as_deref(), Some("2"));
+    assert_eq!(param(&c, "fits_24gb")?.as_deref(), Some("1"));
+    assert_eq!(param(&c, "linear_bias")?.as_deref(), Some("0"));
+    assert!(param(&c, "min_vram_bf16_bytes")?.is_some());
+    assert!(param(&c, "params_per_layer")?.is_some());
+    let n: i64 = c.query_row(
+        "SELECT count(*) FROM field_provenance WHERE entity='model_params' AND entity_id=1 AND field='kv_cache_bytes_per_token' AND method='calc'",
+        (),
+        |r| r.get(0),
+    )?;
+    assert_eq!(n, 1, "the KV cache size is a calc row");
+    Ok(())
+}

@@ -30,6 +30,13 @@ pub struct Summary {
     pub vision: i64,
     pub audio: i64,
     pub projector: i64,
+    /// Parameters per text layer index (attention, MLP, experts, norms): the depth profile.
+    pub layer_params: BTreeMap<i64, i64>,
+    pub mlp_seen: bool,
+    pub mlp_gated: bool,
+    pub lin_seen: bool,
+    pub lin_bias: bool,
+    pub sinks: bool,
 }
 
 pub struct Row<'a> {
@@ -128,6 +135,7 @@ impl Summary {
                 self.norm_bias = true;
             }
         }
+        self.track_extras(r);
         if let Some(l) = r.layer {
             if matches!(
                 r.component,
@@ -148,6 +156,40 @@ impl Summary {
             {
                 self.ssm_layers.insert(l);
             }
+        }
+    }
+
+    /// Per-layer parameters, gated MLP, linear-layer bias and attention sinks (specs 11, 12, 13, 19).
+    fn track_extras(&mut self, r: &Row) {
+        let n = r.name;
+        if let Some(l) = r.layer
+            && matches!(
+                r.component,
+                "attention" | "linear_attn" | "dense_mlp" | "routed_expert" | "shared_expert" | "router" | "norm" | "other"
+            )
+        {
+            *self.layer_params.entry(l).or_default() += r.logical;
+        }
+        if matches!(r.component, "dense_mlp" | "routed_expert" | "shared_expert") {
+            self.mlp_seen = true;
+            if ["gate_proj", "gate_up_proj", "up_gate", ".w3.", "w1_w3"]
+                .iter()
+                .any(|k| n.contains(k))
+            {
+                self.mlp_gated = true;
+            }
+        }
+        if matches!(r.component, "attention" | "dense_mlp" | "routed_expert" | "shared_expert") {
+            let norm = ["norm", "ln_", "dt_bias", "e_score", "layernorm"].iter().any(|k| n.contains(k));
+            if n.ends_with(".weight") && !norm {
+                self.lin_seen = true;
+            }
+            if n.ends_with(".bias") && !norm {
+                self.lin_bias = true;
+            }
+        }
+        if r.component == "attention" && (n.ends_with(".sinks") || n.contains(".sinks.") || n.ends_with("attn_sink")) {
+            self.sinks = true;
         }
     }
 
