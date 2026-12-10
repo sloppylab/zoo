@@ -186,3 +186,55 @@ fn architecture_and_memory_budget_fields_are_derived_with_provenance() -> Result
     assert_eq!(n, 1, "the KV cache size is a calc row");
     Ok(())
 }
+
+#[test]
+fn tokenizer_template_quant_and_hash_specs_come_from_stored_files() -> Result<()> {
+    let db = crate::Scratch::new()?;
+    tiny(&db)?;
+    let c = db.conn()?;
+    raw(
+        &c,
+        "o/tiny#config.json",
+        r#"{"model_type":"llama","architectures":["LlamaForCausalLM"],"hidden_size":8,"num_hidden_layers":2,"num_attention_heads":4,"quantization_config":{"quant_method":"awq","w_bit":4,"q_group_size":128}}"#,
+    )?;
+    raw(
+        &c,
+        "o/tiny#tree",
+        r#"[{"path":"model.safetensors","size":10,"type":"file","oid":"g1","lfs":{"oid":"aa11","size":10}},{"path":"tokenizer.json","size":9,"type":"file","oid":"g2"}]"#,
+    )?;
+    raw(
+        &c,
+        "o/tiny#chat_template.jinja",
+        &serde_json::to_string("{% if tools %}{{ tools }}{% endif %}<tool_call>{{ m.tool_calls }}<think> system")?,
+    )?;
+    raw(
+        &c,
+        "o/tiny#tokenizer.json.summary",
+        r#"{"model_type":"BPE","byte_level":true,"byte_fallback":false,"summary_version":2,
+            "pretok":{"regex":["(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}{1,3}"],"byte_level":true,"byte_level_use_regex":false},
+            "vocab_stats":{"n":10,"scripts":{"latin":0.9,"digit":0.1},"code_like":1,"digit_tokens":1,"max_digit_len":3,"whitespace_tokens":0,"indent_tokens":0},
+            "tokens_per_word":{"en":1.5,"de":2.5}}"#,
+    )?;
+    drop(c);
+    crate::zoo(&db, &["derive", "specs"])?;
+    let c = db.conn()?;
+    assert_eq!(param(&c, "pretokenizer_style")?.as_deref(), Some("llama3"));
+    assert_eq!(param(&c, "digit_splitting")?.as_deref(), Some("groups of up to 3"));
+    assert_eq!(param(&c, "tokens_per_word_en")?.as_deref(), Some("1.5"));
+    assert_eq!(param(&c, "vocab_code_share")?.as_deref(), Some("0.1"));
+    assert_eq!(
+        param(&c, "chat_tool_format")?.as_deref(),
+        Some("<tool_call> JSON tags (Hermes/Qwen)")
+    );
+    assert_eq!(param(&c, "chat_reasoning_markers")?.as_deref(), Some("<think>"));
+    assert_eq!(param(&c, "chat_system_prompt")?.as_deref(), Some("native"));
+    assert_eq!(param(&c, "quant_bits")?.as_deref(), Some("4"));
+    assert_eq!(param(&c, "quant_group_size")?.as_deref(), Some("128"));
+    assert_eq!(param(&c, "quant_scheme")?.as_deref(), Some("awq 4-bit group 128"));
+    assert_eq!(param(&c, "weights_fingerprint")?.map(|f| f.len()), Some(64));
+    assert!(
+        param(&c, "tokenizer_closest_repo")?.is_none(),
+        "no other stored vocabulary signature"
+    );
+    Ok(())
+}

@@ -11,8 +11,10 @@ pub mod api;
 pub mod config;
 pub mod extras;
 pub mod files;
+pub mod gguf;
 pub mod select;
 pub mod tensors;
+pub mod tokstats;
 mod write;
 
 use std::collections::BTreeMap;
@@ -38,6 +40,7 @@ pub enum Raw {
     TokSummary,
     Or,
     Tensors,
+    Gguf,
 }
 
 impl Raw {
@@ -52,6 +55,7 @@ impl Raw {
             Raw::InfoFull => "#model_info_full",
             Raw::Index => "#model.safetensors.index.json",
             Raw::TokSummary => "#tokenizer.json.summary",
+            Raw::Gguf => "#gguf.summary",
             Raw::Or | Raw::Tensors => return None,
         })
     }
@@ -155,6 +159,7 @@ fn derive_model(
     defs: &[Def],
     or_entries: &BTreeMap<String, Value>,
     cache: &mut RawCache,
+    known_tok: &[files::Known],
 ) -> Result<(Vec<Out>, Option<config::Flat>)> {
     let mut outs = Vec::new();
     let mut flat = None;
@@ -178,6 +183,7 @@ fn derive_model(
             let full = get(conn, cache, Raw::InfoFull)?;
             let index = get(conn, cache, Raw::Index)?;
             let summ = get(conn, cache, Raw::TokSummary)?;
+            let gguf = get(conn, cache, Raw::Gguf)?;
             let tpl = latest_payload(conn, &format!("{repo}#chat_template.jinja"))?;
             if let Some((id, _)) = &tpl {
                 cache.ids.insert((m.id, Raw::TokCfg), *id);
@@ -236,6 +242,10 @@ fn derive_model(
                 full: full.as_ref(),
                 index: index.as_ref(),
                 tok_summary: summ.as_ref(),
+                repo,
+                config: cfg.as_ref(),
+                known_tokenizers: known_tok,
+                gguf_summary: gguf.as_ref(),
             }));
         }
         if let Some(e) = or_entries.get(repo) {
@@ -264,6 +274,29 @@ fn derive_model(
 pub struct RawCache {
     pub ids: BTreeMap<(i64, Raw), i64>,
     pub summaries: BTreeMap<i64, tensors::Summary>,
+}
+
+/// MinHash signatures of every stored tokenizer.json summary that has one (for tokenizer lineage).
+fn known_tokenizers(conn: &Connection) -> Result<Vec<files::Known>> {
+    let mut st = conn.prepare(
+        "select distinct on (external_id) external_id, payload from raw_imports
+         where external_id like '%#tokenizer.json.summary' order by external_id, id desc",
+    )?;
+    let rows = st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+    let mut out = Vec::new();
+    for r in rows {
+        let (id, p) = r?;
+        let sig: Option<Vec<u32>> = serde_json::from_str::<Value>(&p)
+            .ok()
+            .and_then(|v| serde_json::from_value(v.get("minhash")?.clone()).ok());
+        if let Some(sig) = sig.filter(|s| s.len() == tokstats::MINHASH_K) {
+            out.push(files::Known {
+                repo: id.trim_end_matches("#tokenizer.json.summary").to_string(),
+                sig,
+            });
+        }
+    }
+    Ok(out)
 }
 
 fn defs(conn: &Connection) -> Result<Vec<Def>> {
@@ -311,6 +344,7 @@ pub fn run() -> Result<()> {
         spec_fields::fields()?.into_iter().map(|f| (f.key.clone(), f)).collect();
     let defs = defs(&tx)?;
     let (or_id, or_entries) = openrouter(&tx)?;
+    let known_tok = known_tokenizers(&tx)?;
     let mut w = write::Writer::new(&tx, &cat, or_id)?;
     w.normalise()?;
 
@@ -334,7 +368,7 @@ pub fn run() -> Result<()> {
     let mut cache = RawCache::default();
     let (mut n_out, mut n_models) = (0usize, 0usize);
     for m in &models {
-        let (outs, flat) = derive_model(&tx, m, &defs, &or_entries, &mut cache)?;
+        let (outs, flat) = derive_model(&tx, m, &defs, &or_entries, &mut cache, &known_tok)?;
         n_out += outs.len();
         if !outs.is_empty() {
             n_models += 1;

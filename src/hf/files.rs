@@ -94,7 +94,7 @@ pub fn tokenizer_summary(t: &Value) -> Value {
             .map(str::to_string)
     };
     let pre = t.get("pre_tokenizer").map(Value::to_string).unwrap_or_default();
-    json!({
+    let mut summary = json!({
         "model_type": model.get("type"),
         "byte_fallback": model.get("byte_fallback"),
         "vocab_size": model.get("vocab").map(|v| v.as_object().map(|o| o.len()).or_else(|| v.as_array().map(Vec::len))),
@@ -104,7 +104,13 @@ pub fn tokenizer_summary(t: &Value) -> Value {
         "pre_tokenizer": ty("pre_tokenizer"),
         "decoder": ty("decoder"),
         "added_tokens": t.get("added_tokens").and_then(Value::as_array).map(Vec::len),
-    })
+        "summary_version": 2,
+    });
+    // pre-tokenizer regex, vocabulary composition, MinHash for lineage, tokens per word (derive/specs/tokstats.rs)
+    if let (Some(o), Value::Object(extra)) = (summary.as_object_mut(), crate::derive::specs::tokstats::analyze(t)) {
+        o.extend(extra);
+    }
+    summary
 }
 
 fn store(conn: &Connection, src: i64, repo: &str, kind: &str, payload: &Value) -> Result<()> {

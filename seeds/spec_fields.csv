@@ -268,3 +268,30 @@ fits_24gb,weights,22,Fits a 24 GB GPU (int4 weights),,bool,param,calc,calc: int4
 fits_24gb_with_kv,weights,23,Fits a 24 GB GPU with KV cache,,bool,param,calc,calc: int4 weights + full-context bf16 KV <= 24 GiB,open,"tensors,config",,Fits a 4090 at 4 bits with one full-context KV cache
 fits_mac,weights,24,Fits this Mac (int4 weights),,bool,param,calc,calc: int4 weights <= 32 GiB unified memory,open,tensors,,"Fits a 32 GiB Mac at 4 bits, weights only"
 fits_mac_with_kv,weights,25,Fits this Mac with KV cache,,bool,param,calc,calc: int4 weights + full-context bf16 KV <= 32 GiB,open,"tensors,config",,Fits a 32 GiB Mac at 4 bits with one full-context KV cache
+vocab_script_shares,tokenizer,30,Vocabulary by script,,json,param,file_header,tokenizer.json vocabulary: share of tokens per Unicode script,open,tokenizer_json,,"Share of vocabulary tokens per script (latin, cyrillic, han ...), plus digit, whitespace, symbol and byte_fragment"
+vocab_code_share,tokenizer,31,Code-like tokens,,real,param,calc,calc: keyword and bracket heuristic on the vocabulary,open,tokenizer_json,,Share of tokens that look like source code (rough)
+vocab_digit_tokens,tokenizer,32,Digit tokens,count,int,param,file_header,tokenizer.json vocabulary,open,tokenizer_json,,Tokens made only of digits
+vocab_whitespace_tokens,tokenizer,33,Whitespace tokens,count,int,param,file_header,tokenizer.json vocabulary,open,tokenizer_json,,Tokens made only of whitespace
+vocab_indent_tokens,tokenizer,34,Indentation tokens,count,int,param,file_header,tokenizer.json vocabulary,open,tokenizer_json,,Whitespace-only tokens of two or more characters
+digit_splitting,tokenizer,35,Digit splitting,,text,param,file_header,tokenizer.json pre-tokenizer and vocabulary,open,tokenizer_json,,"single digits, groups of up to 3, or merged"
+pretokenizer_style,tokenizer,36,Pre-tokenizer style,,text,param,file_header,tokenizer.json pre_tokenizer,open,tokenizer_json,,"gpt2, llama3, qwen, sentencepiece, other or none"
+pretokenizer_regex,tokenizer,37,Pre-tokenizer regex,,text,param,file_header,tokenizer.json pre_tokenizer Split patterns,open,tokenizer_json,,Regex(es) that split text before BPE
+tokenizer_closest_repo,tokenizer,38,Closest stored tokenizer,,text,param,calc,calc: MinHash of the vocabulary vs other stored tokenizers,open,tokenizer_json,,Repository whose vocabulary overlaps most
+tokenizer_closest_jaccard,tokenizer,39,Vocabulary overlap with it,,real,param,calc,calc: estimated Jaccard of vocabularies (128-hash MinHash),open,tokenizer_json,,0 to 1; about 0.04 standard error
+tokenizer_family,tokenizer,40,Tokenizer family,,text,param,calc,calc: family of the closest stored tokenizer if overlap >= 0.5,open,tokenizer_json,,"Qwen, Llama, GPT-2 ... or distinct"
+tokens_per_word,tokenizer,41,Tokens per word by language,,json,param,calc,calc: BPE on a small built-in reference text,open,tokenizer_json,,"en, de, fr, es, ru; BPE tokenizers only; rough (short text, whitespace words)"
+tokens_per_word_en,tokenizer,42,Tokens per English word,,real,param,calc,calc: BPE on a small built-in reference text,open,tokenizer_json,,
+chat_tool_calling,tokenizer,43,Template handles tools,,bool,param,config,chat template text,open,small_files,,Chat template renders tool definitions and tool calls
+chat_tool_format,tokenizer,44,Tool-call format,,text,param,config,chat template text,open,small_files,,Marker the template uses for tool calls
+chat_reasoning_markers,tokenizer,45,Reasoning markers,,text,param,config,chat template text,open,small_files,,"<think> tags, enable_thinking switch ..."
+chat_system_prompt,tokenizer,46,System prompt support,,text,param,config,chat template text,open,small_files,,native | unsupported | none
+quant_scheme,weights,20,Quantization scheme,,text,param,config,config: quantization_config,open,config,,"One line: method, bits, group size, FP8 block"
+weight_file_hashes,weights,21,Weight file hashes,,json,param,api,api: LFS sha256 of each weight file in the tree,open,tree,,Path to sha256
+weights_fingerprint,weights,22,Weights fingerprint,,text,param,calc,calc: sha256 over the LFS hashes and sizes,open,tree,,Equal in two repositories exactly when their weight files are identical (re-uploads)
+tokenizer_fingerprint,weights,23,Tokenizer files fingerprint,,text,param,calc,calc: sha256 over tokenizer file hashes,open,tree,,Equal when two repositories ship identical tokenizer files
+gguf_architecture,weights,24,GGUF architecture,,text,param,api|file_header,api: HF gguf block; file_header: GGUF metadata,open,"api,tree",,general.architecture in the GGUF
+gguf_embedded_template,weights,25,GGUF embeds chat template,,bool,param,api|file_header,api: HF gguf block; file_header: GGUF metadata,open,"api,tree",,
+gguf_tensor_types,weights,26,GGUF tensor types,,json,param,file_header,GGUF header: ggml type per tensor,open,tree,,Count of tensors per quantization type
+gguf_tokenizer_model,weights,27,GGUF tokenizer,,text,param,file_header,GGUF header: tokenizer.ggml.model,open,tree,,
+gguf_file_type,weights,28,GGUF file type id,,int,param,file_header,GGUF header: general.file_type,open,tree,,
+gen_stop_strings,context,11,Default stop strings,,json,param,config,generation_config.json,open,small_files,stop_strings,
