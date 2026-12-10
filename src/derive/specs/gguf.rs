@@ -2,7 +2,6 @@
 //! No crate; works on whatever byte range was read. A range that ends inside the metadata gives `Err`; one that ends
 //! inside the tensor infos still returns the metadata and the tensors read so far (`complete = false`).
 
-#![cfg_attr(not(test), allow(dead_code))] // parser is tested; nothing stores GGUF header ranges yet (fetch wiring pending)
 use std::collections::BTreeMap;
 
 use serde_json::{Value, json};
@@ -243,5 +242,12 @@ mod tests {
         assert!(parse(&b[..40]).is_err(), "cut inside the metadata");
         assert!(parse(b"nope").is_err());
         assert!(parse(b"GGUF\x09\0\0\0").is_err(), "version 9");
+    }
+
+    #[test]
+    fn fixture_file_matches_the_synthetic_buffer() {
+        let h = parse(include_bytes!("../../../tests/fixtures/gguf/tiny.gguf")).unwrap_or_default();
+        assert_eq!(h.tensors.len(), 2);
+        assert_eq!(summarize(&h)["architecture"], json!("llama"));
     }
 }

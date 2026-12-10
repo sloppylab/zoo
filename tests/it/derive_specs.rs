@@ -238,3 +238,29 @@ fn tokenizer_template_quant_and_hash_specs_come_from_stored_files() -> Result<()
     );
     Ok(())
 }
+
+/// A stored `#gguf.summary` (what `zoo fetch-files` writes from a Range-read header) fills the per-tensor GGUF fields.
+#[test]
+fn gguf_header_summary_fills_tensor_types_tokenizer_and_template() -> Result<()> {
+    let db = crate::Scratch::new()?;
+    tiny(&db)?;
+    let c = db.conn()?;
+    raw(
+        &c,
+        "o/tiny#gguf.summary",
+        r#"{"version":3,"tensor_count":2,"architecture":"llama","file_type":15,"quantization_version":2,
+            "tokenizer_model":"llama","vocab_size":2,"has_chat_template":true,"tensor_types":{"Q4_K":1,"Q6_K":1},
+            "tensors_listed":2,"complete":true,"files":[{"file":"t-Q4_K_M.gguf","quant":"Q4_K_M","size":9,"summary":{}}]}"#,
+    )?;
+    drop(c);
+    crate::zoo(&db, &["derive", "tensor-classes"])?;
+    crate::zoo(&db, &["derive", "specs"])?;
+    let c = db.conn()?;
+    assert_eq!(param(&c, "gguf_architecture")?.as_deref(), Some("llama"));
+    assert_eq!(param(&c, "gguf_tokenizer_model")?.as_deref(), Some("llama"));
+    assert_eq!(param(&c, "gguf_embedded_template")?.as_deref(), Some("true"));
+    assert_eq!(param(&c, "gguf_file_type")?.as_deref(), Some("15"));
+    let types = param(&c, "gguf_tensor_types")?.unwrap_or_default();
+    assert!(types.contains("Q4_K") && types.contains("Q6_K"), "{types}");
+    Ok(())
+}

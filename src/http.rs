@@ -2,6 +2,7 @@
 //! Assumption: the on-disk response cache and `ZOO_HTTP` modes from docs/rules/rust/code.md land with the first
 //! importer that needs replay; `zoo add --api` fetches live every run.
 
+use std::io::Read;
 use std::time::Duration;
 
 use anyhow::{Context, Result};
@@ -50,6 +51,25 @@ impl Client {
         )
     }
 
+    /// The first `n` bytes of `url` (HTTP `Range: bytes=0-n-1`); a server that ignores Range is read only up to `n` bytes.
+    /// A 404 is `Ok(None)`. Same retries as `get_text_opt`.
+    pub fn get_prefix(&self, url: &str, n: usize) -> Result<Option<Vec<u8>>> {
+        let range = format!("bytes=0-{}", n.saturating_sub(1));
+        let read = |mut r: ureq::http::Response<ureq::Body>| {
+            let mut v = Vec::new();
+            r.body_mut()
+                .as_reader()
+                .take(n as u64)
+                .read_to_end(&mut v)
+                .map_err(ureq::Error::from)?;
+            Ok::<_, ureq::Error>(v)
+        };
+        match self.attempt_with(url, Some(&range), read, true)? {
+            Reply::Body(b) => Ok(Some(b)),
+            _ => Ok(None),
+        }
+    }
+
     fn fetch<T>(
         &self,
         url: &str,
@@ -68,9 +88,23 @@ impl Client {
         read: impl Fn(ureq::http::Response<ureq::Body>) -> std::result::Result<T, ureq::Error>,
         retry_busy: bool,
     ) -> Result<Reply<T>> {
+        self.attempt_with(url, None, read, retry_busy)
+    }
+
+    fn attempt_with<T>(
+        &self,
+        url: &str,
+        range: Option<&str>,
+        read: impl Fn(ureq::http::Response<ureq::Body>) -> std::result::Result<T, ureq::Error>,
+        retry_busy: bool,
+    ) -> Result<Reply<T>> {
         let mut attempt = 0;
         loop {
-            let res = self.agent.get(url).call().and_then(&read);
+            let mut req = self.agent.get(url);
+            if let Some(r) = range {
+                req = req.header("Range", r);
+            }
+            let res = req.call().and_then(&read);
             match res {
                 Ok(body) => return Ok(Reply::Body(body)),
                 Err(ureq::Error::StatusCode(404)) => return Ok(Reply::NotFound),
