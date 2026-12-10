@@ -234,7 +234,7 @@ pub fn from_config(flat: &Flat) -> Vec<Out> {
 
 /// Parameters that do matmul work for one token: dense parts, the output head, and the routed share of experts.
 /// `None` for MoE without a known `top_k`.
-fn matmul_params(s: &Summary, top_k: Option<f64>) -> Option<f64> {
+pub(super) fn matmul_params(s: &Summary, top_k: Option<f64>) -> Option<f64> {
     let c = |k: &str| s.comp.get(k).copied().unwrap_or(0) as f64;
     let dense: f64 = [
         "attention",

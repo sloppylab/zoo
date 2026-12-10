@@ -12,8 +12,13 @@ pub mod config;
 pub mod extras;
 pub mod files;
 pub mod gguf;
+pub mod pickle;
+pub mod provenance;
+pub mod sample;
 pub mod select;
+pub mod speed;
 pub mod tensors;
+pub mod tokcorpus;
 pub mod tokstats;
 pub(crate) mod write;
 
@@ -41,6 +46,11 @@ pub enum Raw {
     Or,
     Tensors,
     Gguf,
+    Trainer,
+    Results,
+    Adapter,
+    License,
+    Sample,
 }
 
 impl Raw {
@@ -56,6 +66,11 @@ impl Raw {
             Raw::Index => "#model.safetensors.index.json",
             Raw::TokSummary => "#tokenizer.json.summary",
             Raw::Gguf => "#gguf.summary",
+            Raw::Trainer => "#trainer_state.json",
+            Raw::Results => "#all_results.json",
+            Raw::Adapter => "#adapter_config.json",
+            Raw::License => "#LICENSE",
+            Raw::Sample => "#weights.sample",
             Raw::Or | Raw::Tensors => return None,
         })
     }
@@ -160,6 +175,7 @@ fn derive_model(
     or_entries: &BTreeMap<String, Value>,
     cache: &mut RawCache,
     known_tok: &[files::Known],
+    known_fp: &[sample::KnownFp],
 ) -> Result<(Vec<Out>, Option<config::Flat>)> {
     let mut outs = Vec::new();
     let mut flat = None;
@@ -247,6 +263,47 @@ fn derive_model(
                 known_tokenizers: known_tok,
                 gguf_summary: gguf.as_ref(),
             }));
+            let trainer = get(conn, cache, Raw::Trainer)?;
+            let results = get(conn, cache, Raw::Results)?;
+            let adapter = get(conn, cache, Raw::Adapter)?;
+            let lic = get(conn, cache, Raw::License)?;
+            outs.extend(provenance::derive(&provenance::Prov {
+                repo,
+                config: cfg.as_ref(),
+                tok_cfg: tok.as_ref(),
+                chat_template_text: tpl_text,
+                tree: tree.as_ref(),
+                info: info.as_ref(),
+                full: full.as_ref(),
+                gguf_summary: gguf.as_ref(),
+                trainer_state: trainer.as_ref(),
+                all_results: results.as_ref(),
+                adapter_config: adapter.as_ref(),
+                license_text: lic.as_ref().and_then(Value::as_str),
+                declared_license: None,
+            }));
+            if let Some(s) = get(conn, cache, Raw::Sample)? {
+                outs.extend(sample::derive(&s, known_fp, repo));
+                if let Some(p) = s.get("pickle") {
+                    outs.extend(pickle::derive(p));
+                }
+            }
+            if let Some(s) = &summ {
+                outs.extend(tokcorpus::derive(s));
+                outs.extend(tokcorpus::derive_normalizer(s));
+            }
+            // The parent is the first `base_model` of the card: the tokenizer diff needs its stored tokenizer_config.
+            let parent = full
+                .as_ref()
+                .and_then(|f| f.pointer("/cardData/base_model"))
+                .and_then(|b| b.as_str().or_else(|| b.get(0).and_then(Value::as_str)))
+                .filter(|p| *p != repo.as_str())
+                .map(str::to_string);
+            if let (Some(p), Some(child)) = (parent, &tok)
+                && let Some((_, pt)) = latest_payload(conn, &format!("{p}#tokenizer_config.json"))?
+            {
+                outs.extend(tokcorpus::derive_diff(child, &pt, &p));
+            }
         }
         if let Some(e) = or_entries.get(repo) {
             outs.extend(api::derive(e));
@@ -265,6 +322,16 @@ fn derive_model(
             .and_then(|f| f.get("num_hidden_layers").and_then(Value::as_i64));
         outs.extend(tensors::derive(&ts, top_k, have.unwrap_or(0.0) > 0.0, layers));
         outs.extend(extras::derive(flat.as_ref(), &ts, top_k, layers));
+        if let Some(act) = extras::matmul_params(&ts, top_k) {
+            let kv = outs
+                .iter()
+                .find(|o| o.key == "kv_cache_bytes_per_token")
+                .and_then(|o| o.value.as_f64());
+            let ctx = flat
+                .as_ref()
+                .and_then(|f| f.get("max_position_embeddings").and_then(Value::as_f64));
+            outs.extend(speed::derive(act, ts.logical as f64, &speed::BITS, kv, ctx));
+        }
     }
     cache.summaries.insert(m.id, ts);
     Ok((outs, flat))
@@ -293,6 +360,29 @@ fn known_tokenizers(conn: &Connection) -> Result<Vec<files::Known>> {
             out.push(files::Known {
                 repo: id.trim_end_matches("#tokenizer.json.summary").to_string(),
                 sig,
+            });
+        }
+    }
+    Ok(out)
+}
+
+/// Norm-gain fingerprints of every stored `#weights.sample` summary (for lineage by correlation).
+fn known_fingerprints(conn: &Connection) -> Result<Vec<sample::KnownFp>> {
+    let mut st = conn.prepare(
+        "select distinct on (external_id) external_id, payload from raw_imports
+         where external_id like '%#weights.sample' order by external_id, id desc",
+    )?;
+    let rows = st.query_map((), |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+    let mut out = Vec::new();
+    for r in rows {
+        let (id, p) = r?;
+        let fp = serde_json::from_str::<Value>(&p)
+            .ok()
+            .and_then(|v| v.get("fingerprint").cloned());
+        if let Some(fp) = fp.filter(|f| f.get("degenerate").and_then(Value::as_bool) == Some(false)) {
+            out.push(sample::KnownFp {
+                repo: id.trim_end_matches("#weights.sample").to_string(),
+                fp,
             });
         }
     }
@@ -345,6 +435,7 @@ pub fn run() -> Result<()> {
     let defs = defs(&tx)?;
     let (or_id, or_entries) = openrouter(&tx)?;
     let known_tok = known_tokenizers(&tx)?;
+    let known_fp = known_fingerprints(&tx)?;
     let mut w = write::Writer::new(&tx, &cat, or_id)?;
     w.normalise()?;
 
@@ -368,7 +459,7 @@ pub fn run() -> Result<()> {
     let mut cache = RawCache::default();
     let (mut n_out, mut n_models) = (0usize, 0usize);
     for m in &models {
-        let (outs, flat) = derive_model(&tx, m, &defs, &or_entries, &mut cache, &known_tok)?;
+        let (outs, flat) = derive_model(&tx, m, &defs, &or_entries, &mut cache, &known_tok, &known_fp)?;
         n_out += outs.len();
         if !outs.is_empty() {
             n_models += 1;

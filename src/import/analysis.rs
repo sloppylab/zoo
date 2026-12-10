@@ -143,7 +143,8 @@ pub fn parse(doc: &Value) -> Result<Parsed> {
             "stats" => ("ckpt.stats", stats(doc)),
             "compress" => ("ckpt.compress", compress(doc)),
             "lineage" => ("ckpt.lineage", lineage(doc)),
-            other => bail!("unknown ckpt.py command {other:?} (expected inspect, stats, lineage, compress)"),
+            "static" => ("ckpt.static", statics(doc)),
+            other => bail!("unknown ckpt.py command {other:?} (expected inspect, stats, lineage, compress, static)"),
         };
         return Ok(Parsed {
             kind,
@@ -369,8 +370,78 @@ fn lineage(doc: &Value) -> Vec<Meas> {
         out.push(meas("meas_lineage_rel_dist", x, base.clone()));
     }
     if let Some(v) = s(sum, "/verdict") {
-        out.push(meas("meas_lineage_verdict", v, base));
+        out.push(meas("meas_lineage_verdict", v, base.clone()));
     }
+    picked(doc, &LINEAGE_EXTRA, &base, &mut out);
+    out
+}
+
+/// (JSON pointer, spec key): values copied as they are when present and not null.
+type Picks = [(&'static str, &'static str)];
+
+/// The delta classification and the invariant fingerprint of `ckpt.py lineage` (issue #1, items 75-78 and 87).
+const LINEAGE_EXTRA: [(&str, &str); 12] = [
+    ("/delta_class/delta_kind", "meas_delta_kind"),
+    (
+        "/delta_class/abliteration/abliteration_score",
+        "meas_abliteration_score",
+    ),
+    ("/delta_class/abliteration/abliterated", "meas_abliterated"),
+    ("/delta_class/model_edit/model_edit", "meas_model_edit"),
+    ("/delta_class/model_edit/edited_layers", "meas_edited_layers"),
+    ("/delta_class/requant/requant_score", "meas_requant_score"),
+    ("/delta_class/requant/bits", "meas_requant_bits"),
+    ("/delta_class/frozen/frozen_param_share", "meas_frozen_param_share"),
+    ("/delta_class/frozen/recipe_guess", "meas_recipe_guess"),
+    ("/invariant_fingerprint/vocab_gram_corr", "meas_vocab_gram_corr"),
+    (
+        "/invariant_fingerprint/invariant_spectrum_corr_mean",
+        "meas_invariant_spectrum_corr",
+    ),
+    ("/invariant_fingerprint/hidden_lineage", "meas_hidden_lineage"),
+];
+
+/// The sections of `ckpt.py static` (issue #1, items 79-86). Estimates: none is calibrated on real models yet.
+const STATIC: [(&str, &str); 19] = [
+    ("/fake_precision/true_precision", "meas_true_precision"),
+    ("/fake_precision/fake_precision", "meas_fake_precision"),
+    ("/fake_precision/wasted_bytes", "meas_wasted_bytes"),
+    ("/init_fossil/fossil_share_mean", "meas_init_fossil_share"),
+    ("/init_fossil/sigma_over_init_median", "meas_init_sigma_ratio"),
+    ("/script_trained/untrained_share", "meas_untrained_token_share"),
+    ("/script_trained/scripts_trained", "meas_scripts_trained"),
+    ("/script_trained/per_script", "meas_untrained_by_script"),
+    ("/frequency_recovery/spearman_norm_vs_proxy", "meas_freq_norm_corr"),
+    ("/frequency_recovery/year_peak", "meas_year_peak"),
+    ("/frequency_recovery/year_last_strong", "meas_year_last_strong"),
+    ("/position_embeddings/trained_positions", "meas_trained_positions"),
+    ("/rope_bands/positional_share", "meas_rope_positional_share"),
+    ("/rope_bands/low_band_energy_share", "meas_rope_low_band_share"),
+    ("/neuron_to_vocab/monosemantic_share", "meas_neuron_mono_share"),
+    ("/neuron_to_vocab/ov_copy_head_share", "meas_ov_copy_head_share"),
+    ("/neuron_to_vocab/bigram_direct/self_map_share", "meas_direct_self_map"),
+    (
+        "/static_routing/static_load_entropy_norm",
+        "meas_static_routing_entropy",
+    ),
+    ("/static_routing/specialised_experts", "meas_static_specialised_experts"),
+];
+
+fn picked(doc: &Value, picks: &Picks, ctx: &Value, out: &mut Vec<Meas>) {
+    for (ptr, key) in picks {
+        if let Some(v) = doc.pointer(ptr).filter(|v| !v.is_null()) {
+            out.push(meas(key, v.clone(), ctx.clone()));
+        }
+    }
+}
+
+fn statics(doc: &Value) -> Vec<Meas> {
+    let mut out = Vec::new();
+    let base = with(
+        ctx("cpu", "as stored", Value::Null, "tensors"),
+        json!({"calibrated": false, "tokenizer": doc.get("tokenizer")}),
+    );
+    picked(doc, &STATIC, &base, &mut out);
     out
 }
 
@@ -654,6 +725,36 @@ pub fn run(args: &Args) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn static_and_delta_sections_are_picked_and_nulls_skipped() -> Result<()> {
+        let p = parse(
+            &json!({"cmd": "static", "fake_precision": {"true_precision": "bf16", "fake_precision": true,
+            "wasted_bytes": 1024}, "init_fossil": {"fossil_share_mean": 0.25, "sigma_over_init_median": null},
+            "position_embeddings": null}),
+        )?;
+        assert_eq!(p.kind, "ckpt.static");
+        let keys: Vec<&str> = p.meas.iter().map(|m| m.key).collect();
+        assert_eq!(
+            keys,
+            [
+                "meas_true_precision",
+                "meas_fake_precision",
+                "meas_wasted_bytes",
+                "meas_init_fossil_share"
+            ]
+        );
+        assert_eq!(p.meas[0].ctx["calibrated"], json!(false));
+        let p = parse(
+            &json!({"cmd": "lineage", "model_a": "a", "model_b": "b", "summary": {"n_common": 3},
+            "delta_class": {"delta_kind": "abliteration", "abliteration": {"abliterated": true}}}),
+        )?;
+        let get = |k: &str| p.meas.iter().find(|m| m.key == k).map(|m| m.value.clone());
+        assert_eq!(get("meas_delta_kind"), Some(json!("abliteration")));
+        assert_eq!(get("meas_abliterated"), Some(json!(true)));
+        assert_eq!(get("meas_requant_bits"), None);
+        Ok(())
+    }
 
     const STATS: &str = include_str!("../../tests/fixtures/analysis/stats.json");
     const COMPRESS: &str = include_str!("../../tests/fixtures/analysis/compress.json");

@@ -35,7 +35,7 @@ fn decode_byte_level(tok: &str, inv: &HashMap<char, u8>) -> Option<String> {
 }
 
 /// Unicode block of a letter.
-fn script_of(c: char) -> &'static str {
+pub(super) fn script_of(c: char) -> &'static str {
     match c as u32 {
         0x41..=0x5A | 0x61..=0x7A | 0xC0..=0x24F | 0x1E00..=0x1EFF => "latin",
         0x370..=0x3FF | 0x1F00..=0x1FFF => "greek",
@@ -245,7 +245,7 @@ pub fn digit_splitting(p: &Value, max_digit_len: i64) -> String {
 }
 
 /// Vocabulary as (token, decoded text); decoded is `None` for incomplete byte fragments. Special tokens are left out.
-fn vocab_texts(t: &Value, byte_level: bool) -> Vec<(String, Option<String>)> {
+pub(super) fn vocab_texts(t: &Value, byte_level: bool) -> Vec<(String, Option<String>)> {
     let model = &t["model"];
     let toks: Vec<String> = match model.get("vocab") {
         Some(Value::Object(o)) => o.keys().cloned().collect(),
@@ -303,7 +303,7 @@ const REFERENCE: [(&str, &str); 5] = [
 ];
 
 /// BPE merge ranks from `model.merges` (`"a b"` strings or `["a","b"]` pairs).
-fn merge_ranks(model: &Value) -> HashMap<(String, String), usize> {
+pub(super) fn merge_ranks(model: &Value) -> HashMap<(String, String), usize> {
     let mut m = HashMap::new();
     for (i, e) in model
         .get("merges")
@@ -389,7 +389,8 @@ fn tokens_per_word(t: &Value, byte_level: bool) -> Option<Value> {
     Some(Value::Object(out))
 }
 
-/// Everything the summary keeps beyond type and sizes. Keys: `pretok`, `vocab_stats`, `minhash`, `tokens_per_word`.
+/// Everything the summary keeps beyond type and sizes. Keys: `pretok`, `vocab_stats`, `minhash`, `tokens_per_word`,
+/// `corpus` (frequency model of the training corpus, `tokcorpus::corpus`), `normalizer_facts` (`tokcorpus::normalizer_facts`).
 pub fn analyze(t: &Value) -> Value {
     let pre = pretok_facts(t);
     let byte_level = pre.get("byte_level").and_then(Value::as_bool) == Some(true);
@@ -439,6 +440,11 @@ pub fn analyze(t: &Value) -> Value {
     if let Some(v) = tokens_per_word(t, byte_level) {
         o.insert("tokens_per_word".into(), v);
     }
+    let corpus = super::tokcorpus::corpus(t, byte_level);
+    if !corpus.is_null() {
+        o.insert("corpus".into(), corpus);
+    }
+    o.insert("normalizer_facts".into(), super::tokcorpus::normalizer_facts(t));
     Value::Object(o)
 }
 

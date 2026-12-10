@@ -70,6 +70,31 @@ impl Client {
         }
     }
 
+    /// `len` bytes of `url` from byte `start` (HTTP `Range: bytes=start-(start+len-1)`). A 404 is `Ok(None)`; so is a server
+    /// that ignores Range for `start > 0` (it would send the file from byte 0).
+    pub fn get_range(&self, url: &str, start: u64, len: usize) -> Result<Option<Vec<u8>>> {
+        if len == 0 {
+            return Ok(Some(Vec::new()));
+        }
+        let range = format!("bytes={}-{}", start, start + len as u64 - 1);
+        let read = |mut r: ureq::http::Response<ureq::Body>| {
+            if r.status().as_u16() != 206 && start != 0 {
+                return Ok::<_, ureq::Error>(None);
+            }
+            let mut v = Vec::new();
+            r.body_mut()
+                .as_reader()
+                .take(len as u64)
+                .read_to_end(&mut v)
+                .map_err(ureq::Error::from)?;
+            Ok(Some(v))
+        };
+        match self.attempt_with(url, Some(&range), read, true)? {
+            Reply::Body(b) => Ok(b),
+            _ => Ok(None),
+        }
+    }
+
     fn fetch<T>(
         &self,
         url: &str,

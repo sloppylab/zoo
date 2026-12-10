@@ -41,6 +41,8 @@ enum Cmd {
     },
     /// Fetch the small files of known HF repos (tokenizer/generation/preprocessor config, chat template, safetensors index).
     FetchFiles(hf::files::Args),
+    /// Sample the weights of known HF repos by HTTP Range (safetensors headers, norm gains, slices; a few MB per repo).
+    FetchSamples(hf::sample::Args),
     /// Computations over the database.
     Derive {
         #[command(subcommand)]
@@ -115,6 +117,7 @@ fn main() -> Result<()> {
             sources::openrouter_models::run(list.as_deref())
         }
         Cmd::FetchFiles(args) => hf::files::run(&args),
+        Cmd::FetchSamples(args) => hf::sample::run(&args),
         Cmd::Paper(args) => papers::run(args),
         Cmd::Import { cmd } => import::run(cmd),
         Cmd::Derive { cmd } => match cmd {

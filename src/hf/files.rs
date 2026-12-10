@@ -21,7 +21,7 @@ use crate::{db, http::Client};
 
 const MAX_SMALL: i64 = 512 * 1024;
 const MAX_INDEX: i64 = 1024 * 1024;
-const SMALL: [&str; 10] = [
+const SMALL: [&str; 12] = [
     "config.json",
     "generation_config.json",
     "tokenizer_config.json",
@@ -32,7 +32,18 @@ const SMALL: [&str; 10] = [
     "chat_template.jinja",
     "chat_template.json",
     "params.json",
+    "all_results.json",
+    "adapter_config.json",
 ];
+/// Training log of the HF Trainer: can be megabytes, so it has its own limit and only a thinned copy is stored (`thin_trainer`).
+const TRAINER: &str = "trainer_state.json";
+const MAX_TRAINER: i64 = 4 * 1024 * 1024;
+const TRAINER_LOG_POINTS: usize = 200;
+/// Stored as `all_results.json` when the repository has no such file.
+const TRAIN_RESULTS: &str = "train_results.json";
+/// The first of these the tree lists is stored as `<repo>#LICENSE` (a JSON string).
+const LICENSES: [&str; 3] = ["LICENSE", "LICENSE.md", "LICENSE.txt"];
+const LICENSE_KEY: &str = "LICENSE";
 const INDEX: &str = "model.safetensors.index.json";
 const BIG: &str = "tokenizer.json";
 const GGUF_KEY: &str = "gguf.summary";
@@ -91,7 +102,49 @@ pub fn plan(tree: &Value, have: &BTreeSet<String>, big: bool) -> Vec<Want> {
             size: *size,
         });
     }
+    let listed = |name: &str, limit: i64| files.iter().find(|(p, s)| *p == name && *s <= limit).map(|(_, s)| *s);
+    if !have.contains(TRAINER)
+        && let Some(size) = listed(TRAINER, MAX_TRAINER)
+    {
+        out.push(Want { file: TRAINER, size });
+    }
+    if !have.contains("all_results.json")
+        && !files.iter().any(|(p, _)| *p == "all_results.json")
+        && let Some(size) = listed(TRAIN_RESULTS, MAX_SMALL)
+    {
+        out.push(Want {
+            file: TRAIN_RESULTS,
+            size,
+        });
+    }
+    if !have.contains(LICENSE_KEY)
+        && let Some((file, size)) = LICENSES.iter().find_map(|l| Some((*l, listed(l, MAX_SMALL)?)))
+    {
+        out.push(Want { file, size });
+    }
     out
+}
+
+/// `trainer_state.json` without its bulk: the scalars and at most `TRAINER_LOG_POINTS` evenly spaced `log_history` entries
+/// (first and last kept), with the original count in `log_history_len`.
+pub fn thin_trainer(mut v: Value) -> Value {
+    let Some(o) = v.as_object_mut() else { return v };
+    let Some(Value::Array(log)) = o.remove("log_history") else {
+        return v;
+    };
+    let n = log.len();
+    let kept: Vec<Value> = if n <= TRAINER_LOG_POINTS {
+        log
+    } else {
+        let last = TRAINER_LOG_POINTS - 1;
+        let mut picks: Vec<usize> = (0..TRAINER_LOG_POINTS).map(|i| i * (n - 1) / last).collect();
+        picks.dedup();
+        let mut log: Vec<Option<Value>> = log.into_iter().map(Some).collect();
+        picks.into_iter().filter_map(|i| log[i].take()).collect()
+    };
+    o.insert("log_history_len".into(), json!(n));
+    o.insert("log_history".into(), Value::Array(kept));
+    v
 }
 
 #[derive(Debug, PartialEq)]
@@ -325,10 +378,18 @@ pub fn run(a: &Args) -> Result<()> {
                             Err(e) => eprintln!("{repo}: {} is not JSON ({e})", w.file),
                         }
                     } else if w.file.ends_with(".json") {
+                        let kind = if w.file == TRAIN_RESULTS {
+                            "all_results.json"
+                        } else {
+                            w.file
+                        };
                         match serde_json::from_str::<Value>(&text) {
-                            Ok(v) => store(&tx, src, repo, w.file, &v)?,
+                            Ok(v) if w.file == TRAINER => store(&tx, src, repo, kind, &thin_trainer(v))?,
+                            Ok(v) => store(&tx, src, repo, kind, &v)?,
                             Err(e) => eprintln!("{repo}: {} is not JSON ({e})", w.file),
                         }
+                    } else if LICENSES.contains(&w.file) {
+                        store(&tx, src, repo, LICENSE_KEY, &Value::String(text))?;
                     } else {
                         store(&tx, src, repo, w.file, &Value::String(text))?;
                     }

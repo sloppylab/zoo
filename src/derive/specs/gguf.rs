@@ -173,6 +173,12 @@ pub fn summarize(h: &Header) -> Value {
         "tensor_types": hist,
         "tensors_listed": h.tensors.len(),
         "complete": h.complete,
+        "quantized_by": s("general.quantized_by"),
+        "base_model_repo": s("general.base_model.0.repo_url"),
+        "base_model_name": s("general.base_model.0.name"),
+        "imatrix_dataset": s("quantize.imatrix.dataset"),
+        "imatrix_chunks": s("quantize.imatrix.chunks_count"),
+        "source_url": s("general.source.url"),
     })
 }
 
