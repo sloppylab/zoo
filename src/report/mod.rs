@@ -8,3 +8,4 @@ pub mod data_setups;
 pub mod fit;
 pub mod fit_query;
 pub mod specs;
+pub mod static_quality;

@@ -13,6 +13,7 @@ mod papers;
 mod report_bench;
 mod report_data;
 mod report_fit;
+mod report_static_quality;
 
 #[path = "../../src/db.rs"]
 #[allow(dead_code)]

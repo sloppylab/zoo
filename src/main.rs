@@ -84,6 +84,8 @@ enum ReportCmd {
     Specs(report::specs::Args),
     /// Head-to-head of two models on benchmarks (docs/rules/compare.md): z-scores, wins, bootstrap CI.
     Compare(report::compare::Args),
+    /// Which static model features go with better benchmark results at equal size (correlation, not causation).
+    StaticQuality(report::static_quality::Args),
     /// Which pretraining dataset wins on which benchmark, from published ablations.
     Data {
         /// Only this benchmark (spelling-insensitive).
@@ -131,6 +133,7 @@ fn main() -> Result<()> {
             ReportCmd::Specs(args) => report::specs::run(&args),
             ReportCmd::Bench(args) => report::bench::run(&args),
             ReportCmd::Compare(args) => report::compare::run(&args),
+            ReportCmd::StaticQuality(args) => report::static_quality::run(&args),
             ReportCmd::Data { compare: Some(ids), .. } => report::data_compare::run(&ids),
             ReportCmd::Data { setups: true, .. } => report::data_setups::run(false),
             ReportCmd::Data { gaps: true, .. } => report::data_setups::run(true),
