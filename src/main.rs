@@ -7,6 +7,7 @@ mod dbtest;
 mod derive;
 mod hf;
 mod http;
+mod import;
 mod papers;
 mod report;
 mod seeds;
@@ -44,6 +45,11 @@ enum Cmd {
     Derive {
         #[command(subcommand)]
         cmd: DeriveCmd,
+    },
+    /// Load measurements made elsewhere (elbowgrease ckpt.py / probe.py output) into the registry.
+    Import {
+        #[command(subcommand)]
+        cmd: import::Cmd,
     },
     /// Papers: library of arXiv/HF metadata, links to models, datasets and benchmarks (docs/PAPERS.md).
     Paper(papers::Args),
@@ -110,6 +116,7 @@ fn main() -> Result<()> {
         }
         Cmd::FetchFiles(args) => hf::files::run(&args),
         Cmd::Paper(args) => papers::run(args),
+        Cmd::Import { cmd } => import::run(cmd),
         Cmd::Derive { cmd } => match cmd {
             DeriveCmd::BenchMergeCandidates => derive::bench_merge::run(),
             DeriveCmd::SpecFields => derive::spec_fields::run(),

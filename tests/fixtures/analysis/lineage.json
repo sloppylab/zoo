@@ -1,0 +1,30 @@
+{
+ "cmd": "lineage",
+ "elapsed_s": 1.0,
+ "layer_map": null,
+ "model_a": "base-1b",
+ "model_b": "tiny",
+ "only_a": [],
+ "only_b": [],
+ "path_a": "a",
+ "path_b": "b",
+ "per_layer_rel_dist": {},
+ "schema": 1,
+ "shape_mismatch": [],
+ "summary": {
+  "frac_identical": 0.0,
+  "global_cos": 0.99731234,
+  "global_rel_dist": 0.0731,
+  "hints": [],
+  "median_tensor_cos": 0.9981,
+  "n_common": 290,
+  "n_lora_like": 0,
+  "n_only_a": 0,
+  "n_only_b": 0,
+  "n_shape_mismatch": 0,
+  "rel_dist_cv": 0.31,
+  "verdict": "same lineage: light modification of the same weights (fine-tune / merge / continued training)"
+ },
+ "tensors": {},
+ "upcycle": null
+}

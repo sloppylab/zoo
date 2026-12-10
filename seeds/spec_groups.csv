@@ -11,3 +11,4 @@ training,8,Training,"Tokens, compute, hardware, optimizer and batch: what the re
 release,9,"Release, license & access","Dates, license, access and links."
 usage,10,Intended use & limitations,"What the authors say it is for, and where it fails."
 api,11,API facts,"What a hosted model exposes: limits, features and prices."
+analysis,12,"Measured analysis","Numbers measured on the weights (ckpt.py) and on behaviour (probe.py), each with device, dtype and sample size in the evidence."

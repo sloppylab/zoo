@@ -1,0 +1,226 @@
+{
+ "model": {
+  "ctx": 8192,
+  "device": "mps",
+  "dtype": "bfloat16",
+  "kind": "hf",
+  "n_experts": 0,
+  "n_layer": 30,
+  "name": "tiny",
+  "params": 134515008,
+  "path": "models/smollm2-135m",
+  "vocab": 49152
+ },
+ "results": {
+  "attn": {
+   "bos_prepended": true,
+   "first_token_mass_by_layer": [
+    0.0507,
+    0.0622,
+    0.1571
+   ],
+   "first_token_mass_heads": [
+    [
+     0.012,
+     0.081,
+     0.058,
+     0.007,
+     0.007,
+     0.005,
+     0.072,
+     0.1,
+     0.113
+    ],
+    [
+     0.009,
+     0.009,
+     0.005,
+     0.115,
+     0.038,
+     0.069,
+     0.156,
+     0.084,
+     0.074
+    ],
+    [
+     0.11,
+     0.007,
+     0.026,
+     0.255,
+     0.306,
+     0.179,
+     0.153,
+     0.195,
+     0.183
+    ]
+   ],
+   "head_class_by_layer": [
+    {
+     "global": 5,
+     "local": 4,
+     "sink": 0
+    },
+    {
+     "global": 1,
+     "local": 8,
+     "sink": 0
+    },
+    {
+     "global": 7,
+     "local": 2,
+     "sink": 0
+    }
+   ],
+   "head_class_counts": {
+    "global": 103,
+    "local": 76,
+    "sink": 91
+   },
+   "local_mass_by_layer": [
+    0.4509,
+    0.715,
+    0.516
+   ],
+   "mean_first_token_mass": 0.4079,
+   "mean_rel_distance_by_layer": [
+    0.4004,
+    0.2397,
+    0.4062
+   ],
+   "samples": 2,
+   "seq": 256,
+   "thresholds": {
+    "local": 0.5,
+    "sink": 0.5
+   },
+   "window": 32
+  },
+  "calib": {
+   "bins": [
+    {
+     "acc": 0.0191,
+     "conf": 0.0438,
+     "lo": 0.0,
+     "n": 209
+    },
+    {
+     "acc": 0.0826,
+     "conf": 0.101,
+     "lo": 0.06666666666666667,
+     "n": 436
+    }
+   ],
+   "ece": 0.0274,
+   "mean_confidence": 0.4735,
+   "mean_entropy_bits": 4.0347,
+   "mean_entropy_nats": 2.7966,
+   "nll": 2.97,
+   "tokens": 4080,
+   "top1_acc": 0.452
+  },
+  "context": {
+   "by_length": {
+    "1024": {
+     "accuracy": 1.0,
+     "mean_answer_logprob": -0.853,
+     "trials": 3
+    },
+    "2048": {
+     "accuracy": 1.0,
+     "mean_answer_logprob": -0.906,
+     "trials": 3
+    },
+    "256": {
+     "accuracy": 0.333,
+     "mean_answer_logprob": -2.057,
+     "trials": 3
+    },
+    "512": {
+     "accuracy": 1.0,
+     "mean_answer_logprob": -1.213,
+     "trials": 3
+    }
+   },
+   "depths": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "model_ctx": 8192,
+   "note": "needle in local-text haystack; exact = teacher-forced argmax reproduces the code"
+  },
+  "experts": {
+   "reason": "not a MoE model (no router modules)",
+   "status": "skipped"
+  },
+  "ppl": {
+   "by_category": {
+    "_all": {
+     "bits_per_byte": 1.245,
+     "ppl": 19.493,
+     "tokens": 4080
+    },
+    "code": {
+     "bits_per_byte": 1.32972,
+     "ppl": 10.107,
+     "tokens": 2040,
+     "windows": 8
+    },
+    "wiki": {
+     "bits_per_byte": 1.19638,
+     "ppl": 37.593,
+     "tokens": 2040,
+     "windows": 8
+    }
+   },
+   "seq": 256,
+   "windows_per_cat": 8
+  },
+  "quantdmg": {
+   "baseline": {
+    "bits_per_byte": 1.245,
+    "dtype": "bfloat16",
+    "ppl": 19.493,
+    "tokens": 4080
+   },
+   "n_tensors": 210,
+   "schemes": {
+    "int4_g128": {
+     "bits": 4,
+     "bits_per_byte": 1.51387,
+     "d_bpb": 0.26887,
+     "group": 128,
+     "ppl": 37.02,
+     "ppl_ratio": 1.8991
+    },
+    "int8_perchannel": {
+     "bits": 8,
+     "bits_per_byte": 1.24838,
+     "d_bpb": 0.00338,
+     "group": "per-output-channel",
+     "ppl": 19.651,
+     "ppl_ratio": 1.0081
+    }
+   },
+   "scope": "all Linear/expert weights; embeddings, lm_head, routers kept full precision"
+  },
+  "speed": {
+   "batch": 1,
+   "decode_kv_cache": true,
+   "decode_new_tokens": 32,
+   "decode_tok_s": 32.82,
+   "device": "mps",
+   "dtype": "bfloat16",
+   "mem_kind": "allocated/driver sampled",
+   "peak_mem_mb": 1136.7,
+   "prefill_len": 512,
+   "prefill_tok_s": 8604.3
+  }
+ },
+ "schema": "probe/1",
+ "text_categories": {
+  "code": 6,
+  "wiki": 32
+ },
+ "updated": "2026-12-10T19:56:42"
+}

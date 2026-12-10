@@ -1,0 +1,116 @@
+{
+ "by_component": {
+  "attention": {
+   "entropy_bits_per_value": 10.7259,
+   "lossless_ratio": 0.670369,
+   "lowrank_saving_frac": 0.00581597,
+   "lowrank_tensors": 4,
+   "mean_rel_err": {
+    "fp8_e4m3": 0.0264879,
+    "int4": 0.125997,
+    "int8": 0.00860742,
+    "nf4": 0.0939543
+   },
+   "params": 26542080
+  },
+  "dense_mlp": {
+   "entropy_bits_per_value": 10.6333,
+   "lossless_ratio": 0.664583,
+   "lowrank_saving_frac": 0.0,
+   "lowrank_tensors": 0,
+   "mean_rel_err": {
+    "fp8_e4m3": 0.0264979,
+    "int4": 0.123124,
+    "int8": 0.00851971,
+    "nf4": 0.0932941
+   },
+   "params": 79626240
+  },
+  "embed_in": {
+   "entropy_bits_per_value": 10.7514,
+   "lossless_ratio": 0.671963,
+   "lowrank_saving_frac": 0.170953,
+   "lowrank_tensors": 1,
+   "mean_rel_err": {
+    "fp8_e4m3": 0.0264238,
+    "int4": 0.186243,
+    "int8": 0.0121167,
+    "nf4": 0.107166
+   },
+   "params": 28311552
+  }
+ },
+ "cmd": "compress",
+ "elapsed_s": 26.7,
+ "max_dim": 1024,
+ "model": "tiny",
+ "most_quant_sensitive_int4": [
+  {
+   "rel_err": 0.186243,
+   "tensor": "model.embed_tokens.weight"
+  },
+  {
+   "rel_err": 0.160762,
+   "tensor": "model.layers.0.self_attn.o_proj.weight"
+  }
+ ],
+ "n_tensors": 272,
+ "path": "models/smollm2-135m",
+ "removal_candidates": null,
+ "schema": 1,
+ "target_rel_err": 0.1,
+ "tensors": {
+  "model.embed_tokens.weight": {
+   "dtype": "bfloat16",
+   "entropy": {
+    "bits_per_value": 10.7514,
+    "byte_planes": [
+     7.971,
+     2.78
+    ],
+    "lossless_ratio": 0.671961,
+    "storage_bits": 16
+   },
+   "lowrank": {
+    "note": null,
+    "rank": 472,
+    "rank_frac": 0.819444,
+    "sampled": true,
+    "saving": 0.170953,
+    "target_rel_err": 0.1,
+    "worthwhile": true
+   },
+   "numel": 28311552,
+   "quant": {
+    "fp8_e4m3": {
+     "rel_err": 0.0264238,
+     "sqnr_db": 31.5601
+    },
+    "int4": {
+     "rel_err": 0.186243,
+     "sqnr_db": 14.5984
+    },
+    "int8": {
+     "rel_err": 0.0121167,
+     "sqnr_db": 38.3323
+    },
+    "nf4": {
+     "rel_err": 0.107166,
+     "sqnr_db": 19.3989
+    }
+   },
+   "shape": [
+    49152,
+    576
+   ]
+  },
+  "model.layers.0.input_layernorm.weight": {
+   "dtype": "bfloat16",
+   "numel": 576,
+   "shape": [
+    576
+   ]
+  }
+ },
+ "total_params": 134515008
+}

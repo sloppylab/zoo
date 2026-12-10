@@ -15,7 +15,7 @@ pub mod gguf;
 pub mod select;
 pub mod tensors;
 pub mod tokstats;
-mod write;
+pub(crate) mod write;
 
 use std::collections::BTreeMap;
 
