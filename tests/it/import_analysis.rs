@@ -122,7 +122,11 @@ fn importing_the_same_files_twice_changes_nothing() -> Result<()> {
         count(&c, "model_params")?,
     );
     assert_eq!(before, after);
-    assert!(before.0 >= 20, "about two dozen measurements expected, got {}", before.0);
+    assert!(
+        before.0 >= 20,
+        "about two dozen measurements expected, got {}",
+        before.0
+    );
     Ok(())
 }
 

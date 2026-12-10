@@ -120,7 +120,7 @@ fn second_run_changes_nothing_and_sheet_and_coverage_render() -> Result<()> {
     );
     let sheet: serde_json::Value = serde_json::from_str(&crate::zoo(&db, &["report", "specs", "--model", "tiny"])?)?;
     let groups = sheet["groups"].as_array().map_or(0, Vec::len);
-    assert_eq!(groups, 12);
+    assert_eq!(groups, 13);
     let cov = crate::zoo(&db, &["report", "specs", "--coverage"])?;
     assert!(cov.contains("Spec coverage: ") && cov.contains("== Conflicts"));
     // a missing value says why
@@ -258,7 +258,7 @@ fn gguf_header_summary_fills_tensor_types_tokenizer_and_template() -> Result<()>
     let c = db.conn()?;
     assert_eq!(param(&c, "gguf_architecture")?.as_deref(), Some("llama"));
     assert_eq!(param(&c, "gguf_tokenizer_model")?.as_deref(), Some("llama"));
-    assert_eq!(param(&c, "gguf_embedded_template")?.as_deref(), Some("true"));
+    assert_eq!(param(&c, "gguf_embedded_template")?.as_deref(), Some("1"));
     assert_eq!(param(&c, "gguf_file_type")?.as_deref(), Some("15"));
     let types = param(&c, "gguf_tensor_types")?.unwrap_or_default();
     assert!(types.contains("Q4_K") && types.contains("Q6_K"), "{types}");

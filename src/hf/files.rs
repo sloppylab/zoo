@@ -116,7 +116,9 @@ pub fn quant_of(path: &str) -> String {
             || rest.starts_with("F32")
             || rest.starts_with("MXFP4")
             || ((rest.starts_with('Q') || rest.starts_with("IQ"))
-                && rest.trim_start_matches(['I', 'Q']).starts_with(|c: char| c.is_ascii_digit()));
+                && rest
+                    .trim_start_matches(['I', 'Q'])
+                    .starts_with(|c: char| c.is_ascii_digit()));
         if quant_like {
             return rest
                 .chars()
@@ -162,7 +164,12 @@ pub fn gguf_plan(tree: &Value, have: &BTreeSet<String>) -> Vec<GgufWant> {
             }),
         }
     }
-    let rank = |q: &str| GGUF_PREFERRED.iter().position(|p| *p == q).unwrap_or(GGUF_PREFERRED.len());
+    let rank = |q: &str| {
+        GGUF_PREFERRED
+            .iter()
+            .position(|p| *p == q)
+            .unwrap_or(GGUF_PREFERRED.len())
+    };
     best.sort_by(|a, b| (rank(&a.quant), a.size, &a.path).cmp(&(rank(&b.quant), b.size, &b.path)));
     best.truncate(MAX_GGUF);
     best
@@ -171,7 +178,11 @@ pub fn gguf_plan(tree: &Value, have: &BTreeSet<String>) -> Vec<GgufWant> {
 /// Reads a GGUF header through `fetch(n)` (the first `n` bytes of the file): starts at `start` bytes and quadruples up to
 /// `cap` while the metadata or the tensor infos are cut. Returns the parsed summary; a cut tensor list at the cap is kept
 /// (`complete: false`), cut metadata at the cap is an error.
-pub fn read_header(mut fetch: impl FnMut(usize) -> Result<Option<Vec<u8>>>, start: usize, cap: usize) -> Result<Option<Value>> {
+pub fn read_header(
+    mut fetch: impl FnMut(usize) -> Result<Option<Vec<u8>>>,
+    start: usize,
+    cap: usize,
+) -> Result<Option<Value>> {
     use crate::derive::specs::gguf;
     let mut n = start.min(cap);
     loop {
@@ -296,12 +307,7 @@ pub fn run(a: &Args) -> Result<()> {
                 .map(|w| w.file.to_string())
                 .chain(gwants.iter().map(|w| format!("gguf:{}", w.quant)))
                 .collect::<Vec<_>>();
-            eprintln!(
-                "{repo}: {} files, {} KB: {}",
-                names.len(),
-                b / 1024,
-                names.join(" ")
-            );
+            eprintln!("{repo}: {} files, {} KB: {}", names.len(), b / 1024, names.join(" "));
             n_files += names.len();
             n_gguf += gwants.len();
             bytes += b;
@@ -436,7 +442,11 @@ mod tests {
         let got: Vec<(&str, &str)> = p.iter().map(|w| (w.quant.as_str(), w.path.as_str())).collect();
         assert_eq!(
             got,
-            [("Q4_K_M", "sub/m-Q4_K_M.gguf"), ("Q8_0", "m-Q8_0-00001-of-00002.gguf"), ("F16", "m-F16.gguf")]
+            [
+                ("Q4_K_M", "sub/m-Q4_K_M.gguf"),
+                ("Q8_0", "m-Q8_0-00001-of-00002.gguf"),
+                ("F16", "m-F16.gguf")
+            ]
         );
         assert!(gguf_plan(&tree, &["gguf.summary".to_string()].into()).is_empty());
         assert!(gguf_plan(&json!([{"path": "config.json", "size": 1}]), &BTreeSet::new()).is_empty());
@@ -471,7 +481,10 @@ mod tests {
             size: 7,
             quant: q.into(),
         };
-        let items = vec![(w("a-Q4_K_M.gguf", "Q4_K_M"), json!({"architecture": "llama"})), (w("b-Q8_0.gguf", "Q8_0"), json!({"architecture": "llama"}))];
+        let items = vec![
+            (w("a-Q4_K_M.gguf", "Q4_K_M"), json!({"architecture": "llama"})),
+            (w("b-Q8_0.gguf", "Q8_0"), json!({"architecture": "llama"})),
+        ];
         let p = gguf_payload(&items).unwrap_or_default();
         assert_eq!(p["architecture"], "llama");
         assert_eq!(p["files"][1]["quant"], "Q8_0");

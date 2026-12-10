@@ -376,7 +376,9 @@ fn lineage(doc: &Value) -> Vec<Meas> {
 
 /// One probe's result, unless it was skipped or failed.
 fn res<'a>(doc: &'a Value, k: &str) -> Option<&'a Value> {
-    doc.get("results")?.get(k).filter(|r| r.is_object() && r.get("status").is_none())
+    doc.get("results")?
+        .get(k)
+        .filter(|r| r.is_object() && r.get("status").is_none())
 }
 
 fn probe(doc: &Value) -> Vec<Meas> {
@@ -395,7 +397,12 @@ fn probe(doc: &Value) -> Vec<Meas> {
                 "meas_prefill_tok_s",
                 x,
                 with(
-                    ctx(d, t, sp.get("prefill_len").cloned().unwrap_or(Value::Null), "prompt tokens per pass"),
+                    ctx(
+                        d,
+                        t,
+                        sp.get("prefill_len").cloned().unwrap_or(Value::Null),
+                        "prompt tokens per pass",
+                    ),
                     extra.clone(),
                 ),
             ));
@@ -405,7 +412,12 @@ fn probe(doc: &Value) -> Vec<Meas> {
                 "meas_decode_tok_s",
                 x,
                 with(
-                    ctx(d, t, sp.get("decode_new_tokens").cloned().unwrap_or(Value::Null), "decoded tokens"),
+                    ctx(
+                        d,
+                        t,
+                        sp.get("decode_new_tokens").cloned().unwrap_or(Value::Null),
+                        "decoded tokens",
+                    ),
                     extra,
                 ),
             ));
@@ -596,10 +608,8 @@ pub fn import(tx: &Connection, slug: &str, docs: &[Value]) -> Result<Summary> {
         .query_row("select id from models where slug=?1", params![slug], |r| r.get(0))
         .optional()?
         .with_context(|| format!("no model with slug {slug:?} in the registry"))?;
-    let cat: BTreeMap<String, spec_fields::Field> = spec_fields::fields()?
-        .into_iter()
-        .map(|x| (x.key.clone(), x))
-        .collect();
+    let cat: BTreeMap<String, spec_fields::Field> =
+        spec_fields::fields()?.into_iter().map(|x| (x.key.clone(), x)).collect();
     let mut sum = Summary::default();
     for doc in docs {
         let p = parse(doc)?;
@@ -680,7 +690,10 @@ mod tests {
         assert_eq!(c["device"], "cpu");
         assert_eq!(c["dtype"], "bfloat16");
         assert!((num(&p, "meas_outlier_ratio_max")? - 4.92308).abs() < 1e-9);
-        assert_eq!(get(&p, "meas_outlier_ratio_max")?.ctx["tensor"], "model.layers.0.mlp.gate_proj.weight");
+        assert_eq!(
+            get(&p, "meas_outlier_ratio_max")?.ctx["tensor"],
+            "model.layers.0.mlp.gate_proj.weight"
+        );
         assert!((num(&p, "meas_embed_anisotropy")? - 0.450462).abs() < 1e-9);
         assert_eq!(get(&p, "meas_glitch_tokens")?.value, 0);
         assert_eq!(get(&p, "meas_glitch_tokens")?.ctx["n"], 49152);
@@ -720,7 +733,10 @@ mod tests {
         assert_eq!(num(&p, "meas_prefill_tok_s")?, 8604.3);
         assert_eq!(num(&p, "meas_decode_tok_s")?, 32.82);
         let c = &get(&p, "meas_decode_tok_s")?.ctx;
-        assert_eq!((c["device"].as_str(), c["dtype"].as_str(), c["n"].as_i64()), (Some("mps"), Some("bfloat16"), Some(32)));
+        assert_eq!(
+            (c["device"].as_str(), c["dtype"].as_str(), c["n"].as_i64()),
+            (Some("mps"), Some("bfloat16"), Some(32))
+        );
         assert_eq!(num(&p, "meas_ppl")?, 19.493);
         assert_eq!(get(&p, "meas_ppl")?.ctx["n"], 4080);
         assert_eq!(get(&p, "meas_ppl_by_category")?.value["code"]["ppl"], 10.107);
@@ -732,7 +748,10 @@ mod tests {
         assert_eq!(get(&p, "meas_sink_heads")?.ctx["heads_total"], 270);
         // 12 trials, accuracies 0.333 1 1 1 over 3 trials each
         assert!((num(&p, "meas_needle_acc")? - (0.333 * 3.0 + 9.0) / 12.0).abs() < 1e-9);
-        assert!(p.meas.iter().all(|m| m.key != "meas_expert_load_entropy"), "dense model: experts probe skipped");
+        assert!(
+            p.meas.iter().all(|m| m.key != "meas_expert_load_entropy"),
+            "dense model: experts probe skipped"
+        );
         Ok(())
     }
 
