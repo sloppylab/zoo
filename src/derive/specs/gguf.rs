@@ -2,6 +2,7 @@
 //! No crate; works on whatever byte range was read. A range that ends inside the metadata gives `Err`; one that ends
 //! inside the tensor infos still returns the metadata and the tensors read so far (`complete = false`).
 
+#![cfg_attr(not(test), allow(dead_code))] // parser is tested; nothing stores GGUF header ranges yet (fetch wiring pending)
 use std::collections::BTreeMap;
 
 use serde_json::{Value, json};

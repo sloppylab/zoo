@@ -597,14 +597,14 @@ fn quantization(f: &Files, out: &mut Vec<Out>) {
     }
     let flag = |k: &str| q.get(k).and_then(Value::as_bool);
     let bits = num("bits")
-        .or_else(|| num("w_bit"))
-        .or_else(|| grp.and_then(|g| g.get("num_bits")).and_then(Value::as_i64))
+        .or(num("w_bit"))
+        .or(grp.and_then(|g| g.get("num_bits")).and_then(Value::as_i64))
         .or_else(|| match (flag("load_in_4bit"), flag("load_in_8bit")) {
             (Some(true), _) => Some(4),
             (_, Some(true)) => Some(8),
             _ => None,
         })
-        .or_else(|| match method.as_deref() {
+        .or(match method.as_deref() {
             Some("fp8") => Some(8),
             Some("mxfp4") => Some(4),
             _ => None,
