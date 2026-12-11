@@ -1,0 +1,19 @@
+# RAT project config: core defaults and every key are in the RAT core repo (data/defaults.toml, docs/RAT/config.md).
+# Level 0 (Shadow): RAT reads, triages, comments plans and opens draft PRs; it never merges.
+
+[project]
+name = "zoo"
+repo = "sloppylab/zoo"
+stack = ["rust"]     # py/ is legacy Python being ported to the Rust binary (docs/RUST_PORT.md); no Python pack until it needs one
+level = 0
+delivery = "none"    # the registry is rebuilt and published by hand; RAT never deploys it
+
+[commands]
+check = "cargo fmt --check && cargo clippy --release --all-targets -- -D warnings && cargo test --release"  # = `make check`
+test = "cargo test --release"
+
+[prompts]
+rules_dir = "docs/rules"
+
+# [observability]
+# loki_push is set in the host's site config, never here: this repo is public.

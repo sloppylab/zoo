@@ -1,0 +1,41 @@
+name: CI
+
+# The same gate as `make check`: rustfmt, clippy with warnings denied, tests. Tests use transient schemas of a Postgres with pgvector.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: zoo
+          POSTGRES_PASSWORD: zoo
+          POSTGRES_DB: zoo
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U zoo" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ZOO_DB_URL: postgresql://zoo:zoo@localhost:5433/zoo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Database extensions
+        run: PGPASSWORD=zoo psql -h localhost -p 5433 -U zoo -d zoo -v ON_ERROR_STOP=1 -f schema/pg_init.sql
+      - run: cargo fmt --check
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: cargo test --release

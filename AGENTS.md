@@ -73,3 +73,6 @@ The main session plans, reviews diffs and commits. Mechanical work goes to the s
 Repo `sloppylab/zoo` (public, Apache-2.0), branch `main`. Local commits are fine. **No AI attribution in commits or PRs**: no `Co-Authored-By` for any model or tool, no "Generated with ..." lines, no prefixes. **Ask the owner before any push.** Files
 contain local paths and hostnames; never commit `secrets/`, the DB or logs. One commit per ported script: code, test,
 `build.sh` line, `PORT_STATUS.md` row and the `git rm` of the Python file go together.
+
+## Source precedence
+When sources disagree, the newest owner comment wins, then a recorded decision, then the issue body, then docs, then older agent comments. Report the conflict in the issue or PR instead of silently choosing.
