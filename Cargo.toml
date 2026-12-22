@@ -33,3 +33,9 @@ expect_used = "warn"
 print_stdout = "warn"   # stdout is report output: only src/report/* may print, with #[allow] at that fn
 
 # No [profile.*] here: ~/disk/sloppylab/.cargo/config.toml sets profiles, the shared target dir and sccache.
+
+# Lean dev and test builds, to spare the SSD: no debug info, no symbols, no incremental cache. Panics still name file:line.
+[profile.dev]
+debug = 0
+strip = true
+incremental = false
