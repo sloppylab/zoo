@@ -182,7 +182,12 @@ pub(super) fn derive(p: &Prov, out: &mut Vec<Out>) {
     put(
         out,
         "license_file_sha256",
-        json!(format!("{:x}", Sha256::digest(n.as_bytes()))),
+        json!(
+            Sha256::digest(n.as_bytes())
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()
+        ),
         r,
         "calc",
         0.99,

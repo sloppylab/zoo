@@ -293,7 +293,10 @@ pub fn tokenizer_summary(t: &Value) -> Value {
 
 fn store(conn: &Connection, src: i64, repo: &str, kind: &str, payload: &Value) -> Result<()> {
     let body = payload.to_string();
-    let sha = format!("{:x}", Sha256::digest(body.as_bytes()));
+    let sha = Sha256::digest(body.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>();
     conn.execute(
         "INSERT INTO raw_imports(source_id,external_id,payload,payload_sha256) values (?1,?2,?3,?4) ON CONFLICT DO NOTHING",
         params![src, format!("{repo}#{kind}"), body, sha],
