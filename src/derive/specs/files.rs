@@ -655,7 +655,7 @@ fn sha_of(lines: &mut [String]) -> String {
         h.update(l.as_bytes());
         h.update(b"\n");
     }
-    format!("{:x}", h.finalize())
+    h.finalize().iter().map(|b| format!("{b:02x}")).collect::<String>()
 }
 
 /// Item 35: file hashes from the stored tree (LFS sha256) to spot re-uploads and duplicates.

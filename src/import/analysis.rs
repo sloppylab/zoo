@@ -631,7 +631,10 @@ fn source_id(c: &Connection, name: &str) -> Result<i64> {
 /// Stores the whole file once (same bytes, same row) and returns its `raw_imports` id.
 fn store_raw(c: &Connection, src: i64, external_id: &str, doc: &Value) -> Result<i64> {
     let body = doc.to_string();
-    let sha = format!("{:x}", Sha256::digest(body.as_bytes()));
+    let sha = Sha256::digest(body.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>();
     c.execute(
         "insert into raw_imports(source_id,external_id,payload,payload_sha256) values (?1,?2,?3,?4) on conflict do nothing",
         params![src, external_id, body, sha],
