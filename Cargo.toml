@@ -10,13 +10,13 @@ publish = false
 # A new dependency needs a reason in the commit message; prefer one already listed here.
 [dependencies]
 anyhow = "1.0.105"
-clap = { version = "4.6.10", features = ["derive"] }
+clap = { version = "4.6.10", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
 csv = "1.4.0"
 flate2 = "1.2.0"
 postgres = { version = "0.19.15", features = ["with-serde_json-1"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
-sha2 = "0.11"
+sha2 = { version = "0.11", default-features = false }
 tar = { version = "0.4.47", default-features = false }
 ureq = "3.6.1"
 

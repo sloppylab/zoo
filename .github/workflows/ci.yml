@@ -31,6 +31,14 @@ jobs:
       ZOO_DB_URL: postgresql://zoo:zoo@localhost:5433/zoo
     steps:
       - uses: actions/checkout@v4
+      - name: Unused dependencies (cargo-machete, prebuilt)
+        run: |
+          set -euo pipefail
+          v=0.10.1; a=cargo-machete-v$v-x86_64-unknown-linux-musl
+          curl -fsSL -o "$RUNNER_TEMP/$a.tar.gz" "https://github.com/bnjbvr/cargo-machete/releases/download/v$v/$a.tar.gz"
+          echo "785d381985140ffa172246d82089adeb7f2eb9c774d961c48f77a4494023afb5  $RUNNER_TEMP/$a.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$a.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$a/cargo-machete" .
       - name: Toolchain (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2
